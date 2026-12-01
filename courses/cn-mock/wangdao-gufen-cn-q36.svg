@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="330" viewBox="0 0 560 330" role="img" aria-labelledby="t"><title id="t">CRC 模 2 除法竖式</title><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#17232e"/></marker></defs><rect width="560" height="330" rx="10" fill="#fff"/><g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#17232e"><text x="20" y="22" font-size="13" fill="#356c91" text-anchor="start" font-weight="normal">补 4 个 0 后，模 2 除以 G = 11001</text>
+<text x="20" y="52" font-size="13" fill="#8a96a0" text-anchor="start" font-weight="normal">商</text>
+<text x="150" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="166" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="182" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="214" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="230" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="246" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="262" y="52" font-size="16" fill="#8a96a0" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="20" y="80" font-size="13" fill="#356c91" text-anchor="start" font-weight="normal">被除数</text>
+<text x="150" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="166" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="182" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="214" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="230" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="246" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="262" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="278" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="294" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="310" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="80" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<line x1="144" y1="86" x2="342" y2="86" stroke="#17232e" stroke-width="1"/>
+<text x="20" y="106" font-size="12" fill="#8a96a0" text-anchor="start" font-weight="normal">首位为 1：异或 11001</text>
+<text x="150" y="106" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="166" y="106" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="182" y="106" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="106" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="214" y="106" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<line x1="144" y1="112" x2="342" y2="112" stroke="#17232e" stroke-width="1"/>
+<text x="150" y="130" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="166" y="130" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="182" y="130" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="214" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="230" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="246" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="262" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="278" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="294" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="310" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="130" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="20" y="158" font-size="12" fill="#8a96a0" text-anchor="start" font-weight="normal">首位为 1：异或 11001</text>
+<text x="198" y="158" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="214" y="158" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="230" y="158" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="246" y="158" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="262" y="158" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<line x1="144" y1="164" x2="342" y2="164" stroke="#17232e" stroke-width="1"/>
+<text x="150" y="182" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="166" y="182" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="182" y="182" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="182" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="214" y="182" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="230" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="246" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="262" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="278" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="294" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="310" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="182" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="20" y="210" font-size="12" fill="#8a96a0" text-anchor="start" font-weight="normal">首位为 1：异或 11001</text>
+<text x="230" y="210" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="246" y="210" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="262" y="210" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="278" y="210" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="294" y="210" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<line x1="144" y1="216" x2="342" y2="216" stroke="#17232e" stroke-width="1"/>
+<text x="150" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="166" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="182" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="214" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="230" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="246" y="234" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="262" y="234" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="278" y="234" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="294" y="234" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="310" y="234" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="234" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="20" y="262" font-size="12" fill="#8a96a0" text-anchor="start" font-weight="normal">首位为 1：异或 11001</text>
+<text x="262" y="262" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="278" y="262" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="294" y="262" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="310" y="262" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="262" font-size="16" fill="#356c91" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<line x1="144" y1="268" x2="342" y2="268" stroke="#17232e" stroke-width="1"/>
+<text x="150" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="166" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="182" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="198" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="214" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="230" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="246" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="262" y="286" font-size="16" fill="#b8c4cc" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="278" y="286" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="294" y="286" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<text x="310" y="286" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">0</text>
+<text x="326" y="286" font-size="16" fill="#17232e" text-anchor="start" font-weight="normal" font-family="Menlo,Consolas,monospace">1</text>
+<rect x="275" y="262" width="68" height="26" rx="3" fill="none" stroke="#c0504d" stroke-width="1.5"/>
+<text x="354" y="280" font-size="14" fill="#c0504d" text-anchor="start" font-weight="bold">余数 1101</text>
+<text x="20" y="328" font-size="14" fill="#c0504d" text-anchor="start" font-weight="bold">发送比特串 = 11010110 ‖ 1101（余数替换补入的 4 个 0）</text></g></svg>

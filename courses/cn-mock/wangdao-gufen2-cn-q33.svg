@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="258" viewBox="0 0 620 258" role="img" aria-labelledby="t"><title id="t">发送完毕瞬间链路上的数据</title><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#17232e"/></marker></defs><rect width="620" height="258" rx="10" fill="#fff"/><g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#17232e"><text x="20" y="26" font-size="13" fill="#356c91" text-anchor="start" font-weight="normal">发送时延 8ms > 传播时延 3ms：甲刚发完时，最后 3ms 发出的数据还在链路上</text>
+<rect x="20" y="50" width="50" height="60" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="45.0" y="84.0" font-size="14" fill="#17232e" text-anchor="middle" font-weight="normal">甲</text>
+<rect x="500" y="50" width="50" height="60" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="525.0" y="84.0" font-size="14" fill="#17232e" text-anchor="middle" font-weight="normal">乙</text>
+<rect x="70" y="70" width="430" height="20" rx="3" fill="#fff" stroke="#8a96a0" stroke-width="1"/>
+<rect x="70" y="70" width="430" height="20" rx="3" fill="#fdf0e6" stroke="#c0504d" stroke-width="1"/>
+<text x="285" y="64" font-size="12" fill="#8a96a0" text-anchor="middle" font-weight="normal">链路（单向传播 3ms）</text>
+<text x="285" y="86" font-size="12" fill="#c0504d" text-anchor="middle" font-weight="bold">在途 3ms × 2 Mb/s = 6000 bit = 750 B</text>
+<text x="525" y="130" font-size="12" fill="#4f8a3c" text-anchor="middle" font-weight="normal">已到达 1250B</text>
+<text x="285" y="160" font-size="13" fill="#17232e" text-anchor="middle" font-weight="normal">甲发送完毕这一时刻，该分组 8ms 发送过程按时间切分：</text>
+<rect x="70" y="175" width="268.75" height="34" rx="3" fill="#edf5e8" stroke="#4f8a3c" stroke-width="1"/>
+<text x="204.375" y="197" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">前 5ms：1250B 已到乙</text>
+<rect x="338.75" y="175" width="161.25" height="34" rx="3" fill="#fdf0e6" stroke="#c0504d" stroke-width="1"/>
+<text x="419.375" y="197" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">后 3ms：750B 在途</text>
+<line x1="70.0" y1="209" x2="70.0" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="70.0" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="123.75" y1="209" x2="123.75" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="123.75" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">1</text>
+<line x1="177.5" y1="209" x2="177.5" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="177.5" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">2</text>
+<line x1="231.25" y1="209" x2="231.25" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="231.25" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">3</text>
+<line x1="285.0" y1="209" x2="285.0" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="285.0" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">4</text>
+<line x1="338.75" y1="209" x2="338.75" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="338.75" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">5</text>
+<line x1="392.5" y1="209" x2="392.5" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="392.5" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">6</text>
+<line x1="446.25" y1="209" x2="446.25" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="446.25" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">7</text>
+<line x1="500.0" y1="209" x2="500.0" y2="214" stroke="#17232e" stroke-width="1"/>
+<text x="500.0" y="228" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">8</text>
+<text x="514.0" y="228" font-size="11" fill="#17232e" text-anchor="start" font-weight="normal">ms</text>
+<text x="20" y="245" font-size="12" fill="#8a96a0" text-anchor="start" font-weight="normal">2000B×8÷2Mb/s = 8ms；总共 2000 − 1250 = 750B</text></g></svg>
