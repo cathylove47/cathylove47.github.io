@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270" role="img" aria-labelledby="t"><title id="t">两段链路存储转发流水线时间线</title><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#17232e"/></marker></defs><rect width="640" height="270" rx="10" fill="#fff"/><g font-family="Arial,PingFang SC,Microsoft YaHei,sans-serif" fill="#17232e"><text x="20" y="26" font-size="13" fill="#356c91" text-anchor="start" font-weight="normal">每个分组发送 8μs，每段传播 10μs；左右两段时间轴非等比（中间省略）</text>
+<text x="14" y="82" font-size="13" fill="#356c91" text-anchor="start" font-weight="bold">P→R</text>
+<text x="14" y="147" font-size="13" fill="#356c91" text-anchor="start" font-weight="bold">R→Q</text>
+<rect x="70" y="60" width="48" height="34" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="94.0" y="81.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">1</text>
+<rect x="118" y="60" width="48" height="34" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="142.0" y="81.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">2</text>
+<rect x="166" y="60" width="48" height="34" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="190.0" y="81.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">3</text>
+<rect x="178" y="125" width="48" height="34" rx="3" fill="#fdf0e6" stroke="#c0504d" stroke-width="1"/>
+<text x="202.0" y="146.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">1</text>
+<text x="244" y="82" font-size="16" fill="#17232e" text-anchor="middle" font-weight="normal">…</text>
+<text x="266" y="147" font-size="16" fill="#17232e" text-anchor="middle" font-weight="normal">…</text>
+<text x="270" y="82" font-size="14" fill="#8a96a0" text-anchor="middle" font-weight="normal">⋯</text>
+<text x="270" y="147" font-size="14" fill="#8a96a0" text-anchor="middle" font-weight="normal">⋯</text>
+<rect x="330" y="60" width="56" height="34" rx="3" fill="#eaf2f8" stroke="#356c91" stroke-width="1"/>
+<text x="358.0" y="81.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">500</text>
+<rect x="456" y="125" width="56" height="34" rx="3" fill="#fdf0e6" stroke="#c0504d" stroke-width="1"/>
+<text x="484.0" y="146.0" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">500</text>
+<line x1="386" y1="102" x2="456" y2="102" stroke="#8a96a0" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="421" y="116" font-size="11" fill="#8a96a0" text-anchor="middle" font-weight="normal">10μs</text>
+<line x1="512" y1="167" x2="582" y2="167" stroke="#8a96a0" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="547" y="181" font-size="11" fill="#8a96a0" text-anchor="middle" font-weight="normal">10μs</text>
+<line x1="386" y1="52" x2="386" y2="215" stroke="#17232e" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="456" y1="52" x2="456" y2="215" stroke="#17232e" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="512" y1="52" x2="512" y2="215" stroke="#17232e" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="582" y1="52" x2="582" y2="215" stroke="#c0504d" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="386" y="226" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">4000μs</text>
+<text x="386" y="241" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">P 发完</text>
+<text x="456" y="226" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">4010μs</text>
+<text x="456" y="241" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">到达 R</text>
+<text x="512" y="226" font-size="12" fill="#17232e" text-anchor="middle" font-weight="normal">4018μs</text>
+<text x="512" y="241" font-size="11" fill="#17232e" text-anchor="middle" font-weight="normal">R 发完</text>
+<text x="582" y="226" font-size="12" fill="#c0504d" text-anchor="middle" font-weight="bold">4028μs</text>
+<text x="582" y="241" font-size="11" fill="#c0504d" text-anchor="middle" font-weight="normal">Q 收完</text>
+<text x="20" y="262" font-size="13" fill="#c0504d" text-anchor="start" font-weight="bold">总时间 = (500+1)×8 + 2×10 = 4028 μs</text>
+<text x="20" y="200" font-size="12" fill="#17232e" text-anchor="start" font-weight="normal">第 500 个分组：整个到达 R（存储）后才转发（存储转发）</text></g></svg>
