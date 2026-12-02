@@ -28671,7 +28671,1442 @@ ${t.map(({label:e,lesson:t})=>`- ${e}：${t.title}`).join(`
 
 II 错误：令 T1 为根 2、左右孩子 1 和 3。删除非叶结点 2，以后继 3 替换；重新插入 2 触发 LR 双旋转，恢复原来的三结点树，说明不一定不同。
 
-III 错误：令 T1 只有根 1 和右孩子 2。删除非叶根 1 后只剩根 2，再插入 1 得到根 2、左孩子 1，与原树不同，说明也不一定相同。故只有 I 成立。`,pitfall:`把“可能不同”与“一定不同”混为一谈。`,verification:`用标准 AVL 插入、删除规则复算三个具体反例：四结点树删除叶结点 1 后根由 2 变 3，重插后不恢复；三结点树删除根 2 再插入会恢复；二结点树删除根 1 再插入不会恢复。两子树结点的删除采用合法的后继替换规则。三个树的构型均保持二叉排序与平衡约束，分别核验 I、反驳 II、反驳 III。`},{id:`real-concept-2019-07`,topic:`选择排序算法需要考虑的因素`,answer:`D`,explanation:`数据规模决定应选 O(n²) 还是 O(n log n) 的算法，规模大到内存放不下还要改用外部排序，I 需要。存储方式限制算法选择，例如堆排序要求顺序存储，II 需要。有稳定性要求时不能选快速排序、希尔排序、堆排序等不稳定算法，III 需要。初始状态影响实际效率，基本有序时直接插入排序接近 O(n)，IV 需要。`,pitfall:`只考虑时间与空间复杂度，忽略稳定性与存储方式。`,verification:`逐项给出该因素改变算法选择的实例：规模、存储、稳定性、初始有序度都有对应的取舍。`},{id:`real-concept-2020-06`,topic:`退出递归时输出的深度优先序列`,answer:`B`,explanation:`把输出语句移到递归返回前，等价于在深度优先搜索中按“子树全部访问完再输出自己”的次序记录顶点，即后序式的完成次序。在有向无环图中，若存在 u→v，则 v 先于 u 完成，故输出序列中 v 排在 u 之前，正好是逆拓扑有序序列。它既不是拓扑序列（方向相反），也不是广度优先序列。`,pitfall:`把“完成次序”直接当成拓扑序列本身。`,verification:`DFS 完成时间性质：DAG 中每条边 u→v 都有 f(v)<f(u)，按完成时间递减排列得到拓扑序，递增即逆拓扑序。`},{id:`real-concept-2020-08`,topic:`AOE 网与关键路径`,answer:`B`,explanation:`关键路径是源点到汇点路径长度（各活动持续时间之和）最长的路径，它决定工程总工期，B 正确。A 把“长度”误解为边数。延长任一关键活动都会推迟汇点，C 错。缩短某个关键活动未必缩短工期，因为可能存在多条等长关键路径，D 错。`,pitfall:`认为“关键活动一定影响工期”可以无条件反推。`,verification:`工期等于最长路径长度；存在多条等长关键路径时单独缩短一条不会改变工期。`},{id:`real-concept-2020-09`,topic:`大根堆的结构与性质`,answer:`C`,explanation:`堆在逻辑上是一棵完全二叉树，I 正确；完全二叉树可按层序存入数组，用下标关系定位父子，II 正确。堆只要求父结点不小于孩子，兄弟之间以及左右子树之间没有大小约束，不满足二叉排序树“左 < 根 < 右”的要求，III 错。次大值必是根的两个孩子之一，位于第二层，IV 正确。`,pitfall:`把“堆有序”当成“整体有序”，误认为堆是二叉排序树。`,verification:`完全二叉树与顺序存储一一对应；大根堆定义只约束父子关系，二叉排序树约束的是中序有序。`},{id:`real-concept-2020-11`,topic:`基本有序时插入排序优于选择排序的原因`,answer:`A`,explanation:`基本有序时直接插入排序每趟往往只比较一次就确定位置，总比较次数接近 n-1；简单选择排序无论初始状态如何都要比较 n(n-1)/2 次，I 正确。两者辅助空间都是 O(1)，II 不构成差别。移动次数方面，简单选择排序每趟至多一次交换，总移动量为 O(n)，而直接插入排序仍需成段后移元素，并不必然更少，III 不能作为理由。`,pitfall:`以为“基本有序”能让插入排序在所有指标上都占优。`,verification:`比较次数按算法结构统计，选择排序的比较次数与初始状态无关是教材结论；移动次数上选择排序为 O(n)。`},{id:`real-concept-2022-02`,topic:`栈的入栈序列与出栈序列的关系`,answer:`D`,explanation:`给定入栈序列后，可以用一个模拟栈判断任一排列是否为合法出栈序列，因此并非不可判断，A、B 错。入栈与出栈可以交错进行，若每进一个就出一个，出栈序列与入栈序列完全相同，故“一定不同”不成立，C 错。若全部入栈后再依次出栈，出栈序列恰为入栈序列的逆序，D 正确。`,pitfall:`认为出栈序列必然与入栈序列不同。`,verification:`栈的合法性判定可用模拟栈完成；全进全出给出逆序，逐个进出给出同序，两种极端都存在。`},{id:`real-concept-2022-03`,topic:`中序遍历中相邻结点的可能关系`,answer:`B`,explanation:`中序为“左、根、右”。q 是 p 的双亲时，p 位于 q 的左子树且是其中序最后一个结点，可与 q 相邻，I 可能。q 是 p 的右孩子时，只要 q 无左子树即可相邻，II 可能。q 是 p 的右兄弟时，二者有共同父结点 F，中序必须先访问 p 所在子树、再访问 F、最后访问 q 所在子树，F 夹在中间，不可能相邻，III 不可能。q 是 p 的双亲的双亲时，p 位于 q 左子树的最右端亦可相邻，IV 可能。`,pitfall:`把“右兄弟”与“右孩子”混淆，前者中间必然隔着父结点。`,verification:`按中序定义展开三种关系对应的访问次序，只有右兄弟情形必有父结点夹在 p 与 q 之间。`},{id:`real-concept-2022-05`,topic:`哈夫曼编码树与定长编码树`,answer:`D`,explanation:`定长编码给每个字符分配相同长度的码字，对应的二叉树中所有字符都在同一层且都是叶结点，D 正确。哈夫曼树与定长编码树的结点数一般不同（定长编码树可能补足到 2 的幂个叶位），A 错。哈夫曼树的高度可能大于、等于或小于定长编码树，B 的“一定大于”不成立。频次不同的字符在哈夫曼树中完全可能处于同一层，C 错。`,pitfall:`认为“频次越高层越浅”就意味着不同频次必然分层不同。`,verification:`定长编码码长相同，故字符结点同层；哈夫曼树按频次两两合并，同层可容纳不同频次的字符。`},{id:`real-concept-2022-06`,topic:`顶点数与边数对连通性的约束`,answer:`D`,explanation:`n 个顶点的无向图若连通，至少需要 n-1 条边；反过来边数少于 n-1 时不可能连通。当 $|V|>|E|+1$ 即 $|E|<|V|-1$ 时，边数不足以连通全部顶点，图一定不连通，D 正确。A 中 $|V|>|E|$ 仍可能满足 $|E|\\ge |V|-1$，例如 5 个顶点 4 条边构成树是连通的，也可能不连通。B 中边多也可能集中在少数顶点上。C 中 $|V|=|E|-1$ 即 $|E|=|V|+1$，完全可能连通。`,pitfall:`只看边数多少，不注意边是否覆盖全部顶点。`,verification:`连通图边数下界为 n-1；树（连通）与“少数顶点间多边”的图分别构成 A、B、C 的反例。`},{id:`real-concept-2022-09`,topic:`影响散列平均查找长度的因素`,answer:`D`,explanation:`装填因子越大，表中空位越少，冲突越多，平均查找长度上升，I 影响。散列函数分布是否均匀直接决定同义词的多少，II 影响。冲突解决策略（线性探查、链地址等）决定探查序列的长短与堆积程度，III 影响。三者都是分析 ASL 时的自变量。`,pitfall:`认为散列函数只影响单次查找，不影响平均查找长度。`,verification:`ASL 是装填因子、散列函数均匀性与冲突处理方式的函数，三者缺一不可。`},{id:`real-concept-2022-10`,topic:`二路归并操作的功能`,answer:`A`,explanation:`二路归并是把两个已经有序的子表合并成一个新的有序表：用两个指针分别扫描两表，每次取较小者放入结果表。把 M 划分成两部分是归并排序的“分解”步骤，划分成 n 个单元素部分是分解的终点，按值划分是快速排序的划分，都不是“归并”操作。`,pitfall:`把归并排序的分解步骤与归并步骤混为一谈。`,verification:`归并的定义是两个有序表的合并；划分与合并是归并排序中方向相反的两步。`},{id:`real-concept-2022-11`,topic:`选直接插入排序而不选快速排序的理由`,answer:`D`,explanation:`大部分元素已有序时，直接插入排序的比较与移动都接近线性，快于快速排序，I 成立。元素数量很少时插入排序常数小、开销低，II 成立。插入排序只需 O(1) 辅助空间，快速排序的递归栈需要 O(log n) 甚至 O(n)，III 成立。插入排序稳定，快速排序不稳定，IV 成立。`,pitfall:`只想到时间复杂度，漏掉空间与稳定性要求。`,verification:`逐条对照两种算法在有序度、规模、空间、稳定性四个维度上的差异，四条都成立。`},{id:`real-concept-2023-01`,topic:`顺序表上各操作的平均时间复杂度`,answer:`D`,explanation:`顺序表按下标随机存取，读取第 i 个元素只需一次地址计算，平均与最坏都是 O(1)，D 正确。按值查找需要顺序扫描，平均 O(n)；插入与删除要移动元素，平均 O(n)。“有序”只让查找可以用折半做到 O(log n)，仍不是 O(1)。`,pitfall:`看到“有序表”就以为按值查找是 O(1)。`,verification:`顺序存储的地址公式给出 O(1) 存取；其余三种操作都含扫描或元素移动。`},{id:`real-concept-2023-03`,topic:`三元组表需要额外保存的矩阵信息`,answer:`A`,explanation:`三元组表只记录非零元素的行号、列号与值，要还原矩阵的形状必须知道总行数与总列数，I、III 需要。非零元素所在的行数、列数可以由三元组本身统计得到，不必另外保存，II、IV 不需要。`,pitfall:`把“非零元素的分布”当成必须额外存储的信息。`,verification:`三元组表的结构定义包含行数、列数、非零元素个数与三元组数组；非零行列数可从中导出。`},{id:`real-concept-2023-06`,topic:`单位权图上的最短路径算法`,answer:`B`,explanation:`各边权值均为 1 时，从源点出发的最短路径长度就是经过的边数，广度优先搜索按层扩展，第一次到达某顶点时经过的边数最少，III 正确。Prim 与 Kruskal 求的是最小生成树，只保证连通子图总权最小，不保证源点到各点的路径最短，I、II 错。`,pitfall:`把“最小生成树”与“最短路径树”混为一谈。`,verification:`BFS 的层次性质给出无权图的单源最短路径；MST 算法不区分源点，也不优化路径长度。`},{id:`real-concept-2023-07`,topic:`B 树插入与删除的基本性质`,answer:`B`,explanation:`插入可能导致结点分裂并向上传播，若根分裂则树高增加 1，I 正确。删除关键字时，若关键字在叶结点则直接删除，若在内部结点则用前驱或后继替换后再删除那个前驱或后继，两种情况都会改变叶结点的内容，II 正确。查找可以在内部结点就命中，不必到达叶结点，III 错。插入的新关键字先落在叶结点，但分裂时它可能作为中间关键字被提升到父结点，最终不一定留在叶结点，IV 错。`,pitfall:`认为“插入总是发生在叶层”就等于“新关键字最终一定留在叶结点”。`,verification:`B 树分裂把中间关键字上移，被上移者可能就是新插入的关键字；查找路径可终止于内部结点。`},{id:`real-concept-2023-10`,topic:`不稳定的排序算法`,answer:`C`,explanation:`希尔排序按增量跳跃分组，相等元素可能被分到不同组而改变相对次序；快速排序的划分交换会把相等元素甩到枢轴两侧；堆排序在建堆与调整中反复交换，也会打乱相等元素的相对次序，三者都不稳定。归并排序在合并时优先取左表的相等元素，基数排序按位稳定收集，二者都稳定。`,pitfall:`把“时间复杂度 O(n log n)”与“稳定”绑定，误以为归并、快速、堆排序都稳定。`,verification:`逐项考察相等元素是否可能跨越交换；希尔、快速、堆存在这样的交换，归并与基数排序的合并与收集保持原序。`},{id:`real-concept-2024-03`,topic:`中序序列中相邻三结点的结构约束`,answer:`A`,explanation:`v 有两个孩子，中序序列中 v 的前驱是 v 左子树中序的最后一个结点，即左子树的最右下结点，它没有右孩子，故 p 无右孩子。v 的后继是 v 右子树中序的第一个结点，即右子树的最左下结点，它没有左孩子，故 q 无左孩子。p、q 在另一侧是否有孩子不受限制，因此 B、C、D 都不成立。`,pitfall:`以为 p、q 都是叶结点。`,verification:`由中序“左—根—右”直接推出前驱为左子树最右结点、后继为右子树最左结点。`},{id:`real-concept-2024-05`,topic:`折半查找的适用条件`,answer:`D`,explanation:`折半查找要求元素有序且能随机存取。I 有序链表虽然有序，但链式存储无法在 O(1) 时间内定位中间元素；II 无序数组能随机存取但不有序；III 有序静态链表的逻辑次序由游标串联，下标相邻不等于逻辑相邻，同样无法按下标折半；IV 两个条件都不满足。故四项都不适合。`,pitfall:`认为“静态链表用数组存储”就可以折半。`,verification:`折半的两个前提逐一对照四项；静态链表的“随机存取”是伪随机存取，取到的不是逻辑相邻元素。`},{id:`real-concept-2024-08`,topic:`快速排序一趟划分后的性质`,answer:`A`,explanation:`一趟划分把除枢轴外的元素分成两部分：小于枢轴的都在 P，大于枢轴的都在 Q，枢轴位于两者之间并已就位。因此 P 中任一元素不大于 Q 中任一元素，即块间有序，A 正确。P、Q 内部并未排序，B 错。两部分大小取决于枢轴选择，不保证大致相等，C 错。划分并不排除相等元素，D 错。`,pitfall:`把“块间有序”误读为“块内也有序”。`,verification:`划分的定义保证左块不大于枢轴、枢轴不大于右块；块内次序由扫描交换决定，仍无序。`},{id:`real-concept-2024-11`,topic:`败者树中冠军结点的内容`,answer:`D`,explanation:`败者树用于多路归并，每个内部结点记录比较中的败者（关键字较大的归并段号），而“冠军”结点记录当前所有归并段中最小关键字所在的归并段号，供归并时直接取用。它保存的是段号而不是关键字本身，且对应的是最小关键字。`,pitfall:`把“败者树”理解为记录最大关键字，或以为冠军结点存的是关键字。`,verification:`败者树的构造目的就是 O(log k) 找出最小元素所在段，冠军即全局最小者，存的是段号。`},{id:`real-concept-2025-06`,topic:`图与遍历的性质辨析`,answer:`C`,explanation:`有向环上每个顶点入度都为 1，不存在入度为 0 的顶点，A 错。有向无环图的拓扑序列存在，但一般不唯一，B 错。无向图中若每个顶点度数都至少为 2，从任一顶点出发总能沿未走过的边继续前进，最终回到已访问顶点而形成回路，C 正确。BFS 只在无权图或各边权相等的图上给出最短路径，带权图不适用，D 错。`,pitfall:`把“拓扑序列存在”当成“唯一”。`,verification:`度数下界为 2 的连通分量必含圈（否则边数不足）；BFS 的层次性质只对无权图成立。`},{id:`real-concept-2025-09`,topic:`散列冲突处理方法的性质`,answer:`A`,explanation:`线性探查的探查序列遍历整个表，只要表中还有空位，从任一位置出发都能依次找到它，A 正确。二次探查的探查序列只覆盖部分位置，即使表未满也可能找不到空位，B 错。线性探查的堆积会让散列到不同位置的元素争抢同一段空位，冲突并非只发生在同义词之间，C 错。二次探查同样会处理同义词冲突，D 错。`,pitfall:`认为“表不满就一定能插入”对所有开放定址法都成立。`,verification:`线性探查步长为 1，覆盖全部 M 个位置；二次探查步长为平方数，覆盖不完整。`},{id:`real-concept-2025-10`,topic:`最坏情况下元素移动最少的排序`,answer:`D`,explanation:`简单选择排序每趟至多交换一次，通常一次交换计 3 次记录移动，因此总移动次数至多为 $3(n-1)$，属于 $O(n)$。冒泡排序与直接插入排序在最坏输入上都要进行二次量级的移动；快速排序也存在多层划分且各层发生大量移动的输入，不能保证最坏只需线性次移动。故本题比较移动次数时应选简单选择排序，而不能把比较次数与移动次数混为一谈。`,pitfall:`把“比较次数最多”与“移动次数最多”混为一谈，选择排序比较次数是 O(n²) 但移动很少。`,verification:`简单选择排序至多做 n-1 次交换，直接给出线性移动上界；冒泡、直接插入有逆序等输入使移动量达到二次量级，快速排序的多层划分也不能给出最坏线性移动保证。不把一趟快速划分误说成需要二次量级交换。`},{id:`real-concept-2026-06`,topic:`邻接表上求顶点入度的复杂度`,answer:`D`,explanation:`邻接表只存每个顶点的出边。要求某顶点的入度，必须检查所有顶点的出边链表，统计指向它的边，需访问全部 $|V|$ 个顶点与全部 $|E|$ 条边，代价为 $O(|V|+|E|)$，与 $O(\\max(|V|,|E|))$ 同阶。只写 $O(|E|)$ 忽略了顶点数可能远大于边数的情形，$O(|V|)$ 则漏掉了扫描边。`,pitfall:`以为邻接表能像求出度那样 O(1) 求入度。`,verification:`邻接表的结构决定入度需全表扫描；$|V|+|E|$ 与 $\\max(|V|,|E|)$ 同阶。`},{id:`real-concept-2026-07`,topic:`有向图路径字符串集合的性质`,answer:`B`,explanation:`无环时任意路径不重复经过顶点，最长路径至多 n-1 条边，字符串长度不超过 n-1，故 S 是有限集，A 正确；同时 S 中不可能出现长度为 n 的字符串，B 错误。有环时可以绕环任意多圈，得到任意长的字符串，C 正确；环长不超过 n，绕一圈得到的字符串长度不超过 n，小于 2n，D 正确。`,pitfall:`把“最长路径至多经过 n 个顶点”误算成“至多 n 条边”。`,verification:`DAG 最长路径边数不超过 n-1；环长不超过 n 给出 D 的构造。`},{id:`real-concept-2026-11`,topic:`外部排序中归并路数、趟数与内存的关系`,answer:`C`,explanation:`归并趟数 $d=\\lceil \\log_k r\\rceil$（r 为初始归并段数），k 越大 d 越小，I 正确。d 直接依赖 r，初始归并段数变化会改变 d，II 错。初始归并段由内存一次能容纳的数据量决定，内存越大每段越长、段数越少，III 正确。`,pitfall:`认为归并趟数只由归并路数 k 决定。`,verification:`由 $d=\\lceil \\log_k r\\rceil$ 可知 d 随 k 增大而减小、随 r 增大而增大；段长受内存容量限制。`}],decisions:[{id:`real-concept-2009-01`,selected:!0,reason:`入选：考查缓冲区先进先出的逻辑结构，属队列定义辨析。`},{id:`real-concept-2009-02`,selected:!1,reason:`需模拟进栈出栈过程并计算栈容量，属具体序列推演。`},{id:`real-concept-2009-03`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2009-04`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2009-05`,selected:!1,reason:`完全二叉树结点个数的数值计算。`},{id:`real-concept-2009-06`,selected:!0,reason:`入选：森林与二叉树“左孩子右兄弟”转换的概念关系辨析。`},{id:`real-concept-2009-07`,selected:!0,reason:`入选：无向连通图的度与边数性质辨析。`},{id:`real-concept-2009-08`,selected:!0,reason:`入选：m 阶 B 树定义要求的辨析。`},{id:`real-concept-2009-09`,selected:!1,reason:`堆插入后的调整结果需逐步模拟。`},{id:`real-concept-2009-10`,selected:!1,reason:`需按两趟排序结果反推算法，属具体序列推演。`},{id:`real-concept-2010-01`,selected:!1,reason:`出栈序列合法性需模拟栈操作。`},{id:`real-concept-2010-02`,selected:!1,reason:`双端队列的出队序列需逐步模拟。`},{id:`real-concept-2010-03`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2010-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2010-05`,selected:!1,reason:`树结点度数与叶结点个数的数值计算。`},{id:`real-concept-2010-06`,selected:!0,reason:`入选：哈夫曼树结构性质的正误辨析。`},{id:`real-concept-2010-07`,selected:!1,reason:`保证连通所需最少边数的数值计算。`},{id:`real-concept-2010-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2010-09`,selected:!1,reason:`折半查找最多比较次数的数值计算。`},{id:`real-concept-2010-10`,selected:!0,reason:`入选：快速排序递归次数影响因素的辨析。`},{id:`real-concept-2010-11`,selected:!1,reason:`需按三趟排序结果反推排序方法。`},{id:`real-concept-2011-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2011-02`,selected:!1,reason:`出栈序列个数的组合计数。`},{id:`real-concept-2011-03`,selected:!0,reason:`入选：循环队列指针约定的机制辨析。`},{id:`real-concept-2011-04`,selected:!1,reason:`完全二叉树叶结点个数的数值计算。`},{id:`real-concept-2011-05`,selected:!0,reason:`入选：先序与后序序列对树形约束的概念推理。`},{id:`real-concept-2011-06`,selected:!1,reason:`树与二叉树结点个数的数值计算。`},{id:`real-concept-2011-07`,selected:!1,reason:`排除：需沿给定数字序列逐次收紧查找区间，属于具体序列推演`},{id:`real-concept-2011-08`,selected:!0,reason:`入选：图、简单路径与拓扑序列的概念辨析。`},{id:`real-concept-2011-09`,selected:!0,reason:`入选：散列表查找效率影响因素的辨析。`},{id:`real-concept-2011-10`,selected:!0,reason:`入选：快速排序对存储方式要求的辨析。`},{id:`real-concept-2011-11`,selected:!1,reason:`堆插入过程的比较次数需模拟统计。`},{id:`real-concept-2012-01`,selected:!1,reason:`递归函数的时间复杂度计算。`},{id:`real-concept-2012-02`,selected:!1,reason:`中缀转后缀需逐步模拟栈的变化。`},{id:`real-concept-2012-03`,selected:!1,reason:`排除：要求从给定先序、后序序列判读具体树结构，本册只保留一般性质辨析`},{id:`real-concept-2012-04`,selected:!1,reason:`AVL 树结点总数的数值计算。`},{id:`real-concept-2012-05`,selected:!0,reason:`入选：邻接表上广度优先遍历复杂度的算法性质。`},{id:`real-concept-2012-06`,selected:!0,reason:`入选：邻接矩阵形态与拓扑序列存在性、唯一性的辨析。`},{id:`real-concept-2012-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2012-08`,selected:!0,reason:`入选：最小生成树性质的辨析。`},{id:`real-concept-2012-09`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2012-10`,selected:!0,reason:`入选：各排序每趟是否确定最终位置的性质辨析。`},{id:`real-concept-2012-11`,selected:!0,reason:`入选：折半插入与直接插入排序的差别辨析。`},{id:`real-concept-2013-01`,selected:!0,reason:`入选：合并两个有序表的时间复杂度性质。`},{id:`real-concept-2013-02`,selected:!1,reason:`出栈序列取值个数的组合计数。`},{id:`real-concept-2013-03`,selected:!1,reason:`AVL 插入后的平衡因子统计需模拟。`},{id:`real-concept-2013-04`,selected:!1,reason:`三叉哈夫曼树带权路径长度的数值计算。`},{id:`real-concept-2013-05`,selected:!0,reason:`入选：后序线索树右线索指向的概念辨析。`},{id:`real-concept-2013-06`,selected:!0,reason:`入选：二叉排序树删除再插入的结构性质辨析。`},{id:`real-concept-2013-07`,selected:!1,reason:`由邻接矩阵计算各顶点度数的数值题。`},{id:`real-concept-2013-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2013-09`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2013-10`,selected:!1,reason:`B 树最少关键字个数的数值计算。`},{id:`real-concept-2013-11`,selected:!1,reason:`基数排序第二趟结果需逐步模拟。`},{id:`real-concept-2014-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2014-02`,selected:!1,reason:`中缀转后缀的栈内容需逐步模拟。`},{id:`real-concept-2014-03`,selected:!1,reason:`排除：两处转录的 C 选项队空公式不同，本册不擅自修订原题选项`},{id:`real-concept-2014-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2014-05`,selected:!0,reason:`入选：森林叶结点与对应二叉树左指针关系的概念辨析。`},{id:`real-concept-2014-06`,selected:!0,reason:`入选：前缀编码定义的判定。`},{id:`real-concept-2014-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2014-08`,selected:!0,reason:`入选：堆积现象影响对象的概念辨析。`},{id:`real-concept-2014-09`,selected:!1,reason:`B 树结点个数的数值计算。`},{id:`real-concept-2014-10`,selected:!1,reason:`由希尔排序结果反推增量。`},{id:`real-concept-2014-11`,selected:!1,reason:`快速排序第二趟结果需模拟。`},{id:`real-concept-2015-01`,selected:!0,reason:`入选：函数调用栈记录次序的机制辨析。`},{id:`real-concept-2015-02`,selected:!1,reason:`不同二叉树个数的组合计数。`},{id:`real-concept-2015-03`,selected:!1,reason:`需按权值路径构造哈夫曼树后判定。`},{id:`real-concept-2015-04`,selected:!0,reason:`入选：中序为降序的 AVL 树性质辨析。`},{id:`real-concept-2015-05`,selected:!1,reason:`DFS 序列个数的枚举计数。`},{id:`real-concept-2015-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2015-07`,selected:!1,reason:`排除：需沿给定数字比较序列逐步跟踪查找区间，与一般查找性质题分开`},{id:`real-concept-2015-08`,selected:!1,reason:`KMP 失配后指针需计算 next 数组。`},{id:`real-concept-2015-09`,selected:!0,reason:`入选：各排序移动次数与初始次序关系的性质辨析。`},{id:`real-concept-2015-10`,selected:!1,reason:`堆删除后的比较次数需模拟统计。`},{id:`real-concept-2015-11`,selected:!0,reason:`入选：希尔排序组内排序方法的概念题。`},{id:`real-concept-2016-01`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-02`,selected:!1,reason:`双向链表删除语句的正确性需按代码推演。`},{id:`real-concept-2016-03`,selected:!1,reason:`车轨调度需模拟队列操作。`},{id:`real-concept-2016-04`,selected:!1,reason:`三对角矩阵下标的数值计算。`},{id:`real-concept-2016-05`,selected:!1,reason:`森林中树的个数的数值计算。`},{id:`real-concept-2016-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-07`,selected:!0,reason:`入选：邻接表上拓扑排序复杂度的算法性质。`},{id:`real-concept-2016-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-09`,selected:!1,reason:`需分析给定伪代码的比较次数行为，属代码推演。`},{id:`real-concept-2016-10`,selected:!0,reason:`入选：B+ 树与 B 树区别的概念辨析。`},{id:`real-concept-2016-11`,selected:!0,reason:`入选：外部排序适用方法的概念辨析。`},{id:`real-concept-2017-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2017-02`,selected:!0,reason:`入选：栈的性质与用途辨析。`},{id:`real-concept-2017-03`,selected:!0,reason:`入选：稀疏矩阵压缩存储结构的概念题。`},{id:`real-concept-2017-04`,selected:!0,reason:`入选：先序与中序序列相同条件的性质辨析。`},{id:`real-concept-2017-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2017-06`,selected:!1,reason:`哈夫曼译码需按码表逐步切分码流。`},{id:`real-concept-2017-07`,selected:!1,reason:`顶点个数的数值计算。`},{id:`real-concept-2017-08`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2017-09`,selected:!0,reason:`入选：B+ 树应用场景的概念题。`},{id:`real-concept-2017-10`,selected:!0,reason:`入选：归并与插入排序取舍理由的辨析。`},{id:`real-concept-2017-11`,selected:!0,reason:`入选：链式存储对排序算法影响的辨析。`},{id:`real-concept-2018-01`,selected:!1,reason:`需按栈操作执行代码求值。`},{id:`real-concept-2018-02`,selected:!1,reason:`队列与栈组合操作需模拟。`},{id:`real-concept-2018-03`,selected:!1,reason:`对称矩阵下标的数值计算。`},{id:`real-concept-2018-04`,selected:!0,reason:`入选：满二叉树结点数与叶结点数关系的性质题。题源扁平文本中 A、D 均显示为 2k−1，alternateMarkdown 显示 A 为 $2k-1$、D 为 $2^{k}-1$，合并题面时必须采用后者，否则两项重复。`},{id:`real-concept-2018-05`,selected:!1,reason:`需构造哈夫曼树并核对编码。`},{id:`real-concept-2018-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2018-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2018-08`,selected:!1,reason:`B 树最少关键字个数的数值计算。`},{id:`real-concept-2018-09`,selected:!1,reason:`散列表平均查找长度的数值计算。`},{id:`real-concept-2018-10`,selected:!1,reason:`由希尔排序结果反推增量。`},{id:`real-concept-2018-11`,selected:!1,reason:`建堆过程需逐步模拟。`},{id:`real-concept-2019-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2019-02`,selected:!0,reason:`入选：树的后根遍历与二叉树中序遍历对应的概念题。`},{id:`real-concept-2019-03`,selected:!1,reason:`哈夫曼树结点数的数值计算。`},{id:`real-concept-2019-04`,selected:!0,reason:`入选：AVL 删除再插入的结构性质辨析。`},{id:`real-concept-2019-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2019-06`,selected:!1,reason:`DAG 顶点个数的计数题。`},{id:`real-concept-2019-07`,selected:!0,reason:`入选：选择排序算法需考虑因素的辨析。`},{id:`real-concept-2019-08`,selected:!1,reason:`散列表查找失败平均查找长度的数值计算。`},{id:`real-concept-2019-09`,selected:!1,reason:`KMP 匹配比较次数需逐步统计。`},{id:`real-concept-2019-10`,selected:!1,reason:`快速排序第二趟结果需模拟。`},{id:`real-concept-2019-11`,selected:!1,reason:`最佳归并虚段个数的数值计算。`},{id:`real-concept-2020-01`,selected:!1,reason:`对称矩阵下标的数值计算。`},{id:`real-concept-2020-02`,selected:!1,reason:`栈操作序列需模拟。`},{id:`real-concept-2020-03`,selected:!1,reason:`顺序存储所需单元数的数值计算。`},{id:`real-concept-2020-04`,selected:!1,reason:`需由遍历序列构造二叉树再求后序。`},{id:`real-concept-2020-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2020-06`,selected:!0,reason:`入选：修改后 DFS 输出序列性质的概念题。`},{id:`real-concept-2020-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2020-08`,selected:!0,reason:`入选：AOE 网关键路径概念的辨析。`},{id:`real-concept-2020-09`,selected:!0,reason:`入选：大根堆结构与性质的辨析。`},{id:`real-concept-2020-10`,selected:!1,reason:`B 树插入过程需逐步模拟。`},{id:`real-concept-2020-11`,selected:!0,reason:`入选：基本有序时插入排序优于选择排序的原因辨析。`},{id:`real-concept-2021-01`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-02`,selected:!1,reason:`双端队列入队出队需模拟。`},{id:`real-concept-2021-03`,selected:!1,reason:`二维数组地址的数值计算。`},{id:`real-concept-2021-04`,selected:!1,reason:`需由遍历序列构造二叉树并统计森林中树的棵数。`},{id:`real-concept-2021-05`,selected:!1,reason:`哈夫曼树带权路径长度的数值计算。`},{id:`real-concept-2021-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-09`,selected:!1,reason:`B 树结点个数的数值计算。`},{id:`real-concept-2021-10`,selected:!1,reason:`基数排序相邻元素需逐步模拟。`},{id:`real-concept-2021-11`,selected:!1,reason:`堆插入过程需逐步模拟。`},{id:`real-concept-2022-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2022-02`,selected:!0,reason:`入选：栈的入栈序列与出栈序列关系的概念辨析。`},{id:`real-concept-2022-03`,selected:!0,reason:`入选：中序相邻结点可能关系的性质辨析。`},{id:`real-concept-2022-04`,selected:!1,reason:`三叉树高度的数值计算。`},{id:`real-concept-2022-05`,selected:!0,reason:`入选：哈夫曼树与定长编码树性质对比。`},{id:`real-concept-2022-06`,selected:!0,reason:`入选：顶点数、边数与连通性关系的辨析。`},{id:`real-concept-2022-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2022-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2022-09`,selected:!0,reason:`入选：影响散列平均查找长度因素的概念题。`},{id:`real-concept-2022-10`,selected:!0,reason:`入选：二路归并操作功能的概念题。`},{id:`real-concept-2022-11`,selected:!0,reason:`入选：插入排序与快速排序取舍理由的辨析。`},{id:`real-concept-2023-01`,selected:!0,reason:`入选：顺序表各操作平均复杂度的概念题。`},{id:`real-concept-2023-02`,selected:!1,reason:`双向链表插入语句需按代码推演。`},{id:`real-concept-2023-03`,selected:!0,reason:`入选：三元组表需保存信息的概念题。`},{id:`real-concept-2023-04`,selected:!1,reason:`哈夫曼加权平均长度的数值计算。`},{id:`real-concept-2023-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2023-06`,selected:!0,reason:`入选：单位权图最短路径算法的概念题。`},{id:`real-concept-2023-07`,selected:!0,reason:`入选：B 树插入删除性质的正误辨析。`},{id:`real-concept-2023-08`,selected:!1,reason:`折半查找最多比较次数的数值计算。`},{id:`real-concept-2023-09`,selected:!1,reason:`散列表删除后平均查找长度的数值计算。`},{id:`real-concept-2023-10`,selected:!0,reason:`入选：不稳定排序算法的概念题。`},{id:`real-concept-2023-11`,selected:!1,reason:`由划分结果反推枢轴需模拟。`},{id:`real-concept-2024-01`,selected:!1,reason:`链表代码功能需按语句推演。`},{id:`real-concept-2024-02`,selected:!1,reason:`中缀表达式转后缀需按算法转换。`},{id:`real-concept-2024-03`,selected:!0,reason:`入选：中序相邻结点结构约束的性质题。`},{id:`real-concept-2024-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2024-05`,selected:!0,reason:`入选：折半查找适用条件的概念题。`},{id:`real-concept-2024-06`,selected:!1,reason:`KMP 最长滑动距离需计算 nextval 数组。`},{id:`real-concept-2024-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2024-08`,selected:!0,reason:`入选：快速排序划分后块间有序的性质题。`},{id:`real-concept-2024-09`,selected:!1,reason:`堆两次删除结果需逐步模拟。`},{id:`real-concept-2024-10`,selected:!1,reason:`二路归并比较次数的数值统计。`},{id:`real-concept-2024-11`,selected:!0,reason:`入选：败者树冠军结点内容的概念题。`},{id:`real-concept-2025-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2025-02`,selected:!1,reason:`括号匹配栈容量需模拟。`},{id:`real-concept-2025-03`,selected:!1,reason:`排除：需逐位置检查给定数组对应的父子下标，是具体存储状态判读`},{id:`real-concept-2025-04`,selected:!1,reason:`题源异常：选项 D 转录为“链式树的根中保存的是最先计算的运算符”，疑为表达式树内容转录错误，且无对照源可消歧，按主代理要求排除。`},{id:`real-concept-2025-05`,selected:!1,reason:`哈夫曼编码长度的数值统计。`},{id:`real-concept-2025-06`,selected:!0,reason:`入选：图与遍历性质的正误辨析。`},{id:`real-concept-2025-07`,selected:!1,reason:`分块查找最佳块长的数值计算。`},{id:`real-concept-2025-08`,selected:!1,reason:`4 阶 B 树个数的组合计数。`},{id:`real-concept-2025-09`,selected:!0,reason:`入选：散列冲突处理方法性质的概念题。`},{id:`real-concept-2025-10`,selected:!0,reason:`入选：最坏情况移动次数最少排序的概念题。`},{id:`real-concept-2025-11`,selected:!1,reason:`由排序趟次结果反推算法需模拟。`},{id:`real-concept-2026-01`,selected:!1,reason:`题面只说“表内元素”未指明顺序表，“顺序表”仅出现在标签中，不能据标签补足条件，按主代理要求排除。`},{id:`real-concept-2026-02`,selected:!1,reason:`双向链表代码需按语句推演。`},{id:`real-concept-2026-03`,selected:!1,reason:`需由中序与层序构造二叉树再求后序。`},{id:`real-concept-2026-04`,selected:!1,reason:`森林对应二叉树最小高度的计算题。`},{id:`real-concept-2026-05`,selected:!1,reason:`哈夫曼树同层结点的构造计算。`},{id:`real-concept-2026-06`,selected:!0,reason:`入选：邻接表求顶点入度复杂度的算法性质。`},{id:`real-concept-2026-07`,selected:!0,reason:`入选：有向图路径字符串集合性质的正误辨析。`},{id:`real-concept-2026-08`,selected:!1,reason:`AVL 子树结点数之差的数值计算。`},{id:`real-concept-2026-09`,selected:!1,reason:`直接插入排序比较次数需逐序列模拟。`},{id:`real-concept-2026-10`,selected:!1,reason:`排除：此转录未限定排序模型与键值范围，不能仅凭算法不稳定就断言复合比较器无法完成排序，本次不收有歧义的最适合表述`},{id:`real-concept-2026-11`,selected:!0,reason:`入选：外部排序趟数与内存关系的概念题。`}]},$C=`2026-12-01`,ew={...Object.fromEntries([1,2,3,4,5,6,7,8].map(e=>[`mock-exam-${e}`,`里昂卷${`一二三四五六七八`[e-1]}`])),...Object.fromEntries([1,2,3,4,5,6].map(e=>[`ace-${e}-20261115`,`Ace 卷${`一二三四五六`[e-1]}`])),"lingyi-1-20261115":`零壹一模`,"lingyi-2-20261115":`零壹二模`,"turing-oct-20261115":`图领十月模考`,"linghuchong-national-20261115":`令狐冲联考`,"wangdao-gufen-20261115":`王道估分卷一`,"wangdao-gufen2-20261115":`王道估分卷二`},tw=[{chapter:`01 · 基本概念与线性表`,kind:`算法与复杂度`,ids:[`real-2013-01`,`mock-exam-8-ds-q01`,`turing-oct-ds-q01`]},{chapter:`01 · 基本概念与线性表`,kind:`线性表的存储结构`,ids:[`real-2023-01`,`ace-4-ds-q01`]},{chapter:`02 · 栈、队列和数组`,kind:`栈与队列的机制与应用`,ids:[`real-2017-02`,`real-2022-02`,`real-2011-03`,`mock-exam-6-ds-q03`,`ace-4-ds-q02`,`wangdao-gufen-ds-q03`]},{chapter:`02 · 栈、队列和数组`,kind:`矩阵的压缩存储`,ids:[`real-2017-03`,`real-2023-03`,`ace-3-ds-q03`]},{chapter:`03 · 树与二叉树`,kind:`树的定义与森林转换`,ids:[`real-2014-05`,`real-2019-02`,`mock-exam-2-ds-q03`,`ace-2-ds-q05`]},{chapter:`03 · 树与二叉树`,kind:`遍历序列与线索二叉树`,ids:[`real-2017-04`,`real-2024-03`,`real-2013-05`,`mock-exam-6-ds-q04`,`wangdao-gufen-ds-q04`]},{chapter:`03 · 树与二叉树`,kind:`哈夫曼树与堆`,ids:[`real-2010-06`,`real-2022-05`,`real-2020-09`,`mock-exam-7-ds-q01`]},{chapter:`04 · 图`,kind:`基本性质与存储`,ids:[`real-2025-06`,`real-2022-06`,`real-2026-07`,`real-2026-06`,`turing-oct-ds-q06`,`mock-exam-1-ds-q06`]},{chapter:`04 · 图`,kind:`最小生成树与最短路径`,ids:[`real-2012-08`,`real-2023-06`,`ace-3-ds-q07`,`ace-4-ds-q07`]},{chapter:`04 · 图`,kind:`拓扑排序与关键路径`,ids:[`real-2012-06`,`real-2020-06`,`real-2020-08`,`ace-6-ds-q07`]},{chapter:`05 · 查找`,kind:`顺序、折半与分块查找`,ids:[`real-2024-05`,`ace-4-ds-q08`]},{chapter:`05 · 查找`,kind:`二叉排序树与平衡树`,ids:[`real-2015-04`,`real-2013-06`,`real-2019-04`,`turing-oct-ds-q09`,`mock-exam-1-ds-q08`]},{chapter:`05 · 查找`,kind:`B 树与 B+ 树`,ids:[`real-2016-10`,`real-2023-07`,`mock-exam-4-ds-q07`]},{chapter:`05 · 查找`,kind:`散列表与串匹配`,ids:[`real-2011-09`,`real-2025-09`,`ace-4-ds-q09`]},{chapter:`06 · 排序`,kind:`算法性质辨析`,ids:[`real-2023-10`,`real-2012-10`,`real-2024-08`,`mock-exam-6-ds-q10`,`turing-oct-ds-q11`,`wangdao-gufen-ds-q07`]},{chapter:`06 · 排序`,kind:`操作次数的影响因素`,ids:[`real-2010-10`,`real-2012-11`,`real-2025-10`]},{chapter:`06 · 排序`,kind:`算法选择与存储要求`,ids:[`real-2022-11`,`real-2017-11`]},{chapter:`06 · 排序`,kind:`外部排序`,ids:[`real-2024-11`,`real-2026-11`,`mock-exam-3-ds-q09`]}],nw={"real-2017-04":`要使一棵非空二叉树的先序序列与中序序列相同，其所有非叶结点须满足的条件是（ ）。`,"real-2017-11":`下列排序方法中，若将顺序存储更换为链式存储，则算法的时间效率会降低的是（ ）。
+III 错误：令 T1 只有根 1 和右孩子 2。删除非叶根 1 后只剩根 2，再插入 1 得到根 2、左孩子 1，与原树不同，说明也不一定相同。故只有 I 成立。`,pitfall:`把“可能不同”与“一定不同”混为一谈。`,verification:`用标准 AVL 插入、删除规则复算三个具体反例：四结点树删除叶结点 1 后根由 2 变 3，重插后不恢复；三结点树删除根 2 再插入会恢复；二结点树删除根 1 再插入不会恢复。两子树结点的删除采用合法的后继替换规则。三个树的构型均保持二叉排序与平衡约束，分别核验 I、反驳 II、反驳 III。`},{id:`real-concept-2019-07`,topic:`选择排序算法需要考虑的因素`,answer:`D`,explanation:`数据规模决定应选 O(n²) 还是 O(n log n) 的算法，规模大到内存放不下还要改用外部排序，I 需要。存储方式限制算法选择，例如堆排序要求顺序存储，II 需要。有稳定性要求时不能选快速排序、希尔排序、堆排序等不稳定算法，III 需要。初始状态影响实际效率，基本有序时直接插入排序接近 O(n)，IV 需要。`,pitfall:`只考虑时间与空间复杂度，忽略稳定性与存储方式。`,verification:`逐项给出该因素改变算法选择的实例：规模、存储、稳定性、初始有序度都有对应的取舍。`},{id:`real-concept-2020-06`,topic:`退出递归时输出的深度优先序列`,answer:`B`,explanation:`把输出语句移到递归返回前，等价于在深度优先搜索中按“子树全部访问完再输出自己”的次序记录顶点，即后序式的完成次序。在有向无环图中，若存在 u→v，则 v 先于 u 完成，故输出序列中 v 排在 u 之前，正好是逆拓扑有序序列。它既不是拓扑序列（方向相反），也不是广度优先序列。`,pitfall:`把“完成次序”直接当成拓扑序列本身。`,verification:`DFS 完成时间性质：DAG 中每条边 u→v 都有 f(v)<f(u)，按完成时间递减排列得到拓扑序，递增即逆拓扑序。`},{id:`real-concept-2020-08`,topic:`AOE 网与关键路径`,answer:`B`,explanation:`关键路径是源点到汇点路径长度（各活动持续时间之和）最长的路径，它决定工程总工期，B 正确。A 把“长度”误解为边数。延长任一关键活动都会推迟汇点，C 错。缩短某个关键活动未必缩短工期，因为可能存在多条等长关键路径，D 错。`,pitfall:`认为“关键活动一定影响工期”可以无条件反推。`,verification:`工期等于最长路径长度；存在多条等长关键路径时单独缩短一条不会改变工期。`},{id:`real-concept-2020-09`,topic:`大根堆的结构与性质`,answer:`C`,explanation:`堆在逻辑上是一棵完全二叉树，I 正确；完全二叉树可按层序存入数组，用下标关系定位父子，II 正确。堆只要求父结点不小于孩子，兄弟之间以及左右子树之间没有大小约束，不满足二叉排序树“左 < 根 < 右”的要求，III 错。次大值必是根的两个孩子之一，位于第二层，IV 正确。`,pitfall:`把“堆有序”当成“整体有序”，误认为堆是二叉排序树。`,verification:`完全二叉树与顺序存储一一对应；大根堆定义只约束父子关系，二叉排序树约束的是中序有序。`},{id:`real-concept-2020-11`,topic:`基本有序时插入排序优于选择排序的原因`,answer:`A`,explanation:`基本有序时直接插入排序每趟往往只比较一次就确定位置，总比较次数接近 n-1；简单选择排序无论初始状态如何都要比较 n(n-1)/2 次，I 正确。两者辅助空间都是 O(1)，II 不构成差别。移动次数方面，简单选择排序每趟至多一次交换，总移动量为 O(n)，而直接插入排序仍需成段后移元素，并不必然更少，III 不能作为理由。`,pitfall:`以为“基本有序”能让插入排序在所有指标上都占优。`,verification:`比较次数按算法结构统计，选择排序的比较次数与初始状态无关是教材结论；移动次数上选择排序为 O(n)。`},{id:`real-concept-2022-02`,topic:`栈的入栈序列与出栈序列的关系`,answer:`D`,explanation:`给定入栈序列后，可以用一个模拟栈判断任一排列是否为合法出栈序列，因此并非不可判断，A、B 错。入栈与出栈可以交错进行，若每进一个就出一个，出栈序列与入栈序列完全相同，故“一定不同”不成立，C 错。若全部入栈后再依次出栈，出栈序列恰为入栈序列的逆序，D 正确。`,pitfall:`认为出栈序列必然与入栈序列不同。`,verification:`栈的合法性判定可用模拟栈完成；全进全出给出逆序，逐个进出给出同序，两种极端都存在。`},{id:`real-concept-2022-03`,topic:`中序遍历中相邻结点的可能关系`,answer:`B`,explanation:`中序为“左、根、右”。q 是 p 的双亲时，p 位于 q 的左子树且是其中序最后一个结点，可与 q 相邻，I 可能。q 是 p 的右孩子时，只要 q 无左子树即可相邻，II 可能。q 是 p 的右兄弟时，二者有共同父结点 F，中序必须先访问 p 所在子树、再访问 F、最后访问 q 所在子树，F 夹在中间，不可能相邻，III 不可能。q 是 p 的双亲的双亲时，p 位于 q 左子树的最右端亦可相邻，IV 可能。`,pitfall:`把“右兄弟”与“右孩子”混淆，前者中间必然隔着父结点。`,verification:`按中序定义展开三种关系对应的访问次序，只有右兄弟情形必有父结点夹在 p 与 q 之间。`},{id:`real-concept-2022-05`,topic:`哈夫曼编码树与定长编码树`,answer:`D`,explanation:`定长编码给每个字符分配相同长度的码字，对应的二叉树中所有字符都在同一层且都是叶结点，D 正确。哈夫曼树与定长编码树的结点数一般不同（定长编码树可能补足到 2 的幂个叶位），A 错。哈夫曼树的高度可能大于、等于或小于定长编码树，B 的“一定大于”不成立。频次不同的字符在哈夫曼树中完全可能处于同一层，C 错。`,pitfall:`认为“频次越高层越浅”就意味着不同频次必然分层不同。`,verification:`定长编码码长相同，故字符结点同层；哈夫曼树按频次两两合并，同层可容纳不同频次的字符。`},{id:`real-concept-2022-06`,topic:`顶点数与边数对连通性的约束`,answer:`D`,explanation:`n 个顶点的无向图若连通，至少需要 n-1 条边；反过来边数少于 n-1 时不可能连通。当 $|V|>|E|+1$ 即 $|E|<|V|-1$ 时，边数不足以连通全部顶点，图一定不连通，D 正确。A 中 $|V|>|E|$ 仍可能满足 $|E|\\ge |V|-1$，例如 5 个顶点 4 条边构成树是连通的，也可能不连通。B 中边多也可能集中在少数顶点上。C 中 $|V|=|E|-1$ 即 $|E|=|V|+1$，完全可能连通。`,pitfall:`只看边数多少，不注意边是否覆盖全部顶点。`,verification:`连通图边数下界为 n-1；树（连通）与“少数顶点间多边”的图分别构成 A、B、C 的反例。`},{id:`real-concept-2022-09`,topic:`影响散列平均查找长度的因素`,answer:`D`,explanation:`装填因子越大，表中空位越少，冲突越多，平均查找长度上升，I 影响。散列函数分布是否均匀直接决定同义词的多少，II 影响。冲突解决策略（线性探查、链地址等）决定探查序列的长短与堆积程度，III 影响。三者都是分析 ASL 时的自变量。`,pitfall:`认为散列函数只影响单次查找，不影响平均查找长度。`,verification:`ASL 是装填因子、散列函数均匀性与冲突处理方式的函数，三者缺一不可。`},{id:`real-concept-2022-10`,topic:`二路归并操作的功能`,answer:`A`,explanation:`二路归并是把两个已经有序的子表合并成一个新的有序表：用两个指针分别扫描两表，每次取较小者放入结果表。把 M 划分成两部分是归并排序的“分解”步骤，划分成 n 个单元素部分是分解的终点，按值划分是快速排序的划分，都不是“归并”操作。`,pitfall:`把归并排序的分解步骤与归并步骤混为一谈。`,verification:`归并的定义是两个有序表的合并；划分与合并是归并排序中方向相反的两步。`},{id:`real-concept-2022-11`,topic:`选直接插入排序而不选快速排序的理由`,answer:`D`,explanation:`大部分元素已有序时，直接插入排序的比较与移动都接近线性，快于快速排序，I 成立。元素数量很少时插入排序常数小、开销低，II 成立。插入排序只需 O(1) 辅助空间，快速排序的递归栈需要 O(log n) 甚至 O(n)，III 成立。插入排序稳定，快速排序不稳定，IV 成立。`,pitfall:`只想到时间复杂度，漏掉空间与稳定性要求。`,verification:`逐条对照两种算法在有序度、规模、空间、稳定性四个维度上的差异，四条都成立。`},{id:`real-concept-2023-01`,topic:`顺序表上各操作的平均时间复杂度`,answer:`D`,explanation:`顺序表按下标随机存取，读取第 i 个元素只需一次地址计算，平均与最坏都是 O(1)，D 正确。按值查找需要顺序扫描，平均 O(n)；插入与删除要移动元素，平均 O(n)。“有序”只让查找可以用折半做到 O(log n)，仍不是 O(1)。`,pitfall:`看到“有序表”就以为按值查找是 O(1)。`,verification:`顺序存储的地址公式给出 O(1) 存取；其余三种操作都含扫描或元素移动。`},{id:`real-concept-2023-03`,topic:`三元组表需要额外保存的矩阵信息`,answer:`A`,explanation:`三元组表只记录非零元素的行号、列号与值，要还原矩阵的形状必须知道总行数与总列数，I、III 需要。非零元素所在的行数、列数可以由三元组本身统计得到，不必另外保存，II、IV 不需要。`,pitfall:`把“非零元素的分布”当成必须额外存储的信息。`,verification:`三元组表的结构定义包含行数、列数、非零元素个数与三元组数组；非零行列数可从中导出。`},{id:`real-concept-2023-06`,topic:`单位权图上的最短路径算法`,answer:`B`,explanation:`各边权值均为 1 时，从源点出发的最短路径长度就是经过的边数，广度优先搜索按层扩展，第一次到达某顶点时经过的边数最少，III 正确。Prim 与 Kruskal 求的是最小生成树，只保证连通子图总权最小，不保证源点到各点的路径最短，I、II 错。`,pitfall:`把“最小生成树”与“最短路径树”混为一谈。`,verification:`BFS 的层次性质给出无权图的单源最短路径；MST 算法不区分源点，也不优化路径长度。`},{id:`real-concept-2023-07`,topic:`B 树插入与删除的基本性质`,answer:`B`,explanation:`插入可能导致结点分裂并向上传播，若根分裂则树高增加 1，I 正确。删除关键字时，若关键字在叶结点则直接删除，若在内部结点则用前驱或后继替换后再删除那个前驱或后继，两种情况都会改变叶结点的内容，II 正确。查找可以在内部结点就命中，不必到达叶结点，III 错。插入的新关键字先落在叶结点，但分裂时它可能作为中间关键字被提升到父结点，最终不一定留在叶结点，IV 错。`,pitfall:`认为“插入总是发生在叶层”就等于“新关键字最终一定留在叶结点”。`,verification:`B 树分裂把中间关键字上移，被上移者可能就是新插入的关键字；查找路径可终止于内部结点。`},{id:`real-concept-2023-10`,topic:`不稳定的排序算法`,answer:`C`,explanation:`希尔排序按增量跳跃分组，相等元素可能被分到不同组而改变相对次序；快速排序的划分交换会把相等元素甩到枢轴两侧；堆排序在建堆与调整中反复交换，也会打乱相等元素的相对次序，三者都不稳定。归并排序在合并时优先取左表的相等元素，基数排序按位稳定收集，二者都稳定。`,pitfall:`把“时间复杂度 O(n log n)”与“稳定”绑定，误以为归并、快速、堆排序都稳定。`,verification:`逐项考察相等元素是否可能跨越交换；希尔、快速、堆存在这样的交换，归并与基数排序的合并与收集保持原序。`},{id:`real-concept-2024-03`,topic:`中序序列中相邻三结点的结构约束`,answer:`A`,explanation:`v 有两个孩子，中序序列中 v 的前驱是 v 左子树中序的最后一个结点，即左子树的最右下结点，它没有右孩子，故 p 无右孩子。v 的后继是 v 右子树中序的第一个结点，即右子树的最左下结点，它没有左孩子，故 q 无左孩子。p、q 在另一侧是否有孩子不受限制，因此 B、C、D 都不成立。`,pitfall:`以为 p、q 都是叶结点。`,verification:`由中序“左—根—右”直接推出前驱为左子树最右结点、后继为右子树最左结点。`},{id:`real-concept-2024-05`,topic:`折半查找的适用条件`,answer:`D`,explanation:`折半查找要求元素有序且能随机存取。I 有序链表虽然有序，但链式存储无法在 O(1) 时间内定位中间元素；II 无序数组能随机存取但不有序；III 有序静态链表的逻辑次序由游标串联，下标相邻不等于逻辑相邻，同样无法按下标折半；IV 两个条件都不满足。故四项都不适合。`,pitfall:`认为“静态链表用数组存储”就可以折半。`,verification:`折半的两个前提逐一对照四项；静态链表的“随机存取”是伪随机存取，取到的不是逻辑相邻元素。`},{id:`real-concept-2024-08`,topic:`快速排序一趟划分后的性质`,answer:`A`,explanation:`一趟划分把除枢轴外的元素分成两部分：小于枢轴的都在 P，大于枢轴的都在 Q，枢轴位于两者之间并已就位。因此 P 中任一元素不大于 Q 中任一元素，即块间有序，A 正确。P、Q 内部并未排序，B 错。两部分大小取决于枢轴选择，不保证大致相等，C 错。划分并不排除相等元素，D 错。`,pitfall:`把“块间有序”误读为“块内也有序”。`,verification:`划分的定义保证左块不大于枢轴、枢轴不大于右块；块内次序由扫描交换决定，仍无序。`},{id:`real-concept-2024-11`,topic:`败者树中冠军结点的内容`,answer:`D`,explanation:`败者树用于多路归并，每个内部结点记录比较中的败者（关键字较大的归并段号），而“冠军”结点记录当前所有归并段中最小关键字所在的归并段号，供归并时直接取用。它保存的是段号而不是关键字本身，且对应的是最小关键字。`,pitfall:`把“败者树”理解为记录最大关键字，或以为冠军结点存的是关键字。`,verification:`败者树的构造目的就是 O(log k) 找出最小元素所在段，冠军即全局最小者，存的是段号。`},{id:`real-concept-2025-06`,topic:`图与遍历的性质辨析`,answer:`C`,explanation:`有向环上每个顶点入度都为 1，不存在入度为 0 的顶点，A 错。有向无环图的拓扑序列存在，但一般不唯一，B 错。无向图中若每个顶点度数都至少为 2，从任一顶点出发总能沿未走过的边继续前进，最终回到已访问顶点而形成回路，C 正确。BFS 只在无权图或各边权相等的图上给出最短路径，带权图不适用，D 错。`,pitfall:`把“拓扑序列存在”当成“唯一”。`,verification:`度数下界为 2 的连通分量必含圈（否则边数不足）；BFS 的层次性质只对无权图成立。`},{id:`real-concept-2025-09`,topic:`散列冲突处理方法的性质`,answer:`A`,explanation:`线性探查的探查序列遍历整个表，只要表中还有空位，从任一位置出发都能依次找到它，A 正确。二次探查的探查序列只覆盖部分位置，即使表未满也可能找不到空位，B 错。线性探查的堆积会让散列到不同位置的元素争抢同一段空位，冲突并非只发生在同义词之间，C 错。二次探查同样会处理同义词冲突，D 错。`,pitfall:`认为“表不满就一定能插入”对所有开放定址法都成立。`,verification:`线性探查步长为 1，覆盖全部 M 个位置；二次探查步长为平方数，覆盖不完整。`},{id:`real-concept-2025-10`,topic:`最坏情况下元素移动最少的排序`,answer:`D`,explanation:`简单选择排序每趟至多交换一次，通常一次交换计 3 次记录移动，因此总移动次数至多为 $3(n-1)$，属于 $O(n)$。冒泡排序与直接插入排序在最坏输入上都要进行二次量级的移动；快速排序也存在多层划分且各层发生大量移动的输入，不能保证最坏只需线性次移动。故本题比较移动次数时应选简单选择排序，而不能把比较次数与移动次数混为一谈。`,pitfall:`把“比较次数最多”与“移动次数最多”混为一谈，选择排序比较次数是 O(n²) 但移动很少。`,verification:`简单选择排序至多做 n-1 次交换，直接给出线性移动上界；冒泡、直接插入有逆序等输入使移动量达到二次量级，快速排序的多层划分也不能给出最坏线性移动保证。不把一趟快速划分误说成需要二次量级交换。`},{id:`real-concept-2026-06`,topic:`邻接表上求顶点入度的复杂度`,answer:`D`,explanation:`邻接表只存每个顶点的出边。要求某顶点的入度，必须检查所有顶点的出边链表，统计指向它的边，需访问全部 $|V|$ 个顶点与全部 $|E|$ 条边，代价为 $O(|V|+|E|)$，与 $O(\\max(|V|,|E|))$ 同阶。只写 $O(|E|)$ 忽略了顶点数可能远大于边数的情形，$O(|V|)$ 则漏掉了扫描边。`,pitfall:`以为邻接表能像求出度那样 O(1) 求入度。`,verification:`邻接表的结构决定入度需全表扫描；$|V|+|E|$ 与 $\\max(|V|,|E|)$ 同阶。`},{id:`real-concept-2026-07`,topic:`有向图路径字符串集合的性质`,answer:`B`,explanation:`无环时任意路径不重复经过顶点，最长路径至多 n-1 条边，字符串长度不超过 n-1，故 S 是有限集，A 正确；同时 S 中不可能出现长度为 n 的字符串，B 错误。有环时可以绕环任意多圈，得到任意长的字符串，C 正确；环长不超过 n，绕一圈得到的字符串长度不超过 n，小于 2n，D 正确。`,pitfall:`把“最长路径至多经过 n 个顶点”误算成“至多 n 条边”。`,verification:`DAG 最长路径边数不超过 n-1；环长不超过 n 给出 D 的构造。`},{id:`real-concept-2026-11`,topic:`外部排序中归并路数、趟数与内存的关系`,answer:`C`,explanation:`归并趟数 $d=\\lceil \\log_k r\\rceil$（r 为初始归并段数），k 越大 d 越小，I 正确。d 直接依赖 r，初始归并段数变化会改变 d，II 错。初始归并段由内存一次能容纳的数据量决定，内存越大每段越长、段数越少，III 正确。`,pitfall:`认为归并趟数只由归并路数 k 决定。`,verification:`由 $d=\\lceil \\log_k r\\rceil$ 可知 d 随 k 增大而减小、随 r 增大而增大；段长受内存容量限制。`}],decisions:[{id:`real-concept-2009-01`,selected:!0,reason:`入选：考查缓冲区先进先出的逻辑结构，属队列定义辨析。`},{id:`real-concept-2009-02`,selected:!1,reason:`需模拟进栈出栈过程并计算栈容量，属具体序列推演。`},{id:`real-concept-2009-03`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2009-04`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2009-05`,selected:!1,reason:`完全二叉树结点个数的数值计算。`},{id:`real-concept-2009-06`,selected:!0,reason:`入选：森林与二叉树“左孩子右兄弟”转换的概念关系辨析。`},{id:`real-concept-2009-07`,selected:!0,reason:`入选：无向连通图的度与边数性质辨析。`},{id:`real-concept-2009-08`,selected:!0,reason:`入选：m 阶 B 树定义要求的辨析。`},{id:`real-concept-2009-09`,selected:!1,reason:`堆插入后的调整结果需逐步模拟。`},{id:`real-concept-2009-10`,selected:!1,reason:`需按两趟排序结果反推算法，属具体序列推演。`},{id:`real-concept-2010-01`,selected:!1,reason:`出栈序列合法性需模拟栈操作。`},{id:`real-concept-2010-02`,selected:!1,reason:`双端队列的出队序列需逐步模拟。`},{id:`real-concept-2010-03`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2010-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2010-05`,selected:!1,reason:`树结点度数与叶结点个数的数值计算。`},{id:`real-concept-2010-06`,selected:!0,reason:`入选：哈夫曼树结构性质的正误辨析。`},{id:`real-concept-2010-07`,selected:!1,reason:`保证连通所需最少边数的数值计算。`},{id:`real-concept-2010-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2010-09`,selected:!1,reason:`折半查找最多比较次数的数值计算。`},{id:`real-concept-2010-10`,selected:!0,reason:`入选：快速排序递归次数影响因素的辨析。`},{id:`real-concept-2010-11`,selected:!1,reason:`需按三趟排序结果反推排序方法。`},{id:`real-concept-2011-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2011-02`,selected:!1,reason:`出栈序列个数的组合计数。`},{id:`real-concept-2011-03`,selected:!0,reason:`入选：循环队列指针约定的机制辨析。`},{id:`real-concept-2011-04`,selected:!1,reason:`完全二叉树叶结点个数的数值计算。`},{id:`real-concept-2011-05`,selected:!0,reason:`入选：先序与后序序列对树形约束的概念推理。`},{id:`real-concept-2011-06`,selected:!1,reason:`树与二叉树结点个数的数值计算。`},{id:`real-concept-2011-07`,selected:!1,reason:`排除：需沿给定数字序列逐次收紧查找区间，属于具体序列推演`},{id:`real-concept-2011-08`,selected:!0,reason:`入选：图、简单路径与拓扑序列的概念辨析。`},{id:`real-concept-2011-09`,selected:!0,reason:`入选：散列表查找效率影响因素的辨析。`},{id:`real-concept-2011-10`,selected:!0,reason:`入选：快速排序对存储方式要求的辨析。`},{id:`real-concept-2011-11`,selected:!1,reason:`堆插入过程的比较次数需模拟统计。`},{id:`real-concept-2012-01`,selected:!1,reason:`递归函数的时间复杂度计算。`},{id:`real-concept-2012-02`,selected:!1,reason:`中缀转后缀需逐步模拟栈的变化。`},{id:`real-concept-2012-03`,selected:!1,reason:`排除：要求从给定先序、后序序列判读具体树结构，本册只保留一般性质辨析`},{id:`real-concept-2012-04`,selected:!1,reason:`AVL 树结点总数的数值计算。`},{id:`real-concept-2012-05`,selected:!0,reason:`入选：邻接表上广度优先遍历复杂度的算法性质。`},{id:`real-concept-2012-06`,selected:!0,reason:`入选：邻接矩阵形态与拓扑序列存在性、唯一性的辨析。`},{id:`real-concept-2012-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2012-08`,selected:!0,reason:`入选：最小生成树性质的辨析。`},{id:`real-concept-2012-09`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2012-10`,selected:!0,reason:`入选：各排序每趟是否确定最终位置的性质辨析。`},{id:`real-concept-2012-11`,selected:!0,reason:`入选：折半插入与直接插入排序的差别辨析。`},{id:`real-concept-2013-01`,selected:!0,reason:`入选：合并两个有序表的时间复杂度性质。`},{id:`real-concept-2013-02`,selected:!1,reason:`出栈序列取值个数的组合计数。`},{id:`real-concept-2013-03`,selected:!1,reason:`AVL 插入后的平衡因子统计需模拟。`},{id:`real-concept-2013-04`,selected:!1,reason:`三叉哈夫曼树带权路径长度的数值计算。`},{id:`real-concept-2013-05`,selected:!0,reason:`入选：后序线索树右线索指向的概念辨析。`},{id:`real-concept-2013-06`,selected:!0,reason:`入选：二叉排序树删除再插入的结构性质辨析。`},{id:`real-concept-2013-07`,selected:!1,reason:`由邻接矩阵计算各顶点度数的数值题。`},{id:`real-concept-2013-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2013-09`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2013-10`,selected:!1,reason:`B 树最少关键字个数的数值计算。`},{id:`real-concept-2013-11`,selected:!1,reason:`基数排序第二趟结果需逐步模拟。`},{id:`real-concept-2014-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2014-02`,selected:!1,reason:`中缀转后缀的栈内容需逐步模拟。`},{id:`real-concept-2014-03`,selected:!1,reason:`排除：两处转录的 C 选项队空公式不同，本册不擅自修订原题选项`},{id:`real-concept-2014-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2014-05`,selected:!0,reason:`入选：森林叶结点与对应二叉树左指针关系的概念辨析。`},{id:`real-concept-2014-06`,selected:!0,reason:`入选：前缀编码定义的判定。`},{id:`real-concept-2014-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2014-08`,selected:!0,reason:`入选：堆积现象影响对象的概念辨析。`},{id:`real-concept-2014-09`,selected:!1,reason:`B 树结点个数的数值计算。`},{id:`real-concept-2014-10`,selected:!1,reason:`由希尔排序结果反推增量。`},{id:`real-concept-2014-11`,selected:!1,reason:`快速排序第二趟结果需模拟。`},{id:`real-concept-2015-01`,selected:!0,reason:`入选：函数调用栈记录次序的机制辨析。`},{id:`real-concept-2015-02`,selected:!1,reason:`不同二叉树个数的组合计数。`},{id:`real-concept-2015-03`,selected:!1,reason:`需按权值路径构造哈夫曼树后判定。`},{id:`real-concept-2015-04`,selected:!0,reason:`入选：中序为降序的 AVL 树性质辨析。`},{id:`real-concept-2015-05`,selected:!1,reason:`DFS 序列个数的枚举计数。`},{id:`real-concept-2015-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2015-07`,selected:!1,reason:`排除：需沿给定数字比较序列逐步跟踪查找区间，与一般查找性质题分开`},{id:`real-concept-2015-08`,selected:!1,reason:`KMP 失配后指针需计算 next 数组。`},{id:`real-concept-2015-09`,selected:!0,reason:`入选：各排序移动次数与初始次序关系的性质辨析。`},{id:`real-concept-2015-10`,selected:!1,reason:`堆删除后的比较次数需模拟统计。`},{id:`real-concept-2015-11`,selected:!0,reason:`入选：希尔排序组内排序方法的概念题。`},{id:`real-concept-2016-01`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-02`,selected:!1,reason:`双向链表删除语句的正确性需按代码推演。`},{id:`real-concept-2016-03`,selected:!1,reason:`车轨调度需模拟队列操作。`},{id:`real-concept-2016-04`,selected:!1,reason:`三对角矩阵下标的数值计算。`},{id:`real-concept-2016-05`,selected:!1,reason:`森林中树的个数的数值计算。`},{id:`real-concept-2016-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-07`,selected:!0,reason:`入选：邻接表上拓扑排序复杂度的算法性质。`},{id:`real-concept-2016-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2016-09`,selected:!1,reason:`需分析给定伪代码的比较次数行为，属代码推演。`},{id:`real-concept-2016-10`,selected:!0,reason:`入选：B+ 树与 B 树区别的概念辨析。`},{id:`real-concept-2016-11`,selected:!0,reason:`入选：外部排序适用方法的概念辨析。`},{id:`real-concept-2017-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2017-02`,selected:!0,reason:`入选：栈的性质与用途辨析。`},{id:`real-concept-2017-03`,selected:!0,reason:`入选：稀疏矩阵压缩存储结构的概念题。`},{id:`real-concept-2017-04`,selected:!0,reason:`入选：先序与中序序列相同条件的性质辨析。`},{id:`real-concept-2017-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2017-06`,selected:!1,reason:`哈夫曼译码需按码表逐步切分码流。`},{id:`real-concept-2017-07`,selected:!1,reason:`顶点个数的数值计算。`},{id:`real-concept-2017-08`,selected:!1,reason:`选项内嵌图片（stem-embedded），本次不收录。`},{id:`real-concept-2017-09`,selected:!0,reason:`入选：B+ 树应用场景的概念题。`},{id:`real-concept-2017-10`,selected:!0,reason:`入选：归并与插入排序取舍理由的辨析。`},{id:`real-concept-2017-11`,selected:!0,reason:`入选：链式存储对排序算法影响的辨析。`},{id:`real-concept-2018-01`,selected:!1,reason:`需按栈操作执行代码求值。`},{id:`real-concept-2018-02`,selected:!1,reason:`队列与栈组合操作需模拟。`},{id:`real-concept-2018-03`,selected:!1,reason:`对称矩阵下标的数值计算。`},{id:`real-concept-2018-04`,selected:!0,reason:`入选：满二叉树结点数与叶结点数关系的性质题。题源扁平文本中 A、D 均显示为 2k−1，alternateMarkdown 显示 A 为 $2k-1$、D 为 $2^{k}-1$，合并题面时必须采用后者，否则两项重复。`},{id:`real-concept-2018-05`,selected:!1,reason:`需构造哈夫曼树并核对编码。`},{id:`real-concept-2018-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2018-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2018-08`,selected:!1,reason:`B 树最少关键字个数的数值计算。`},{id:`real-concept-2018-09`,selected:!1,reason:`散列表平均查找长度的数值计算。`},{id:`real-concept-2018-10`,selected:!1,reason:`由希尔排序结果反推增量。`},{id:`real-concept-2018-11`,selected:!1,reason:`建堆过程需逐步模拟。`},{id:`real-concept-2019-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2019-02`,selected:!0,reason:`入选：树的后根遍历与二叉树中序遍历对应的概念题。`},{id:`real-concept-2019-03`,selected:!1,reason:`哈夫曼树结点数的数值计算。`},{id:`real-concept-2019-04`,selected:!0,reason:`入选：AVL 删除再插入的结构性质辨析。`},{id:`real-concept-2019-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2019-06`,selected:!1,reason:`DAG 顶点个数的计数题。`},{id:`real-concept-2019-07`,selected:!0,reason:`入选：选择排序算法需考虑因素的辨析。`},{id:`real-concept-2019-08`,selected:!1,reason:`散列表查找失败平均查找长度的数值计算。`},{id:`real-concept-2019-09`,selected:!1,reason:`KMP 匹配比较次数需逐步统计。`},{id:`real-concept-2019-10`,selected:!1,reason:`快速排序第二趟结果需模拟。`},{id:`real-concept-2019-11`,selected:!1,reason:`最佳归并虚段个数的数值计算。`},{id:`real-concept-2020-01`,selected:!1,reason:`对称矩阵下标的数值计算。`},{id:`real-concept-2020-02`,selected:!1,reason:`栈操作序列需模拟。`},{id:`real-concept-2020-03`,selected:!1,reason:`顺序存储所需单元数的数值计算。`},{id:`real-concept-2020-04`,selected:!1,reason:`需由遍历序列构造二叉树再求后序。`},{id:`real-concept-2020-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2020-06`,selected:!0,reason:`入选：修改后 DFS 输出序列性质的概念题。`},{id:`real-concept-2020-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2020-08`,selected:!0,reason:`入选：AOE 网关键路径概念的辨析。`},{id:`real-concept-2020-09`,selected:!0,reason:`入选：大根堆结构与性质的辨析。`},{id:`real-concept-2020-10`,selected:!1,reason:`B 树插入过程需逐步模拟。`},{id:`real-concept-2020-11`,selected:!0,reason:`入选：基本有序时插入排序优于选择排序的原因辨析。`},{id:`real-concept-2021-01`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-02`,selected:!1,reason:`双端队列入队出队需模拟。`},{id:`real-concept-2021-03`,selected:!1,reason:`二维数组地址的数值计算。`},{id:`real-concept-2021-04`,selected:!1,reason:`需由遍历序列构造二叉树并统计森林中树的棵数。`},{id:`real-concept-2021-05`,selected:!1,reason:`哈夫曼树带权路径长度的数值计算。`},{id:`real-concept-2021-06`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2021-09`,selected:!1,reason:`B 树结点个数的数值计算。`},{id:`real-concept-2021-10`,selected:!1,reason:`基数排序相邻元素需逐步模拟。`},{id:`real-concept-2021-11`,selected:!1,reason:`堆插入过程需逐步模拟。`},{id:`real-concept-2022-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2022-02`,selected:!0,reason:`入选：栈的入栈序列与出栈序列关系的概念辨析。`},{id:`real-concept-2022-03`,selected:!0,reason:`入选：中序相邻结点可能关系的性质辨析。`},{id:`real-concept-2022-04`,selected:!1,reason:`三叉树高度的数值计算。`},{id:`real-concept-2022-05`,selected:!0,reason:`入选：哈夫曼树与定长编码树性质对比。`},{id:`real-concept-2022-06`,selected:!0,reason:`入选：顶点数、边数与连通性关系的辨析。`},{id:`real-concept-2022-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2022-08`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2022-09`,selected:!0,reason:`入选：影响散列平均查找长度因素的概念题。`},{id:`real-concept-2022-10`,selected:!0,reason:`入选：二路归并操作功能的概念题。`},{id:`real-concept-2022-11`,selected:!0,reason:`入选：插入排序与快速排序取舍理由的辨析。`},{id:`real-concept-2023-01`,selected:!0,reason:`入选：顺序表各操作平均复杂度的概念题。`},{id:`real-concept-2023-02`,selected:!1,reason:`双向链表插入语句需按代码推演。`},{id:`real-concept-2023-03`,selected:!0,reason:`入选：三元组表需保存信息的概念题。`},{id:`real-concept-2023-04`,selected:!1,reason:`哈夫曼加权平均长度的数值计算。`},{id:`real-concept-2023-05`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2023-06`,selected:!0,reason:`入选：单位权图最短路径算法的概念题。`},{id:`real-concept-2023-07`,selected:!0,reason:`入选：B 树插入删除性质的正误辨析。`},{id:`real-concept-2023-08`,selected:!1,reason:`折半查找最多比较次数的数值计算。`},{id:`real-concept-2023-09`,selected:!1,reason:`散列表删除后平均查找长度的数值计算。`},{id:`real-concept-2023-10`,selected:!0,reason:`入选：不稳定排序算法的概念题。`},{id:`real-concept-2023-11`,selected:!1,reason:`由划分结果反推枢轴需模拟。`},{id:`real-concept-2024-01`,selected:!1,reason:`链表代码功能需按语句推演。`},{id:`real-concept-2024-02`,selected:!1,reason:`中缀表达式转后缀需按算法转换。`},{id:`real-concept-2024-03`,selected:!0,reason:`入选：中序相邻结点结构约束的性质题。`},{id:`real-concept-2024-04`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2024-05`,selected:!0,reason:`入选：折半查找适用条件的概念题。`},{id:`real-concept-2024-06`,selected:!1,reason:`KMP 最长滑动距离需计算 nextval 数组。`},{id:`real-concept-2024-07`,selected:!1,reason:`含图（hasFigure），本次不收录。`},{id:`real-concept-2024-08`,selected:!0,reason:`入选：快速排序划分后块间有序的性质题。`},{id:`real-concept-2024-09`,selected:!1,reason:`堆两次删除结果需逐步模拟。`},{id:`real-concept-2024-10`,selected:!1,reason:`二路归并比较次数的数值统计。`},{id:`real-concept-2024-11`,selected:!0,reason:`入选：败者树冠军结点内容的概念题。`},{id:`real-concept-2025-01`,selected:!1,reason:`代码段时间复杂度的计算。`},{id:`real-concept-2025-02`,selected:!1,reason:`括号匹配栈容量需模拟。`},{id:`real-concept-2025-03`,selected:!1,reason:`排除：需逐位置检查给定数组对应的父子下标，是具体存储状态判读`},{id:`real-concept-2025-04`,selected:!1,reason:`题源异常：选项 D 转录为“链式树的根中保存的是最先计算的运算符”，疑为表达式树内容转录错误，且无对照源可消歧，按主代理要求排除。`},{id:`real-concept-2025-05`,selected:!1,reason:`哈夫曼编码长度的数值统计。`},{id:`real-concept-2025-06`,selected:!0,reason:`入选：图与遍历性质的正误辨析。`},{id:`real-concept-2025-07`,selected:!1,reason:`分块查找最佳块长的数值计算。`},{id:`real-concept-2025-08`,selected:!1,reason:`4 阶 B 树个数的组合计数。`},{id:`real-concept-2025-09`,selected:!0,reason:`入选：散列冲突处理方法性质的概念题。`},{id:`real-concept-2025-10`,selected:!0,reason:`入选：最坏情况移动次数最少排序的概念题。`},{id:`real-concept-2025-11`,selected:!1,reason:`由排序趟次结果反推算法需模拟。`},{id:`real-concept-2026-01`,selected:!1,reason:`题面只说“表内元素”未指明顺序表，“顺序表”仅出现在标签中，不能据标签补足条件，按主代理要求排除。`},{id:`real-concept-2026-02`,selected:!1,reason:`双向链表代码需按语句推演。`},{id:`real-concept-2026-03`,selected:!1,reason:`需由中序与层序构造二叉树再求后序。`},{id:`real-concept-2026-04`,selected:!1,reason:`森林对应二叉树最小高度的计算题。`},{id:`real-concept-2026-05`,selected:!1,reason:`哈夫曼树同层结点的构造计算。`},{id:`real-concept-2026-06`,selected:!0,reason:`入选：邻接表求顶点入度复杂度的算法性质。`},{id:`real-concept-2026-07`,selected:!0,reason:`入选：有向图路径字符串集合性质的正误辨析。`},{id:`real-concept-2026-08`,selected:!1,reason:`AVL 子树结点数之差的数值计算。`},{id:`real-concept-2026-09`,selected:!1,reason:`直接插入排序比较次数需逐序列模拟。`},{id:`real-concept-2026-10`,selected:!1,reason:`排除：此转录未限定排序模型与键值范围，不能仅凭算法不稳定就断言复合比较器无法完成排序，本次不收有歧义的最适合表述`},{id:`real-concept-2026-11`,selected:!0,reason:`入选：外部排序趟数与内存关系的概念题。`}]},$C={"ds-concept-real-2013-01":{answer:`**答案：D**
+
+合并两个有序链表，每个结点都要被摘下来接一次，代价由总长度决定，写成 $O(\\max(m,n))$。`,explanation:`#### 这题在考什么
+
+有序链表合并的时间复杂度。关键是想清楚：最坏情况下哪些结点必须被处理。
+
+#### 逐项分析
+
+先想做法：两个升序链表要合成一个降序链表，可以每次比较两表表头，把较小的结点摘下来用**头插法**插到结果链表前面。这样先插的小元素最后排在后面，正好得到降序。
+
+- **A. $O(n)$ ✘ 错**：只算了一个链表的长度。若 $m$ 远大于 $n$，长度为 $m$ 的那个表的结点也都要处理，$O(n)$ 低估了。
+- **B. $O(m\\times n)$ ✘ 错**：这是“每个结点都和另一个表的所有结点比一遍”的代价。合并时每比较一次就摘走一个结点，不会两两比较。
+- **C. $O(\\min(m,n))$ ✘ 错**：升序合并成升序时，短表用完后长表剩余部分可以整段接上，看起来只要 $\\min(m,n)$ 次比较。但本题要的是**降序**，长表剩下的结点也得一个一个头插进去，不能整段挂接。
+- **D. $O(\\max(m,n))$ ✔ 对**：所有 $m+n$ 个结点各被摘下、插入一次，代价是 $O(m+n)$。而 $\\max(m,n)\\le m+n\\le 2\\max(m,n)$，所以 $O(m+n)=O(\\max(m,n))$。
+
+所以选 D。
+
+#### 讲课提示
+
+- 先让学生写出 $O(m+n)$，再问“选项里没有 $m+n$ 怎么办”，引出 $O(m+n)$ 与 $O(\\max(m,n))$ 同阶。
+- 对比两种合并：升序合并成升序，剩余部分可直接挂接；合并成降序，必须逐个头插。“降序”这个词是本题的题眼。`,pitfalls:`- 看到“最坏情况”就选 $O(m\\times n)$：合并是一边比较一边摘结点，不是两两比较。
+- 以为短表用完就结束、选 $O(\\min(m,n))$：降序结果要求长表剩余结点也逐个头插。
+- 没意识到 $O(m+n)$ 和 $O(\\max(m,n))$ 是同一个量级。`},"mock-exam-8-ds-q01":{answer:`**答案：A**
+
+逻辑结构只管“元素之间是什么关系”，不管“在内存里怎么放”。`,explanation:`#### 这题在考什么
+
+几个基本概念：逻辑结构、存储结构、空间复杂度、大 $O$ 记号。先在黑板上写清楚：逻辑结构是元素之间的关系（线性、树、图）；存储结构是这种关系在计算机里的实现方式（顺序、链式、索引、散列）。
+
+#### 逐项分析
+
+- **A ✔ 对**：逻辑结构只描述关系。比如“线性”这种一对一关系，不管存在数组里还是链表里，关系本身不变。
+- **B ✘ 错**：错在“只能”。线性表既可以用顺序表存，也可以用链表存，一种逻辑结构可以有多种存储结构。
+- **C ✘ 错**：错在“必须计入输入”。空间复杂度通常只算算法额外用到的辅助空间。比如原地排序只用几个临时变量，空间复杂度记作 $O(1)$，不算待排的 $n$ 个数。
+- **D ✘ 错**：错在“恰好”。$O(n^2)$ 是上界：存在常数 $c$，使 $n$ 足够大时操作次数不超过 $c\\cdot n^2$。实际可能执行 $3n^2+5n$ 次，仍记作 $O(n^2)$。
+
+所以选 A。
+
+#### 讲课提示
+
+- 用“剧本和舞台”打比方：逻辑结构是剧本里人物关系，存储结构是怎么搭舞台，同一剧本可以搭不同舞台。
+- 把“一个逻辑结构对多种存储结构”画成一对多的箭头：线性表 → 顺序表、单链表、静态链表。
+- 讲 D 时写出 $T(n)=3n^2+5n$，让学生自己说它属于哪个量级，体会“只看增长趋势”。`,pitfalls:`- 把 B 判对：记反了方向，以为结构之间是一一对应的。
+- 把 C 判对：把“输入占的空间”也算进空间复杂度，导致所有算法至少 $O(n)$。
+- 把 $O$ 记号当成精确次数（D），其实它只描述增长量级的上界。`},"turing-oct-ds-q01":{answer:`**答案：A**
+
+顺序表上“找位置”可以二分，是 $O(\\log n)$；但“搬元素”省不掉，是 $O(n)$。`,explanation:`#### 这题在考什么
+
+递增有序的顺序表上，各操作的最优平均时间。要分清两种代价：定位（能否二分）和移动元素（插入删除时要搬多少个）。
+
+#### 逐项分析
+
+- **A ✔ 对**：找“大于等于 $x$ 的最小元素”，就是在有序数组上二分找下界。每次比较砍掉一半，平均 $O(\\log n)$。
+- **B ✘ 错**：二分能在 $O(\\log n)$ 内找到插入位置，但插入时后面的元素要整体后移一位，平均移动约 $n/2$ 个，总代价 $O(n)$。
+- **C ✘ 错**：删除第 $i$ 个元素后，后面的元素要整体前移补空，平均移动约 $n/2$ 个，是 $O(n)$。
+- **D ✘ 错**：顺序表能随机存取，第 $i$ 个元素的前驱就是下标 $i-2$（从 0 开始计）的元素，直接取，$O(1)$。它比 $O(\\log n)$ 还快。
+
+所以选 A。
+
+#### 讲课提示
+
+- 在黑板上写序列 1, 3, 5, 7, 9，$x=4$，演示两次二分就找到 5。
+- 再在同一序列中插入 4，让学生数一数 5, 7, 9 各要后移一位，体会“移动才是大头”。
+- 小表格总结：按下标取 $O(1)$；按值二分查找 $O(\\log n)$；插入、删除 $O(n)$。`,pitfalls:`- 选 B：只看到“找插入位置”是 $O(\\log n)$，漏了后移元素的 $O(n)$。
+- 选 D：以为找前驱也要查找，忘了顺序表按下标直接取是 $O(1)$。
+- 把“平均 $O(\\log n)$”和“至多 $O(\\log n)$”混淆：D 的 $O(1)$ 不等于题目要的 $O(\\log n)$ 量级。`},"ds-concept-real-2023-01":{answer:`**答案：D**
+
+顺序表最大的本事是“按下标随机存取”：取第 $i$ 个元素一步就到，$O(1)$。`,explanation:`#### 这题在考什么
+
+顺序表上查找、插入、删除、按位取值四种操作的平均时间。顺序存储的元素在内存中连续存放，第 $i$ 个元素的地址可以用公式直接算出来：$\\text{LOC}(a_i)=\\text{LOC}(a_1)+(i-1)\\times L$，$L$ 是每个元素占的字节数。
+
+#### 逐项分析
+
+- **A ✘ 错**：按值查找要和元素一个个比。即使表有序能用折半查找，也是 $O(\\log n)$，达不到 $O(1)$。
+- **B ✘ 错**：插入后要保持有序，插入位置之后的元素都要后移，平均移动约 $n/2$ 个，是 $O(n)$。
+- **C ✘ 错**：删除第 $i$ 个元素后，后面的元素要前移补空，平均也是 $O(n)$。
+- **D ✔ 对**：用地址公式算一次就拿到第 $i$ 个元素，和 $n$ 无关，$O(1)$。
+
+所以选 D。
+
+#### 讲课提示
+
+- 把数组比作“一排编了号的储物柜”：知道柜号直接走过去开，不用一个个找。
+- 和第 3 题对比讲：有序只能把按值查找从 $O(n)$ 降到 $O(\\log n)$，按位取值本来就是 $O(1)$。
+- 可和链表对比：链表取第 $i$ 个要从头数，是 $O(n)$。`,pitfalls:`- 看到“有序表”就以为按值查找是 $O(1)$：有序只能用折半，仍是 $O(\\log n)$。
+- 混淆“按值查找”和“按位取值”：前者要比较，后者只需算地址。`},"ace-4-ds-q01":{answer:`**答案：B**
+
+静态链表用数组模拟链表：空间连续，但元素顺序靠“游标”串起来，所以不能随机存取，也不能折半查找。`,explanation:`#### 这题在考什么
+
+静态链表的特点。静态链表就是用一个数组存结点，每个结点存“数据 + 下一个结点的数组下标”（这个下标叫游标，起指针的作用）。注意题目问的是**错误**的说法。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：两种链表删除第 $i$ 个元素，都要先从头走到第 $i-1$ 个结点，再改一个“指针”。都是 $O(n)$，且都不需要移动元素。
+- **Ⅱ ✔ 对**：静态链表的数组大小一开始就定好。如果只存了很少的元素，剩下的数组位置就空着浪费了；动态链表用多少申请多少。
+- **Ⅲ ✘ 错**：数组空间是连续的，但逻辑上的第 $i$ 个元素不一定在数组下标 $i$ 处。比如第 1 个元素可能在下标 5，第 2 个在下标 2。要找第 $i$ 个仍得顺着游标走，不能随机读取。
+- **Ⅳ ✔ 对**：数组长度在定义时就确定了，最多能放多少个元素也就定了，之后不能扩充。
+- **Ⅴ ✘ 错**：折半查找要能直接跳到“中间那个元素”，这需要随机存取。静态链表做不到（理由同Ⅲ），所以有序也不能折半。
+- **Ⅵ ✘ 错**：一个结点内部（数据域和指针域）在两种链表中都是连续存放的，不存在“动态链表结点内部不连续”。
+
+错误的是Ⅲ、Ⅴ、Ⅵ，所以选 B（Ⅲ、Ⅴ、Ⅵ）。
+
+#### 讲课提示
+
+- 画一个 5 格数组，下标 0 当头结点，存入 A、B、C 但故意放在下标 3、1、4，游标依次指过去，让学生体会“空间连续但逻辑不连续”。
+- 强调“随机存取”的含义是按逻辑序号直接算地址，不是“存在数组里”就算。
+- 提醒学生先圈出题干的“错误”二字，再逐条判断。`,pitfalls:`- 没看清题目问“错误的”，看到Ⅰ、Ⅱ、Ⅳ都对就选了 C。
+- 以为“用数组存”就能随机存取，把Ⅲ、Ⅴ判对；关键在于元素的逻辑顺序不等于数组下标顺序。
+- 把“结点之间不连续”误说成“结点内部不连续”，没发现Ⅵ偷换了概念。`},"ds-concept-real-2017-02":{answer:`**答案：C**
+
+栈只能在栈顶一端操作；入栈次序定了，出栈次序仍有多种；递归改非递归也不是非用栈不可。`,explanation:`#### 这题在考什么
+
+栈的定义和用途。栈是只允许在一端（栈顶）插入和删除的线性表，特点是后进先出。题目问的是**错误**的叙述。
+
+#### 逐项分析
+
+- **Ⅰ ✘ 错**：错在“必须”。有些递归可以直接改成循环，不用栈。例如求阶乘 $n!$ 的递归，可以写成一个从 1 乘到 $n$ 的 for 循环。
+- **Ⅱ ✔ 对**：函数调用时，系统把返回地址、参数、局部变量压入调用栈；函数返回时再弹出。
+- **Ⅲ ✘ 错**：入栈与出栈可以交错进行。比如入栈次序 1, 2：先全进再全出得 2, 1；进一个出一个得 1, 2。同一入栈次序可以得到不同出栈次序。
+- **Ⅳ ✘ 错**：错在“两端”。栈只允许在栈顶一端操作；两端都能操作的是双端队列。
+
+错误的是Ⅰ、Ⅲ、Ⅳ，所以选 C（Ⅰ、Ⅲ、Ⅳ）。
+
+#### 讲课提示
+
+- 用“一摞盘子”比喻栈：只能从最上面放、从最上面拿。
+- 讲Ⅲ时现场用 1, 2, 3 演示，至少写出 3, 2, 1 和 1, 2, 3 两种出栈序列。
+- 讲Ⅰ时对比：阶乘、斐波那契可改循环；二叉树遍历这类一般递归改非递归时通常才需要自己建栈。`,pitfalls:`- 把“递归可以用栈来消除”绝对化成“必须用栈”。
+- 以为入栈次序决定出栈次序，忘了出栈时机可以穿插在入栈之间。
+- 混淆栈和双端队列，把Ⅳ判对。`},"ds-concept-real-2022-02":{answer:`**答案：D**
+
+全部入栈后再全部出栈，出栈序列就是入栈序列倒过来，所以“可能互为倒序”成立。`,explanation:`#### 这题在考什么
+
+入栈序列和出栈序列之间的关系。核心事实：给定入栈序列，出栈序列可以有多种，而且可以用一个栈模拟来判断某个序列是否合法。
+
+#### 逐项分析
+
+- **A ✘ 错**：错在“不能判断”。给定 in 和 out，拿一个空栈模拟：按 in 依次入栈，栈顶等于 out 当前元素就出栈。最后栈能清空，out 就合法，否则不合法。所以能判断。
+- **B ✘ 错**：同理，已知 out 也可以用同样的模拟来判断 in 是否可能，并非不能判断。
+- **C ✘ 错**：错在“一定”。进一个出一个时，出栈序列和入栈序列完全相同。例如 in 为 a, b, c，每次入栈后立刻出栈，out 也是 a, b, c。
+- **D ✔ 对**：全部入栈后再依次出栈，in 为 a, b, c 时 out 为 c, b, a，正好是倒序。
+
+所以选 D。
+
+#### 讲课提示
+
+- 把“全进全出得倒序”和“进一个出一个得同序”作为两个极端写在黑板两侧，中间的是其他交错情况。
+- 用 in = 1, 2, 3，out = 3, 1, 2 现场模拟一遍：3 出栈后栈顶是 2，不等于 1，判定不合法，让学生看到“可以判断”。
+- 补充：$n$ 个元素的合法出栈序列个数是卡特兰数 $\\frac{1}{n+1}\\binom{2n}{n}$，说明出栈序列有很多种。`,pitfalls:`- 以为出栈序列“一定”和入栈序列不同，忽略了进一个出一个的情况。
+- 以为出栈序列太多就“无法判断”，其实用一个栈模拟即可判断。`},"ds-concept-real-2011-03":{answer:`**答案：B**
+
+rear 指向队尾元素，入队是“先后移再存”；要让第一个元素存进 A[0]，rear 初值就得是 A[0] 的前一格 $n-1$。`,explanation:`#### 这题在考什么
+
+循环队列中 front、rear 的初值约定。本题的约定是：队列非空时 front 指向队头元素，rear 指向队尾元素（不是队尾的下一个位置）。循环队列里下标后移写作 $(i+1) \\bmod n$，所以 $n-1$ 的下一格是 0。
+
+#### 逐项分析
+
+先推操作：rear 指向队尾元素本身，入队时应先 rear $=(\\text{rear}+1)\\bmod n$，再把元素存到 A[rear]。第一个元素入队后，队头、队尾都是它，都在 A[0]，所以此时 front $=0$、rear $=0$。往回推：入队只改 rear，front 初值就是 0；rear 初值经过一次后移变成 0，所以初值是 $n-1$。
+
+- **A. 0，0 ✘ 错**：rear 初值为 0 时，先后移再存，第一个元素会存到 A[1]，不符合题意。
+- **B. 0，$n-1$ ✔ 对**：rear 从 $n-1$ 后移到 0，元素存入 A[0]；front 保持 0，正好指向这个队头元素。
+- **C. $n-1$，0 ✘ 错**：front 为 $n-1$ 时，第一个元素入队后 front 不指向 A[0] 的队头元素；rear 为 0 也会把元素存到 A[1]。
+- **D. $n-1$，$n-1$ ✘ 错**：rear 对了，但 front 为 $n-1$，入队后 front 没有指向 A[0] 的队头元素。
+
+所以选 B。
+
+#### 讲课提示
+
+- 画一个 $n=5$ 的环形数组，把 rear 放在下标 4，演示一次入队：rear 走到 0，元素放进 A[0]。
+- 对比两种常见约定：本题“rear 指向队尾元素”；教材常用的“rear 指向队尾下一个位置”时，初值才是 front $=$ rear $=0$。
+- 解题口诀：先写出入队的两步顺序，再从“第一个元素在哪”倒推初值。`,pitfalls:`- 直接套“front $=$ rear $=0$ 表示空队”的习惯约定，没注意本题 rear 指向队尾元素本身。
+- 把 front 也往前挪一格，选了 D；其实入队不改 front，front 应当直接等于第一个元素的位置 0。`},"mock-exam-6-ds-q03":{answer:`**答案：A**
+
+“假溢出”只发生在顺序队列（数组）里，链队列按需申请结点，不存在假溢出。`,explanation:`#### 这题在考什么
+
+栈、队列、双端队列的典型应用。先解释“假溢出”：顺序队列中 rear 已经到数组末尾，但数组前面因出队空出了位置，队列其实没满却不能再入队。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：递归调用要保存现场、后调用的先返回；括号匹配是最近的左括号先配对；后缀表达式求值是遇到运算符就弹出最近的两个操作数。三者都靠后进先出，用栈。
+- **Ⅱ ✔ 对**：层序遍历先访问的结点，其孩子也先访问，用队列；先来先服务（FIFO）调度按到达次序排队，也是队列。
+- **Ⅲ ✔ 对**：双端队列两端都能插入和删除。只在一端进出就是栈，一端进另一端出就是队列，所以兼具二者特性。
+- **Ⅳ ✘ 错**：前半句对，链队列要维护队头、队尾两个指针，入队、出队才都是 $O(1)$。错在后半句“避免假溢出”：假溢出是顺序队列的问题，链队列结点动态申请，根本没有假溢出。
+
+所以选 A（Ⅰ、Ⅱ、Ⅲ）。
+
+#### 讲课提示
+
+- 小表格归类：栈——递归、括号匹配、表达式求值、DFS；队列——层序遍历、BFS、FIFO 调度、缓冲区。
+- 讲Ⅳ时教学生“分前后半句判断”：前半句对、后半句张冠李戴也算错。
+- 画一个 5 格数组顺序队列，入队 5 次、出队 2 次，指出 rear 已到末尾但前面有空位，演示假溢出，再说循环队列是怎么解决的。`,pitfalls:`- 看到Ⅳ前半句正确就整句判对，没发现“假溢出”被安错了对象。
+- 以为进程调度和数据结构无关，把Ⅱ判错；FIFO 调度就是最典型的队列。
+- 以为双端队列只是“两头都能进”，忽略了两头也都能出，把Ⅲ判错。`},"ace-4-ds-q02":{answer:`**答案：C**
+
+递归都能改成非递归，但不一定要用栈；共享栈应把栈底放两端、向中间长。`,explanation:`#### 这题在考什么
+
+递归的消除和共享栈。共享栈：两个栈共用一块连续数组，以减少某一个栈先溢出的机会。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：有的递归可以直接改成循环，不需要栈。例如斐波那契数列可以用两个变量从前往后迭代算出。
+- **Ⅱ ✔ 对**：任何递归都可以改写成非递归。最一般的做法是自己建一个栈，模拟系统调用栈保存现场的过程。
+- **Ⅲ ✘ 错**：方向写反了。两个栈底在中间、向两端生长时，每个栈只能用一半空间，一个栈满了就溢出，另一半空着也用不上。正确做法是栈底设在两端、向中间生长，两个栈顶相遇时才算满，空间可以互补。
+
+所以选 C（Ⅰ、Ⅱ）。
+
+#### 讲课提示
+
+- 画一条长度为 10 的数组：栈 1 从下标 0 往右长，栈 2 从下标 9 往左长，栈顶相邻时才满。
+- 再画“从中间往两边长”的错误画法，让学生看出它等于两个各 5 格的独立栈，毫无共享效果。
+- Ⅰ和Ⅱ合起来讲：“都能改”是Ⅱ，“改的时候不一定用栈”是Ⅰ，两者不矛盾。`,pitfalls:`- 以为消除递归必须用栈，把Ⅰ判错。
+- 把共享栈的生长方向记反，把Ⅲ判对。
+- 觉得Ⅰ、Ⅱ互相矛盾，其实一个说“能否改”，一个说“改法是否唯一”。`},"wangdao-gufen-ds-q03":{answer:`**答案：B**
+
+$k$ 第一个出栈时，$1$ 到 $k-1$ 全压在栈里且 $k-1$ 在最上面，它们只能按 $k-1,\\ldots,1$ 的相对次序出来，但中间可以插入别的元素。`,explanation:`#### 这题在考什么
+
+出栈序列的合法性。关键是想清楚：第一个出栈的是 $k$ 时，栈里此刻是什么样子。
+
+#### 逐项分析
+
+先分析：元素按 $1,2,\\ldots,n$ 的次序入栈。$k$ 能第一个出栈，说明 $1$ 到 $k$ 都已入栈且之前没有任何出栈。$k$ 出栈后，栈里从底到顶依次是 $1,2,\\ldots,k-1$。
+
+- **A ✘ 错**：错在“必须连续”。$k$ 出栈后还可以把 $k+1$ 入栈再出栈，插在中间。例如 $n=4$、$k=3$：出栈序列 3, 4, 2, 1 合法，4 插在了 2、1 前面。
+- **B ✔ 对**：$1$ 到 $k-1$ 在栈中的上下次序已经固定，$k-1$ 在顶，$1$ 在底。上面的不出，下面的出不来，所以它们之间的相对次序只能是 $k-1,k-2,\\ldots,1$。
+- **C ✘ 错**：错在“任意”。例如 $k=3$ 时 1 在 2 下面，1 不可能先于 2 出栈。
+- **D ✘ 错**：错在“一定”。同 A 的反例，3, 4, 2, 1 中第二个出栈的是 4，不是 2。
+
+所以选 B。
+
+#### 讲课提示
+
+- 用 $n=4$、$k=3$ 画栈：底 1、顶 2，旁边等待入栈的是 4，让学生列出所有可能的后续出栈。
+- 强调“相对次序固定”和“连续出栈”是两回事：中间能插人，但 2 一定在 1 前面。
+- 可推广成判断技巧：出栈序列中某元素之后，比它小的元素必须按递减次序出现。`,pitfalls:`- 以为 $k$ 出栈后剩下的小元素必须马上连续出完（A、D），忘了大元素还能继续进出。
+- 以为栈中元素可以任意次序出（C），忽略了压在下面的元素必须等上面的先出。`},"ds-concept-real-2017-03":{answer:`**答案：A**
+
+稀疏矩阵的压缩存储只记非零元素，两种标准结构是三元组表（顺序）和十字链表（链式）。`,explanation:`#### 这题在考什么
+
+稀疏矩阵的存储结构。稀疏矩阵：非零元素很少，并且分布没有规律的矩阵。压缩存储的思路是只存非零元素的“行号、列号、值”。
+
+#### 逐项分析
+
+- **A ✔ 对**：三元组表把每个非零元素存成（行，列，值），按行序放进一个数组。十字链表给每个非零元素建一个结点，同时挂在它所在行的链表和所在列的链表上，适合频繁插入删除。两者都是稀疏矩阵的压缩存储。
+- **B ✘ 错**：邻接矩阵是图的存储结构，用 $n\\times n$ 矩阵表示顶点之间是否有边，不是稀疏矩阵的压缩方法。
+- **C ✘ 错**：二叉链表是二叉树的存储结构（每个结点有左、右孩子指针），与稀疏矩阵无关。
+- **D ✘ 错**：十字链表对，但邻接矩阵不对，理由同 B。
+
+所以选 A。
+
+#### 讲课提示
+
+- 写一个 $4\\times 4$ 矩阵，只有 (1,2)=5、(3,4)=8 两个非零元，现场写出三元组表 (1,2,5)、(3,4,8)。
+- 对比记忆：三元组表是“顺序存储版”，十字链表是“链式存储版”。
+- 补充一句：十字链表还可以存有向图，所以它在图和稀疏矩阵两处都出现。`,pitfalls:`- 看到“邻接矩阵”里有“矩阵”二字就以为能存稀疏矩阵，其实它是图的存储方式。
+- 把“二叉链表”和“十字链表”都当成通用链表结构，没分清各自服务的对象。`},"ds-concept-real-2023-03":{answer:`**答案：A**
+
+三元组只记非零元素在哪、值是多少；矩阵有多少行、多少列，三元组里看不出来，必须另外存。`,explanation:`#### 这题在考什么
+
+三元组表的完整组成。三元组表除了存每个非零元素的（行，列，值）外，还要能还原出整个矩阵。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：只看三元组不知道矩阵有多大。例如只有一个三元组 (1,1,5)，矩阵可能是 $2\\times 2$，也可能是 $100\\times 100$。必须保存总行数。
+- **Ⅱ ✘ 错**：哪些行有非零元素，把三元组的行号扫一遍就能统计出来，不必另存。
+- **Ⅲ ✔ 对**：理由同Ⅰ，总列数也无法从三元组推出，必须保存。
+- **Ⅳ ✘ 错**：哪些列有非零元素，扫一遍列号就能统计出来，不必另存。
+
+所以选 A（Ⅰ、Ⅲ）。
+
+#### 讲课提示
+
+- 现场举例：同样一个三元组 (1,1,5)，问学生矩阵有几行几列，学生答不上来，就理解了为什么要存行数、列数。
+- 总结三元组表的结构：行数、列数、非零元个数，加上三元组数组。
+- 判断原则：能从已存数据算出来的不用存，算不出来的必须存。`,pitfalls:`- 以为非零元素所在行数、列数也要额外存，其实能从三元组统计出来。
+- 以为最大行号就是矩阵行数：最后几行可能全是 0，最大行号小于实际行数。`},"ace-3-ds-q03":{answer:`**答案：A**
+
+特殊矩阵有规律，能用公式算出位置，压缩后仍可随机存取；稀疏矩阵没规律，压缩后只能查找，失去随机存取。`,explanation:`#### 这题在考什么
+
+压缩存储后能否随机存取，以及数组和三元组转置的细节。随机存取：给出下标，能用公式直接算出存储位置，$O(1)$ 取到元素。
+
+#### 逐项分析
+
+- **A ✔ 对**：稀疏矩阵的非零元分布没有规律。用三元组表时，要找 $(i,j)$ 只能在表里查找；用十字链表时要顺着链走。都不能按公式一步定位，失去了随机存取。
+- **B ✘ 错**：错在“必会”。特殊矩阵（对称矩阵、三角矩阵、对角矩阵）非零元分布有规律。例如对称矩阵按行存下三角，$a_{ij}$（$i\\ge j$）在一维数组中的下标是 $\\frac{i(i-1)}{2}+j-1$，可以直接算，仍能随机存取。
+- **C ✘ 错**：数组定义后维数和每维长度就固定了，一般只做存取和修改，不做插入、删除。这一点和线性表不同。
+- **D ✘ 错**：只互换行列下标和 $m$、$n$ 还不够。三元组表是按行优先排序的，互换后变成按列排序，还要重新排序，才是转置后矩阵的正确三元组表。
+
+所以选 A。
+
+#### 讲课提示
+
+- 小表格对比：特殊矩阵——有规律、用公式映射、能随机存取；稀疏矩阵——无规律、三元组或十字链表、不能随机存取。
+- 讲 D 时用三元组 (1,3,a)、(2,1,b) 演示：互换后得 (3,1,a)、(1,2,b)，第一行的元素排到了后面，所以要重排。
+- 讲 C 时一句话：数组是“定长容器”，只读写，不增删。`,pitfalls:`- 把特殊矩阵和稀疏矩阵混为一谈，以为压缩了都不能随机存取，把 B 判对。
+- 以为数组和线性表一样能插入删除，把 C 判对。
+- 做转置只换下标不排序，把 D 判对，忽略了三元组表的行优先次序。`}},ew={"ds-concept-real-2014-05":{answer:`**答案：C**
+
+左孩子指针表示“第一个孩子”，左指针为空就是原来没有孩子，也就是原森林的叶子。`,explanation:`#### 这题在考什么
+
+森林转二叉树的“左孩子右兄弟”规则。左指针指向第一个孩子，右指针指向下一个兄弟。
+
+#### 逐项分析
+
+- **A. T 中叶结点的个数 ✘ 错**：二叉树叶结点要求左、右指针都空。原森林的叶子如果还有右兄弟，右指针不空，就不是 T 的叶子。反例：根 A 有孩子 B、C，森林叶子是 B、C 两个；转换后 B 的右指针指向 C，T 中只有 C 一个叶子。
+- **B. T 中度为 1 的结点个数 ✘ 错**：度为 1 的结点可能只有左孩子（原来有孩子、没有下一个兄弟），这种结点在原森林里不是叶子。上例中 A 只有左孩子 B，度为 1，但 A 不是叶子。
+- **C. T 中左孩子指针为空的结点个数 ✔ 对**：左指针为空 ⇔ 没有第一个孩子 ⇔ 原森林中没有孩子 ⇔ 原森林的叶子。两者一一对应。
+- **D. T 中右孩子指针为空的结点个数 ✘ 错**：右指针为空只说明它是最后一个兄弟（或最后一棵树的根），与有没有孩子无关。上例中 A 的右指针空，但 A 有孩子。
+
+#### 讲课提示
+
+- 先在黑板上写口诀：左指针 = 长子，右指针 = 下一个弟弟。
+- 用“根 A 有孩子 B、C”这棵三结点树当场转换，让学生数一遍四个选项。
+- 追问：右指针为空的结点对应原森林里的什么？答：每个家族中排行最后的兄弟。`,pitfalls:`- 把“右指针为空”当成叶子判据：右指针管的是兄弟，不是孩子。
+- 以为原森林的叶子转换后还是叶子：它可能还有右兄弟，右指针不空。`},"ds-concept-real-2019-02":{answer:`**答案：B**
+
+树的后根遍历 = 对应二叉树的中序遍历；树的先根遍历 = 对应二叉树的先序遍历。`,explanation:`#### 这题在考什么
+
+树的遍历与转换后二叉树遍历的对应关系。后根遍历：先依次遍历各子树，最后访问根。
+
+#### 逐项分析
+
+- **A. 先序遍历 ✘ 错**：二叉树先序对应的是树的先根遍历（先访问根，再依次访问各子树）。
+- **B. 中序遍历 ✔ 对**：在二叉树里，结点的左子树是它的全部孩子，右子树是它的弟弟们。中序“左、根、右”就是“先遍历完孩子、再访问自己、再去弟弟”，正好是后根遍历的顺序。
+- **C. 后序遍历 ✘ 错**：后序会把弟弟们（右子树）放在自己前面访问。例：根 A 有孩子 B、C，树的后根序列是 B, C, A；二叉树为 A 的左孩子 B、B 的右孩子 C，后序是 C, B, A，不同。
+- **D. 按层遍历 ✘ 错**：上例二叉树层序是 A, B, C，与 B, C, A 不同。
+
+#### 讲课提示
+
+- 用“根 A 有孩子 B、C”这棵树，同时写出树的后根序列和二叉树的四种序列，让学生对比。
+- 记忆表：树先根 ↔ 二叉树先序；树后根 ↔ 二叉树中序；森林也一样。
+- 强调“后”不对应“后”，这是命题人设的陷阱。`,pitfalls:`- 名字相似就选后序：后序会把兄弟先于自己访问，与后根不符。
+- 忘了二叉树的右子树是兄弟，不是孩子。`},"mock-exam-2-ds-q03":{answer:`**答案：B**
+
+m 叉树只规定“孩子数不超过 m”；度为 m 的树还要求“至少有一个结点度恰为 m”，所以必非空。`,explanation:`#### 这题在考什么
+
+两个容易混的概念。m 叉树：每个结点最多 m 个孩子，可以为空树。度为 m 的树：所有结点度都不超过 m，且至少有一个结点的度等于 m。
+
+#### 逐项分析
+
+- **A ✘ 错**：错在“必须恰有”。m 叉树只给上界，例如三叉树里一个结点只有 1 个孩子完全允许。
+- **B ✔ 对**：这正是 m 叉树的定义，每个结点孩子数不超过 m。
+- **C ✘ 错**：度为 m 的树要求有结点的度等于 m，空树没有结点，做不到，所以至少有 m+1 个结点。
+- **D ✘ 错**：树的度定义为各结点度的最大值，出现度大于 m 的结点，树的度就大于 m 了。
+
+#### 讲课提示
+
+- 画对比表：m 叉树——上限为 m，可空，可以一个度为 m 的结点都没有；度为 m 的树——最大度恰为 m，非空，至少 m+1 个结点。
+- 例子：一条只有 3 个结点的链，是三叉树，但它是度为 1 的树。`,pitfalls:`- 把 m 叉树当成满 m 叉树：m 叉树只限制上限。
+- 以为度为 m 的树可以为空：它必须真有一个度为 m 的结点。`},"ace-2-ds-q05":{answer:`**答案：C**
+
+叶子在先序、后序中相对次序都是“从左到右”；树对应的二叉树唯一，但叶子数一般会变。`,explanation:`#### 这题在考什么
+
+树的遍历性质、树与二叉树的转换、两种结构的关系。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：先序（根在前）和后序（根在后）都按从左到右访问子树，只是根的位置不同。叶子没有子树，所以叶子之间的先后次序在两种遍历中一样。
+- **Ⅱ ✘ 错**：错在“一定”。反例：根 A 有孩子 B、C，树的叶子是 B、C 两个；转换后 B 的右指针指向 C，二叉树只有 C 一个叶子。
+- **Ⅲ ✘ 错**：二叉树的孩子分左右，只有一个孩子也要区分是左还是右；树的孩子没有这种区分。二叉树还可以是空树。两者是不同结构，不是包含关系。
+- **Ⅳ ✔ 对**：按“左孩子右兄弟”规则，每个结点的长子和下一个兄弟都确定，所以转换结果唯一。反过来，根有右子树的二叉树只能还原成森林。
+- 所以选 C（Ⅰ、Ⅳ）。
+
+#### 讲课提示
+
+- Ⅰ 可用“根 A 有孩子 B、C，B 有孩子 D”演示：先序 A,B,D,C，后序 D,B,C,A，叶子都是 D 在 C 前。
+- Ⅱ 和第 15 题联系：森林叶子数对应的是“左指针为空”的结点数，不是二叉树叶子数。
+- Ⅲ 对比：二叉树“只有左孩子”和“只有右孩子”是两棵不同的树；在树里没有这种区别。`,pitfalls:`- 以为二叉树是树的特例：二叉树严格区分左右，且可为空。
+- 以为转换前后叶子数不变：有右兄弟的叶子转换后不再是叶子。`},"ds-concept-real-2017-04":{answer:`**答案：B**
+
+先序“根左右”和中序“左根右”只差根和左子树的位置；没有左子树，两者就都成了“根右”。`,explanation:`#### 这题在考什么
+
+先序与中序的定义。先序：根、左、右；中序：左、根、右。
+
+#### 逐项分析
+
+- **A. 只有左子树 ✘ 错**：只有左子树时先序是“根左”，中序是“左根”，正好相反。例：根 A 只有左孩子 B，先序 A,B，中序 B,A。
+- **B. 只有右子树 ✔ 对**：左子树为空时，两种遍历都变成“根、右”，每层都一样，整个序列相同。例：根 A 只有右孩子 B，先序、中序都是 A,B。
+- **C. 结点的度均为 1 ✘ 错**：度为 1 可能是只有左孩子，那就回到 A 的反例。
+- **D. 结点的度均为 2 ✘ 错**：有左子树就会让根和左子树换位。例：A 有左孩子 B、右孩子 C，先序 A,B,C，中序 B,A,C。
+
+#### 讲课提示
+
+- 把两个口诀上下对齐写：根左右 / 左根右，划掉“左”，两行就一样了。
+- 拓展：中序与后序相同 ⇔ 所有非叶结点只有左子树；先序与后序相同 ⇔ 只有一个结点。`,pitfalls:`- 选“度均为 1”：没区分左孩子和右孩子。
+- 把左、右记反而选 A：只有左子树时先序与中序互为逆序。`},"ds-concept-real-2024-03":{answer:`**答案：A**
+
+v 有两个孩子时，中序前驱是左子树最右下的结点（没右孩子），中序后继是右子树最左下的结点（没左孩子）。`,explanation:`#### 这题在考什么
+
+中序遍历中结点的前驱、后继在哪里。中序是“左、根、右”。
+
+#### 逐项分析
+
+- 先推 p：v 有左子树，v 前面紧挨着的是左子树中最后访问的结点，即一直向右走到底的那个结点。它若有右孩子，还能继续往右走，所以 p 没有右孩子。
+- 再推 q：v 有右子树，v 后面紧挨着的是右子树中最先访问的结点，即一直向左走到底的那个结点。所以 q 没有左孩子。
+- **A ✔ 对**：与上面两点一致。
+- **B ✘ 错**：q 若有左孩子，左孩子会排在 q 前面、v 后面，q 就不紧跟 v 了。
+- **C ✘ 错**：p 若有右孩子，它会排在 p 后面、v 前面，p 就不紧挨 v 了。
+- **D ✘ 错**：两处都和推导矛盾。
+
+#### 讲课提示
+
+- 画例子：v 的左孩子 p、右孩子 q，p、q 都是叶子，中序 p,v,q。再给 p 加个左孩子、q 加个右孩子，序列仍是 …p,v,q…，说明另一侧可以有孩子。
+- 口诀：前驱 = 左子树最右，后继 = 右子树最左。`,pitfalls:`- 以为 p、q 一定是叶子：p 可以有左孩子，q 可以有右孩子。
+- 把前驱、后继方向记反。`},"ds-concept-real-2013-05":{answer:`**答案：A**
+
+后序是“左、右、根”，右孩子访问完紧接着就访问父结点，所以 X 的后继是父结点。`,explanation:`#### 这题在考什么
+
+后序线索的含义。线索：利用空指针指向遍历序列中的前驱（左线索）或后继（右线索）。X 是叶子，右指针为空，存的就是后序后继。
+
+#### 逐项分析
+
+- 先定位：X 有左兄弟 Y，说明 Y 是父结点的左孩子、X 是右孩子。
+- **A. X 的父结点 ✔ 对**：后序访问父结点的子树顺序是 Y 的子树、X 的子树、父结点。X 是叶子，它的子树只有它自己，访问完 X 下一个就是父结点。
+- **B. Y 子树的最左下结点 ✘ 错**：这是 Y 子树里第一个被访问的结点，在 X 之前很远。
+- **C. 左兄弟 Y ✘ 错**：Y 是 Y 子树中最后访问的，它是 X 的前驱，不是后继。
+- **D. Y 子树的最右下结点 ✘ 错**：同样在 X 之前访问，而且后序中最后访问的是 Y 本身而非最右下结点。
+
+#### 讲课提示
+
+- 例子：父结点 F 的左孩子 Y、右孩子 X，后序 Y, X, F，一眼看出 X 后面是 F。
+- 可以顺便指出：在本题中，X 的左线索指向前驱 Y。`,pitfalls:`- 套用中序规律“后继在右子树最左下”：那只适用于中序。
+- 把前驱当后继而选 Y。`},"mock-exam-6-ds-q04":{answer:`**答案：B**
+
+先序中根的后继是它的左孩子（如果有），而根的右指针指向右孩子，两者不一定相同。`,explanation:`#### 这题在考什么
+
+三种线索二叉树中线索的指向。线索化只改写原本为空的指针；不空的指针仍指向真实孩子。
+
+#### 逐项分析
+
+- **A ✔ 对**：中序线索化的规则就是空左指针指向中序前驱，空右指针指向中序后继。
+- **B ✘ 错**：错在“一定”。反例：根 A 有左孩子 B、右孩子 C，先序 A, B, C，A 的后继是 B；但 A 的右指针不空，仍指向孩子 C。
+- **C ✔ 对**：后序中一个结点的后继常是父结点或父结点右子树里的某个结点，只有左右孩子指针、没有父指针时往上走不了，通常找不到后继。
+- **D ✔ 对**：n 个结点有 n+1 个空指针，每个都改成线索；只有序列第一个结点没有前驱、最后一个结点没有后继，所以剩下的空线索最多 2 个。
+
+#### 讲课提示
+
+- B 用三结点树 A(B, C) 当场写先序，学生立刻能看出反例。
+- 对比找后继的难易：中序最方便；先序一般方便；后序最难，常需要父指针。
+- D 可以用单链式的树验证：首尾结点的空线索可能落在同一结点上，所以是“不超过”2 个。`,pitfalls:`- 以为线索化把所有右指针都改成后继：只有空的指针才被改写。
+- D 判错：忘了首结点无前驱、末结点无后继。`},"wangdao-gufen-ds-q04":{answer:`**答案：A**
+
+祖先 p 排在 v 前面，说明 v 在 p 的右子树里；p 紧挨在 v 前面，说明 v 没有左子树。`,explanation:`#### 这题在考什么
+
+中序前驱与结点位置的关系。中序“左、根、右”：一个结点的左子树都排在它前面，右子树都排在它后面。
+
+#### 逐项分析
+
+- 先推位置：p 是 v 的祖先且排在 v 前面。若 v 在 p 的左子树，v 会排在 p 前面，矛盾；所以 v 在 p 的右子树。
+- 再推左子树：若 v 有左子树，v 的前驱是左子树里最后访问的结点，它是 v 的后代，不可能是祖先 p。所以 v 没有左子树。
+- **A ✔ 对**：两点都符合。
+- **B ✘ 错**：v 在 p 左子树中会排在 p 前面，p 就不可能是 v 的前驱。
+- **C ✘ 错**：v 有没有右子树不影响前驱。反例：p 的右孩子 v，v 还有右孩子 w，中序 p, v, w，p 仍是 v 的前驱。
+- **D ✘ 错**：位置和右子树两处都不对。
+
+#### 讲课提示
+
+- 画两个例子：p 的右孩子是 v；p 的右孩子 r、r 的左孩子 v（v 无左孩子）。两者 p 都紧挨在 v 前面。
+- 联系第 20 题：v 无左子树时，前驱是“最近的、把 v 放在右子树里的祖先”。`,pitfalls:`- 以为 v 必须没右子树：右子树只影响后继，不影响前驱。
+- 把“p 在 v 前面”误判成 v 在 p 的左子树。`},"ds-concept-real-2010-06":{answer:`**答案：A**
+
+哈夫曼树没有度为 1 的结点，但形状由权值决定，经常很“歪”，不一定是完全二叉树。`,explanation:`#### 这题在考什么
+
+哈夫曼树的构造与性质。构造方法：每次取权值最小的两棵树合并，新根权值为两者之和，重复到只剩一棵。
+
+#### 逐项分析
+
+- **A ✘ 错**：错在“一定”。反例：权值 1, 2, 4, 8。先合 1、2 得 3；再合 3、4 得 7；再合 7、8 得 15。结果是一条斜向一侧的长链，叶子分布在四层，不是完全二叉树。
+- **B ✔ 对**：每次合并都恰好产生一个有两个孩子的新结点，叶子都是原始字符，所以没有度为 1 的结点。
+- **C ✔ 对**：第一次合并就取两个最小的结点，它们成为同一个新结点的两个孩子，也就是兄弟。
+- **D ✔ 对**：越早合并的结点越在下层，且权值都不比后面合并的大；父结点权值等于两孩子之和，所以上层非叶结点的权值不小于下一层任何结点。
+
+#### 讲课提示
+
+- 当场用 1, 2, 4, 8 构造，学生能看到哈夫曼树可以很不平衡。
+- 辨析：没有度为 1 的结点叫“正则（严格）二叉树”，和“完全二叉树”是两回事。`,pitfalls:`- 把“没有度为 1 的结点”当成完全二叉树。
+- 以为权值不同就会让结点分布很均匀。`},"ds-concept-real-2022-05":{answer:`**答案：D**
+
+定长编码所有码字一样长，所有字符都在同一层；哈夫曼编码码长按频次变化，结构不固定。`,explanation:`#### 这题在考什么
+
+哈夫曼编码树与定长编码树的形态。编码树中从根到叶子的路径就是码字，叶子所在层数决定码长。
+
+#### 逐项分析
+
+- **A ✘ 错**：哈夫曼树没有度为 1 的结点，n 个叶子共有 2n-1 个结点；定长编码树可能有度为 1 的结点。例：n=3，定长码 00, 01, 10，根的右孩子只有一个孩子，共 6 个结点；而 T1 有 5 个。
+- **B ✘ 错**：哈夫曼树高度可能等于定长树。例：4 个频次相同的字符，哈夫曼树也是每个码长 2，高度相同，“大于”不成立。
+- **C ✘ 错**：频次不同的字符可以在同一层。例：频次 1, 2, 3, 4，哈夫曼树中 3 和 4 可以都在第二层（码长 2）。
+- **D ✔ 对**：定长编码码长相同，所有字符叶子在同一层，与频次无关。
+
+#### 讲课提示
+
+- n=3 的例子：定长 00、01、10；哈夫曼可能是 0、10、11。两棵树当场画出来比较。
+- 强调哈夫曼只保证“频次高的不会比频次低的更深”，不保证“不同频次一定不同层”。`,pitfalls:`- 把“频次高层浅”理解成“频次不同层必不同”。
+- 以为哈夫曼树一定比定长树高：频次均匀时两者一样。`},"ds-concept-real-2020-09":{answer:`**答案：C**
+
+堆只管“父结点不小于孩子”，兄弟之间不比大小，所以不是二叉排序树。`,explanation:`#### 这题在考什么
+
+大根堆的定义：一棵完全二叉树，每个结点的值都不小于它的孩子。二叉排序树则要求左子树都小于根、右子树都大于根。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：堆在逻辑上就是完全二叉树。
+- **Ⅱ ✔ 对**：完全二叉树按层存入数组，下标 i 的孩子是 2i 和 2i+1，不浪费空间，所以堆通常用顺序存储。
+- **Ⅲ ✘ 错**：反例：根 9，左孩子 8，右孩子 7，是大根堆；但二叉排序树要求左孩子小于根、右孩子大于根，7 小于 9 却在右边，不满足。
+- **Ⅳ ✔ 对**：次大值的父结点必须比它大，只有根比它大，所以它的父结点是根，它在第二层。
+- 所以选 C（Ⅰ、Ⅱ、Ⅳ）。
+
+#### 讲课提示
+
+- 对比表：堆——只比较父子，层次有序；二叉排序树——左小右大，中序有序。
+- 追问：次小值在哪里？答：不确定，它只要是叶子或在最小值的上方即可，用来对比 Ⅳ。`,pitfalls:`- 以为堆整体有序，就是二叉排序树。
+- 以为次大值一定是左孩子：左右孩子谁大都可以。`},"mock-exam-7-ds-q01":{answer:`**答案：C**
+
+只有最大堆能同时做到：自底向上建堆 $O(n)$，插入和删除堆顶都是 $O(\\log n)$。`,explanation:`#### 这题在考什么
+
+优先队列的实现选型。要同时满足两个条件：建队 $O(n)$；插入、删除最大值最坏都是 $O(\\log n)$。
+
+#### 逐项分析
+
+- **A. 无序顺序表 ✘ 错**：建队和插入都很快，但删除最大值要先扫一遍找最大，是 $O(n)$。
+- **B. 有序顺序表 ✘ 错**：建队要排序，$O(n\\log n)$；插入要搬动元素保持有序，最坏 $O(n)$。
+- **C. 最大堆 ✔ 对**：从最后一个非叶结点往前逐个向下调整，建堆总代价 $O(n)$；插入时新元素向上调整、删除时堆顶换成末尾元素再向下调整，都只走一条从根到叶的路径，代价是树高 $O(\\log n)$。
+- **D. 平衡二叉排序树 ✘ 错**：插入、删除确实是 $O(\\log n)$，但无序序列逐个插入建树要 $O(n\\log n)$，建队不达标。
+
+#### 讲课提示
+
+- 画一张表：四种结构 × 建队 / 插入 / 删最大三列，让学生填。
+- 强调建堆 $O(n)$ 的直觉：大多数结点在底层，向下调整的距离很短。
+- 提醒审题：两个条件要同时满足，找交集。`,pitfalls:`- 选 D：只看到平衡树操作是 $O(\\log n)$，漏了建队要 $O(n)$。
+- 选 B：只看到删最大是 $O(1)$，忽略排序建队和插入搬移。
+- 以为建堆是 n 次插入、要 $O(n\\log n)$：自底向上建堆是 $O(n)$。`}},tw={"ds-concept-real-2025-06":{answer:`**答案：C**
+
+无向图每个顶点度数都至少为 2，就一定能“走着走着绕回来”，必有回路。`,explanation:`#### 这题在考什么
+
+图的几个基本性质：入度、拓扑序列的唯一性、回路的存在条件、BFS 求最短路径的适用范围。
+
+#### 逐项分析
+
+- **A ✘ 错**：“必定”太绝对。反例：顶点 1,2,3，边 1→2、2→3、3→1。三个顶点入度都是 1，没有入度为 0 的顶点。
+- **B ✘ 错**：拓扑序列存在，但不一定唯一。反例：顶点 1,2,3，边 1→2、1→3。序列 1,2,3 和 1,3,2 都是拓扑序列。
+- **C ✔ 对**：从任一顶点出发，每到一个顶点，因为它度数至少为 2，总有一条“不是刚才来的那条”边可以继续走。顶点个数有限，走下去必然回到走过的顶点，于是形成回路。
+- **D ✘ 错**：BFS 按“边数”一层层扩展，只适合无权图（或所有边权相等）。带权图中边数少的路径不一定权值小，例如 1-3 权 10，1-2、2-3 权各 1。BFS 先到 3 的是权 10 的路径。
+
+所以选 C。
+
+#### 讲课提示
+
+- C 可以用“走迷宫”讲：每个路口至少两条路，进来一条，总还有一条能出去，有限个路口里迟早走回老地方。
+- 也可以从反面讲：无回路的连通图是树，树一定有度为 1 的叶子，与“度数都至少为 2”矛盾。
+- D 画一个三顶点带权小图，让学生亲手比较“边数最少”和“权值最小”。`,pitfalls:`- 以为有向图一定有“起点”：有向环上每个顶点都有入边。
+- 把“拓扑序列存在”当成“唯一”：没有先后约束的顶点可以交换次序。
+- 以为 BFS 能求任何图的最短路径：它只数边数，不看权值。`},"ds-concept-real-2022-06":{answer:`**答案：D**
+
+$n$ 个顶点要连通，至少需要 $n-1$ 条边；边数少于 $n-1$ 就一定不连通。`,explanation:`#### 这题在考什么
+
+连通图边数的下界：$n$ 个顶点的无向连通图至少有 $n-1$ 条边（恰好 $n-1$ 条时就是一棵树）。注意反过来，边多并不保证连通。
+
+#### 逐项分析
+
+- **A ✘ 错**：$|V|\\gt |E|$ 可能连通也可能不连通。反例（不连通）：顶点 1,2,3,4，边 1-2、1-3，4 个顶点 2 条边，顶点 4 孤立。
+- **B ✘ 错**：边多但可能挤在少数顶点上。反例：顶点 1,2,3,4,5，边 1-2、1-3、1-4、2-3、2-4、3-4，6 条边大于 5 个顶点，但顶点 5 孤立。
+- **C ✘ 错**：$|V|=|E|-1$ 即边数比顶点数多 1。反例（连通）：顶点 1,2,3,4，边 1-2、1-3、1-4、2-3、3-4，4 个顶点 5 条边，图是连通的。所以“一定不连通”不成立。
+- **D ✔ 对**：$|V|\\gt |E|+1$ 即 $|E|\\lt |V|-1$，边数达不到连通所需的最少边数，所以一定不连通。
+
+所以选 D。
+
+#### 讲课提示
+
+- 先在黑板上写结论：“连通 ⇒ 边数至少 $n-1$”，然后把 D 改写成 $|E|\\lt |V|-1$，学生一眼能对上。
+- 强调这个结论是单向的：边数够了不代表连通，用 B 的“四个顶点挤成完全图、一个顶点孤立”的例子说明。
+- 做这类题时先把不等式都化成“$|E|$ 和 $|V|-1$ 比大小”的形式。`,pitfalls:`- 以为边比顶点多就一定连通：边可以全挤在一部分顶点之间。
+- 把“连通至少需要 $n-1$ 条边”反过来用成“有 $n-1$ 条边就连通”。
+- 不等式移项出错，没看出 D 就是 $|E|\\lt |V|-1$。`},"ds-concept-real-2026-07":{answer:`**答案：B**
+
+无环图里一条路径最多经过 $n$ 个顶点、也就是最多 $n-1$ 条边，拼不出长度为 $n$ 的字符串。`,explanation:`#### 这题在考什么
+
+路径长度与环的关系。字符串长度 = 路径上的边数。关键数字：无环时最长路径最多 $n-1$ 条边；有环时可以绕圈，路径想多长就多长。
+
+#### 逐项分析
+
+- **A ✔ 对**：无环时路径不会重复经过顶点，每条路径最多 $n-1$ 条边。路径条数有限，拼出的字符串也有限，所以 $S$ 是有限集。
+- **B ✘ 错**：长度为 $n$ 的字符串需要一条含 $n$ 条边的路径，也就是要经过 $n+1$ 个顶点。无环图只有 $n$ 个顶点且不能重复，做不到。例如顶点 1,2,3，边 1→2、2→3，最长字符串长度只有 2。
+- **C ✔ 对**：有环就可以沿环一圈一圈绕，每绕一圈字符串变长，总能超过 $n$。
+- **D ✔ 对**：单个顶点对应空串，长度 0 就小于 $2n$。即使不用空串，绕环一圈得到的字符串长度也不超过 $n$，小于 $2n$。
+
+题目问错误的，所以选 B。
+
+#### 讲课提示
+
+- 先强调“字符串长度 = 边数，不是顶点数”，这是全题的钥匙。
+- 画三个顶点排成一条链：3 个顶点、2 条边，学生马上看到“$n$ 个顶点最多 $n-1$ 条边”。
+- 再在链上加一条 3→1，让学生体会“有环就能无限绕”。`,pitfalls:`- 把“最多经过 $n$ 个顶点”误当成“最多 $n$ 条边”，于是认为 B 对。
+- 看到 D 的“$2n$”想复杂了：空串长度 0 就已经满足。
+- 忘了“题目问的是错误的说法”。`},"ds-concept-real-2026-06":{answer:`**答案：D**
+
+邻接表只记出边，求入度必须把所有顶点和所有边都扫一遍，代价 $O(|V|+|E|)$，即 $O(\\max(|V|,|E|))$。`,explanation:`#### 这题在考什么
+
+邻接表的结构：每个顶点后面挂一条链表，链表里是它的**出边**。所以求出度方便，求入度麻烦。
+
+#### 逐项分析
+
+要数指向顶点 $v$ 的边，只能逐个顶点打开它的出边链表，看里面有没有 $v$。这要访问全部 $|V|$ 个表头和全部 $|E|$ 个边结点，总代价 $O(|V|+|E|)$。
+
+- **A. $O(|V|)$ ✘ 错**：只算了表头，漏掉了扫描所有边结点。边数可能远大于顶点数（如完全图约 $|V|^2$ 条边）。
+- **B. $O(\\min(|V|,|E|))$ ✘ 错**：比实际工作量小，表头和边都要全部看完。
+- **C. $O(|E|)$ ✘ 错**：漏了表头。若图中边很少（如 1000 个顶点只有 1 条边），仍要把 1000 个表头都看一遍。
+- **D. $O(\\max(|V|,|E|))$ ✔ 对**：因为 $\\max(|V|,|E|)\\le |V|+|E|\\le 2\\max(|V|,|E|)$，所以 $O(|V|+|E|)$ 与 $O(\\max(|V|,|E|))$ 同阶。
+
+所以选 D。
+
+#### 讲课提示
+
+- 画一个小邻接表：顶点 1,2,3，边 1→3、2→3。问“3 的入度是多少，怎么找”，学生会发现必须翻 1 号和 2 号的链表。
+- 对比：出度只看自己的链表；入度要么全表扫描，要么改用逆邻接表或十字链表。
+- 提醒同阶的写法：选项里没有 $|V|+|E|$ 时，找 $\\max$。`,pitfalls:`- 以为邻接表求入度和求出度一样只看一条链表。
+- 只记得“扫描所有边”而选 $O(|E|)$，忘了顶点数可能远大于边数。
+- 没意识到 $O(|V|+|E|)$ 和 $O(\\max(|V|,|E|))$ 是同一量级。`},"turing-oct-ds-q06":{answer:`**答案：B**
+
+度数都 $\\ge 2$ 只能保证每个连通分量里有环，管不了各分量之间是否连通。`,explanation:`#### 这题在考什么
+
+树的性质（连通 + $n-1$ 条边 ⇔ 无环）、不连通图的最多边数、度数条件与环的关系。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：连通且边数为 $n-1$ 的无向图就是树，树没有环。
+- **Ⅱ ✔ 对**：图不连通，至少要分成两块。边最多的分法是：$n-1$ 个顶点两两相连成完全图，剩 1 个顶点孤立。边数为 $\\frac{(n-1)(n-2)}{2}$。
+- **Ⅲ ✘ 错**：反例：顶点 1,2,3,4,5,6，边 1-2、2-3、3-1、4-5、5-6、6-4。两个三角形互不相连，每个顶点度数都是 2，但整个图不连通。
+- **Ⅳ ✔ 对**：任取一个连通分量。若它没有环，它就是一棵树，而树（至少两个顶点时）一定有度为 1 的叶子，与“度数都 $\\ge 2$”矛盾。所以每个分量都有环。
+
+所以选 B（Ⅰ、Ⅱ、Ⅳ）。
+
+#### 讲课提示
+
+- 把 Ⅲ 和 Ⅳ 放在一起讲：条件一样，Ⅲ 说“整个图连通”，Ⅳ 说“每个分量有环”。两个三角形的例子同时说明 Ⅲ 错、Ⅳ 对。
+- Ⅱ 可以问学生：“想要尽量多的边又不连通，该怎么分？”引出“一大块完全图加一个孤立点”。
+- Ⅳ 的证明套路：“无环连通 = 树，树有叶子”，和第 28 题 C 选项是同一个道理。`,pitfalls:`- 以为度数都 $\\ge 2$ 就连通：度数只管局部，不管分量之间有没有边。
+- Ⅱ 中误以为平均分成两块边最多：实际上一块越大边越多。
+- 忘记“连通 + $n-1$ 条边”恰好就是树的定义。`},"mock-exam-1-ds-q06":{answer:`**答案：C**
+
+十字链表配有向图，邻接多重表配无向图，C 把两者说反了。`,explanation:`#### 这题在考什么
+
+图的四种链式存储：邻接表、逆邻接表、十字链表、邻接多重表，各自适合什么图、方便找什么边。
+
+#### 逐项分析
+
+- **A ✔ 对**：十字链表用于有向图。每条弧一个结点，里面记弧尾、弧头，并挂在两条链上：一条串起同一顶点的出边，一条串起同一顶点的入边。所以找出边、找入边都方便。
+- **B ✔ 对**：邻接表要存 $|V|$ 个表头和与边数同阶的边结点（无向图每条边存两次），空间 $O(|V|+|E|)$。稀疏图（边很少）时远小于邻接矩阵的 $O(|V|^2)$。
+- **C ✘ 错**：配对说反了。邻接多重表是为**无向图**设计的：每条边只存一个结点，同时挂在两个端点的链上，避免邻接表里一条边存两次。十字链表是为**有向图**设计的。
+- **D ✔ 对**：逆邻接表给每个顶点挂的是它的**入边**，所以链表结点数就是入度。（普通邻接表挂出边，结点数是出度。）
+
+题目问错误的，所以选 C。
+
+#### 讲课提示
+
+- 用一张表对比：
+
+| 结构 | 适用 | 特点 |
+|---|---|---|
+| 邻接表 | 有向/无向 | 找出边方便 |
+| 逆邻接表 | 有向 | 找入边方便 |
+| 十字链表 | 有向 | 出边、入边都方便 |
+| 邻接多重表 | 无向 | 每条边只存一次 |
+
+- 记忆法：“十字”有两个方向，对应有向图的出和入；“多重”是一条边被两个顶点共用。`,pitfalls:`- 把十字链表和邻接多重表的适用对象记反。
+- 把逆邻接表当成普通邻接表，误以为链表结点数是出度，从而认为 D 错。
+- 以为邻接表无向图每条边只存一次：实际存两次，但仍是 $O(|V|+|E|)$。`},"ds-concept-real-2012-08":{answer:`**答案：A**
+
+最小生成树可能不止一棵，但它们的总权值一定相同：“树不唯一，代价唯一”。`,explanation:`#### 这题在考什么
+
+最小生成树（MST，连通全部顶点、边权之和最小的树）的唯一性。图中有等权边时，MST 可能有多棵，但总代价相同。
+
+#### 逐项分析
+
+下面都用同一个小图：顶点 1,2,3，边 1-2 权 1、2-3 权 1、1-3 权 1（三条边权值都是 1）。任意去掉一条边都得到一棵 MST，共三棵，代价都是 2。
+
+- **Ⅰ ✔ 对**：MST 的定义就是总权值最小，最小值只有一个，所以代价唯一。
+- **Ⅱ ✘ 错**：三条边都是最小权值 1，但任一棵 MST 只含其中两条。比如 MST {1-2, 2-3} 不含 1-3。
+- **Ⅲ ✘ 错**：“一定相同”太绝对。有等权边时，Prim 从不同顶点出发、遇到并列时选不同的边，可能得到不同的树。
+- **Ⅳ ✘ 错**：“总不相同”也太绝对。各边权值互不相同时 MST 唯一，Prim 和 Kruskal 得到的就是同一棵树。
+
+所以选 A（仅 Ⅰ）。
+
+#### 讲课提示
+
+- 一个“三条等权边的三角形”就能同时驳倒 Ⅱ、Ⅲ；再举一个边权互不相同的图驳倒 Ⅳ。
+- 板书口诀：“树可能不唯一，代价一定唯一；边权互不相同时树也唯一”。
+- 提醒学生盯住“所有”“一定”“总”这些绝对化字眼。`,pitfalls:`- 把“最小生成树唯一”和“最小生成树代价唯一”混为一谈。
+- 以为最小权值的边一定入选：并列的最小边可能因构成环而被舍弃。
+- 以为不同算法得到的树必然不同：MST 唯一时它们结果相同。`},"ds-concept-real-2023-06":{answer:`**答案：B**
+
+边权都是 1 时，最短路径就是边数最少的路径，BFS 一层层往外扩，正好求出它；Prim、Kruskal 求的是最小生成树，不是最短路径。`,explanation:`#### 这题在考什么
+
+区分两类问题：**最小生成树**（所有边总权最小）和**单源最短路径**（从一个起点到各点的路径最短）。两者答案往往不同。
+
+#### 逐项分析
+
+- **Ⅰ ✘ 错**：Prim 求最小生成树。边权全为 1 时，任何生成树的总权都是 $n-1$，Prim 得到哪棵都算“最小”，但这棵树上起点到某点的路径不一定最短。反例：顶点 1,2,3,4，边 1-2、2-3、3-4、4-1，从 1 出发；生成树 {1-2, 2-3, 3-4} 是合法 MST，但树上 1 到 4 要走 3 条边，而图中直接 1-4 只需 1 条。
+- **Ⅱ ✘ 错**：Kruskal 同样求最小生成树，问题同上，上面那棵树也可能被 Kruskal 选出。
+- **Ⅲ ✔ 对**：BFS 先访问距离起点 1 条边的顶点，再访问 2 条边的，依此类推。某顶点第一次被访问时经过的边数就是最少边数，也就是最短路径长度。
+
+所以选 B（仅 Ⅲ）。
+
+#### 讲课提示
+
+- 用四个顶点的环做反例，让学生看到“最小生成树”和“最短路径树”不是一回事。
+- 强调 BFS 能求最短路径的前提：无权图或各边权相等。
+- 对比表：MST 不关心起点，关心总和；最短路径有起点，关心每一条路径。`,pitfalls:`- 以为最小生成树上的路径就是最短路径：MST 只让总权最小，不照顾某个起点。
+- 忘了 BFS 求最短路径的前提是边权相等。
+- 看到“单位权”就以为三种算法都等价。`},"ace-3-ds-q07":{answer:`**答案：A**
+
+有等权边时，不同方法可能得到不同的最小生成树，A 的“相同”说得太绝对。`,explanation:`#### 这题在考什么
+
+最小生成树的唯一性条件，以及 Prim、Kruskal 的算法思想。
+
+#### 逐项分析
+
+- **A ✘ 错**：有权值相同的边时，算法在并列边中选哪条不确定，结果可能不同。反例：顶点 1,2,3，三条边权都是 1，Prim 从 1 出发可能得 {1-2, 1-3}，Kruskal 可能先选 2-3 得 {2-3, 1-2}，两棵树不同。
+- **B ✔ 对**：各边权互不相同时，最小生成树唯一。（在 Kruskal 中，每一步该选哪条边都没有并列，结果确定。）
+- **C ✔ 对**：两者都是贪心算法——每一步只选当前看起来最好的边。Prim 每次选连接“已选顶点”和“未选顶点”的最小边；Kruskal 每次选全图中不构成环的最小边。
+- **D ✔ 对**：反例：顶点 1,2,3,4，边 1-2 权 1、2-3 权 1、1-3 权 1、3-4 权 5。MST 必须含 3-4（权 5，否则 4 连不上），而三角形里总有一条权 1 的边没被选。所以 MST 中的边 3-4 权值大于未选边。
+
+题目问错误的，所以选 A。
+
+#### 讲课提示
+
+- D 最反直觉，讲法：“有的顶点只有一条贵边能连上，再贵也得选”，用一个“悬挂顶点只连一条贵边”的例子说明。
+- 唯一性口诀：“边权互不相同 ⇒ MST 唯一”，反过来不一定成立。
+- Prim 看“顶点集往外扩”，Kruskal 看“全局按边排序”，都是贪心。`,pitfalls:`- 以为 MST 里每条边都比未选的边小：选不选取决于是否构成环、是否必须连通，不是单纯比大小。
+- 以为不同算法结果必然相同：有等权边时可以不同。
+- 把唯一性条件记成“图连通”或“顶点权不同”。`},"ace-4-ds-q07":{answer:`**答案：B**
+
+Floyd 允许负权边、不允许负权回路；Dijkstra 连负权边都不允许。两者求所有点对都是 $O(n^3)$。`,explanation:`#### 这题在考什么
+
+Dijkstra 和 Floyd 的适用条件与时间复杂度。
+
+#### 逐项分析
+
+- **A ✘ 错**：Dijkstra 每次选出当前距离最小的顶点后，就认定它的最短路径已经确定，不再修改。有负权边时，后面可能出现更短的路，这个“认定”就错了。反例：顶点 1,2,3，边 1→2 权 2、1→3 权 3、3→2 权 −2。Dijkstra 先确定 1 到 2 是 2，但走 1→3→2 只要 1。图里没有回路，照样出错，所以 Dijkstra 是连负权边都不允许。
+- **B ✔ 对**：Floyd 逐步尝试“经过中间点 $k$ 能否更短”，不提前锁定结果，所以负权边没问题。但若有负权回路，绕一圈路径就更短一次，最短路径不存在。
+- **C ✘ 错**：Dijkstra 求单源是 $O(n^2)$，求每对顶点要以每个顶点为源各跑一次，共 $n$ 次，是 $O(n^3)$。
+- **D ✘ 错**：Floyd 是三重循环（中间点 $k$、起点 $i$、终点 $j$），时间 $O(n^3)$。
+
+所以选 B。
+
+#### 讲课提示
+
+- A 用三个顶点的反例现场跑一遍 Dijkstra，学生会印象很深。
+- 对比表：
+
+| 算法 | 负权边 | 负权回路 | 求所有点对 |
+|---|---|---|---|
+| Dijkstra | 不允许 | 不允许 | $O(n^3)$（跑 $n$ 次） |
+| Floyd | 允许 | 不允许 | $O(n^3)$ |
+
+- C、D 都写 $O(n^2)$，可以最先排除。`,pitfalls:`- 以为 Dijkstra 只怕负权回路：它怕的是任何负权边。
+- 把 Dijkstra 单源的 $O(n^2)$ 当成求所有点对的复杂度。
+- 以为 Floyd 什么负权情况都能处理：负权回路下最短路径不存在。`},"ds-concept-real-2012-06":{answer:`**答案：C**
+
+下三角全为 0 说明所有边都从小编号指向大编号，图无环，拓扑序列一定存在；但可能不止一个。`,explanation:`#### 这题在考什么
+
+从邻接矩阵的形状读出图的结构，并判断拓扑序列的存在性和唯一性。拓扑序列：把顶点排成一行，使每条边都从前面指向后面。
+
+#### 逐项分析
+
+先读矩阵：$A[i][j]=1$ 表示有边 $i\\to j$。对角线以下（$i\\gt j$）全为 0，说明只有 $i\\lt j$ 的边，也就是所有边都从小编号指向大编号。这样的图走不回去，没有环。按编号 $0,1,2,\\dots$ 排列就是一个拓扑序列，所以**一定存在**。
+
+- **A ✘ 错**：不一定唯一。反例：顶点 0,1,2，边 0→1、0→2。序列 0,1,2 和 0,2,1 都合法。
+- **B ✘ 错**：也不一定不唯一。例如顶点 0,1,2，边 0→1、1→2，拓扑序列只有 0,1,2 一个。“不唯一”说得太死。
+- **C ✔ 对**：存在是确定的；唯一与否要看具体的边，所以是“可能不唯一”。
+- **D ✘ 错**：存在性可以确定，理由如上。
+
+所以选 C。
+
+#### 讲课提示
+
+- 让学生写一个 $3\\times 3$ 上三角矩阵，画出对应的图，体会“只能从小往大走”。
+- B 和 C 的区别是“一定不唯一”与“可能不唯一”，各给一个例子（一条链 vs 一个分叉）。
+- 补充：拓扑序列唯一，当且仅当每一步入度为 0 的顶点都只有一个。`,pitfalls:`- 由“无环”直接推出“拓扑序列唯一”：无环只保证存在。
+- 分不清 B 的“不唯一”和 C 的“可能不唯一”。
+- 把矩阵行列含义弄反，读错边的方向。`},"ds-concept-real-2020-06":{answer:`**答案：B**
+
+退出递归前才输出，就是“后代都输出完再输出自己”，于是每条边 $u\\to v$ 的 $v$ 都排在 $u$ 前面——这正是逆拓扑序。`,explanation:`#### 这题在考什么
+
+DFS 中“访问时输出”和“返回时输出”的区别，以及返回次序和拓扑序列的关系。逆拓扑序列：把拓扑序列倒过来，每条边都从后面指向前面。
+
+#### 逐项分析
+
+修改后，一个顶点要等它能到达的顶点都处理完、递归返回时才输出。对于边 $u\\to v$：如果 DFS 先进入 $u$，会从 $u$ 递归到 $v$，$v$ 先返回先输出；如果 $v$ 早被访问过，它已经输出了（无环图中 $v$ 不可能还在等 $u$）。所以 $v$ 总在 $u$ 之前输出。
+
+例：顶点 1,2,3，边 1→2、2→3，从 1 开始 DFS：进 1 → 进 2 → 进 3，3 返回输出，2 返回输出，1 返回输出。得到 3,2,1，正是拓扑序列 1,2,3 的逆序。
+
+- **A ✘ 错**：方向反了。拓扑序要求 $u$ 在 $v$ 前，这里是 $v$ 在 $u$ 前。
+- **B ✔ 对**：理由见上。
+- **C ✘ 错**：BFS 序按层次输出，起点最先输出；这里起点最后输出。
+- **D ✘ 错**：通常说的 DFS 序是“进入时输出”，起点最先输出，例子中是 1,2,3，与 3,2,1 不同。
+
+所以选 B。
+
+#### 讲课提示
+
+- 用三个顶点的链现场跑一遍，对比“进入时输出”（1,2,3）和“返回时输出”（3,2,1）。
+- 类比树的先序和后序：返回时输出就是“后序”。
+- 补充：把这个输出序列倒过来，就得到一个拓扑序列，这是用 DFS 做拓扑排序的方法。`,pitfalls:`- 把“返回次序”直接当成拓扑序：它是逆的。
+- 以为改了输出位置仍叫“深度优先搜索序列”：通常的 DFS 序指进入时输出。
+- 担心有向边指向已访问顶点会破坏性质：无环图中被指向的顶点已经输出了。`},"ds-concept-real-2020-08":{answer:`**答案：B**
+
+关键路径是源点到汇点**权值和**最长的路径，它的长度就是工期。`,explanation:`#### 这题在考什么
+
+AOE 网（用边表示活动、边权表示活动时间的有向无环图）中关键路径和关键活动的含义。关键活动：在关键路径上、一旦拖延就会推迟工期的活动。
+
+#### 逐项分析
+
+- **A ✘ 错**：关键路径看的是路径长度（各活动时间之和），不是边数。边数多的路径时间未必长。
+- **B ✔ 对**：所有活动都完成，工程才结束。最慢的那条路线决定工期，它就是关键路径。
+- **C ✘ 错**：关键活动没有空闲时间，增加它的时间，关键路径变长，工期一定延长。
+- **D ✘ 错**：“任一”太绝对。若有多条关键路径，只缩短其中一条上的活动，另一条仍然那么长，工期不变。反例：源点 1、汇点 4，活动 1→2 时间 3、2→4 时间 3、1→3 时间 3、3→4 时间 3。两条路径都是 6，都是关键路径；把 1→2 缩短为 2，另一条仍是 6，工期不变。
+
+所以选 B。
+
+#### 讲课提示
+
+- 类比做饭：几道菜并行做，开饭时间由最慢的那道菜决定。
+- D 画一个“两条等长并行路线”的菱形图讲。
+- 提醒：延长关键活动一定拖工期；缩短关键活动不一定缩短工期——两个方向不对称。`,pitfalls:`- 把“路径最长”理解成“边数最多”。
+- 以为缩短任何关键活动都能缩短工期：可能存在其他等长的关键路径。
+- 把 C、D 当成对称结论。`},"ace-6-ds-q07":{answer:`**答案：C**
+
+关键路径是始点到终点的最长路径；事件的最早发生时间就等于从它出发的活动的最早开始时间。`,explanation:`#### 这题在考什么
+
+AOE 网中事件（顶点）和活动（边）的时间参数。先明确术语：弧 $\\langle j,k\\rangle$ 的**弧尾**是出发点 $j$，**弧头**是终点 $k$。“以事件 $j$ 为尾的弧”就是从 $j$ 出发的活动。
+
+- 事件 $j$ 的最早发生时间 $ve(j)$；从 $j$ 出发的活动 $a$ 的最早开始时间 $e(a)=ve(j)$。
+- 事件 $j$ 的最迟发生时间 $vl(j)$；从 $j$ 出发的活动 $a$ 的最迟开始时间 $l(a)=vl(k)-$ 活动时间，其中 $k$ 是 $a$ 的终点。
+
+#### 逐项分析
+
+- **Ⅰ ✔ 对**：关键路径是从始点到终点、各活动时间之和最长的路径。
+- **Ⅱ ✘ 错**：从事件 $j$ 出发的活动最早也只能在 $j$ 发生时开始，所以活动的开始时间就对应事件时间，不需要再减持续时间。正确说法是：$vl(j)$ 等于从 $j$ 出发的各活动最迟开始时间中的最小值。题目又减去一次活动时间，算重了。（减持续时间的是“终点事件最迟时间 − 活动时间 = 活动最迟开始时间”。）
+- **Ⅲ ✔ 对**：从事件 $j$ 出发的活动，一旦 $j$ 发生就能开始，所以它的最早开始时间等于 $ve(j)$。
+- **Ⅳ ✘ 错**：“任何一个”太绝对。若有多条关键路径，只让其中一条上的某个活动提前，其他关键路径仍然那么长，工期不变。
+
+所以选 C（Ⅰ、Ⅲ）。
+
+#### 讲课提示
+
+- 先在黑板上画一条弧 $j\\to k$，标出“尾 $j$、头 $k$”，再写 $e(a)=ve(j)$、$l(a)=vl(k)-$ 时间，Ⅱ、Ⅲ 一对照就清楚。
+- 用小例子：事件 1 在第 4 天发生，活动 1→2 需 3 天，则这个活动最早第 4 天开始，最早第 7 天结束。
+- Ⅳ 和第 40 题 D 是同一个陷阱，可以放在一起讲。`,pitfalls:`- 分不清弧尾和弧头：尾是出发点，头是终点。
+- 在事件时间和活动时间之间换算时多减或少减一次持续时间。
+- 以为任何关键活动提前都能缩短工期：可能有多条关键路径。`}},nw={"ds-concept-real-2024-05":{answer:`**答案：D**
+
+折半查找要同时满足两条：元素有序、能按下标随机访问逻辑上的中间元素。四项都缺至少一条。`,explanation:`#### 这题在考什么
+
+折半查找的适用条件。折半查找每次都要直接取到“逻辑上正中间”的元素，所以要求：① 元素有序；② 顺序存储，能用下标一步取到第 $k$ 个元素。
+
+#### 逐项分析
+
+- **I. 有序链表 ✘ 不适合**：有序，但要找中间结点只能从头一个个往后数，取中点就要 $O(n)$，折半失去意义。
+- **II. 无序数组 ✘ 不适合**：能随机访问，但无序。和中间元素比完后，无法判断目标在左半还是右半。
+- **III. 有序静态链表 ✘ 不适合**：静态链表虽然用数组存，但元素的逻辑次序靠“游标”（下一个元素的下标）串起来。下标 5 的元素不一定是逻辑上第 5 个，取不到逻辑中点。
+- **IV. 无序静态链表 ✘ 不适合**：既无序，也取不到逻辑中点，两条都不满足。
+
+四项都不适合，所以选 D（Ⅰ、Ⅱ、Ⅲ、Ⅳ）。
+
+#### 讲课提示
+
+- 黑板上写两条前提“有序 + 顺序存储”，再列一张 4 行表格逐项打勾打叉。
+- 静态链表举例：数组下标 0,1,2 里依次放 C, A, B，游标让逻辑次序为 A→B→C。取下标 1 得到 A，却不是逻辑中点 B。
+- 对比：数组的“随机存取”是按逻辑位置取；静态链表只能按物理位置取。`,pitfalls:`- 以为“静态链表用数组存，就能随机存取，就能折半”：下标相邻不等于逻辑相邻。
+- 以为“有序”就够了：链表取中点要遍历，折半不再快。`},"ace-4-ds-q08":{answer:`**答案：D**
+
+折半查找平均更快，但不是“总是”更快；目标在表头时，顺序查找比一次就命中。`,explanation:`#### 这题在考什么
+
+折半查找、分块查找的适用场景，以及折半判定树的形状。判定树：把折半查找过程中“先比谁、再比谁”画成的二叉树。
+
+#### 逐项分析
+
+- **A ✔ 对**：折半要随机取中点，必须顺序存储；要靠比较决定往哪边走，必须有序。
+- **B ✔ 对**：分块查找是块间有序、块内无序。查找时先定块再块内找，较快；插入时只需放进对应块，块内不用排序，便于动态变化。
+- **C ✔ 对**：每次取中点，把剩余元素分成个数相差不超过 1 的两半。所以每个结点左右子树高度差不超过 1，是平衡二叉树。
+- **D ✘ 错**：错在“总是”。例如有序表 1, 2, 3, …, 100 中查 1：顺序查找比较 1 次，折半查找要先比 50、再比 25……要好几次。
+
+#### 讲课提示
+
+- 让学生圈出 D 里的“总是”，再现场举“查第一个元素”的反例。
+- 画 7 个元素的判定树：根是第 4 个，左右各 3 个，说明为什么平衡。
+- 补一句：判定树是平衡二叉树，但不一定是完全二叉树。`,pitfalls:`- 把“平均性能更好”当成“每次都更快”：个别位置顺序查找更快。
+- 以为分块查找块内也要有序：块内可以无序，正因如此才便于插入。
+- 把判定树说成完全二叉树：只能保证平衡。`},"ds-concept-real-2015-04":{answer:`**答案：D**
+
+中序降序就是“左大右小”，最大元素要一直往左走到底，所以它一定没有左子树。`,explanation:`#### 这题在考什么
+
+AVL 树的大小关系与形状。普通二叉排序树中序是升序（左小右大）；本题中序是降序，说明每个结点都满足“左子树 大于 根 大于 右子树”。AVL 树：任一结点左右子树高度差不超过 1。
+
+#### 逐项分析
+
+- **A ✘ 错**：错在“一定”。只有两个结点时，根只有一个孩子，度为 1，仍是 AVL 树。
+- **B ✘ 错**：最小元素在最右下，它没有右孩子，但可以有左孩子。反例：根 3，左孩子 4，右孩子 1，1 的左孩子是 2。中序 4,3,2,1 是降序，树平衡，最小元素 1 却不是叶子。
+- **C ✘ 错**：插入可能引起旋转。依次插入 3、1、2：1 成为 3 的右孩子，2 成为 1 的左孩子，3 失衡。双旋转后 2 成为根，左孩子 3、右孩子 1，最后插入的 2 不是叶子。
+- **D ✔ 对**：最大元素沿左孩子一直走到底才得到。如果它还有左子树，左子树里的元素比它更大，矛盾。
+
+#### 讲课提示
+
+- 先让学生把“左小右大”翻转成“左大右小”，再找最大、最小在哪。
+- C 的反例在黑板上画三步：插 3、插 1、插 2，再做一次双旋转。
+- 总结：最大值“无左子树”，最小值“无右子树”，但都不一定是叶子。`,pitfalls:`- 习惯性按“左小右大”去想，把最大最小的位置弄反。
+- 以为新插入的结点永远是叶子：旋转会把它提上去。
+- 以为最值结点一定是叶子：它只缺一侧子树。`},"ds-concept-real-2013-06":{answer:`**答案：C**
+
+删叶子再插回去，它会回到原来的空位，树不变；删非叶结点，它的位置被别人顶替，插回去只能当叶子，树一定变。`,explanation:`#### 这题在考什么
+
+二叉排序树（BST，左小右大）的删除与插入。要记住：BST 插入的新结点一定成为叶子，位置由沿途比较唯一确定。
+
+#### 逐项分析
+
+- **I ✘ 错**：v 是叶子时，删掉它其余结点不动。再插入 v，沿途比较和原来完全一样，又落回同一个空位，T3 与 T1 相同。
+- **II ✔ 对**：理由同上。
+- **III ✔ 对**：v 不是叶子时，删除后要用它的子树或前驱/后继顶替它的位置。重新插入的 v 只能成为叶子，而原来的 v 有孩子，形状不可能一样。例如根 2，右孩子 3：删 2 后根为 3，再插 2 得根 3、左孩子 2，与原树不同。
+- **IV ✘ 错**：同 III 的反例。
+
+所以选 C（Ⅱ、Ⅲ）。
+
+#### 讲课提示
+
+- 一句话抓本质：插入的结点总是叶子。所以原来是叶子就能复原，原来不是叶子就复原不了。
+- 用根 2、左 1、右 3 的小树分别演示删 1 再插 1、删 2 再插 2。
+- 下一题（AVL 树）结论不同，可以预告对比。`,pitfalls:`- 以为“删了再插”总会回到原样：非叶结点的位置被别人占了。
+- 把 BST 和 AVL 的结论混用：AVL 有旋转，叶子也可能复原不了。`},"ds-concept-real-2019-04":{answer:`**答案：A**
+
+AVL 树有旋转，删叶子也可能改变树形；删非叶结点后，有时能复原、有时不能，所以“一定”都不对。`,explanation:`#### 这题在考什么
+
+AVL 树（任一结点左右子树高度差不超过 1）的删除和插入。和上一题 BST 的区别：AVL 删除、插入后可能旋转，树形会被重新调整。
+
+#### 逐项分析
+
+- **I ✔ 对**：反例：T1 根 2，左孩子 1，右孩子 3，3 的右孩子 4。删叶子 1 后，根 2 的右边高 2、左边高 0，失衡，左旋后根变成 3（左 2、右 4）。再插 1，挂在 2 的左边，树仍平衡，根还是 3。T3 与 T1 不同。
+- **II ✘ 错**：错在“一定不相同”。反例：T1 根 2，左 1，右 3。删根 2，用后继 3 顶替，得根 3、左孩子 1。再插 2：2 成为 1 的右孩子，3 失衡，双旋转后得根 2、左 1、右 3，与 T1 相同。
+- **III ✘ 错**：错在“一定相同”。反例：T1 根 1，右孩子 2。删根 1 后只剩 2，再插 1 得根 2、左孩子 1，与 T1 不同。
+
+只有 Ⅰ 对，所以选 A（Ⅰ）。
+
+#### 讲课提示
+
+- 和上一题列表对比：BST 叶子“一定相同”、非叶“一定不同”；AVL 叶子“可能不同”、非叶“可能同也可能不同”。
+- 三个反例都只要 2–4 个结点，建议逐一画出删除、旋转、插入的每一步。
+- 提醒学生：判断“一定”只需一个反例推翻。`,pitfalls:`- 把上一题 BST 的结论直接搬过来：AVL 有旋转，结论变了。
+- 把“可能不同”和“一定不同”混为一谈。
+- 以为删叶子不会引起旋转：删叶子会让一侧变矮，可能失衡。`},"turing-oct-ds-q09":{answer:`**答案：B**
+
+最大值 T 有左子树时，次大值是 T 左子树里最右下的结点；正确的是 Ⅱ、Ⅳ，共 2 条。`,explanation:`#### 这题在考什么
+
+二叉排序树（左小右大）中最大值和次大值的位置。注意选项 A–D 表示“正确说法的条数”。
+
+#### 逐项分析
+
+- **Ⅰ ✘ 错**：次大值是 T 左子树中最大的那个，也就是从 T 的左孩子出发一直往右走到底的结点。若 T 的左孩子还有右孩子，次大值就不是左孩子。例：T=10，左孩子 5，5 的右孩子 8，次大值是 8。
+- **Ⅱ ✔ 对**：次大值在 T 的左子树里，比 T 至少深一层，层次一定大于 T。
+- **Ⅲ ✘ 错**：若左子树只有左分支，从左孩子往右走一步都走不了，次大值就是 T 的左孩子本身，是“最上面”那个，不是最左下结点。
+- **Ⅳ ✔ 对**：若最大值有右孩子，右孩子比它更大，矛盾。
+
+正确 2 条（Ⅱ、Ⅳ），所以选 B。
+
+#### 讲课提示
+
+- 口诀：某结点的前驱 = 左子树往右走到底。次大值就是最大值的前驱。
+- 画 T=10、左 5、5 的左 3：Ⅲ 说的“最左下”是 3，可次大值是 5。
+- 先提醒学生这是数条数题，避免把 B 当成 Ⅱ。`,pitfalls:`- 把选项字母当成陈述编号。
+- 把“最右下”记成“最左下”：左子树中越往右越大。
+- 以为次大值一定是左孩子：左孩子还可能有更大的右子树。`},"mock-exam-1-ds-q08":{answer:`**答案：C**
+
+普通 BST 可能退化成单链，最坏 $O(n)$；AVL 和红黑树平衡规则不同，但最坏查找都是 $O(\\log n)$。`,explanation:`#### 这题在考什么
+
+三种查找树的区别。BST：左小右大，不管平衡；AVL：任一结点左右子树高度差不超过 1，严格平衡；红黑树：用结点颜色约束，保证最长路径不超过最短路径的 2 倍，近似平衡。
+
+#### 逐项分析
+
+- **Ⅰ ✘ 错**：普通 BST 依次插入 1, 2, 3, 4, 5 会变成一条向右的单链，查找最坏 $O(n)$，不是 $O(\\log n)$。
+- **Ⅱ ✘ 错**：两者都用旋转调整，但平衡条件不同：AVL 看高度差，红黑树看颜色规则和黑高。
+- **Ⅲ ✔ 对**：红黑树每个结点要存颜色（红或黑），AVL 树每个结点要存平衡因子（或高度）。
+- **Ⅳ ✘ 错**：两者树高都是 $O(\\log n)$，最坏查找都是 $O(\\log n)$。AVL 更矮一些，只是常数更小。
+
+只有 Ⅲ 对，所以选 C（Ⅲ）。
+
+#### 讲课提示
+
+- 画一张对比表：
+
+| | BST | AVL | 红黑树 |
+|---|---|---|---|
+| 平衡要求 | 无 | 高度差不超过 1 | 颜色规则 |
+| 附加信息 | 无 | 平衡因子 | 颜色 |
+| 最坏查找 | $O(n)$ | $O(\\log n)$ | $O(\\log n)$ |
+
+- 演示插入有序序列让 BST 退化成单链。
+- 强调“常数不同”不等于“复杂度不同”。`,pitfalls:`- 以为所有二叉排序树查找都是 $O(\\log n)$：BST 可能退化。
+- 把“AVL 更平衡”理解成“最坏复杂度更低”：量级相同。
+- 看到“都用旋转”就认为平衡条件相同。`},"ds-concept-real-2016-10":{answer:`**答案：A**
+
+B+ 树的叶结点用指针串成有序链表，可以从头到尾顺序扫描；B 树没有这条链。`,explanation:`#### 这题在考什么
+
+B 树与 B+ 树的区别。B+ 树：所有关键字都出现在叶结点，叶结点从左到右用指针连成有序链表；B 树：关键字分散在各层，没有叶链。
+
+#### 逐项分析
+
+- **A ✔ 对**：B+ 树沿叶链可以从最小关键字一路扫到最大，支持顺序查找和范围查询。B 树只能做从根往下的随机查找。
+- **B ✘ 错**：两种树的结点都含关键字，这是共同点。
+- **C ✘ 错**：两种树的根（不是叶子时）都至少有 2 个分支，是共同要求。
+- **D ✘ 错**：两种树都是所有叶结点在同一层，是共同性质。
+
+#### 讲课提示
+
+- 类比：B+ 树像书的目录加正文，正文页一页接一页能顺着翻；B 树像只有分散的索引卡片。
+- 列表对比：关键字位置、叶链、查找是否必到叶子、是否支持顺序查找。
+- 实际应用：数据库索引常用 B+ 树，正是因为范围查询方便。`,pitfalls:`- 把“所有叶结点同层”当成 B+ 树独有：B 树也是。
+- 以为 B+ 树内部结点不含关键字：内部结点也有关键字，只是用作索引。`},"ds-concept-real-2023-07":{answer:`**答案：B**
+
+插入时根分裂会让树长高；删除最终总要动到叶结点；但查找可在中间命中，新关键字也可能被分裂提上去。`,explanation:`#### 这题在考什么
+
+B 树插入、删除、查找的过程。B 树插入总是先放进叶结点，结点关键字超过上限就分裂，把中间关键字上移给父结点。
+
+#### 逐项分析
+
+- **I ✔ 对**：分裂可能一路向上传到根，根一分裂就新建一个根，树高加 1。
+- **II ✔ 对**：被删关键字在叶结点，直接删，叶结点变了；在内部结点，先用前驱或后继（它们都在叶结点）替换，再去叶结点删掉那个前驱或后继，叶结点还是变了。
+- **III ✘ 错**：B 树内部结点也存关键字，查找可能在根或中间某层就命中，不必走到叶结点。（必须到叶子的是 B+ 树。）
+- **IV ✘ 错**：新关键字先插入叶结点，但若该结点溢出分裂，而新关键字恰好是中间那个，它就被提升到父结点。例：3 阶 B 树叶结点有 10, 30，插入 20 后溢出，20 被提到父结点。
+
+所以选 B（Ⅰ、Ⅱ）。
+
+#### 讲课提示
+
+- 用 3 阶 B 树现场演示插入 10, 30, 20：20 上移成为新根，同时说明 I（树长高）和 IV（新关键字不在叶子）。
+- 对比 B 树与 B+ 树的查找：B 树可中途命中，B+ 树必到叶子。
+- 删除时强调“内部结点删除要转化为叶结点删除”。`,pitfalls:`- 把“插入发生在叶层”误认为“新关键字最终留在叶层”：分裂会把它提上去。
+- 把 B+ 树“查找必到叶子”的性质套到 B 树上。
+- 以为删除内部结点的关键字不影响叶子：替换后要在叶子中删除前驱或后继。`},"mock-exam-4-ds-q07":{answer:`**答案：B**
+
+$m$ 阶 B 树中，除根外的非叶结点至少有 $\\lceil m/2\\rceil$ 棵子树，也就是至少 $\\lceil m/2\\rceil-1$ 个关键字。`,explanation:`#### 这题在考什么
+
+$m$ 阶 B 树的定义。“阶 $m$”指一个结点最多有 $m$ 棵子树；关键字个数总比子树个数少 1。
+
+#### 逐项分析
+
+- **A ✘ 错**：定义只规定每个结点关键字个数的范围，没有规定向哪个兄弟借。“优先向左借”只是某些实现或教材演示的习惯，不是定义。
+- **B ✔ 对**：非根非叶结点至少 $\\lceil m/2\\rceil$ 棵子树，关键字数比子树数少 1，所以至少 $\\lceil m/2\\rceil-1$ 个关键字。例：$m=5$ 时至少 3 棵子树、2 个关键字。
+- **C ✘ 错**：B 树要求所有叶结点在同一层，是绝对平衡的。
+- **D ✘ 错**：错在“只要任一结点分裂就一定”。普通结点分裂只把中间关键字送给父结点，父结点没满就到此为止；只有根分裂时树高才加 1。
+
+#### 讲课提示
+
+- 黑板上写一张表：子树数范围 $[\\lceil m/2\\rceil, m]$，关键字数范围 $[\\lceil m/2\\rceil-1, m-1]$，根例外（至少 2 棵子树或为叶子）。
+- 代入 $m=3$、$m=5$ 算具体数字，帮学生记住“关键字 = 子树 − 1”。
+- 区分“定义”和“算法实现习惯”。`,pitfalls:`- 把子树下限和关键字下限记混，差了 1。
+- 以为任何分裂都使树长高：只有根分裂才会。
+- 把教材演示的借位方向当成定义的一部分。`},"ds-concept-real-2011-09":{answer:`**答案：D**
+
+散列表越空越好查：装填因子要小，冲突要少，堆积要避免。`,explanation:`#### 这题在考什么
+
+影响散列表查找效率的因素。装填因子 $\\alpha$ = 表中记录数 / 表长，表示表有多满。冲突：不同关键字算出同一个地址。堆积：开放定址时，不同地址的元素挤到同一段连续位置上。
+
+#### 逐项分析
+
+- **I ✘ 错**：装填因子越大，表越满，新元素越容易撞上已占位置，探查次数增加，查找变慢。应该减小装填因子。
+- **II ✔ 对**：散列函数分布越均匀，冲突越少，大多数元素一次就能找到。
+- **III ✔ 对**：线性探查会让元素连成一片，后来者要越过整片才能找到空位。避免堆积能缩短探查路径。
+
+所以选 D（Ⅱ、Ⅲ）。
+
+#### 讲课提示
+
+- 类比停车场：车位越满，找车位越久（装填因子）；入口分配越均匀，越少有人抢同一个位（散列函数）；车挤成一长串，后来的人要绕一大圈（堆积）。
+- 补充：平均查找长度只取决于 $\\alpha$，与表长 $n$ 无直接关系。`,pitfalls:`- 以为装填因子大说明空间利用率高，所以效率高：空间省了，查找却更慢。
+- 以为堆积只是空间问题：它直接加长探查序列。`},"ds-concept-real-2025-09":{answer:`**答案：A**
+
+线性探查每次后移一格，一圈下来每个位置都会被看到，所以表不满就一定找得到空位。`,explanation:`#### 这题在考什么
+
+开放定址法中两种探查方式的性质。线性探查：冲突就依次看 $d+1, d+2, \\dots$（取模）；二次探查：依次看 $d+1^2, d-1^2, d+2^2, d-2^2, \\dots$。同义词：散列函数值相同的关键字。
+
+#### 逐项分析
+
+- **A ✔ 对**：线性探查的增量是 1, 2, 3, …，取模后会走遍表中所有位置，只要有空位迟早会碰到。
+- **B ✘ 错**：二次探查跳着走，只能访问表中一部分位置。例如表长 4，从地址 0 出发：$0+1=1$，$0-1=3$，$0+4=0$，$0-4=0$……永远到不了地址 2。若 2 恰是唯一空位，即使表不满也插不进。
+- **C ✘ 错**：线性探查会产生堆积。例如 $H(a)=3$，$a$ 因冲突被放到 4；之后 $H(b)=4$ 的 $b$ 与 $a$ 冲突，但 $a$、$b$ 不是同义词。
+- **D ✘ 错**：两个同义词散列到同一地址，第二个必须探查，这就是二次探查处理同义词冲突。“一定是非同义词”说反了。
+
+#### 讲课提示
+
+- 在黑板上画长度为 4 的表，分别列出线性探查和二次探查的访问位置，看谁能覆盖全部格子。
+- 补充：二次探查要保证覆盖，表长需取 $4k+3$ 形式的素数。
+- 区分“同义词冲突”和“堆积造成的非同义词冲突”。`,pitfalls:`- 以为任何开放定址法只要表不满都能插入：二次探查覆盖不全。
+- 以为冲突只发生在同义词之间：堆积会让非同义词也互相冲突。`},"ace-4-ds-q09":{answer:`**答案：C**
+
+KMP 主串指针只进不退；next 数组只由模式串决定。`,explanation:`#### 这题在考什么
+
+KMP 算法的特点以及串的基本概念。KMP：失配时主串指针不回退，只把模式串指针按 next 数组跳到合适位置。子串：串中任意一段连续字符。
+
+#### 逐项分析
+
+- **I ✔ 对**：KMP 失配时主串指针 $i$ 不动，只移动模式串指针 $j$，所以 $i$ 从不变小。朴素算法失配时 $i$ 要退回去。
+- **II ✘ 错**：字符个数相等只说明长度相等。例如 abc 和 xyz 长度都为 3，谁也不是谁的子串。长度相等的两个串互为子串，必须完全相同。
+- **III ✔ 对**：next 数组看的是模式串自身前缀和后缀的重合情况，计算时根本不用主串。
+- **IV ✘ 错**：说反了。主串太大要分批读入时，朴素算法失配要回退主串，可能要重新读已读过的部分；KMP 主串不回退，能边读边匹配，此时 KMP 更好。
+
+所以选 C（Ⅰ、Ⅲ）。
+
+#### 讲课提示
+
+- 用主串 aaaab、模式串 aab 演示朴素算法主串指针来回退，再对比 KMP 不退。
+- 强调“next 数组可以在拿到主串之前就算好”。
+- 把 IV 和 I 连起来讲：正因为主串不回退，KMP 才适合主串存在外存的情况。`,pitfalls:`- 把“长度相等”误当成“互为子串”：子串还要求字符连续且对应。
+- 以为 next 数组和主串有关：它只由模式串决定。
+- 把 KMP 与朴素算法在外存场景的优劣说反。`}},rw={"ds-concept-real-2023-10":{answer:`**答案：C**
+
+“跳着交换”的排序不稳定：希尔、快速、堆排序都不稳定；归并和基数排序稳定。`,explanation:`#### 这题在考什么
+
+排序的稳定性。稳定：关键字相等的两个元素，排序后相对次序不变。判断方法：看算法会不会把一个元素“跨过”和它相等的元素交换到远处。
+
+#### 逐项分析
+
+- **Ⅰ. 希尔排序 ✘ 不稳定**：它按增量分组，相等的两个元素可能落在不同组里各自移动。例：序列 $2, 2^*, 1$，增量取 2 时 $2$ 与 $1$ 同组交换，得 $1, 2^*, 2$，两个 2 的次序反了。
+- **Ⅱ. 归并排序 ✔ 稳定（不选）**：合并两段时遇到相等元素，先取左段的，原来在前的仍在前。
+- **Ⅲ. 快速排序 ✘ 不稳定**：划分时远距离交换。例：$3, 2, 2^*$ 以 3 为枢轴，最后 $2^*$ 会被换到最前面，得 $2^*, 2, 3$。
+- **Ⅳ. 堆排序 ✘ 不稳定**：堆顶与末尾元素交换是跨越式的。例：$1, 1^*$ 本身就是大根堆，堆顶 $1$ 与末尾 $1^*$ 交换后得 $1^*, 1$，次序反了。
+- **Ⅴ. 基数排序 ✔ 稳定（不选）**：每一趟按位分配、收集都按原顺序进队出队，相等的不会颠倒；而且它的正确性本身就依赖每趟稳定。
+
+不稳定的是 Ⅰ、Ⅲ、Ⅳ，所以选 C。
+
+#### 讲课提示
+
+- 给相等元素加星号标记（$2$ 和 $2^*$），让学生手推一遍，比背结论更牢。
+- 口诀：“快些（希）选堆”不稳定——快速、希尔、简单选择、堆。
+- 可以给出一张总表：
+
+| 算法 | 稳定 | 平均时间 | 最坏时间 | 辅助空间 |
+|---|---|---|---|---|
+| 直接插入 | 是 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 冒泡 | 是 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 简单选择 | 否 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 希尔 | 否 | 约 $O(n^{1.3})$ | $O(n^2)$ | $O(1)$ |
+| 快速 | 否 | $O(n\\log n)$ | $O(n^2)$ | $O(\\log n)$～$O(n)$ |
+| 堆 | 否 | $O(n\\log n)$ | $O(n\\log n)$ | $O(1)$ |
+| 归并 | 是 | $O(n\\log n)$ | $O(n\\log n)$ | $O(n)$ |
+| 基数 | 是 | $O(d(n+r))$ | $O(d(n+r))$ | $O(r)$ |`,pitfalls:`- 以为 $O(n\\log n)$ 的算法都稳定：快速和堆排序就不稳定，稳定性和速度无关。
+- 以为基数排序不稳定：它每趟分配收集都按先进先出，是稳定的。
+- 以为希尔排序是插入排序的改进就也稳定：分组后相等元素会在不同组里各自移动。`},"ds-concept-real-2012-10":{answer:`**答案：A**
+
+每趟能“定死”一个元素的，是选择类（简单选择、堆）和快速排序（枢轴归位）。`,explanation:`#### 这题在考什么
+
+各排序算法“一趟”做了什么，结束后有没有元素已经站到最终位置。
+
+#### 逐项分析
+
+- **Ⅰ. 简单选择排序 ✔ 对**：每趟从未排序部分选出最小的，放到前面，它就是最终位置。
+- **Ⅱ. 希尔排序 ✘ 错**：每趟只是让“相隔 $d$ 的元素”组内有序，后面增量变小时元素还会动。例：$3, 2, 1, 0$ 用 $d=2$ 一趟后得 $1, 0, 3, 2$，没有一个元素在最终位置。
+- **Ⅲ. 快速排序 ✔ 对**：每趟划分后枢轴左边都不大于它、右边都不小于它，枢轴就在最终位置。
+- **Ⅳ. 堆排序 ✔ 对**：每趟把堆顶（当前最大）换到末尾，末尾这个位置就定了。
+- **Ⅴ. 二路归并排序 ✘ 错**：每趟只是把相邻两段合并成有序段，段内有序不代表全局就位。例：$2, 1, 4, 3$ 第一趟得 $1, 2, 3, 4$ 碰巧有序，但换成 $3, 4, 1, 2$ 第一趟后 $3, 4, 1, 2$，没有元素在最终位置。
+
+所以选 A（Ⅰ、Ⅲ、Ⅳ）。
+
+#### 讲课提示
+
+- 让学生分清两类：“每趟定一个”（选择、堆、快排、冒泡）和“每趟局部有序”（插入、希尔、归并）。
+- 冒泡不在选项里，但也属于每趟定一个（最大的沉到底），可以顺带提。
+- 直接插入每趟后前面有序，但后面元素还可能插进来，不算“最终位置”，这是常考陷阱。`,pitfalls:`- 把希尔“增量越来越小、越来越有序”当成每趟固定一个元素：小增量趟里元素仍会移动。
+- 以为归并每趟也有元素归位：合并后的段只是段内有序。
+- 把直接插入“前面有序”当成“已到最终位置”：后面更小的元素会插到前面。`},"ds-concept-real-2024-08":{answer:`**答案：A**
+
+快排一趟划分只保证“左块都不大于枢轴、右块都不小于枢轴”，即块间有序，块内仍乱。`,explanation:`#### 这题在考什么
+
+快速排序一趟划分的结果。划分：选一个枢轴，把比它小的放左边、比它大的放右边，枢轴落在中间的最终位置。
+
+#### 逐项分析
+
+- **A. 块间有序 ✔ 对**：P 中每个元素不大于枢轴，枢轴不大于 Q 中每个元素，所以 P 的任何元素都不大于 Q 的任何元素。
+- **B. 块内有序 ✘ 错**：划分只管元素去哪一边，不管边内顺序。例：$3, 2, 1, 5, 4$ 以 3 为枢轴，一趟后左块可能是 $1, 2$ 或 $2, 1$，右块可能是 $5, 4$。
+- **C. 个数大致相等 ✘ 错**：取决于枢轴大小。若数组已有序且取第一个为枢轴，P 为空，Q 有 $N-1$ 个。
+- **D. 均不存在相等元素 ✘ 错**：划分不会去重。例：$3, 1, 1$ 以 3 为枢轴，P 中就有两个 1。
+
+所以选 A。
+
+#### 讲课提示
+
+- 现场划分一个小序列（如 $4, 7, 2, 6, 1$），让学生看清：结果是“小的一堆 | 枢轴 | 大的一堆”，每堆内部还是乱的。
+- 类比：分班时只保证 A 班都比 B 班矮，班内并没有排队。
+- 顺带点出 C：这正是快排最坏 $O(n^2)$ 的来源。`,pitfalls:`- 把“块间有序”误当成“块内也有序”：一趟划分只决定元素在哪一侧。
+- 以为两块总是一样大：枢轴选得差时一边可能为空。
+- 以为划分会把相等元素剔除：相等元素照样留在某一块里。`},"mock-exam-6-ds-q10":{answer:`**答案：D**
+
+冒泡只在相邻元素逆序时交换，相等的不交换，所以冒泡是稳定的；D 后半句错。`,explanation:`#### 这题在考什么
+
+常见排序的时间、空间复杂度和稳定性。一句话里有两个分句的，要两半都对才算对。
+
+#### 逐项分析
+
+- **A ✔ 对**：快排平均 $O(n\\log n)$；若每次枢轴都是最值（如已有序还取首元素），每趟只少一个元素，退化成 $O(n^2)$。
+- **B ✔ 对**：归并合并时相等元素先取左段，稳定；需要长度 $n$ 的辅助数组，空间 $O(n)$；它按顺序读写各段，正适合外部排序。
+- **C ✔ 对**：建堆 $O(n)$，再做 $n-1$ 次下沉调整，每次 $O(\\log n)$，任何输入都是 $O(n\\log n)$；只在原数组里交换，是原地排序。
+- **D ✘ 错**：前半句对，带交换标志的冒泡在已有序时一趟没交换就停，最好 $O(n)$。后半句错：冒泡只交换相邻逆序对，$a_i=a_{i+1}$ 时不换，所以是**稳定**的。
+
+所以选 D。
+
+#### 讲课提示
+
+- 教学生“半句拆开判”：看到“但”“且”就分成两半，各打一个勾或叉。
+- 用 $2, 2^*, 1$ 手推冒泡：$2^*$ 与 1 交换、$2$ 与 1 交换，两个 2 的先后始终不变。
+- 可以带一张总表回顾：
+
+| 算法 | 稳定 | 平均时间 | 最坏时间 | 辅助空间 |
+|---|---|---|---|---|
+| 直接插入 | 是 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 冒泡 | 是 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 简单选择 | 否 | $O(n^2)$ | $O(n^2)$ | $O(1)$ |
+| 希尔 | 否 | 约 $O(n^{1.3})$ | $O(n^2)$ | $O(1)$ |
+| 快速 | 否 | $O(n\\log n)$ | $O(n^2)$ | $O(\\log n)$～$O(n)$ |
+| 堆 | 否 | $O(n\\log n)$ | $O(n\\log n)$ | $O(1)$ |
+| 归并 | 是 | $O(n\\log n)$ | $O(n\\log n)$ | $O(n)$ |
+| 基数 | 是 | $O(d(n+r))$ | $O(d(n+r))$ | $O(r)$ |`,pitfalls:`- 只看到 D 的“最好 $O(n)$”就判对：后半句“冒泡不稳定”是错的。
+- 以为堆排序最坏也会退化到 $O(n^2)$：会退化的是快排，堆排序恒为 $O(n\\log n)$。
+- 以为归并稳定所以不需要额外空间：归并恰恰要 $O(n)$ 辅助数组。`},"turing-oct-ds-q11":{answer:`**答案：C**
+
+快排的辅助空间是递归栈，栈有多深取决于划分是否均衡，而划分是否均衡取决于初始序列。`,explanation:`#### 这题在考什么
+
+各排序算法的辅助空间，以及它会不会随输入的初始次序变化。
+
+#### 逐项分析
+
+- **A. 简单选择排序 ✘ 错**：只用几个临时变量，空间恒为 $O(1)$，与初始次序无关。
+- **B. 折半插入排序 ✘ 错**：同样只需一个暂存单元和几个下标，恒为 $O(1)$。
+- **C. 快速排序 ✔ 对**：递归深度决定栈空间。划分均衡时深度约 $\\log_2 n$，空间 $O(\\log n)$；序列已有序且取首元素为枢轴时，每次只剥掉一个元素，深度为 $n$，空间 $O(n)$。
+- **D. 归并排序 ✘ 错**：总要一个长度 $n$ 的辅助数组，固定 $O(n)$，不管初始次序如何。
+
+所以选 C。
+
+#### 讲课提示
+
+- 让学生对比快排两种情形：$1, 2, 3, 4, 5$（每次只分出一个）和 $3, 1, 4, 2, 5$（较均衡），画出递归层数。
+- 强调“空间大”不等于“与初始次序有关”：归并空间最大，但它是固定的。
+- 一句话总结：本题实际是问“谁的空间会变”，只有带递归、且递归深度会变的快排符合。`,pitfalls:`- 因为归并要 $O(n)$ 空间就选 D：题目问的是“与初始次序有关”，归并的 $O(n)$ 是固定的。
+- 忘了快排递归要用栈，以为快排是 $O(1)$ 空间：递归栈就是它的辅助空间。
+- 以为折半插入比直接插入多用空间：它只是比较方式不同，仍是 $O(1)$。`},"wangdao-gufen-ds-q07":{answer:`**答案：C**
+
+先按次关键字排、再按主关键字排，第二次必须稳定；两次都还要最坏 $O(n\\log n)$。`,explanation:`#### 这题在考什么
+
+多关键字排序的“先次后主”方法和稳定性的用途，再加最坏时间复杂度的约束。
+
+#### 逐项分析
+
+先想清楚要求：第一次按 $K_2$ 排完后，$K_1$ 相同的记录已按 $K_2$ 递增。第二次按 $K_1$ 排时，只要 $K_1$ 相同的记录**不改变相对次序**（稳定），$K_2$ 的顺序就保住了。所以第二次必须稳定，第一次随意；两次的最坏时间都不能超过 $O(n\\log n)$。
+
+- **A. 堆排序；堆排序 ✘ 错**：时间满足，但第二次堆排序不稳定。例：$(K_1,K_2)=(1,1),(1,2)$，按 $K_1$ 堆排后可能变成 $(1,2),(1,1)$。
+- **B. 直接插入；二路归并 ✘ 错**：第二次稳定，但直接插入最坏 $O(n^2)$，超时。
+- **C. 堆排序；二路归并 ✔ 对**：堆排序最坏 $O(n\\log n)$，只需排好 $K_2$，不要求稳定；归并稳定且最坏 $O(n\\log n)$。总共 $O(n\\log n)$。
+- **D. 快速排序；二路归并 ✘ 错**：快排最坏 $O(n^2)$，超时。
+
+所以选 C。
+
+#### 讲课提示
+
+- 用学生成绩类比：先按学号排，再按总分**稳定**排，总分相同的就自动按学号排。
+- 强调“第一次不必稳定，第二次必须稳定”，这是本题最容易搞反的地方。
+- 这就是基数排序 LSD（低位优先）的思想：先排低位，再稳定地排高位。`,pitfalls:`- 以为两次都要稳定：第一次只要把 $K_2$ 排好，稳不稳定都不影响结果。
+- 以为第一次必须稳定、第二次随意：方向反了，被后面的排序打乱的是前面建立的次序。
+- 只看稳定性忘了时间要求：直接插入和快排最坏都是 $O(n^2)$。`},"ds-concept-real-2010-10":{answer:`**答案：D**
+
+递归次数由划分结果决定（递归树有几个结点），先处理哪个分区只改变访问顺序和栈深，不改变次数。`,explanation:`#### 这题在考什么
+
+快排的递归次数和递归深度的区别。可以把快排看成一棵递归树：每次递归调用是一个结点，划分出的左右分区是它的孩子。
+
+#### 逐项分析
+
+- **A ✘ 错**：递归树长什么样由每次划分的位置决定，而划分位置取决于数据排列。例：同样 $n$ 个数，有序序列每次只分出一侧，树退化成一条长链；序列打乱时树较平衡，结点数和形状都会不同。
+- **B ✘ 错**：先处理长分区，后处理短分区，两个分区最终都要处理，调用总数不变。
+- **C ✘ 错**：先处理短分区可以让栈**深度**更小（配合尾递归可降到 $O(\\log n)$），但调用**次数**不变。
+- **D ✔ 对**：处理顺序只是遍历递归树的先后，树上有几个结点就递归几次，与顺序无关。
+
+所以选 D。
+
+#### 讲课提示
+
+- 类比：一棵树先遍历左子树还是右子树，结点总数不会变。
+- 把“次数”和“深度”写在黑板两边对比：次数看树的结点数，深度看树高；“先短后长”优化的是深度。
+- 用 $1, 2, 3$（有序）和 $2, 1, 3$ 各画一棵递归树，让学生看见初始次序确实影响递归。`,pitfalls:`- 把“先处理短分区”的栈深度优化误当成减少递归次数：两个分区都要处理，总数不变。
+- 以为递归次数只和 $n$ 有关、与数据无关：划分位置不同，递归树形状就不同。
+- 混淆“递归次数”和“递归深度”：前者是结点数，后者是树高。`},"ds-concept-real-2012-11":{answer:`**答案：D**
+
+折半插入只是用二分法找插入位置，省的是比较次数；移动次数、趟数、空间都不变。`,explanation:`#### 这题在考什么
+
+折半插入排序和直接插入排序的区别。两者都是把元素一个个插进前面的有序区，区别只在“怎么找插入位置”：直接插入从后往前逐个比，折半插入用二分查找。
+
+#### 逐项分析
+
+- **A. 总趟数 ✘ 错**：两者都要把第 2 到第 $n$ 个元素各插一次，都是 $n-1$ 趟。
+- **B. 移动次数 ✘ 错**：插入位置相同，就要把同样多的元素往后挪，移动次数一样。例：有序区 $1, 3, 5$ 插入 2，两种方法都要挪动 3 和 5。
+- **C. 辅助空间 ✘ 错**：都只要一个暂存单元，都是 $O(1)$。
+- **D. 比较次数 ✔ 对**：找位置时直接插入可能比较 $i$ 次，折半只要约 $\\log_2 i$ 次，比较次数可能不同。
+
+所以选 D。
+
+#### 讲课提示
+
+- 用“插队”类比：用二分法更快找到该站的位置，但后面的人还是得一个个往后退一步。
+- 结论记成：折半插入比较 $O(n\\log n)$，移动仍 $O(n^2)$，总时间仍 $O(n^2)$。
+- 注意题目说“可能的不同”：有些序列（如已有序）两者比较次数也可能接近，但“可能不同”的只有比较次数。`,pitfalls:`- 以为折半插入也减少移动次数：位置一旦确定，挪动多少元素就定了。
+- 以为折半插入时间复杂度降到 $O(n\\log n)$：移动仍是 $O(n^2)$，总时间不变。
+- 以为折半要额外数组：只用几个下标变量，空间仍是 $O(1)$。`},"ds-concept-real-2025-10":{answer:`**答案：D**
+
+简单选择排序每趟最多交换一次，总移动不超过 $3(n-1)$ 次，是线性的。`,explanation:`#### 这题在考什么
+
+区分比较次数和移动次数。移动：记录在数组里被搬动一次，一次交换通常计为 3 次移动（借一个临时变量）。
+
+#### 逐项分析
+
+- **A. 冒泡排序 ✘ 错**：每个逆序对都要一次相邻交换。逆序序列 $n, n-1, …, 1$ 有 $\\frac{n(n-1)}{2}$ 个逆序对，移动量是 $O(n^2)$。
+- **B. 直接插入排序 ✘ 错**：逆序输入时第 $i$ 个元素要把前面 $i-1$ 个都往后挪，总移动也是 $O(n^2)$。
+- **C. 快速排序 ✘ 错**：每趟划分都可能有不少交换，且最坏要划分 $n-1$ 层，不能保证移动次数是线性的。
+- **D. 简单选择排序 ✔ 对**：每趟只是找到最小值后和当前位置交换一次，共 $n-1$ 趟，最多 $3(n-1)$ 次移动，$O(n)$。
+
+所以选 D。
+
+#### 讲课提示
+
+- 画一张两列小表：简单选择“比较 $O(n^2)$、移动 $O(n)$”；冒泡、直接插入“比较、移动都可达 $O(n^2)$”。
+- 类比：选择排序像“先看完所有人再挑一个换位”，看得多、动得少；冒泡像“边看边换”。
+- 提醒学生审题时圈出“移动”还是“比较”。`,pitfalls:`- 因为选择排序比较次数总是 $O(n^2)$ 就排除它：题目问的是移动次数。
+- 以为快排“快”所以移动最少：快的是平均总时间，不保证最坏移动次数少。
+- 以为直接插入移动少：逆序时每个元素都要挪过前面全部元素。`},"ds-concept-real-2022-11":{answer:`**答案：D**
+
+直接插入在“基本有序、规模小、要 $O(1)$ 空间、要稳定”这四种情况下都比快排更合适。`,explanation:`#### 这题在考什么
+
+根据场景选排序算法：把直接插入排序和快速排序在时间、空间、稳定性上逐项对比。
+
+#### 逐项分析
+
+- **Ⅰ. 大部分元素已有序 ✔ 对**：直接插入在有序时每个元素只比一次、不移动，接近 $O(n)$；快排取首元素为枢轴时反而接近最坏 $O(n^2)$。
+- **Ⅱ. 元素数量很少 ✔ 对**：$n$ 小时 $O(n^2)$ 和 $O(n\\log n)$ 差不多，插入排序没有递归调用的开销，实际更快。许多库函数的快排在子区间很小时也会改用插入排序。
+- **Ⅲ. 要求空间 $O(1)$ ✔ 对**：直接插入只用一个暂存单元；快排递归栈至少 $O(\\log n)$，最坏 $O(n)$。
+- **Ⅳ. 要求稳定 ✔ 对**：直接插入遇到相等元素就停在它后面，稳定；快排划分时远距离交换，不稳定。
+
+四条都成立，所以选 D（Ⅰ、Ⅱ、Ⅲ、Ⅳ）。
+
+#### 讲课提示
+
+- 用小表格对比两种算法：
+
+| 维度 | 直接插入 | 快速排序 |
+|---|---|---|
+| 基本有序时 | 约 $O(n)$ | 可能 $O(n^2)$ |
+| 辅助空间 | $O(1)$ | $O(\\log n)$～$O(n)$ |
+| 稳定性 | 稳定 | 不稳定 |
+
+- 提醒学生“快排平均最快”不等于“任何场景都最好”。`,pitfalls:`- 只想到时间复杂度，漏掉空间和稳定性：Ⅲ、Ⅳ 也是选算法的理由。
+- 以为快排空间是 $O(1)$：递归栈要占空间。
+- 以为规模小时快排仍更快：小规模下递归开销反而让插入排序占优。`},"ds-concept-real-2017-11":{answer:`**答案：D**
+
+希尔要按间隔 $d$ 跳着取元素，堆要按下标 $2i$、$2i+1$ 找孩子，都依赖随机存取，换成链表就变慢。`,explanation:`#### 这题在考什么
+
+排序算法对存储结构的依赖。随机存取：给下标就能 $O(1)$ 取到元素，顺序表有，链表没有（链表只能从头往后走）。
+
+#### 逐项分析
+
+- **1. 插入排序 ✔ 不变**：从前往后取元素、在有序部分顺序找位置，链表上一样能做，仍是 $O(n^2)$，而且插入时不用挪动元素，只改指针。
+- **2. 选择排序 ✔ 不变**：每趟顺序扫描找最小值，链表顺着走即可，仍是 $O(n^2)$。
+- **3. 起泡排序 ✔ 不变**：只比较相邻两个，链表顺着走就行，仍是 $O(n^2)$。
+- **4. 希尔排序 ✘ 变慢**：要访问 $i$ 和 $i+d$ 两个位置，链表上得从 $i$ 往后走 $d$ 步才能到，额外开销大。
+- **5. 堆排序 ✘ 变慢**：调整堆时要找结点 $i$ 的孩子 $2i$、$2i+1$，链表无法 $O(1)$ 定位，每次都要顺序查找。
+
+效率会降低的是 4、5，所以选 D。
+
+#### 讲课提示
+
+- 让学生判断时只问一个问题：“这个算法是只看相邻元素，还是要按下标跳着找？”
+- 类比：顺序表像有门牌号的街道，直接走到第 $i$ 家；链表像只能一家家问路。
+- 顺带提：快排、折半插入也依赖随机存取（折半插入在链表上无法二分）。`,pitfalls:`- 以为换成链表所有排序都会变慢：只看相邻元素的插入、选择、冒泡不受影响。
+- 以为插入排序在链表上更慢：链表插入只改指针，反而省去了挪动元素。
+- 忘了堆排序靠下标算孩子位置：$2i$、$2i+1$ 这一层关系离不开顺序存储。`},"ds-concept-real-2024-11":{answer:`**答案：D**
+
+升序段归并每次要取最小的，冠军是最小关键字；败者树结点存的是段号，不是关键字本身。`,explanation:`#### 这题在考什么
+
+败者树的结构。败者树：$k$ 个归并段的当前元素当作 $k$ 个选手放在叶子上，两两比较，内部结点记下**败者**，胜者继续往上比，最后的胜者叫“冠军”。
+
+#### 逐项分析
+
+- **A. 最大关键字 ✘ 错**：归并段是升序的，每次要输出的是最小的，所以“小者胜”，冠军是最小者而不是最大者。
+- **B. 最小关键字 ✘ 错**：方向对了，但结点里存的是**段号**。只有知道是哪一段，输出后才能从那一段补下一个元素。
+- **C. 最大关键字所在的段号 ✘ 错**：存段号对了，但冠军是最小，不是最大。
+- **D. 最小关键字所在的段号 ✔ 对**：冠军结点存当前最小关键字所在段的编号，输出后从该段补入新元素，再沿这条路径重赛。
+
+所以选 D。
+
+#### 讲课提示
+
+- 用比赛类比：每场比赛记录输的人，赢的人晋级；最后的冠军就是“最小的那个”。
+- 问学生“为什么存段号”：输出冠军后，得知道去哪一段拿下一个元素补位。
+- 举 4 段例子：段首元素为 5、2、8、3，冠军是段 2（关键字 2），内部结点记的是各场败者的段号。`,pitfalls:`- 被“败者”二字误导，以为存最大关键字：冠军是胜者，升序归并中胜者是最小者。
+- 以为结点存的是关键字：存的是段号，才能知道从哪一段补下一个元素。
+- 把冠军和内部结点混为一谈：内部结点记败者，只有冠军结点记胜者。`},"ds-concept-real-2026-11":{answer:`**答案：C**
+
+归并趟数 $d=\\lceil\\log_k r\\rceil$，$k$ 越大 $d$ 越小；初始段数 $r$ 也影响 $d$；内存大小限制初始段长度。`,explanation:`#### 这题在考什么
+
+外部排序的两个阶段：先用内存把文件切成若干有序的“初始归并段”，再做 $k$ 路归并。设初始段数为 $r$，每趟把段数缩为原来的 $1/k$，所以趟数 $d=\\lceil\\log_k r\\rceil$。
+
+#### 逐项分析
+
+- **Ⅰ. $k$ 越大，$d$ 越小 ✔ 对**：由 $d=\\lceil\\log_k r\\rceil$，底数越大对数越小。例：$r=16$ 时，2 路要 4 趟，4 路只要 2 趟。（严格说是“不增”，因为有向上取整。）
+- **Ⅱ. 初始段数不影响 $d$ ✘ 错**：$r$ 就在公式里。例：4 路归并，$r=4$ 要 1 趟，$r=16$ 要 2 趟。
+- **Ⅲ. 内存限制初始段最大长度 ✔ 对**：生成初始段时要把数据读进内存排序，内存能放多少，一个段最多就多长（用置换-选择排序可以更长，但仍受内存工作区大小制约）。
+
+所以选 C（Ⅰ、Ⅲ）。
+
+#### 讲课提示
+
+- 在黑板写出 $d=\\lceil\\log_k r\\rceil$，问学生“减少趟数有哪两条路”：增大 $k$、减小 $r$。
+- 减小 $r$ 靠让初始段变长，这就和 Ⅲ 的内存大小、置换-选择排序联系起来。
+- 补充：$k$ 也不能无限增大，内存要给 $k$ 个输入缓冲区，且比较次数会增加（败者树可以缓解）。`,pitfalls:`- 以为趟数只由 $k$ 决定：初始段数 $r$ 同样在公式里。
+- 以为初始段长度与内存无关：段要在内存里排序生成，长度受内存容量限制。
+- 以为 $k$ 越大越好、没有代价：$k$ 受内存缓冲区数量限制。`},"mock-exam-3-ds-q09":{answer:`**答案：A**
+
+败者树的作用是加速“从 $k$ 个里选最小”：换一个新元素后只需沿一条路径重赛，$O(\\log k)$ 就能选出新的最小。`,explanation:`#### 这题在考什么
+
+多路归并中败者树的用途。不用败者树时，每输出一个元素都要在 $k$ 个段首元素里重新比 $k-1$ 次；败者树把这一步降到约 $\\lceil\\log_2 k\\rceil$ 次。
+
+#### 逐项分析
+
+- **A ✔ 对**：败者树是一棵完全二叉树，叶子是各段当前元素，内部结点存败者。某段输出冠军、补入新元素后，只从这个叶子沿路径往根重赛，比较次数不超过树高，即 $O(\\log k)$。
+- **B ✘ 错**：败者树的意义正是**不**重新整体比较，只更新一条路径。
+- **C ✘ 错**：它需要约 $k$ 个结点，空间是 $O(k)$；它省的是时间，不是空间。
+- **D ✘ 错**：它就是为多路归并设计的，$k$ 越大效果越明显；二路归并只比一次，根本用不着它。
+
+所以选 A。
+
+#### 讲课提示
+
+- 用淘汰赛类比：某位选手换人后，只需让新人沿原来那条路重打几场，其他场次的结果不变。
+- 对比两种选最小方法：逐个比较每次 $k-1$ 次；败者树每次约 $\\log_2 k$ 次。例：$k=8$ 时 7 次对 3 次。
+- 强调“内部结点存败者”，与上一题“冠军存最小关键字所在段号”连起来讲。`,pitfalls:`- 记成“内部结点存胜者”：内部结点存败者，只有冠军结点存胜者。
+- 以为败者树是为了省空间：它需要 $O(k)$ 个结点，省的是比较次数。
+- 以为只适用二路归并：二路只需比一次，多路时才体现出优势。`}},iw=`2026-12-01`,aw={...Object.fromEntries([1,2,3,4,5,6,7,8].map(e=>[`mock-exam-${e}`,`里昂卷${`一二三四五六七八`[e-1]}`])),...Object.fromEntries([1,2,3,4,5,6].map(e=>[`ace-${e}-20261115`,`Ace 卷${`一二三四五六`[e-1]}`])),"lingyi-1-20261115":`零壹一模`,"lingyi-2-20261115":`零壹二模`,"turing-oct-20261115":`图领十月模考`,"linghuchong-national-20261115":`令狐冲联考`,"wangdao-gufen-20261115":`王道估分卷一`,"wangdao-gufen2-20261115":`王道估分卷二`},ow=[{chapter:`01 · 基本概念与线性表`,kind:`算法与复杂度`,ids:[`real-2013-01`,`mock-exam-8-ds-q01`,`turing-oct-ds-q01`]},{chapter:`01 · 基本概念与线性表`,kind:`线性表的存储结构`,ids:[`real-2023-01`,`ace-4-ds-q01`]},{chapter:`02 · 栈、队列和数组`,kind:`栈与队列的机制与应用`,ids:[`real-2017-02`,`real-2022-02`,`real-2011-03`,`mock-exam-6-ds-q03`,`ace-4-ds-q02`,`wangdao-gufen-ds-q03`]},{chapter:`02 · 栈、队列和数组`,kind:`矩阵的压缩存储`,ids:[`real-2017-03`,`real-2023-03`,`ace-3-ds-q03`]},{chapter:`03 · 树与二叉树`,kind:`树的定义与森林转换`,ids:[`real-2014-05`,`real-2019-02`,`mock-exam-2-ds-q03`,`ace-2-ds-q05`]},{chapter:`03 · 树与二叉树`,kind:`遍历序列与线索二叉树`,ids:[`real-2017-04`,`real-2024-03`,`real-2013-05`,`mock-exam-6-ds-q04`,`wangdao-gufen-ds-q04`]},{chapter:`03 · 树与二叉树`,kind:`哈夫曼树与堆`,ids:[`real-2010-06`,`real-2022-05`,`real-2020-09`,`mock-exam-7-ds-q01`]},{chapter:`04 · 图`,kind:`基本性质与存储`,ids:[`real-2025-06`,`real-2022-06`,`real-2026-07`,`real-2026-06`,`turing-oct-ds-q06`,`mock-exam-1-ds-q06`]},{chapter:`04 · 图`,kind:`最小生成树与最短路径`,ids:[`real-2012-08`,`real-2023-06`,`ace-3-ds-q07`,`ace-4-ds-q07`]},{chapter:`04 · 图`,kind:`拓扑排序与关键路径`,ids:[`real-2012-06`,`real-2020-06`,`real-2020-08`,`ace-6-ds-q07`]},{chapter:`05 · 查找`,kind:`顺序、折半与分块查找`,ids:[`real-2024-05`,`ace-4-ds-q08`]},{chapter:`05 · 查找`,kind:`二叉排序树与平衡树`,ids:[`real-2015-04`,`real-2013-06`,`real-2019-04`,`turing-oct-ds-q09`,`mock-exam-1-ds-q08`]},{chapter:`05 · 查找`,kind:`B 树与 B+ 树`,ids:[`real-2016-10`,`real-2023-07`,`mock-exam-4-ds-q07`]},{chapter:`05 · 查找`,kind:`散列表与串匹配`,ids:[`real-2011-09`,`real-2025-09`,`ace-4-ds-q09`]},{chapter:`06 · 排序`,kind:`算法性质辨析`,ids:[`real-2023-10`,`real-2012-10`,`real-2024-08`,`mock-exam-6-ds-q10`,`turing-oct-ds-q11`,`wangdao-gufen-ds-q07`]},{chapter:`06 · 排序`,kind:`操作次数的影响因素`,ids:[`real-2010-10`,`real-2012-11`,`real-2025-10`]},{chapter:`06 · 排序`,kind:`算法选择与存储要求`,ids:[`real-2022-11`,`real-2017-11`]},{chapter:`06 · 排序`,kind:`外部排序`,ids:[`real-2024-11`,`real-2026-11`,`mock-exam-3-ds-q09`]}],sw={"real-2017-04":`要使一棵非空二叉树的先序序列与中序序列相同，其所有非叶结点须满足的条件是（ ）。`,"real-2017-11":`下列排序方法中，若将顺序存储更换为链式存储，则算法的时间效率会降低的是（ ）。
 1．插入排序　2．选择排序　3．起泡排序　4．希尔排序　5．堆排序`,"real-2019-02":`若将一棵树 T 转化为对应的二叉树 BT，则下列对 BT 的遍历中，其遍历序列与 T 的后根遍历序列相同的是（ ）。`,"real-2020-06":`修改递归方式实现的图的深度优先搜索（DFS）算法，将输出（访问）顶点信息的语句移到退出递归前（即执行输出语句后立刻退出递归）。采用修改后的算法遍历有向无环图 G，若输出结果中包含 G 中的全部顶点，则输出的顶点序列是 G 的（ ）。`,"real-2020-09":`下列关于大根堆（至少含 2 个元素）的叙述中，正确的是（ ）。
 Ⅰ．可以将堆看成一棵完全二叉树
 Ⅱ．可采用顺序存储方式保存堆
@@ -28680,12 +30115,12 @@ III 错误：令 T1 只有根 1 和右孩子 2。删除非叶根 1 后只剩根 
 Ⅰ．M 的行数
 Ⅱ．M 中包含非零元素的行数
 Ⅲ．M 的列数
-Ⅳ．M 中包含非零元素的列数`,"real-2026-06":`有向图 $G=(V,E)$ 采用邻接表存储，求某一顶点入度的时间复杂度为（ ）。`,"real-2026-07":`设有向图 $G=(V,E)$，其中顶点集 $V$ 的大小为 $n=|V|$，每条边 $e\\in E$ 都标记有一个字符（不同边可标记相同字符）。定义字符串集 $S$ 为：所有由 $G$ 中任意一条路径（路径可包含单个顶点，对应空字符串）上的边标记按顺序拼接而成的字符串的集合。以下说法错误的是（ ）。`},rw={"real-2026-07":`转录本题面作「有序向图」「唯一的字符（不同边可标记相同字符）」，前后矛盾，本册按题意改为「有向图」「一个字符」，不影响答案。`},iw=e=>e.startsWith(`O (`)?`$${e.replace(/\s+/g,``).replace(/∣/g,`|`).replace(/×/g,`\\times `).replace(/(min|max)\(/g,`\\$1(`)}$`:e,aw=new Map(QC.questions.map(e=>[e.id,e])),ow=(e,t)=>{let n=e.replace(`real-`,`real-concept-`),r=_C.find(e=>e.id===n),i=aw.get(n);if(!r||!i||r.subject!==`ds`||r.options.length!==4)throw Error(`数据结构精选缺少真题题面或解析：${e}`);let a=`${r.year} 年真题`;return{id:`ds-concept-${e}`,questionNumber:r.no,title:`${a} · ${i.topic}`,type:`题目`,date:$C,chapter:t,tags:[a,`选择题`,t.slice(5)],summary:`${r.year} 年 408 第 ${r.no} 题 · ${i.topic}`,source:`${r.year} 年 408 第 ${r.no} 题。题面据第三方公开转录（${r.sourceUrl}），非官方原卷；答案与解析由本站独立核对。${rw[e]??``}`,content:[(nw[e]??r.stem).replace(/\n/g,`
+Ⅳ．M 中包含非零元素的列数`,"real-2026-06":`有向图 $G=(V,E)$ 采用邻接表存储，求某一顶点入度的时间复杂度为（ ）。`,"real-2026-07":`设有向图 $G=(V,E)$，其中顶点集 $V$ 的大小为 $n=|V|$，每条边 $e\\in E$ 都标记有一个字符（不同边可标记相同字符）。定义字符串集 $S$ 为：所有由 $G$ 中任意一条路径（路径可包含单个顶点，对应空字符串）上的边标记按顺序拼接而成的字符串的集合。以下说法错误的是（ ）。`},cw={"real-2026-07":`转录本题面作「有序向图」「唯一的字符（不同边可标记相同字符）」，前后矛盾，本册按题意改为「有向图」「一个字符」，不影响答案。`},lw=e=>e.startsWith(`O (`)?`$${e.replace(/\s+/g,``).replace(/∣/g,`|`).replace(/×/g,`\\times `).replace(/(min|max)\(/g,`\\$1(`)}$`:e,uw=new Map(QC.questions.map(e=>[e.id,e])),dw={...$C,...ew,...tw,...nw,...rw},fw=e=>{let t=dw[e];if(!t)throw Error(`数据结构精选缺少解析：${e}`);return t},pw=(e,t)=>{let n=e.replace(`real-`,`real-concept-`),r=_C.find(e=>e.id===n),i=uw.get(n);if(!r||!i||r.subject!==`ds`||r.options.length!==4)throw Error(`数据结构精选缺少真题题面或解析：${e}`);let a=`${r.year} 年真题`;return{id:`ds-concept-${e}`,questionNumber:r.no,title:`${a} · ${i.topic}`,type:`题目`,date:iw,chapter:t,tags:[a,`选择题`,t.slice(5)],summary:`${r.year} 年 408 第 ${r.no} 题 · ${i.topic}`,source:`${r.year} 年 408 第 ${r.no} 题。题面据第三方公开转录（${r.sourceUrl}），非官方原卷；解析为本站撰写。${cw[e]??``}`,content:[(sw[e]??r.stem).replace(/\n/g,`
 
-`),r.options.map((e,t)=>`- **${`ABCD`[t]}．** ${iw(e)}`).join(`
+`),r.options.map((e,t)=>`- **${`ABCD`[t]}．** ${lw(e)}`).join(`
 `)].join(`
 
-`),solution:{answer:`**选 ${i.answer}。**`,explanation:`${i.explanation}\n\n**核对**：${i.verification}`,pitfalls:i.pitfall}}};function sw(e){let t=tw.flatMap(({chapter:t,kind:n,ids:r})=>r.map(r=>{let i=`${t} · ${n}`;if(r.startsWith(`real-`))return ow(r,i);let a=e.find(e=>ew[e.id]&&e.materials.some(e=>e.id===r));if(!a)throw Error(`数据结构精选找不到模拟题卡：${r}`);let o=a.materials.find(e=>e.id===r);if(o.type!==`题目`||o.questionNumber===void 0||o.questionNumber>11)throw Error(`数据结构精选收录了非数据结构选择题：${r}`);let s=ew[a.id];return{...o,title:`${s} · ${KC(o.title)}`,chapter:i,tags:[s,`选择题`,t.slice(5)],source:`${o.source??a.title}（原题卡在「${a.title}」课次，本精选复用同一份题面与解析。）`}}));if(new Set(t.map(e=>e.id)).size!==t.length)throw Error(`数据结构精选有重复题`);let n=t.filter(e=>e.id.startsWith(`ds-concept-real-`)).length,r=tw.map((e,t)=>`| ${t===0||tw[t-1].chapter!==e.chapter?e.chapter:``} | ${e.kind} | ${e.ids.filter(e=>e.startsWith(`real-`)).length} | ${e.ids.filter(e=>!e.startsWith(`real-`)).length} |`),i=[...new Set(t.filter(e=>!e.id.startsWith(`ds-concept-real-`)).map(e=>e.tags[0]))];return{id:`ds-concept-summary-20261201`,title:`数据结构概念题精选 · 真题与模拟题`,date:$C,catalog:`topic`,summary:`历年真题概念题 ${n} 道、模拟卷同类题 ${t.length-n} 道，按六章、${tw.length} 种考法归组；配套题目本与解析本两册 PDF。`,materials:[{id:`ds-concept-summary-overview`,title:`总览 · 考法分布、选题口径与 PDF`,type:`知识点`,date:$C,chapter:`00 · 总览`,tags:[`选择题`],summary:`${t.length} 道概念题的章节与考法分布、选题口径，以及题目本和解析本 PDF 下载。`,content:String.raw`### PDF 下载
+`),solution:fw(`ds-concept-${e}`)}};function mw(e){let t=ow.flatMap(({chapter:t,kind:n,ids:r})=>r.map(r=>{let i=`${t} · ${n}`;if(r.startsWith(`real-`))return pw(r,i);let a=e.find(e=>aw[e.id]&&e.materials.some(e=>e.id===r));if(!a)throw Error(`数据结构精选找不到模拟题卡：${r}`);let o=a.materials.find(e=>e.id===r);if(o.type!==`题目`||o.questionNumber===void 0||o.questionNumber>11)throw Error(`数据结构精选收录了非数据结构选择题：${r}`);let s=aw[a.id];return{...o,title:`${s} · ${KC(o.title)}`,chapter:i,tags:[s,`选择题`,t.slice(5)],source:`${s}第 ${o.questionNumber} 题。题面与原卷一致（原题卡在「${a.title}」课次），解析为本精选重写。`,solution:fw(r)}}));if(new Set(t.map(e=>e.id)).size!==t.length)throw Error(`数据结构精选有重复题`);let n=t.filter(e=>e.id.startsWith(`ds-concept-real-`)).length,r=ow.map((e,t)=>`| ${t===0||ow[t-1].chapter!==e.chapter?e.chapter:``} | ${e.kind} | ${e.ids.filter(e=>e.startsWith(`real-`)).length} | ${e.ids.filter(e=>!e.startsWith(`real-`)).length} |`),i=[...new Set(t.filter(e=>!e.id.startsWith(`ds-concept-real-`)).map(e=>e.tags[0]))];return{id:`ds-concept-summary-20261201`,title:`数据结构概念题精选 · 真题与模拟题`,date:iw,catalog:`topic`,summary:`历年真题概念题 ${n} 道、模拟卷同类题 ${t.length-n} 道，按六章、${ow.length} 种考法归组；配套题目本与解析本两册 PDF。`,materials:[{id:`ds-concept-summary-overview`,title:`总览 · 考法分布、选题口径与 PDF`,type:`知识点`,date:iw,chapter:`00 · 总览`,tags:[`选择题`],summary:`${t.length} 道概念题的章节与考法分布、选题口径，以及题目本和解析本 PDF 下载。`,content:String.raw`### PDF 下载
 
 - [数据结构概念题精选 · 题目本（题目、答题线与末页答案速查）](handouts/ds-concept-workbook.pdf)
 - [数据结构概念题精选 · 解析本（同一题号的答案、解析与易错点）](handouts/ds-concept-solutions.pdf)
@@ -28703,9 +30138,11 @@ ${r.join(`
 只收定义、性质、机制与概念关系辨析；不收数值计算、代码执行、算法逐步模拟、需按具体实例构造或枚举的题，也不收要看图的题。
 
 - **真题**：从 2009–2026 年 65 道数据结构概念题（见「历年真题概念题 · 四科 PDF」课次）中去掉同一性质反复考查的重复题和过浅的送分题。题面据第三方公开转录，非官方原卷扫描。
-- **模拟题**：从里昂 1–8 与 ${i.filter(e=>!e.startsWith(`里昂`)).join(`、`)} 等卷的数据结构选择题中按同一口径挑选，剔除超纲、题面有歧义或答案有争议的题，以及与真题考法完全雷同的题；题面与解析复用各卷讲义。
+- **模拟题**：从里昂 1–8 与 ${i.filter(e=>!e.startsWith(`里昂`)).join(`、`)} 等卷的数据结构选择题中按同一口径挑选，剔除超纲、题面有歧义或答案有争议的题，以及与真题考法完全雷同的题；题面沿用各卷讲义。
 
-同一考法下先真题、后模拟题。题卡标签可按年份、卷名或章节筛选。`},...t]}}var cw=[`题目`,`知识点`],lw=[{id:`forest-to-binary-min-height`,questionNumber:4,title:`森林转换为二叉树：最小高度如何判断？`,type:`题目`,date:`2026-09-29`,chapter:`树与二叉树 · 森林转换`,tags:[`森林与二叉树转换`,`左孩子右兄弟`,`树的高度`],summary:`5 棵树分别有 2、3、4、5、7 个结点。树的次序可任意安排，如何判断转换后二叉树的最小高度？`,source:`用户提供的题目截图，标注为“2026 · 第4题 · 2分”；未独立核验原始试卷出处。解析为本站推导，并非引用官方答案。`,content:String.raw`森林 $F$ 中有 5 棵树，其结点个数分别为 2、3、4、5、7，森林中树的次序可以任意，问 $F$ 对应的二叉树最小高度为多少？
+每题解析统一按「答案与题眼 → 这题在考什么 → 逐项分析 → 讲课提示 → 易错点」组织，供课堂直接使用。
+
+同一考法下先真题、后模拟题。题卡标签可按年份、卷名或章节筛选。`},...t]}}var hw=[`题目`,`知识点`],gw=[{id:`forest-to-binary-min-height`,questionNumber:4,title:`森林转换为二叉树：最小高度如何判断？`,type:`题目`,date:`2026-09-29`,chapter:`树与二叉树 · 森林转换`,tags:[`森林与二叉树转换`,`左孩子右兄弟`,`树的高度`],summary:`5 棵树分别有 2、3、4、5、7 个结点。树的次序可任意安排，如何判断转换后二叉树的最小高度？`,source:`用户提供的题目截图，标注为“2026 · 第4题 · 2分”；未独立核验原始试卷出处。解析为本站推导，并非引用官方答案。`,content:String.raw`森林 $F$ 中有 5 棵树，其结点个数分别为 2、3、4、5、7，森林中树的次序可以任意，问 $F$ 对应的二叉树最小高度为多少？
 
 - **A．** 5
 - **B．** 6
@@ -29101,7 +30538,7 @@ int main(void) {
 - 以为代码段一定是私有的：只读可共享，fork 后父子通常共享代码段，写时复制主要作用在数据页上。
 - 以为「数据段装的是所有变量」：局部变量在栈，动态分配在堆。
 - 以为页表在进程的地址空间里：每个进程一套页表，但页表本身放在内核中，由 PCB 的存储管理信息指向。
-- 把「进程切换」与「线程切换」等同：前者要换页表/地址空间，后者不换。`}],uw=[{id:`wangdao-mock1-major-41`,questionNumber:41,title:`邻接矩阵的强连通分量、顶点度数与最小生成树`,type:`题目`,date:`2026-09-30`,chapter:`图 · 邻接矩阵 / 连通性 / 最小生成树`,tags:[`邻接矩阵`,`强连通分量`,`出度与入度`,`最小生成树`,`Prim`,`Kruskal`],summary:`给一个 5 阶邻接矩阵，三问：强连通分量个数、读一段 C 函数的功能并求返回值、无向图最小生成树的算法选择与权值。`,source:`用户提供的截图，页脚为「408 模拟 · 26 王道 8 套卷」（含公众号水印）；截图未附官方答案，本页结论均由本站独立复算：强连通分量用可达矩阵、函数返回值按 C 代码逐项模拟、最小生成树用 Prüfer 序列穷举 125 棵生成树验证。`,content:String.raw`## 二、综合应用题
+- 把「进程切换」与「线程切换」等同：前者要换页表/地址空间，后者不换。`}],_w=[{id:`wangdao-mock1-major-41`,questionNumber:41,title:`邻接矩阵的强连通分量、顶点度数与最小生成树`,type:`题目`,date:`2026-09-30`,chapter:`图 · 邻接矩阵 / 连通性 / 最小生成树`,tags:[`邻接矩阵`,`强连通分量`,`出度与入度`,`最小生成树`,`Prim`,`Kruskal`],summary:`给一个 5 阶邻接矩阵，三问：强连通分量个数、读一段 C 函数的功能并求返回值、无向图最小生成树的算法选择与权值。`,source:`用户提供的截图，页脚为「408 模拟 · 26 王道 8 套卷」（含公众号水印）；截图未附官方答案，本页结论均由本站独立复算：强连通分量用可达矩阵、函数返回值按 C 代码逐项模拟、最小生成树用 Prüfer 序列穷举 125 棵生成树验证。`,content:String.raw`## 二、综合应用题
 
 (41)（10 分）某有向图 $G$ 的邻接矩阵如下所示，顶点从 0 开始编号，回答下列问题。
 
@@ -29527,7 +30964,7 @@ $$
 
 ### 3. 下次遇到同类题怎么办
 
-混合页大小题先做**目录判型→选地址划分→检查有效位→转换／异常处理**。页框基址、表项位置与最终数据位置是三个不同地址，置换也不能跨大小直接挪用页框。`}}],dw=[{id:`wangdao-mock2-major-01`,questionNumber:1,title:`二叉树递归求高度的时间复杂度`,type:`题目`,date:`2026-09-30`,chapter:`树 · 二叉树遍历与复杂度`,tags:[`二叉树`,`递归`,`时间复杂度`,`树高`],summary:`分析递归计算二叉树高度的 maxFunc：判断每个结点的访问次数，并区分时间复杂度与递归栈空间复杂度。`,source:`题目来自用户提供的「408 模拟 · 26 王道 8 套卷」照片；截图未显示答案，故本题答案为本站推导。`,content:String.raw`## 一、单项选择题
+混合页大小题先做**目录判型→选地址划分→检查有效位→转换／异常处理**。页框基址、表项位置与最终数据位置是三个不同地址，置换也不能跨大小直接挪用页框。`}}],vw=[{id:`wangdao-mock2-major-01`,questionNumber:1,title:`二叉树递归求高度的时间复杂度`,type:`题目`,date:`2026-09-30`,chapter:`树 · 二叉树遍历与复杂度`,tags:[`二叉树`,`递归`,`时间复杂度`,`树高`],summary:`分析递归计算二叉树高度的 maxFunc：判断每个结点的访问次数，并区分时间复杂度与递归栈空间复杂度。`,source:`题目来自用户提供的「408 模拟 · 26 王道 8 套卷」照片；截图未显示答案，故本题答案为本站推导。`,content:String.raw`## 一、单项选择题
 
 (01) 设二叉树共有 $n$ 个结点，则下列程序段的时间复杂度是（ ）。
 
@@ -30362,7 +31799,7 @@ C 是本题教材层面的概念性描述：符号链以路径名做间接引用
 
 **问：** 把置换策略从 LRU 换成 FIFO，会影响正确性吗？
 
-**答：** 在两种策略都正确处理脏块写回、访问一致性和必要同步的前提下，改换淘汰策略主要改变命中率及写回时机，不应改变正常运行时读取到的逻辑内容。淘汰脏块前必须保留或写回其修改；不能用「最终会写回」替代这一要求。`}}],fw=[{id:`io-interrupt-dma-bus-clock`,questionNumber:44,title:`中断与 DMA 的请求次数和 I/O 总线时钟`,type:`题目`,date:`2026-10-01`,chapter:`输入/输出系统 · 中断与 DMA`,tags:[`中断方式`,`DMA`,`周期窃取`,`I/O 总线`,`访存次数`],summary:`由主频、CPI 与 Cache 命中率求每秒访主存次数，再由字符设备中断与块设备 DMA 的传输率求每秒请求次数和 I/O 总线时钟下限。`,source:`学生提供的试卷照片（第 6 页，第 44 题），图上未显示答案；解析为本站推导。K/M 按十进制（1KB=1000B、1MB=10^6 B）取值，与 2009 年 408 真题官方解法同一口径；1024 进制下的结果见解析与追问。`,content:String.raw`（44）某计算机主频为 200MHz，CPI 为 5，存储器总线宽度为 32 位。准备连接一个数据传输率为 20KB/s 的字符设备，及 1 个数据传输率为 1MB/s 的块设备；字符设备采用中断方式 I/O，块设备采用 DMA 方式 I/O，DMA 传送方式为周期窃取方式，每次 DMA 传送数据块大小为 4000B。请回答：
+**答：** 在两种策略都正确处理脏块写回、访问一致性和必要同步的前提下，改换淘汰策略主要改变命中率及写回时机，不应改变正常运行时读取到的逻辑内容。淘汰脏块前必须保留或写回其修改；不能用「最终会写回」替代这一要求。`}}],yw=[{id:`io-interrupt-dma-bus-clock`,questionNumber:44,title:`中断与 DMA 的请求次数和 I/O 总线时钟`,type:`题目`,date:`2026-10-01`,chapter:`输入/输出系统 · 中断与 DMA`,tags:[`中断方式`,`DMA`,`周期窃取`,`I/O 总线`,`访存次数`],summary:`由主频、CPI 与 Cache 命中率求每秒访主存次数，再由字符设备中断与块设备 DMA 的传输率求每秒请求次数和 I/O 总线时钟下限。`,source:`学生提供的试卷照片（第 6 页，第 44 题），图上未显示答案；解析为本站推导。K/M 按十进制（1KB=1000B、1MB=10^6 B）取值，与 2009 年 408 真题官方解法同一口径；1024 进制下的结果见解析与追问。`,content:String.raw`（44）某计算机主频为 200MHz，CPI 为 5，存储器总线宽度为 32 位。准备连接一个数据传输率为 20KB/s 的字符设备，及 1 个数据传输率为 1MB/s 的块设备；字符设备采用中断方式 I/O，块设备采用 DMA 方式 I/O，DMA 传送方式为周期窃取方式，每次 DMA 传送数据块大小为 4000B。请回答：
 
 1）若 CPU 平均每条指令访存 1.2 次，Cache 命中率为 0.98，则 CPU 平均每秒访问主存次数是多少？
 
@@ -30479,7 +31916,7 @@ $$
 
 ### 3. 下次遇到同类题怎么办
 
-虚存题按**地址到页号→初始驻留→逐次更新→时间模型**走。题给“一次交换”的耗时按其定义使用，替换策略变化时重新分析淘汰对象。`}}],pw=[{id:`mock-exam-1-ds-q01`,questionNumber:1,title:`循环队列 tag 判空与判满`,type:`题目`,date:`2026-10-02`,chapter:`栈、队列和数组 · 循环队列`,tags:[`循环队列`,`队空队满判定`,`tag 标记法`],summary:`循环队列用 tag 区分队空与队满，给 MAXSIZE、front、rear、tag 求元素个数。`,source:`用户提供的扫描件 docs/book/一.pdf（模拟试题一）第 1 页；卷面未印参考答案，解析为本站独立推导并由脚本枚举复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（1）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`设循环队列的存储结构如下，其中 $front$ 指向队头元素，$rear$ 指向下一个可插入位置；$tag=0$ 表示最近一次对队列的操作是删除，$tag=1$ 表示最近一次操作是插入。当 $front=rear$ 时，由 $tag$ 区分队空与队满。若 $MAXSIZE=24$，$front=7$，$rear=19$，$tag=1$，则队列中的元素个数为（　）。
+虚存题按**地址到页号→初始驻留→逐次更新→时间模型**走。题给“一次交换”的耗时按其定义使用，替换策略变化时重新分析淘汰对象。`}}],bw=[{id:`mock-exam-1-ds-q01`,questionNumber:1,title:`循环队列 tag 判空与判满`,type:`题目`,date:`2026-10-02`,chapter:`栈、队列和数组 · 循环队列`,tags:[`循环队列`,`队空队满判定`,`tag 标记法`],summary:`循环队列用 tag 区分队空与队满，给 MAXSIZE、front、rear、tag 求元素个数。`,source:`用户提供的扫描件 docs/book/一.pdf（模拟试题一）第 1 页；卷面未印参考答案，解析为本站独立推导并由脚本枚举复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（1）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`设循环队列的存储结构如下，其中 $front$ 指向队头元素，$rear$ 指向下一个可插入位置；$tag=0$ 表示最近一次对队列的操作是删除，$tag=1$ 表示最近一次操作是插入。当 $front=rear$ 时，由 $tag$ 区分队空与队满。若 $MAXSIZE=24$，$front=7$，$rear=19$，$tag=1$，则队列中的元素个数为（　）。
 
 - A．11
 - B．12
@@ -32011,7 +33448,7 @@ D() { consumer(fullD); }
 
 ### 3. 下次遇到同类题怎么办
 
-**先比较源 IP 与目的 IP 是否同网段**，再决定下一跳是目的主机还是默认网关；凡是跨网段，发送方 ARP 的永远是网关接口的 MAC，而能与对端直接 ARP 的永远是「与对端同网段的那个路由器接口」。`}}],mw=[{id:`mock-exam-2-ds-q01`,questionNumber:1,title:`循环累加平方和的时间复杂度`,type:`题目`,date:`2026-10-02`,chapter:`绪论 · 算法的时间复杂度分析`,tags:[`时间复杂度`,`循环次数估计`,`平方和求和`],summary:`给定一个累加平方和、返回首个使累加和超过 n 的 i 的函数，判断其时间复杂度量级。`,source:`2027 年 408 模拟试题（二）第 1 题，扫描版试卷（无文字层）。原卷未印参考答案，本页答案由本地独立推导并用脚本实跑验证，非引用官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（2）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`设 $n$ 为正整数，且不考虑整数溢出，函数 findMinI 的时间复杂度为（　）。
+**先比较源 IP 与目的 IP 是否同网段**，再决定下一跳是目的主机还是默认网关；凡是跨网段，发送方 ARP 的永远是网关接口的 MAC，而能与对端直接 ARP 的永远是「与对端同网段的那个路由器接口」。`}}],xw=[{id:`mock-exam-2-ds-q01`,questionNumber:1,title:`循环累加平方和的时间复杂度`,type:`题目`,date:`2026-10-02`,chapter:`绪论 · 算法的时间复杂度分析`,tags:[`时间复杂度`,`循环次数估计`,`平方和求和`],summary:`给定一个累加平方和、返回首个使累加和超过 n 的 i 的函数，判断其时间复杂度量级。`,source:`2027 年 408 模拟试题（二）第 1 题，扫描版试卷（无文字层）。原卷未印参考答案，本页答案由本地独立推导并用脚本实跑验证，非引用官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（2）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`设 $n$ 为正整数，且不考虑整数溢出，函数 findMinI 的时间复杂度为（　）。
 
 ~~~c
 int findMinI(int n) {
@@ -33260,7 +34697,7 @@ R 要把帧从 eth2 交给 172.16.0.2，但缺其 MAC，于是在 eth2 所在链
 
 ### 3. 下次遇到同类题怎么办
 
-**先确定下一跳和出接口，再套"换 MAC 不换 IP"模板，最后判断是否需要 ARP。** 判断 ARP 对象时只盯"本链路的下一跳"，不要被最终目的地址带偏。`}}],hw=[{id:`mock-exam-3-ds-q01`,questionNumber:1,title:`线性结构的存储方式`,type:`题目`,date:`2026-10-02`,chapter:`栈和队列 · 存储结构`,tags:[`循环队列`,`共享栈`,`静态链表`,`十字链表`],summary:`循环队列、共享栈、静态链表、稀疏矩阵十字链表四种存储方式的叙述，找出错误的一项。`,source:`原卷《计算机学科专业基础模拟试题（三）》扫描件第 1 页（第 1 页共 11 页）；卷内未印参考答案，本题答案由本站独立推导并以脚本模拟复核，非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（3）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`下列关于线性结构存储方式的叙述中，错误的是（　）。
+**先确定下一跳和出接口，再套"换 MAC 不换 IP"模板，最后判断是否需要 ARP。** 判断 ARP 对象时只盯"本链路的下一跳"，不要被最终目的地址带偏。`}}],Sw=[{id:`mock-exam-3-ds-q01`,questionNumber:1,title:`线性结构的存储方式`,type:`题目`,date:`2026-10-02`,chapter:`栈和队列 · 存储结构`,tags:[`循环队列`,`共享栈`,`静态链表`,`十字链表`],summary:`循环队列、共享栈、静态链表、稀疏矩阵十字链表四种存储方式的叙述，找出错误的一项。`,source:`原卷《计算机学科专业基础模拟试题（三）》扫描件第 1 页（第 1 页共 11 页）；卷内未印参考答案，本题答案由本站独立推导并以脚本模拟复核，非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（3）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`下列关于线性结构存储方式的叙述中，错误的是（　）。
 
 - **A．** 循环队列采用“牺牲一个存储单元”法时，front=rear 表示队满
 - **B．** 共享栈的两个栈顶指针分别为 top1 和 top2，且分别从数组两端向中间增长时，top1+1=top2 表示栈满
@@ -34734,7 +36171,7 @@ RouterA 删除该路由前的主要收敛过程：C 泛洪 Type 1 → B 收到�
 
 ### 3. 下次遇到同类题怎么办
 
-先分区、再定角色（内部路由器/ABR/ASBR）、后判 LSA 作用范围，最后才做开销累加与收敛分析；避免把“区域内泛洪”和“跨区通告”的 LSA 类型弄混。`}}],gw=[{id:`mock-exam-4-ds-q01`,questionNumber:1,title:`数据结构应用特性判断`,type:`题目`,date:`2026-10-02`,chapter:`绪论 · 数据结构与算法的应用`,tags:[`栈与函数调用`,`BFS队列`,`哈希表装填因子`,`线索二叉树`],summary:`判断关于栈、BFS 队列、哈希表装填因子与线索二叉树的四条应用特性陈述中，哪些正确。`,source:`题目来自用户提供的「模拟试题（四）」扫描件（数据结构第 1～11 题）；原卷未印参考答案，以下答案与解析为本站独立推导，并非引用官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（4）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`以下关于数据结构应用特性的描述中，正确的是（　）。
+先分区、再定角色（内部路由器/ABR/ASBR）、后判 LSA 作用范围，最后才做开销累加与收敛分析；避免把“区域内泛洪”和“跨区通告”的 LSA 类型弄混。`}}],Cw=[{id:`mock-exam-4-ds-q01`,questionNumber:1,title:`数据结构应用特性判断`,type:`题目`,date:`2026-10-02`,chapter:`绪论 · 数据结构与算法的应用`,tags:[`栈与函数调用`,`BFS队列`,`哈希表装填因子`,`线索二叉树`],summary:`判断关于栈、BFS 队列、哈希表装填因子与线索二叉树的四条应用特性陈述中，哪些正确。`,source:`题目来自用户提供的「模拟试题（四）」扫描件（数据结构第 1～11 题）；原卷未印参考答案，以下答案与解析为本站独立推导，并非引用官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（4）解析」（第 1 页答案总表与逐题解析）；本站答案已逐题核对一致。`,content:String.raw`以下关于数据结构应用特性的描述中，正确的是（　）。
 
 - Ⅰ．在操作系统函数调用机制中，栈用于实现函数递归调用时局部变量、返回地址等信息的顺序存取与管理，遵循后进先出原则
 - Ⅱ．BFS执行过程中，队列用于保存已经被发现、但其邻接点尚未全部检查的顶点，使顶点按发现的先后次序接受扩展，从而实现逐层遍历
@@ -36152,7 +37589,7 @@ $$524-1=523\ \text{B}$$
 2. 用总长 −40 得数据长度，再解读数据开头的 "HTTP/1.1" 印证这是 B→A 的响应。
 3. 明确"谁是发送方"：源端口 80 = 服务器 B，目的端口 = 客户端 A。
 4. 序号题统一用"SYN 占 1 个序号"把起点对齐到 1，再算累计字节。
-5. 拥塞窗口题先问"收到几个新确认"，慢开始每个新确认 +1 MSS；超时则 ssthresh 减半、cwnd 回 1。`}}],_w=[{id:`mock-exam-5-ds-q01`,questionNumber:1,title:`邻接表存储与操作的时间空间分析`,type:`题目`,date:`2026-10-11`,chapter:`图 · 图的存储结构`,tags:[`邻接表`,`空间复杂度`,`出边表`,`有向图操作`],summary:`稀疏有向图用邻接表存储，判断关于空间复杂度与枚举、判边、删边时间的四个说法。`,source:`用户提供的扫描件 docs/book/5.pdf（lion模拟卷5）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（5）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`某三维场景包含 $n$ 个对象，对象之间的“依赖”关系构成有向图 $G=(V,E)$，其中 $|E|=e$，且 $e\ll n^2$。现采用邻接表存储该图：顶点表采用顺序存储，每个顶点的出边表采用无序单链表，且不设置其他辅助索引。设顶点 $v$ 的出度为 $d^+(v)$，下列说法正确的是（　）。
+5. 拥塞窗口题先问"收到几个新确认"，慢开始每个新确认 +1 MSS；超时则 ssthresh 减半、cwnd 回 1。`}}],ww=[{id:`mock-exam-5-ds-q01`,questionNumber:1,title:`邻接表存储与操作的时间空间分析`,type:`题目`,date:`2026-10-11`,chapter:`图 · 图的存储结构`,tags:[`邻接表`,`空间复杂度`,`出边表`,`有向图操作`],summary:`稀疏有向图用邻接表存储，判断关于空间复杂度与枚举、判边、删边时间的四个说法。`,source:`用户提供的扫描件 docs/book/5.pdf（lion模拟卷5）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（5）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`某三维场景包含 $n$ 个对象，对象之间的“依赖”关系构成有向图 $G=(V,E)$，其中 $|E|=e$，且 $e\ll n^2$。现采用邻接表存储该图：顶点表采用顺序存储，每个顶点的出边表采用无序单链表，且不设置其他辅助索引。设顶点 $v$ 的出度为 $d^+(v)$，下列说法正确的是（　）。
 
 - A．存储该图所需的空间复杂度为 $O(n^2)$
 - B．枚举顶点 $v$ 直接依赖的全部对象所需的时间复杂度为 $O(d^+(v))$
@@ -37922,7 +39359,7 @@ $$\min(2\times1000,\ 2000)=2000\ \text{B}$$
 
 ### 3. 下次遇到同类题怎么办
 
-**一律先画「事件—状态」两列表格，逐行填 ack、cwnd、在途数据，再回答任何小问。** 判阶段看 cwnd 与 ssthresh 的大小关系；判重复确认只看「确认号有没有前进」；判重传类型看「是 3 个重复确认触发（快重传，cwnd 不打回 1）还是超时触发（cwnd 打回 1）」。最后回答「还能发多少」时，永远记得同时受拥塞窗口与接收方通告窗口两个约束。`}}],vw=[{id:`mock-exam-6-ds-q01`,questionNumber:1,title:`斐波那契递归与迭代的时空复杂度`,type:`题目`,date:`2026-10-11`,chapter:`绪论 · 算法与复杂度分析`,tags:[`时间复杂度`,`空间复杂度`,`递归与迭代`,`备忘录法`],summary:`对比斐波那契的递归、循环与备忘录实现，判断关于时空复杂度的错误描述。`,source:`用户提供的扫描件 docs/book/6.pdf（lion模拟卷6）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（6）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`以下两段代码分别采用递归和循环方式计算斐波那契数。设 $n\ge 2$，两段代码分别独立运行，忽略整数溢出。关于这两段代码的描述，错误的是（　）。
+**一律先画「事件—状态」两列表格，逐行填 ack、cwnd、在途数据，再回答任何小问。** 判阶段看 cwnd 与 ssthresh 的大小关系；判重复确认只看「确认号有没有前进」；判重传类型看「是 3 个重复确认触发（快重传，cwnd 不打回 1）还是超时触发（cwnd 打回 1）」。最后回答「还能发多少」时，永远记得同时受拥塞窗口与接收方通告窗口两个约束。`}}],Tw=[{id:`mock-exam-6-ds-q01`,questionNumber:1,title:`斐波那契递归与迭代的时空复杂度`,type:`题目`,date:`2026-10-11`,chapter:`绪论 · 算法与复杂度分析`,tags:[`时间复杂度`,`空间复杂度`,`递归与迭代`,`备忘录法`],summary:`对比斐波那契的递归、循环与备忘录实现，判断关于时空复杂度的错误描述。`,source:`用户提供的扫描件 docs/book/6.pdf（lion模拟卷6）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（6）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`以下两段代码分别采用递归和循环方式计算斐波那契数。设 $n\ge 2$，两段代码分别独立运行，忽略整数溢出。关于这两段代码的描述，错误的是（　）。
 
 ~~~c
 // 递归实现
@@ -39783,7 +41220,7 @@ cwnd     1   2   4   8   9      （第 4 轮 cwnd 达到 ssthresh=8，之后每�
 
 ### 3. 下次遇到同类题怎么办
 
-**把大题拆成小题、小题各自成段，每段算完立刻写结论。** 见到 TCP 首部十六进制就按字节切分并对照首部图；见到「RTT $+$ 传输时间」就把两者分清、只加一次；见到 cwnd 变化就先写「当前是慢开始还是拥塞避免，是否刚发生超时/快重传」，再按规则推进。`}}],yw=[{id:`mock-exam-7-ds-q01`,questionNumber:1,title:`最大优先队列的数据结构选型`,type:`题目`,date:`2026-10-11`,chapter:`栈、队列和数组 · 优先队列`,tags:[`优先队列`,`最大堆`,`建堆时间复杂度`,`插入删除复杂度`],summary:`要求建队 O(n)、插入与删除最大元素最坏 O(log n)，选出最合适的数据结构。`,source:`用户提供的扫描件 docs/book/7.pdf（lion模拟卷7）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（7）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`将一个含 $n$ 个关键字的无序序列建立为最大优先队列，之后需要频繁执行插入元素和删除最大关键字元素的操作。若要求建队时间为 $O(n)$，且插入和删除最大关键字元素的最坏时间复杂度均为 $O(\log n)$，则最适合采用（　）。
+**把大题拆成小题、小题各自成段，每段算完立刻写结论。** 见到 TCP 首部十六进制就按字节切分并对照首部图；见到「RTT $+$ 传输时间」就把两者分清、只加一次；见到 cwnd 变化就先写「当前是慢开始还是拥塞避免，是否刚发生超时/快重传」，再按规则推进。`}}],Ew=[{id:`mock-exam-7-ds-q01`,questionNumber:1,title:`最大优先队列的数据结构选型`,type:`题目`,date:`2026-10-11`,chapter:`栈、队列和数组 · 优先队列`,tags:[`优先队列`,`最大堆`,`建堆时间复杂度`,`插入删除复杂度`],summary:`要求建队 O(n)、插入与删除最大元素最坏 O(log n)，选出最合适的数据结构。`,source:`用户提供的扫描件 docs/book/7.pdf（lion模拟卷7）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（7）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`将一个含 $n$ 个关键字的无序序列建立为最大优先队列，之后需要频繁执行插入元素和删除最大关键字元素的操作。若要求建队时间为 $O(n)$，且插入和删除最大关键字元素的最坏时间复杂度均为 $O(\log n)$，则最适合采用（　）。
 
 - A．无序顺序表
 - B．有序顺序表
@@ -41697,7 +43134,7 @@ LCP 完成而 IPCP 未完成时不能传 IPv4 分组：IPv4 协议尚未在该�
 - 见到点到点链路先想到 /30，并牢记"网络地址一定是块起始地址"。
 - 聚合路由先列出全部子网，再用"能覆盖它们的最长前缀"试算，并检查是否越界覆盖了别人的地址。
 - ARP 问题先画完整转发路径，逐段判断链路类型（PPP / 以太网）。
-- PPP 问题记死三段式：LCP（链路层）→ 认证（可选）→ NCP（网络层），缺哪一段就断在哪一层。`}}],bw=[{id:`mock-exam-8-ds-q01`,questionNumber:1,title:`数据结构与算法基本概念辨析`,type:`题目`,date:`2026-10-11`,chapter:`绪论 · 数据结构与算法`,tags:[`逻辑结构`,`存储结构`,`空间复杂度`,`时间复杂度`],summary:`四条关于数据结构与算法的说法，选出正确的一项。`,source:`用户提供的扫描件 docs/book/八.pdf（lion模拟卷8）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（8）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`下列关于数据结构与算法的说法中，正确的是（　）。
+- PPP 问题记死三段式：LCP（链路层）→ 认证（可选）→ NCP（网络层），缺哪一段就断在哪一层。`}}],Dw=[{id:`mock-exam-8-ds-q01`,questionNumber:1,title:`数据结构与算法基本概念辨析`,type:`题目`,date:`2026-10-11`,chapter:`绪论 · 数据结构与算法`,tags:[`逻辑结构`,`存储结构`,`空间复杂度`,`时间复杂度`],summary:`四条关于数据结构与算法的说法，选出正确的一项。`,source:`用户提供的扫描件 docs/book/八.pdf（lion模拟卷8）第 1 页（扫描件 PDF 第 2 页）；原卷未印参考答案，答案为本站独立推导并经脚本复核，并非官方答案。官方答案见 docs/book/官方答案/ 中「2027里昂408模拟卷试题（8）解析」第 1 页答案总表与逐题解析；本站单选答案已与该答案表逐题核对一致。`,content:String.raw`下列关于数据结构与算法的说法中，正确的是（　）。
 
 - A．数据的逻辑结构描述数据元素之间的逻辑关系，与具体存储实现无关
 - B．一种逻辑结构只能采用一种存储结构实现
@@ -43817,7 +45254,7 @@ $$L=\left\lfloor\frac{1000-20}{8}\right\rfloor\times8=122\times8=976\ \text{B}$$
 - **VLSM**：口诀「需求 = 主机 + 接口，取最小 $2^h-2$，块首必对齐」。
 - **NAPT**：口诀「只改源、目的不动，回程反查定唯一」。
 - **分片**：口诀「上限 = ⌊(MTU−首部)/8⌋×8，偏移 = 字节偏移 ÷8，末片 MF=0」。
-`}}],xw=[{id:`rare-rbt-principles`,title:`红黑树的五条性质与高度界：NIL、黑高怎么算`,type:`知识点`,date:`2026-10-06`,chapter:`查找 · 红黑树`,tags:[`红黑树`,`黑高`,`NIL与实叶`,`高度界与证明`,`合法性判定`],summary:`红黑树的五条性质、NIL 与实叶的区别、黑高 bh 的约定，以及 n≥2^b−1 与 h≤2b≤2log₂(n+1) 的证明思路、判题审查顺序和结点颜色数的常见误区。`,source:`知识点整理：MIT 6.046J Lecture 10（性质、高度界与 2-3-4 合并）及 UPenn CIS 552 RedBlack（性质与样例）。正文数字示例由本站独立编制，文献链接见末尾。`,content:String.raw`## 五条性质
+`}}],Ow=[{id:`rare-rbt-principles`,title:`红黑树的五条性质与高度界：NIL、黑高怎么算`,type:`知识点`,date:`2026-10-06`,chapter:`查找 · 红黑树`,tags:[`红黑树`,`黑高`,`NIL与实叶`,`高度界与证明`,`合法性判定`],summary:`红黑树的五条性质、NIL 与实叶的区别、黑高 bh 的约定，以及 n≥2^b−1 与 h≤2b≤2log₂(n+1) 的证明思路、判题审查顺序和结点颜色数的常见误区。`,source:`知识点整理：MIT 6.046J Lecture 10（性质、高度界与 2-3-4 合并）及 UPenn CIS 552 RedBlack（性质与样例）。正文数字示例由本站独立编制，文献链接见末尾。`,content:String.raw`## 五条性质
 
 红黑树是一棵二叉搜索树，每个实结点额外记录红或黑的颜色（理论上只需 1 bit，实际内存占用由实现决定），并满足：
 
@@ -45865,7 +47302,7 @@ Kruskal 从五个单点开始，按顺序检查边。两端不在同一集合时
 
 ### 3. 下次遇到同类题怎么办
 
-区分原图边、生成树边、双亲指针三类关系；到 n−1 条提前结束。静态删边可重建，在线增量与在线全动态问题不要混用结论。`}}],Sw=[{id:`graph-20261016-topo-kp`,title:`拓扑排序：AOV 网、Kahn 入度法、唯一性判据与矩阵上三角`,type:`知识点`,date:`2026-10-16`,chapter:`图 · 拓扑排序`,tags:[`拓扑排序`,`AOV网`,`入度`,`零入度缓冲区`,`DAG`,`拓扑序唯一性`,`邻接矩阵上三角`,`复杂度`],summary:`掌握 AOV 网、Kahn 入度更新、DAG 判环、拓扑序唯一性与计数、矩阵重排，以及普通队列和最小堆的复杂度差异。`,source:`本站原创 408 风格知识点整理（不是历年真题，也不是任何官方答案）；本组题目、答案与代码均由本站独立编写；答案已用独立 Python 脚本穷举全排列复核，综合题的 C 程序已用 TinyCC 0.9.27 win64 实际编译运行（编译返回码 0），并与穷举参考解逐图比对。基础知识依据 Princeton《Algorithms》4th ed. 在线教材 4.1 无向图 https://algs4.cs.princeton.edu/41graph/ 与 4.2 有向图 https://algs4.cs.princeton.edu/42digraph/`,content:String.raw`## AOV 网与拓扑序列
+区分原图边、生成树边、双亲指针三类关系；到 n−1 条提前结束。静态删边可重建，在线增量与在线全动态问题不要混用结论。`}}],kw=[{id:`graph-20261016-topo-kp`,title:`拓扑排序：AOV 网、Kahn 入度法、唯一性判据与矩阵上三角`,type:`知识点`,date:`2026-10-16`,chapter:`图 · 拓扑排序`,tags:[`拓扑排序`,`AOV网`,`入度`,`零入度缓冲区`,`DAG`,`拓扑序唯一性`,`邻接矩阵上三角`,`复杂度`],summary:`掌握 AOV 网、Kahn 入度更新、DAG 判环、拓扑序唯一性与计数、矩阵重排，以及普通队列和最小堆的复杂度差异。`,source:`本站原创 408 风格知识点整理（不是历年真题，也不是任何官方答案）；本组题目、答案与代码均由本站独立编写；答案已用独立 Python 脚本穷举全排列复核，综合题的 C 程序已用 TinyCC 0.9.27 win64 实际编译运行（编译返回码 0），并与穷举参考解逐图比对。基础知识依据 Princeton《Algorithms》4th ed. 在线教材 4.1 无向图 https://algs4.cs.princeton.edu/41graph/ 与 4.2 有向图 https://algs4.cs.princeton.edu/42digraph/`,content:String.raw`## AOV 网与拓扑序列
 
 - **AOV 网**（Activity On Vertex）：顶点表示活动，有向边 $u \to v$ 表示 u 是 v 的直接前驱，也就是 u 完成后 v 才能开始。
 - **拓扑序列**：把图中全部 $n$ 个顶点排成 $v_1, v_2, \dots, v_n$，使每条边 $(u,v)$ 都满足 u 排在 v 前面。顶点在序列中只出现一次。
@@ -46453,7 +47890,7 @@ DFS 逆后序（对每个未访问顶点 DFS，后序压栈、最后整体逆序
 
 ### 3. 下次遇到同类题
 
-凡是"多状态输出"的算法题，先问一句"这些状态可以同时为真吗？它们的先后层次是什么？"，把优先级最高的判据放在最前面，再写代码。本例的最高优先级就是有环。`}}],Cw=[{id:`graph-20261016-bfs-basics`,title:`BFS 队列机制与最短路径：FIFO、入队即标记、dist 与统计口径`,type:`知识点`,date:`2026-10-16`,chapter:`图 · 广度优先搜索`,tags:[`BFS`,`FIFO队列`,`入队即标记`,`dist距离`,`层次性质`,`BFS生成树`,`邻接表复杂度`,`非连通图与不可达`,`无权图与等权图`],summary:`掌握 FIFO、入队标记、层次距离、生成森林、存储结构复杂度，以及无权最短路径与路径条数的区别。`,source:`本站原创 408 风格知识点整理，非历年真题、非官方答案；结论与示例由本站独立程序模拟复核，本页代码片段已用 tcc 实际编译运行验证。基础结论对照 Princeton《Algorithms》在线讲义 4.1 Undirected Graphs https://algs4.cs.princeton.edu/41graph/ 与 4.2 Directed Graphs https://algs4.cs.princeton.edu/42digraph/ 。`,content:String.raw`## 一、算法骨架与队列不变式
+凡是"多状态输出"的算法题，先问一句"这些状态可以同时为真吗？它们的先后层次是什么？"，把优先级最高的判据放在最前面，再写代码。本例的最高优先级就是有环。`}}],Aw=[{id:`graph-20261016-bfs-basics`,title:`BFS 队列机制与最短路径：FIFO、入队即标记、dist 与统计口径`,type:`知识点`,date:`2026-10-16`,chapter:`图 · 广度优先搜索`,tags:[`BFS`,`FIFO队列`,`入队即标记`,`dist距离`,`层次性质`,`BFS生成树`,`邻接表复杂度`,`非连通图与不可达`,`无权图与等权图`],summary:`掌握 FIFO、入队标记、层次距离、生成森林、存储结构复杂度，以及无权最短路径与路径条数的区别。`,source:`本站原创 408 风格知识点整理，非历年真题、非官方答案；结论与示例由本站独立程序模拟复核，本页代码片段已用 tcc 实际编译运行验证。基础结论对照 Princeton《Algorithms》在线讲义 4.1 Undirected Graphs https://algs4.cs.princeton.edu/41graph/ 与 4.2 Directed Graphs https://algs4.cs.princeton.edu/42digraph/ 。`,content:String.raw`## 一、算法骨架与队列不变式
 
 BFS 从源点出发，按“距离源点的边数”由近及远逐层访问顶点，只需要一个**先进先出（FIFO）队列**：每次取出队头顶点，把它尚未发现的邻接点依次放到队尾。三条不变式：
 
@@ -46946,7 +48383,7 @@ Q3  dist 与 cnt 全部一致 ? True 不一致顶点: []
 
 ### 3. 下次遇到同类题
 
-先确定计数口径（是否允许中途重复经过顶点、条数是否取模），再套 BFS 的两个数组。凡是要“数条数”的题，都要在第一次发现与再次发现之间划清界线：**距离只在第一次写，条数在每一次等长时加**。`}}],ww=[{id:`graph-20261016-dfs-kp`,title:`深度优先搜索：递归栈、发现与完成时间、生成森林与回边`,type:`知识点`,date:`2026-10-16`,chapter:`数据结构 · 图 · 深度优先搜索`,tags:[`深度优先搜索`,`递归栈`,`发现时间与完成时间`,`生成森林`,`回边`,`逆后序`],summary:`掌握递归栈、发现与完成次序、生成森林，以及无向图父边和有向图灰点判环的区别。`,source:`本站原创知识点整理，配套三道原创 408 风格练习；结论由本站独立推导并用自建 Python 复核脚本从零实跑核验（递归与显式栈逐项对拍、暴力可达性判环、Kahn 判环、3000 组随机小图）。非历年真题、非官方答案。参考 Princeton《Algorithms》第 4 版 §4.1 https://algs4.cs.princeton.edu/41graph/ 与 §4.2 https://algs4.cs.princeton.edu/42digraph/ 。`,content:String.raw`## 一、一次 DFS 访问做了什么
+先确定计数口径（是否允许中途重复经过顶点、条数是否取模），再套 BFS 的两个数组。凡是要“数条数”的题，都要在第一次发现与再次发现之间划清界线：**距离只在第一次写，条数在每一次等长时加**。`}}],jw=[{id:`graph-20261016-dfs-kp`,title:`深度优先搜索：递归栈、发现与完成时间、生成森林与回边`,type:`知识点`,date:`2026-10-16`,chapter:`数据结构 · 图 · 深度优先搜索`,tags:[`深度优先搜索`,`递归栈`,`发现时间与完成时间`,`生成森林`,`回边`,`逆后序`],summary:`掌握递归栈、发现与完成次序、生成森林，以及无向图父边和有向图灰点判环的区别。`,source:`本站原创知识点整理，配套三道原创 408 风格练习；结论由本站独立推导并用自建 Python 复核脚本从零实跑核验（递归与显式栈逐项对拍、暴力可达性判环、Kahn 判环、3000 组随机小图）。非历年真题、非官方答案。参考 Princeton《Algorithms》第 4 版 §4.1 https://algs4.cs.princeton.edu/41graph/ 与 §4.2 https://algs4.cs.princeton.edu/42digraph/ 。`,content:String.raw`## 一、一次 DFS 访问做了什么
 
 从顶点 $u$ 出发，先"发现"它，再依次检查它的每个邻接点 $v$：若 $v$ 没被访问过，就立刻递归进入 $v$；等 $v$ 整棵子树处理完，再回到 $u$ 检查下一个邻接点。$u$ 的邻接点全部检查完毕，$u$ 本身才算"完成"。
 
@@ -47447,7 +48884,7 @@ Python 侧的随机对拍：
 
 ### 3. 下次遇到同类题怎么办
 
-记住三步：**三色 + 帧（顶点、边下标）→ 灰点判环 → 无环时完成序倒序输出**。自查三点：栈帧信息是否完整、判环条件是否只认灰点、外层是否扫过所有顶点。`}}],Tw=`2026-11-19`,Ew=[[aC,`lingyi-1-os-q46`,`零壹一模`,`奇偶交替输出`,`让两个进程合作，依次输出从 1 到 2n 的整数。`],[_w,`mock-exam-5-os-q45`,`里昂模拟卷五`,`协作清点围棋子`,`分别取黑子、白子并计数，最后由第三个进程汇总。`],[vw,`mock-exam-6-os-q46`,`里昂模拟卷六`,`表达式并行计算`,`画出运算前驱关系，确定最大并行度并写出并发计算过程。`],[eC,`ace-6-os-q45`,`Ace 模拟卷六`,`轮船载客`,`船坐满后开航，下空后返程；为船和乘客写出同步过程。`],[oC,`turing-oct-os-q45`,`图领 10 月模考`,`环形缓冲池`,`环形缓冲池头插尾取，并发更新共享指针。`],[gw,`mock-exam-4-os-q45`,`里昂模拟卷四`,`缓冲区合并与优先取用`,`分别处理独立缓冲区、合并缓冲区和优先取货三种要求。`],[pw,`mock-exam-1-os-q46`,`里昂模拟卷一`,`单缓冲区发送消息`,`缓冲区内的每条消息，三个接收者都必须恰好读取一次。`],[sC,`wangdao-gufen2-os-q46`,`王道估分卷 2`,`一生产者与两消费者`,`两个消费者可并发复制同一条数据，复制完成前禁止覆盖。`],[QS,`ace-1-os-q45`,`Ace 模拟卷一`,`刷题班文件袋`,`文件袋取空后由老师一次补满，学生再继续取题。`],[uw,`wangdao-mock1-major-45`,`2027 王道冲刺模拟卷（一）`,`仓库累计产量差`,`两个生产者和一个销售者共用仓库，累计产量差有限。`],[ZS,`linghuchong-os-q45`,`令狐冲国庆大联考`,`买一赠一`,`两类商品分别入库、成对出库，仓库容量和推车都有限制。`],[dC,`jingcheng-exam-5-os-q46`,`竟成模拟卷五`,`SPOOLing 打印`,`确定打印操作顺序，再处理输出井与请求队列的同步。`],[lC,`wangdao-gufen-os-q46`,`王道估分卷`,`共享报告查阅与更新`,`实现读者优先，并判断更新进程是否可能一直等待。`],[fC,`jingcheng-exam-6-os-q45`,`竟成模拟卷六`,`文件读写`,`共享文件每写一次，下一次写之前至少要有一次读取。`],[$S,`ace-2-os-q45`,`Ace 模拟卷二`,`课程表协同编辑`,`为查询、插入、删除三个类别设计并发访问规则。`],[nC,`ace-4-os-q45`,`Ace 模拟卷四`,`两类问题并发处理`,`同类最多同时处理两个，异类不能同时处理。`],[mw,`mock-exam-2-os-q45`,`里昂模拟卷二`,`门诊挂号与就诊`,`病人互斥挂号后候诊，等得最久的人优先分配医生。`],[tC,`ace-5-os-q45`,`Ace 模拟卷五`,`自习室座位`,`遇到满座时，必须等当时在座的十名学生离开后才能再次尝试。`],[pC,`jingcheng-exam-7-os-q46`,`竟成模拟卷七`,`记录型信号量原语`,`写出 P、V 原语，并说明信号量值的取值范围与含义。`],[rC,`ace-3-os-q46`,`Ace 模拟卷三`,`答疑系统纠错`,`找出给定老师进程的三处错误，再补写问题进程。`],[hw,`mock-exam-3-os-q45`,`里昂模拟卷三`,`管程与 AND 信号量`,`补全生产者—消费者代码，比较原子申请与两次独立等待。`]].map(([e,t,n,r,i],a)=>{let o=e.find(e=>e.id===t);if(o?.type!==`题目`||!o.questionNumber||!o.solution)throw Error(`PV 专题题卡缺少题号或解析：${t}`);let s=`${String(a+1).padStart(2,`0`)} · ${n}`;return{label:`${s} 第 ${o.questionNumber} 题`,originalId:t,material:{...o,id:`pv-${t}`,title:`${s} · ${r}`,summary:i,date:Tw,tags:[...new Set([`PV 专题`,...o.tags])]}}}),Dw={id:`pv-mock-20261119`,title:`PV 大题专题 · 模拟卷逐题解析`,date:Tw,catalog:`topic`,summary:`先看课堂总览，再按顺序讲 ${Ew.length} 道题：从前驱关系、缓冲区与配额，到读者写者、分批放行及信号量原语。`,materials:[{id:`pv-mock-class-overview`,title:`课堂总览 · PV 大题怎么写、哪里得分`,type:`知识点`,date:Tw,chapter:`操作系统 · 进程同步与互斥`,tags:[`PV 专题`,`答题步骤`],summary:`从题意画出等待关系，写清信号量初值、各进程伪代码与边界检查。`,content:String.raw`### 一、先翻译题意，再写 P、V
+记住三步：**三色 + 帧（顶点、边下标）→ 灰点判环 → 无环时完成序倒序输出**。自查三点：栈帧信息是否完整、判环条件是否只认灰点、外层是否扫过所有顶点。`}}],Mw=`2026-11-19`,Nw=[[aC,`lingyi-1-os-q46`,`零壹一模`,`奇偶交替输出`,`让两个进程合作，依次输出从 1 到 2n 的整数。`],[ww,`mock-exam-5-os-q45`,`里昂模拟卷五`,`协作清点围棋子`,`分别取黑子、白子并计数，最后由第三个进程汇总。`],[Tw,`mock-exam-6-os-q46`,`里昂模拟卷六`,`表达式并行计算`,`画出运算前驱关系，确定最大并行度并写出并发计算过程。`],[eC,`ace-6-os-q45`,`Ace 模拟卷六`,`轮船载客`,`船坐满后开航，下空后返程；为船和乘客写出同步过程。`],[oC,`turing-oct-os-q45`,`图领 10 月模考`,`环形缓冲池`,`环形缓冲池头插尾取，并发更新共享指针。`],[Cw,`mock-exam-4-os-q45`,`里昂模拟卷四`,`缓冲区合并与优先取用`,`分别处理独立缓冲区、合并缓冲区和优先取货三种要求。`],[bw,`mock-exam-1-os-q46`,`里昂模拟卷一`,`单缓冲区发送消息`,`缓冲区内的每条消息，三个接收者都必须恰好读取一次。`],[sC,`wangdao-gufen2-os-q46`,`王道估分卷 2`,`一生产者与两消费者`,`两个消费者可并发复制同一条数据，复制完成前禁止覆盖。`],[QS,`ace-1-os-q45`,`Ace 模拟卷一`,`刷题班文件袋`,`文件袋取空后由老师一次补满，学生再继续取题。`],[_w,`wangdao-mock1-major-45`,`2027 王道冲刺模拟卷（一）`,`仓库累计产量差`,`两个生产者和一个销售者共用仓库，累计产量差有限。`],[ZS,`linghuchong-os-q45`,`令狐冲国庆大联考`,`买一赠一`,`两类商品分别入库、成对出库，仓库容量和推车都有限制。`],[dC,`jingcheng-exam-5-os-q46`,`竟成模拟卷五`,`SPOOLing 打印`,`确定打印操作顺序，再处理输出井与请求队列的同步。`],[lC,`wangdao-gufen-os-q46`,`王道估分卷`,`共享报告查阅与更新`,`实现读者优先，并判断更新进程是否可能一直等待。`],[fC,`jingcheng-exam-6-os-q45`,`竟成模拟卷六`,`文件读写`,`共享文件每写一次，下一次写之前至少要有一次读取。`],[$S,`ace-2-os-q45`,`Ace 模拟卷二`,`课程表协同编辑`,`为查询、插入、删除三个类别设计并发访问规则。`],[nC,`ace-4-os-q45`,`Ace 模拟卷四`,`两类问题并发处理`,`同类最多同时处理两个，异类不能同时处理。`],[xw,`mock-exam-2-os-q45`,`里昂模拟卷二`,`门诊挂号与就诊`,`病人互斥挂号后候诊，等得最久的人优先分配医生。`],[tC,`ace-5-os-q45`,`Ace 模拟卷五`,`自习室座位`,`遇到满座时，必须等当时在座的十名学生离开后才能再次尝试。`],[pC,`jingcheng-exam-7-os-q46`,`竟成模拟卷七`,`记录型信号量原语`,`写出 P、V 原语，并说明信号量值的取值范围与含义。`],[rC,`ace-3-os-q46`,`Ace 模拟卷三`,`答疑系统纠错`,`找出给定老师进程的三处错误，再补写问题进程。`],[Sw,`mock-exam-3-os-q45`,`里昂模拟卷三`,`管程与 AND 信号量`,`补全生产者—消费者代码，比较原子申请与两次独立等待。`]].map(([e,t,n,r,i],a)=>{let o=e.find(e=>e.id===t);if(o?.type!==`题目`||!o.questionNumber||!o.solution)throw Error(`PV 专题题卡缺少题号或解析：${t}`);let s=`${String(a+1).padStart(2,`0`)} · ${n}`;return{label:`${s} 第 ${o.questionNumber} 题`,originalId:t,material:{...o,id:`pv-${t}`,title:`${s} · ${r}`,summary:i,date:Mw,tags:[...new Set([`PV 专题`,...o.tags])]}}}),Pw={id:`pv-mock-20261119`,title:`PV 大题专题 · 模拟卷逐题解析`,date:Mw,catalog:`topic`,summary:`先看课堂总览，再按顺序讲 ${Nw.length} 道题：从前驱关系、缓冲区与配额，到读者写者、分批放行及信号量原语。`,materials:[{id:`pv-mock-class-overview`,title:`课堂总览 · PV 大题怎么写、哪里得分`,type:`知识点`,date:Mw,chapter:`操作系统 · 进程同步与互斥`,tags:[`PV 专题`,`答题步骤`],summary:`从题意画出等待关系，写清信号量初值、各进程伪代码与边界检查。`,content:String.raw`### 一、先翻译题意，再写 P、V
 
 1. **列进程和共享资源。** 谁在循环？哪些读写不能重叠？对同一临界资源设互斥信号量，通常初值为 1。
 2. **圈出“必须等到”。** 谁等、等什么、谁在何时通知？事件尚未发生时，通知信号量初值通常为 0；若数的是资源，初值取一开始可用的数量。
@@ -47476,7 +48913,7 @@ Python 侧的随机对拍：
 ### PDF 下载
 
 - [板书版：一题一页，无答案](handouts/pv-mock-board.pdf)
-- [同序解析：参考答案、推导与伪代码](handouts/pv-mock-solutions.pdf)`},...Ew.map(({material:e})=>e)]},Ow=new Map(Ew.map(({material:e,originalId:t})=>[e.id,t])),kw=`2026-11-23`,Aw=[[pw,`mock-exam-1-co-q44`,`一、流水线综合大题（8 题）`,`里昂模拟卷一`,`五级流水线 RAW 相关与最少 nop 插入`,`分析数组拷贝循环内的全部 RAW 相关，计算无转发时最少插入 nop 数。`],[$S,`ace-2-co-q44`,`一、流水线综合大题（8 题）`,`Ace 模拟卷二`,`五段流水线的数据相关与控制相关`,`识别带分支循环中的数据相关与控制相关，分析冒险消解方式。`],[rC,`ace-3-co-q44`,`一、流水线综合大题（8 题）`,`Ace 模拟卷三`,`五级流水线的数据相关与暂停`,`对比有无转发机制下的指令执行时空图与总周期数。`],[_w,`mock-exam-5-co-q44`,`一、流水线综合大题（8 题）`,`里昂模拟卷五`,`分支预测开销与循环展开加速`,`量化分支预测失败气泡，分析循环展开如何降低分支占比并提升加速比。`],[sC,`wangdao-gufen2-co-q44`,`一、流水线综合大题（8 题）`,`王道估分卷 2`,`分支预测错误周期数与提速条件`,`计算分支预测错误造成的总周期数，并推导改用新预测器的提速条件。`],[ZS,`linghuchong-co-q43`,`一、流水线综合大题（8 题）`,`令狐冲国庆大联考`,`五级流水线 CPI 与 Cache 划分`,`结合指令/数据 Cache 缺失停顿计算平均 CPI，并梳理五段执行与旁路。`],[oC,`turing-oct-co-q43`,`一、流水线综合大题（8 题）`,`图领 10 月模考`,`MIPS 函数调用与流水线阻塞`,`结合 MIPS 过程调用栈帧分析指令序列中的流水线阻塞与周期数。`],[aC,`lingyi-1-co-q44`,`一、流水线综合大题（8 题）`,`零壹一模`,`MIPS 过程调用、I/O 端口与流水线`,`对比寄存器读写口分离与不分离两种约定下的无转发流水线周期数。`],[mC,`jingcheng-exam-8-co-q19`,`二、结构与段间寄存器（4 题）`,`竟成模拟卷八`,`流水段寄存器保存什么`,`辨析 IF/ID、ID/EX、EX/MEM、MEM/WB 各级流水段寄存器锁存的信息。`],[rC,`ace-3-co-q20`,`二、结构与段间寄存器（4 题）`,`Ace 模拟卷三`,`流水线控制信号与时钟周期`,`理解控制信号随指令逐级传递以及时钟周期由最慢段决定。`],[eC,`ace-6-co-q20`,`二、结构与段间寄存器（4 题）`,`Ace 模拟卷六`,`流水线结构冒险的成因与解决`,`区分结构冒险来源及哈佛结构（分离指令/数据 Cache）的解决作用。`],[oC,`turing-oct-co-q17`,`二、结构与段间寄存器（4 题）`,`图领 10 月模考`,`预取流水线下的相对寻址`,`把握流水线预取导致 PC 提前递增对相对寻址目标地址计算的影响。`],[hw,`mock-exam-3-co-q19`,`三、数据冒险与旁路转发（6 题）`,`里昂模拟卷三`,`指令序列中的 RAW 冒险判断`,`逐条列出读写寄存器，准确识别哪些指令对构成真数据相关（RAW）。`],[mC,`jingcheng-exam-8-co-q20`,`三、数据冒险与旁路转发（6 题）`,`竟成模拟卷八`,`无转发流水线的读写时序`,`判断同周期先写后读（前半拍写、后半拍读）对停顿拍数的影响。`],[nC,`ace-4-co-q20`,`三、数据冒险与旁路转发（6 题）`,`Ace 模拟卷四`,`无转发时需插入的 nop 数`,`按寄存器读写时序规则计算消除全部 RAW 相关所需的最少 nop 数。`],[vw,`mock-exam-6-co-q20`,`三、数据冒险与旁路转发（6 题）`,`里昂模拟卷六`,`数据旁路下的最少时钟周期数`,`区分 ALU 转发（0 停顿）与 Load-Use 冒险（停顿 1 拍），速算总周期。`],[iC,`lingyi-2-co-q19`,`三、数据冒险与旁路转发（6 题）`,`零壹二模`,`Load-Use 冒险的检测位置`,`明确 Load-Use 冒险需在消费者进入 ID 段（生产者处于 EX 段）时检测。`],[sC,`wangdao-gufen2-co-q20`,`三、数据冒险与旁路转发（6 题）`,`王道估分卷 2`,`指令调度消除 Load-Use 冒险`,`通过静态指令重排在 Load 与其使用者之间插入无关指令填满气泡。`],[fC,`jingcheng-exam-6-co-q19`,`四、控制冒险与分支预测（5 题）`,`竟成模拟卷六`,`流水线控制冒险来源`,`明确只有会改变 PC 的分支、跳转、异常等指令才会引发控制冒险。`],[dC,`jingcheng-exam-5-co-q16`,`四、控制冒险与分支预测（5 题）`,`竟成模拟卷五`,`流水线旁路与分支冲刷`,`辨析数据旁路与分支预测失败冲刷流水段之间的区别与配合。`],[dw,`wangdao-mock2-major-19`,`四、控制冒险与分支预测（5 题）`,`王道模拟卷`,`五段式流水线中的分支控制冒险`,`在混合指令序列中准确区分控制冒险条数与数据冒险条数。`],[$S,`ace-2-co-q19`,`四、控制冒险与分支预测（5 题）`,`Ace 模拟卷二`,`分支预测机制辨析`,`对比静态预测与 1 位/2 位动态分支预测器在循环分支上的表现。`],[yw,`mock-exam-7-co-q20`,`四、控制冒险与分支预测（5 题）`,`里昂模拟卷七`,`分支预测技术的概念辨析`,`梳理静态预测、动态预测、BTB（分支目标缓冲）的核心概念。`],[yw,`mock-exam-7-co-q18`,`五、性能指标与超标量（5 题）`,`里昂模拟卷七`,`五段流水线相对非流水的加速比`,`按“非流水总耗时 / [最长段 × (k+n−1)]”准确计算加速比。`],[mw,`mock-exam-2-co-q19`,`五、性能指标与超标量（5 题）`,`里昂模拟卷二`,`带分支预测失败的流水线吞吐率`,`把分支预测失败冲刷拍数折算进平均 CPI，再求实际吞吐率。`],[gw,`mock-exam-4-co-q20`,`五、性能指标与超标量（5 题）`,`里昂模拟卷四`,`分支预测错误气泡对 CPI 的影响`,`按“理想 CPI + 分支占比 × 错误率 × 冲刷拍数”快速估算 CPI。`],[pw,`mock-exam-1-co-q21`,`五、性能指标与超标量（5 题）`,`里昂模拟卷一`,`并行性技术：流水线与超标量`,`区分时间并行（流水线/超流水线）与空间并行（超标量多发射）。`],[pC,`jingcheng-exam-7-co-q20`,`五、性能指标与超标量（5 题）`,`竟成模拟卷七`,`超标量与超流水线辨析`,`把握超标量（每拍多发射）与超流水线（细分阶段提主频）的本质差异。`]].map(([e,t,n,r,i,a],o)=>{let s=e.find(e=>e.id===t);if(s?.type!==`题目`||!s.questionNumber||!s.solution)throw Error(`指令流水线专题题卡缺少题号或解析：${t}`);let c=`${String(o+1).padStart(2,`0`)} · ${r}`;return{label:`${c} 第 ${s.questionNumber} 题`,originalId:t,material:{...s,id:`pipeline-${t}`,title:`${c} · ${i}`,chapter:n,summary:a,date:kw,tags:[...new Set([`指令流水线专题`,...s.tags])]}}}),jw=`2026-11-23`,Mw=[[pw,`mock-exam-1-cn-q47`,`一、组网与协议综合（4 题）`,`里昂模拟卷一`,`ARP 解析与默认网关`,`对比同网段与跨网段通信时 ARP 请求/响应及数据帧目的 MAC 的变化。`],[mw,`mock-exam-2-cn-q47`,`一、组网与协议综合（4 题）`,`里昂模拟卷二`,`转发表查找、转发后封装与 ARP`,`按最长前缀匹配选下一跳，写出转发后源/目的 MAC 与 IP 并分析 ARP 目标。`],[rC,`ace-3-cn-q47`,`一、组网与协议综合（4 题）`,`Ace 模拟卷三`,`DHCP、DNS 与交换机转发表`,`由拓扑图串起 DHCP 获取参数、DNS 逐层封装、交换机自学习表项与 NAT。`],[dC,`jingcheng-exam-5-cn-q47`,`一、组网与协议综合（4 题）`,`竟成模拟卷五`,`VLAN、无线与 DHCP 全流程`,`结合 VLAN 干线 Trunk、802.11 接入点与 DHCP/路由转发分析完整联网过程。`],[lC,`wangdao-gufen-cn-q47`,`二、子网、分片与无线（4 题）`,`王道估分卷`,`最长前缀匹配与 IPv4 分片`,`按最长前缀选出路由后，计算经过两段不同 MTU 链路时的二次分片参数。`],[bw,`mock-exam-8-cn-q47`,`二、子网、分片与无线（4 题）`,`里昂模拟卷八`,`VLSM 子网划分、NAPT 与 IPv4 分片`,`为三个部门做 VLSM 分配，写出 NAPT 源地址端口转换及经过小 MTU 的分片表。`],[yw,`mock-exam-7-cn-q47`,`二、子网、分片与无线（4 题）`,`里昂模拟卷七`,`企业网 VLSM、聚合路由、ARP 与 PPP`,`综合考查 VLSM 划分、聚合静态路由、跨 PPP 链路的 ARP 次数与 LCP/NCP。`],[iC,`lingyi-2-cn-q47`,`二、子网、分片与无线（4 题）`,`零壹二模`,`域名解析、VLAN 与 802.11 地址`,`串联 DNS 迭代/递归查询、VLAN 隔离以及 802.11 无线帧的三地址字段。`],[sC,`wangdao-gufen2-cn-q47`,`三、TCP 与应用层（7 题）`,`王道估分卷 2`,`丢段后的累计确认、冗余 ACK 与窗口`,`结合失序缓存与累计确认，推算丢段后的 ACK 序号、冗余确认与可发送字节数。`],[fC,`jingcheng-exam-6-cn-q47`,`三、TCP 与应用层（7 题）`,`竟成模拟卷六`,`TCP 释放序号、TIME_WAIT 与 NAT`,`分析四次挥手中的 seq/ack 变化、TIME_WAIT 2MSL 作用及经过 NAT 后的地址变化。`],[QS,`ace-1-cn-q47`,`三、TCP 与应用层（7 题）`,`Ace 模拟卷一`,`拥塞窗口曲线读图与轮次推算`,`从 cwnd 曲线识别慢启动/拥塞避免、快重传与超时，计算门限与剩余传输轮次。`],[oC,`turing-oct-cn-q47`,`三、TCP 与应用层（7 题）`,`图领 10 月模考`,`FTP 连接数与 TCP 拥塞窗口演进`,`区分 FTP 控制/数据连接端口与数量，推演慢启动、拥塞避免与超时后的 cwnd。`],[gw,`mock-exam-4-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷四`,`IP/TCP 首部十六进制解析与 cwnd`,`逐字段解码十六进制 IP/TCP 首部，算有效载荷、累计确认字节数与超时窗口。`],[_w,`mock-exam-5-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷五`,`TCP Reno 序号、确认号与拥塞窗口`,`读报文交互时空图，推导 S2–S10 序号、A4–A9 确认号、cwnd 与可发数据上限。`],[vw,`mock-exam-6-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷六`,`HTTP 持续连接、TCP 首部与 Reno`,`计算 HTTP/1.1 非流水线持续连接总时延、解析 20B TCP 首部并推演 Reno 窗口。`]].map(([e,t,n,r,i,a],o)=>{let s=e.find(e=>e.id===t);if(s?.type!==`题目`||!s.questionNumber||!s.solution)throw Error(`计网大题专题题卡缺少题号或解析：${t}`);let c=`${String(o+1).padStart(2,`0`)} · ${r}`;return{label:`${c} 第 ${s.questionNumber} 题`,originalId:t,material:{...s,id:`cn-major-${t}`,title:`${c} · ${i}`,chapter:n,summary:a,date:jw,tags:[...new Set([`计网大题专题`,...s.tags])]}}}),Nw=new Map(Mw.map(({material:e,originalId:t})=>[e.id,t])),Pw=new Map(Aw.map(({material:e,originalId:t})=>[e.id,t]));function Fw(e){return Ow.get(e)??Pw.get(e)??Nw.get(e)??e}var Iw={id:`cn-major-20261123`,title:`计网大题专题 · 模拟卷精选 15 题`,date:jw,catalog:`topic`,summary:`剔除偏难超纲与重复题，精选 15 道最贴近 408 真题风格的模拟卷第 47 题：覆盖组网协议、VLSM/分片/无线、TCP 首部与拥塞控制（与学生版 PDF 题目册一一对应）。`,materials:[{id:`cn-major-class-overview`,title:`课堂总览 · 计网大题高频套路与速查`,type:`知识点`,date:jw,chapter:`课堂总览`,tags:[`计网大题专题`,`速查表`,`答题模板`],summary:`一页速查 408 计网第 47 题四大核心套路：转发封装、VLSM/分片、802.11 三地址、TCP 序号与 Reno 窗口。`,content:String.raw`### 一、转发封装与 ARP 黄金规律
+- [同序解析：参考答案、推导与伪代码](handouts/pv-mock-solutions.pdf)`},...Nw.map(({material:e})=>e)]},Fw=new Map(Nw.map(({material:e,originalId:t})=>[e.id,t])),Iw=`2026-11-23`,Lw=[[bw,`mock-exam-1-co-q44`,`一、流水线综合大题（8 题）`,`里昂模拟卷一`,`五级流水线 RAW 相关与最少 nop 插入`,`分析数组拷贝循环内的全部 RAW 相关，计算无转发时最少插入 nop 数。`],[$S,`ace-2-co-q44`,`一、流水线综合大题（8 题）`,`Ace 模拟卷二`,`五段流水线的数据相关与控制相关`,`识别带分支循环中的数据相关与控制相关，分析冒险消解方式。`],[rC,`ace-3-co-q44`,`一、流水线综合大题（8 题）`,`Ace 模拟卷三`,`五级流水线的数据相关与暂停`,`对比有无转发机制下的指令执行时空图与总周期数。`],[ww,`mock-exam-5-co-q44`,`一、流水线综合大题（8 题）`,`里昂模拟卷五`,`分支预测开销与循环展开加速`,`量化分支预测失败气泡，分析循环展开如何降低分支占比并提升加速比。`],[sC,`wangdao-gufen2-co-q44`,`一、流水线综合大题（8 题）`,`王道估分卷 2`,`分支预测错误周期数与提速条件`,`计算分支预测错误造成的总周期数，并推导改用新预测器的提速条件。`],[ZS,`linghuchong-co-q43`,`一、流水线综合大题（8 题）`,`令狐冲国庆大联考`,`五级流水线 CPI 与 Cache 划分`,`结合指令/数据 Cache 缺失停顿计算平均 CPI，并梳理五段执行与旁路。`],[oC,`turing-oct-co-q43`,`一、流水线综合大题（8 题）`,`图领 10 月模考`,`MIPS 函数调用与流水线阻塞`,`结合 MIPS 过程调用栈帧分析指令序列中的流水线阻塞与周期数。`],[aC,`lingyi-1-co-q44`,`一、流水线综合大题（8 题）`,`零壹一模`,`MIPS 过程调用、I/O 端口与流水线`,`对比寄存器读写口分离与不分离两种约定下的无转发流水线周期数。`],[mC,`jingcheng-exam-8-co-q19`,`二、结构与段间寄存器（4 题）`,`竟成模拟卷八`,`流水段寄存器保存什么`,`辨析 IF/ID、ID/EX、EX/MEM、MEM/WB 各级流水段寄存器锁存的信息。`],[rC,`ace-3-co-q20`,`二、结构与段间寄存器（4 题）`,`Ace 模拟卷三`,`流水线控制信号与时钟周期`,`理解控制信号随指令逐级传递以及时钟周期由最慢段决定。`],[eC,`ace-6-co-q20`,`二、结构与段间寄存器（4 题）`,`Ace 模拟卷六`,`流水线结构冒险的成因与解决`,`区分结构冒险来源及哈佛结构（分离指令/数据 Cache）的解决作用。`],[oC,`turing-oct-co-q17`,`二、结构与段间寄存器（4 题）`,`图领 10 月模考`,`预取流水线下的相对寻址`,`把握流水线预取导致 PC 提前递增对相对寻址目标地址计算的影响。`],[Sw,`mock-exam-3-co-q19`,`三、数据冒险与旁路转发（6 题）`,`里昂模拟卷三`,`指令序列中的 RAW 冒险判断`,`逐条列出读写寄存器，准确识别哪些指令对构成真数据相关（RAW）。`],[mC,`jingcheng-exam-8-co-q20`,`三、数据冒险与旁路转发（6 题）`,`竟成模拟卷八`,`无转发流水线的读写时序`,`判断同周期先写后读（前半拍写、后半拍读）对停顿拍数的影响。`],[nC,`ace-4-co-q20`,`三、数据冒险与旁路转发（6 题）`,`Ace 模拟卷四`,`无转发时需插入的 nop 数`,`按寄存器读写时序规则计算消除全部 RAW 相关所需的最少 nop 数。`],[Tw,`mock-exam-6-co-q20`,`三、数据冒险与旁路转发（6 题）`,`里昂模拟卷六`,`数据旁路下的最少时钟周期数`,`区分 ALU 转发（0 停顿）与 Load-Use 冒险（停顿 1 拍），速算总周期。`],[iC,`lingyi-2-co-q19`,`三、数据冒险与旁路转发（6 题）`,`零壹二模`,`Load-Use 冒险的检测位置`,`明确 Load-Use 冒险需在消费者进入 ID 段（生产者处于 EX 段）时检测。`],[sC,`wangdao-gufen2-co-q20`,`三、数据冒险与旁路转发（6 题）`,`王道估分卷 2`,`指令调度消除 Load-Use 冒险`,`通过静态指令重排在 Load 与其使用者之间插入无关指令填满气泡。`],[fC,`jingcheng-exam-6-co-q19`,`四、控制冒险与分支预测（5 题）`,`竟成模拟卷六`,`流水线控制冒险来源`,`明确只有会改变 PC 的分支、跳转、异常等指令才会引发控制冒险。`],[dC,`jingcheng-exam-5-co-q16`,`四、控制冒险与分支预测（5 题）`,`竟成模拟卷五`,`流水线旁路与分支冲刷`,`辨析数据旁路与分支预测失败冲刷流水段之间的区别与配合。`],[vw,`wangdao-mock2-major-19`,`四、控制冒险与分支预测（5 题）`,`王道模拟卷`,`五段式流水线中的分支控制冒险`,`在混合指令序列中准确区分控制冒险条数与数据冒险条数。`],[$S,`ace-2-co-q19`,`四、控制冒险与分支预测（5 题）`,`Ace 模拟卷二`,`分支预测机制辨析`,`对比静态预测与 1 位/2 位动态分支预测器在循环分支上的表现。`],[Ew,`mock-exam-7-co-q20`,`四、控制冒险与分支预测（5 题）`,`里昂模拟卷七`,`分支预测技术的概念辨析`,`梳理静态预测、动态预测、BTB（分支目标缓冲）的核心概念。`],[Ew,`mock-exam-7-co-q18`,`五、性能指标与超标量（5 题）`,`里昂模拟卷七`,`五段流水线相对非流水的加速比`,`按“非流水总耗时 / [最长段 × (k+n−1)]”准确计算加速比。`],[xw,`mock-exam-2-co-q19`,`五、性能指标与超标量（5 题）`,`里昂模拟卷二`,`带分支预测失败的流水线吞吐率`,`把分支预测失败冲刷拍数折算进平均 CPI，再求实际吞吐率。`],[Cw,`mock-exam-4-co-q20`,`五、性能指标与超标量（5 题）`,`里昂模拟卷四`,`分支预测错误气泡对 CPI 的影响`,`按“理想 CPI + 分支占比 × 错误率 × 冲刷拍数”快速估算 CPI。`],[bw,`mock-exam-1-co-q21`,`五、性能指标与超标量（5 题）`,`里昂模拟卷一`,`并行性技术：流水线与超标量`,`区分时间并行（流水线/超流水线）与空间并行（超标量多发射）。`],[pC,`jingcheng-exam-7-co-q20`,`五、性能指标与超标量（5 题）`,`竟成模拟卷七`,`超标量与超流水线辨析`,`把握超标量（每拍多发射）与超流水线（细分阶段提主频）的本质差异。`]].map(([e,t,n,r,i,a],o)=>{let s=e.find(e=>e.id===t);if(s?.type!==`题目`||!s.questionNumber||!s.solution)throw Error(`指令流水线专题题卡缺少题号或解析：${t}`);let c=`${String(o+1).padStart(2,`0`)} · ${r}`;return{label:`${c} 第 ${s.questionNumber} 题`,originalId:t,material:{...s,id:`pipeline-${t}`,title:`${c} · ${i}`,chapter:n,summary:a,date:Iw,tags:[...new Set([`指令流水线专题`,...s.tags])]}}}),Rw=`2026-11-23`,zw=[[bw,`mock-exam-1-cn-q47`,`一、组网与协议综合（4 题）`,`里昂模拟卷一`,`ARP 解析与默认网关`,`对比同网段与跨网段通信时 ARP 请求/响应及数据帧目的 MAC 的变化。`],[xw,`mock-exam-2-cn-q47`,`一、组网与协议综合（4 题）`,`里昂模拟卷二`,`转发表查找、转发后封装与 ARP`,`按最长前缀匹配选下一跳，写出转发后源/目的 MAC 与 IP 并分析 ARP 目标。`],[rC,`ace-3-cn-q47`,`一、组网与协议综合（4 题）`,`Ace 模拟卷三`,`DHCP、DNS 与交换机转发表`,`由拓扑图串起 DHCP 获取参数、DNS 逐层封装、交换机自学习表项与 NAT。`],[dC,`jingcheng-exam-5-cn-q47`,`一、组网与协议综合（4 题）`,`竟成模拟卷五`,`VLAN、无线与 DHCP 全流程`,`结合 VLAN 干线 Trunk、802.11 接入点与 DHCP/路由转发分析完整联网过程。`],[lC,`wangdao-gufen-cn-q47`,`二、子网、分片与无线（4 题）`,`王道估分卷`,`最长前缀匹配与 IPv4 分片`,`按最长前缀选出路由后，计算经过两段不同 MTU 链路时的二次分片参数。`],[Dw,`mock-exam-8-cn-q47`,`二、子网、分片与无线（4 题）`,`里昂模拟卷八`,`VLSM 子网划分、NAPT 与 IPv4 分片`,`为三个部门做 VLSM 分配，写出 NAPT 源地址端口转换及经过小 MTU 的分片表。`],[Ew,`mock-exam-7-cn-q47`,`二、子网、分片与无线（4 题）`,`里昂模拟卷七`,`企业网 VLSM、聚合路由、ARP 与 PPP`,`综合考查 VLSM 划分、聚合静态路由、跨 PPP 链路的 ARP 次数与 LCP/NCP。`],[iC,`lingyi-2-cn-q47`,`二、子网、分片与无线（4 题）`,`零壹二模`,`域名解析、VLAN 与 802.11 地址`,`串联 DNS 迭代/递归查询、VLAN 隔离以及 802.11 无线帧的三地址字段。`],[sC,`wangdao-gufen2-cn-q47`,`三、TCP 与应用层（7 题）`,`王道估分卷 2`,`丢段后的累计确认、冗余 ACK 与窗口`,`结合失序缓存与累计确认，推算丢段后的 ACK 序号、冗余确认与可发送字节数。`],[fC,`jingcheng-exam-6-cn-q47`,`三、TCP 与应用层（7 题）`,`竟成模拟卷六`,`TCP 释放序号、TIME_WAIT 与 NAT`,`分析四次挥手中的 seq/ack 变化、TIME_WAIT 2MSL 作用及经过 NAT 后的地址变化。`],[QS,`ace-1-cn-q47`,`三、TCP 与应用层（7 题）`,`Ace 模拟卷一`,`拥塞窗口曲线读图与轮次推算`,`从 cwnd 曲线识别慢启动/拥塞避免、快重传与超时，计算门限与剩余传输轮次。`],[oC,`turing-oct-cn-q47`,`三、TCP 与应用层（7 题）`,`图领 10 月模考`,`FTP 连接数与 TCP 拥塞窗口演进`,`区分 FTP 控制/数据连接端口与数量，推演慢启动、拥塞避免与超时后的 cwnd。`],[Cw,`mock-exam-4-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷四`,`IP/TCP 首部十六进制解析与 cwnd`,`逐字段解码十六进制 IP/TCP 首部，算有效载荷、累计确认字节数与超时窗口。`],[ww,`mock-exam-5-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷五`,`TCP Reno 序号、确认号与拥塞窗口`,`读报文交互时空图，推导 S2–S10 序号、A4–A9 确认号、cwnd 与可发数据上限。`],[Tw,`mock-exam-6-cn-q47`,`三、TCP 与应用层（7 题）`,`里昂模拟卷六`,`HTTP 持续连接、TCP 首部与 Reno`,`计算 HTTP/1.1 非流水线持续连接总时延、解析 20B TCP 首部并推演 Reno 窗口。`]].map(([e,t,n,r,i,a],o)=>{let s=e.find(e=>e.id===t);if(s?.type!==`题目`||!s.questionNumber||!s.solution)throw Error(`计网大题专题题卡缺少题号或解析：${t}`);let c=`${String(o+1).padStart(2,`0`)} · ${r}`;return{label:`${c} 第 ${s.questionNumber} 题`,originalId:t,material:{...s,id:`cn-major-${t}`,title:`${c} · ${i}`,chapter:n,summary:a,date:Rw,tags:[...new Set([`计网大题专题`,...s.tags])]}}}),Bw=new Map(zw.map(({material:e,originalId:t})=>[e.id,t])),Vw=new Map(Lw.map(({material:e,originalId:t})=>[e.id,t]));function Hw(e){return Fw.get(e)??Vw.get(e)??Bw.get(e)??e}var Uw={id:`cn-major-20261123`,title:`计网大题专题 · 模拟卷精选 15 题`,date:Rw,catalog:`topic`,summary:`剔除偏难超纲与重复题，精选 15 道最贴近 408 真题风格的模拟卷第 47 题：覆盖组网协议、VLSM/分片/无线、TCP 首部与拥塞控制（与学生版 PDF 题目册一一对应）。`,materials:[{id:`cn-major-class-overview`,title:`课堂总览 · 计网大题高频套路与速查`,type:`知识点`,date:Rw,chapter:`课堂总览`,tags:[`计网大题专题`,`速查表`,`答题模板`],summary:`一页速查 408 计网第 47 题四大核心套路：转发封装、VLSM/分片、802.11 三地址、TCP 序号与 Reno 窗口。`,content:String.raw`### 一、转发封装与 ARP 黄金规律
 
 | 经过设备 | 源/目的 IP | 源/目的 MAC | 常见考点 |
 | --- | --- | --- | --- |
@@ -47510,7 +48947,7 @@ Python 侧的随机对拍：
 | **3 个冗余 ACK（Reno 快重传/快恢复）** | $\text{ssthresh} = \lfloor \text{cwnd}/2 \rfloor$，$\text{cwnd} = \text{ssthresh}$，进入拥塞避免 |
 | **超时重传** | $\text{ssthresh} = \lfloor \text{cwnd}/2 \rfloor$，$\text{cwnd} = 1\text{ MSS}$，重新慢启动 |
 
-**配套 PDF**：本专题 15 道题与学生版 [计网大题-模拟卷专题.pdf] 及 [计网大题解析.pdf] 题号一一对应，网页上可直接交互演练或查阅解析。`},...Mw.map(({material:e})=>e)]},Lw={id:`pipeline-20261123`,title:`指令流水线专题 · 核心考点与模拟卷精讲`,date:kw,catalog:`topic`,summary:`1 份五段流水线速查总览 + 8 道综合大题 + 20 道高频选择题：按“结构与段间寄存器 → 数据冒险与转发 → 控制冒险与分支预测 → 性能与超标量”逐层打通。`,materials:[{id:`pipeline-class-overview`,title:`课堂总览 · 指令流水线速查与解题模板`,type:`知识点`,date:kw,chapter:`课堂总览`,tags:[`指令流水线专题`,`速查表`,`答题模板`],summary:`一张表掌握五段流水线黄金公式、三大冒险停顿拍数（无转发 / 旁路 / Load-Use）与大题四步法。`,content:String.raw`### 一、五段流水线与性能黄金公式
+**配套 PDF**：本专题 15 道题与学生版 [计网大题-模拟卷专题.pdf] 及 [计网大题解析.pdf] 题号一一对应，网页上可直接交互演练或查阅解析。`},...zw.map(({material:e})=>e)]},Ww={id:`pipeline-20261123`,title:`指令流水线专题 · 核心考点与模拟卷精讲`,date:Iw,catalog:`topic`,summary:`1 份五段流水线速查总览 + 8 道综合大题 + 20 道高频选择题：按“结构与段间寄存器 → 数据冒险与转发 → 控制冒险与分支预测 → 性能与超标量”逐层打通。`,materials:[{id:`pipeline-class-overview`,title:`课堂总览 · 指令流水线速查与解题模板`,type:`知识点`,date:Iw,chapter:`课堂总览`,tags:[`指令流水线专题`,`速查表`,`答题模板`],summary:`一张表掌握五段流水线黄金公式、三大冒险停顿拍数（无转发 / 旁路 / Load-Use）与大题四步法。`,content:String.raw`### 一、五段流水线与性能黄金公式
 
 经典 5 段流水线为 **IF（取指）→ ID（译码/读寄存器）→ EX（执行/算有效地址）→ MEM（访存）→ WB（写回寄存器）**，相邻两段之间由**流水段寄存器**（IF/ID、ID/EX、EX/MEM、MEM/WB）锁存本拍数据与控制信号。
 
@@ -47554,18 +48991,18 @@ Python 侧的随机对拍：
 3. **定前提画时间线**：确认题干关于“有无转发、读写是否可同拍、分支在第几段判定”的约定，画出 IF/ID/EX/MEM/WB 关键拍。
 4. **公式复核**：用 $k + (n-1) + \text{停顿拍数}$ 或 $\text{CPI} = 1 + \text{分支占比}\times\text{错误率}\times\text{冲刷拍数}$ 交叉验算。
 
-**本专题刷题路线：** 先做 **01–08 综合大题** 吃透时间线与 CPI 计算，再用 **09–28 四组高频选择题** 查漏补缺。`},...Aw.map(({material:e})=>e)]},Rw={id:`wangdao-2027-vm-pv-20261124`,title:`2027 王道冲刺卷增补 · 虚存与 PV 大题`,date:`2026-11-24`,catalog:`topic`,summary:`2027 王道冲刺模拟卷增补 ${LC.length+RC.length} 道大题：前 ${LC.length} 道虚拟存储与地址转换，后 ${RC.length} 道 PV 同步。`,materials:[{id:`wangdao-2027-vm-pv-overview`,title:`课堂总览 · 王道增补题目顺序与 PDF`,type:`知识点`,date:`2026-11-24`,chapter:`课堂总览`,tags:[`2027王道模拟卷`,`虚拟内存`,`PV操作`],summary:`先讲 4 道虚存与地址转换，再讲 4 道 PV 同步；PDF 前半为原卷题面，后半为同序解析。`,content:String.raw`### 题目顺序
+**本专题刷题路线：** 先做 **01–08 综合大题** 吃透时间线与 CPI 计算，再用 **09–28 四组高频选择题** 查漏补缺。`},...Lw.map(({material:e})=>e)]},Gw={id:`wangdao-2027-vm-pv-20261124`,title:`2027 王道冲刺卷增补 · 虚存与 PV 大题`,date:`2026-11-24`,catalog:`topic`,summary:`2027 王道冲刺模拟卷增补 ${LC.length+RC.length} 道大题：前 ${LC.length} 道虚拟存储与地址转换，后 ${RC.length} 道 PV 同步。`,materials:[{id:`wangdao-2027-vm-pv-overview`,title:`课堂总览 · 王道增补题目顺序与 PDF`,type:`知识点`,date:`2026-11-24`,chapter:`课堂总览`,tags:[`2027王道模拟卷`,`虚拟内存`,`PV操作`],summary:`先讲 4 道虚存与地址转换，再讲 4 道 PV 同步；PDF 前半为原卷题面，后半为同序解析。`,content:String.raw`### 题目顺序
 
 1. **虚存与地址转换：** 卷五第 46 题、卷六第 43 题、卷六第 45 题、卷八第 45 题。
 2. **PV 同步：** 卷二第 45 题、卷三第 45 题、卷五第 45 题、卷七第 45 题。
 
 ### PDF 下载
 
-- [王道虚存与 PV 增补：原卷题面 + 同序解析](handouts/wangdao-2027-vm-pv.pdf)`},...LC,...RC]},zw=[{id:`forecast-2027-20261126`,title:`2027 408 押题预测专题 · 小红书热点梳理与原创题`,date:`2026-11-26`,catalog:`topic`,summary:`归纳小红书高互动预测笔记：PV、虚存链路、IO 流程、TCP 拥塞控制四个共识方向配流程图，另附三对角矩阵、死锁资源数、IEEE754 与 BFS 代码题共 8 道原创题。`,materials:VC},Rw,Iw,Lw,IC,Dw,{id:`real-concepts-20261116`,title:`历年真题概念题 · 四科 PDF`,date:`2026-11-16`,catalog:`review`,summary:`从 2009–2026 年真题中筛选文字概念辨析题，按四科和年份整理；各科提供无答案学生版及含独立解析的教师版，保留原题号与题源。`,materials:XS},{id:`jingcheng-exam-5`,title:`竟成模拟卷5`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:5},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:dC},{id:`jingcheng-exam-6`,title:`竟成模拟卷6`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:6},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:fC},{id:`jingcheng-exam-7`,title:`竟成模拟卷7`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:7},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:pC},{id:`jingcheng-exam-8`,title:`竟成模拟卷8`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:8},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:mC},{id:`network-mcq-20261024`,title:`计网选择题精讲 · 2009–2025 真题 15 题`,date:`2026-10-24`,catalog:`topic`,summary:`按数据链路层、网络层、传输层、应用层选出的 15 道历年选择题难题，每题给完整推导、易错点、同类迁移与基础知识；另附模拟卷计网选择题索引。学生用的讲义 PDF 只含题面，解析在本页。`,materials:uC},{id:`assembly-major-20261023`,title:`汇编语言大题专题 · 机器级代码与指令编码`,date:`2026-10-23`,catalog:`topic`,summary:`2009–2026 组成原理综合题中，以汇编指令与机器级代码为主体的 6 道真题（2010、2014、2017、2019、2023、2024），逐题给机器码换算、相对寻址、大小端与标志位推导；另附 7 道模拟卷指令类大题导航。`,materials:WS},{id:`wangdao-gufen-20261115`,title:`王道估分卷 · 2027 模拟`,date:`2026-11-15`,catalog:{series:`wangdao`,order:1},summary:`王道 408 报考估分卷：40 道单选 + 7 道综合，含答案与解析。`,materials:lC},{id:`wangdao-gufen2-20261115`,title:`王道估分卷2 · 2027 模拟`,date:`2026-11-15`,catalog:{series:`wangdao`,order:2},summary:`王道 408 估分卷 2：40 道单选 + 7 道综合，含答案与解析。`,materials:sC},{id:`turing-oct-20261115`,title:`图领 10 月模考 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:3},summary:`图领计算机 10 月 408 模考：40 道单选 + 7 道综合。`,materials:oC},{id:`lingyi-1-20261115`,title:`零壹一模 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:1},summary:`零壹计算机考研 27 408 一模：40 道单选 + 7 道综合。`,materials:aC},{id:`lingyi-2-20261115`,title:`零壹二模 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:2},summary:`零壹计算机考研 27 408 二模：40 道单选 + 7 道综合。`,materials:iC},{id:`ace-2-20261115`,title:`Ace 模拟卷二 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:2},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:$S},{id:`ace-3-20261115`,title:`Ace 模拟卷三 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:3},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:rC},{id:`ace-4-20261115`,title:`Ace 模拟卷四 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:4},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:nC},{id:`ace-5-20261115`,title:`Ace 模拟卷五 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:5},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:tC},{id:`ace-6-20261115`,title:`Ace 模拟卷六 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:6},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:eC},{id:`ace-1-20261115`,title:`Ace 模拟卷一 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:1},summary:`Ace 模拟试卷（一）：40 道单选 + 7 道综合。`,materials:QS},{id:`linghuchong-national-20261115`,title:`令狐冲国庆大联考 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:4},summary:`令狐冲国庆大联考 408 模拟卷：40 道单选 + 7 道综合。`,materials:ZS},{id:`xinwendao-2-20261129`,title:`新文道模拟卷 · 2027`,date:`2026-11-29`,catalog:{series:`other`,order:5},summary:`新文道 2027 408 模拟试题（二）：40 道单选 + 7 道综合。原卷无官方解析，逐题给出独立推导、逐项分析与易错提醒。`,materials:cC},{id:`mindmap-20261115`,title:`四科思维导图 · 总复习`,date:`2026-11-15`,catalog:`review`,summary:`四科各一张总图，97 个知识点逐点配例题图片；支持页内放大、查看解析后返回原知识点，另附含例题的 A4 PDF。`,materials:JS},{id:`zhenti-picks-20261115`,title:`真题风格题精选 · 12 套 2027 模拟卷`,date:`2026-11-15`,catalog:`review`,summary:`从王道两套、图领、零壹两套、Ace 六套、令狐冲共 12 套模拟卷里逐卷挑出最像 408 真题的题，按四个科目整理；每道题点进去就是原题页，含答案与解析。`,materials:qS},{id:`cache-vm-20261112`,title:`Cache 与虚存做题本 · 真题与模拟题`,date:`2026-11-12`,catalog:`topic`,summary:`收录 3 道 408 真题与 ${KS.length-3} 道模拟大题，覆盖地址划分、组相联、缺页与置换。提供板书版、做题本和同序解析。`,materials:[{id:`cache-vm-pdf`,title:`Cache 与虚存 · PDF 下载`,type:`知识点`,date:`2026-11-24`,chapter:`Cache 与虚存 · 打印讲义`,tags:[`Cache`,`虚存`,`PDF`],summary:`板书版收录 ${KS.length-3} 道模拟题，无答案；做题本另含 3 道真题。`,content:String.raw`- [板书版：仅模拟题题面与作答留白](handouts/cache-vm-board.pdf)
+- [王道虚存与 PV 增补：原卷题面 + 同序解析](handouts/wangdao-2027-vm-pv.pdf)`},...LC,...RC]},Kw=[{id:`forecast-2027-20261126`,title:`2027 408 押题预测专题 · 小红书热点梳理与原创题`,date:`2026-11-26`,catalog:`topic`,summary:`归纳小红书高互动预测笔记：PV、虚存链路、IO 流程、TCP 拥塞控制四个共识方向配流程图，另附三对角矩阵、死锁资源数、IEEE754 与 BFS 代码题共 8 道原创题。`,materials:VC},Gw,Uw,Ww,IC,Pw,{id:`real-concepts-20261116`,title:`历年真题概念题 · 四科 PDF`,date:`2026-11-16`,catalog:`review`,summary:`从 2009–2026 年真题中筛选文字概念辨析题，按四科和年份整理；各科提供无答案学生版及含独立解析的教师版，保留原题号与题源。`,materials:XS},{id:`jingcheng-exam-5`,title:`竟成模拟卷5`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:5},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:dC},{id:`jingcheng-exam-6`,title:`竟成模拟卷6`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:6},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:fC},{id:`jingcheng-exam-7`,title:`竟成模拟卷7`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:7},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:pC},{id:`jingcheng-exam-8`,title:`竟成模拟卷8`,date:`2026-10-26`,catalog:{series:`jingcheng`,order:8},summary:`第 1～47 题完整题面、逐题解析与基础知识；依据用户提供的试题册核对题面，并对照解析册独立推导。`,materials:mC},{id:`network-mcq-20261024`,title:`计网选择题精讲 · 2009–2025 真题 15 题`,date:`2026-10-24`,catalog:`topic`,summary:`按数据链路层、网络层、传输层、应用层选出的 15 道历年选择题难题，每题给完整推导、易错点、同类迁移与基础知识；另附模拟卷计网选择题索引。学生用的讲义 PDF 只含题面，解析在本页。`,materials:uC},{id:`assembly-major-20261023`,title:`汇编语言大题专题 · 机器级代码与指令编码`,date:`2026-10-23`,catalog:`topic`,summary:`2009–2026 组成原理综合题中，以汇编指令与机器级代码为主体的 6 道真题（2010、2014、2017、2019、2023、2024），逐题给机器码换算、相对寻址、大小端与标志位推导；另附 7 道模拟卷指令类大题导航。`,materials:WS},{id:`wangdao-gufen-20261115`,title:`王道估分卷 · 2027 模拟`,date:`2026-11-15`,catalog:{series:`wangdao`,order:1},summary:`王道 408 报考估分卷：40 道单选 + 7 道综合，含答案与解析。`,materials:lC},{id:`wangdao-gufen2-20261115`,title:`王道估分卷2 · 2027 模拟`,date:`2026-11-15`,catalog:{series:`wangdao`,order:2},summary:`王道 408 估分卷 2：40 道单选 + 7 道综合，含答案与解析。`,materials:sC},{id:`turing-oct-20261115`,title:`图领 10 月模考 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:3},summary:`图领计算机 10 月 408 模考：40 道单选 + 7 道综合。`,materials:oC},{id:`lingyi-1-20261115`,title:`零壹一模 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:1},summary:`零壹计算机考研 27 408 一模：40 道单选 + 7 道综合。`,materials:aC},{id:`lingyi-2-20261115`,title:`零壹二模 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:2},summary:`零壹计算机考研 27 408 二模：40 道单选 + 7 道综合。`,materials:iC},{id:`ace-2-20261115`,title:`Ace 模拟卷二 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:2},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:$S},{id:`ace-3-20261115`,title:`Ace 模拟卷三 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:3},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:rC},{id:`ace-4-20261115`,title:`Ace 模拟卷四 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:4},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:nC},{id:`ace-5-20261115`,title:`Ace 模拟卷五 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:5},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:tC},{id:`ace-6-20261115`,title:`Ace 模拟卷六 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:6},summary:`Ace 模拟卷：40 道单选 + 7 道综合，含答案与解析。`,materials:eC},{id:`ace-1-20261115`,title:`Ace 模拟卷一 · 2027`,date:`2026-11-15`,catalog:{series:`ace`,order:1},summary:`Ace 模拟试卷（一）：40 道单选 + 7 道综合。`,materials:QS},{id:`linghuchong-national-20261115`,title:`令狐冲国庆大联考 · 2027`,date:`2026-11-15`,catalog:{series:`other`,order:4},summary:`令狐冲国庆大联考 408 模拟卷：40 道单选 + 7 道综合。`,materials:ZS},{id:`xinwendao-2-20261129`,title:`新文道模拟卷 · 2027`,date:`2026-11-29`,catalog:{series:`other`,order:5},summary:`新文道 2027 408 模拟试题（二）：40 道单选 + 7 道综合。原卷无官方解析，逐题给出独立推导、逐项分析与易错提醒。`,materials:cC},{id:`mindmap-20261115`,title:`四科思维导图 · 总复习`,date:`2026-11-15`,catalog:`review`,summary:`四科各一张总图，97 个知识点逐点配例题图片；支持页内放大、查看解析后返回原知识点，另附含例题的 A4 PDF。`,materials:JS},{id:`zhenti-picks-20261115`,title:`真题风格题精选 · 12 套 2027 模拟卷`,date:`2026-11-15`,catalog:`review`,summary:`从王道两套、图领、零壹两套、Ace 六套、令狐冲共 12 套模拟卷里逐卷挑出最像 408 真题的题，按四个科目整理；每道题点进去就是原题页，含答案与解析。`,materials:qS},{id:`cache-vm-20261112`,title:`Cache 与虚存做题本 · 真题与模拟题`,date:`2026-11-12`,catalog:`topic`,summary:`收录 3 道 408 真题与 ${KS.length-3} 道模拟大题，覆盖地址划分、组相联、缺页与置换。提供板书版、做题本和同序解析。`,materials:[{id:`cache-vm-pdf`,title:`Cache 与虚存 · PDF 下载`,type:`知识点`,date:`2026-11-24`,chapter:`Cache 与虚存 · 打印讲义`,tags:[`Cache`,`虚存`,`PDF`],summary:`板书版收录 ${KS.length-3} 道模拟题，无答案；做题本另含 3 道真题。`,content:String.raw`- [板书版：仅模拟题题面与作答留白](handouts/cache-vm-board.pdf)
 - [做题本：含真题、模拟题与解析](handouts/cache-vm-workbook.pdf)
 - [同序解析：逐题对应板书版](handouts/cache-vm-solutions.pdf)
 
-题干与小问可选中复制，必要图表和程序直接裁自原图。`},...KS]},{id:`io-major-20261109`,title:`I/O 大题专题 · 真题与模拟题`,date:`2026-11-09`,catalog:`topic`,summary:`收录 3 道 408 真题（2009 中断与 DMA 开销、2016 异步串行与中断、2018 查询/中断/DMA 判定）与 9 道模拟卷 I/O 大题，覆盖程序查询、中断、DMA、缓冲与 SPOOLing；每题配完整题面、答案与推导。`,materials:GS},{id:`ds-application-major-20261021`,title:`数据结构应用大题专题 · 2009–2026 真题与模拟`,date:`2026-10-21`,catalog:`topic`,summary:`逐年核对 2009–2026 数据结构两道综合题：纳入 18 道大题（手算、画结构、性质分析，含 2022 第 42 题这一边界题），排除 17 道要求写算法代码的大题；另附 7 道模拟应用大题导航。每题配完整题面、逐问详解、基础知识与 SVG 图解。`,materials:US},{id:`graph-traversal-topology-20261016`,title:`图专题 · BFS、DFS 与拓扑排序`,date:`2026-10-16`,catalog:`topic`,summary:`3 张知识点卡、6 道原创单选与 3 道综合算法题；覆盖遍历模拟、最短路径、生成森林、判环、拓扑序计数与唯一性，附完整解析和程序复核。`,materials:[...Cw,...ww,...Sw]},{id:`rare-topics`,title:`冷门知识专区`,date:`2026-10-09`,catalog:`rare`,summary:`收录用户提供的冷门考点，并扩展相近知识点、适用条件、易混区别与带完整答案的例题讲解；真实题源和改编例题分别标注。`,materials:xw},{id:`mock-exam-5`,title:`里昂模拟卷 5`,date:`2026-10-11`,catalog:{series:`lion`,order:5},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:_w},{id:`mock-exam-6`,title:`里昂模拟卷 6`,date:`2026-10-11`,catalog:{series:`lion`,order:6},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:vw},{id:`mock-exam-7`,title:`里昂模拟卷 7`,date:`2026-10-11`,catalog:{series:`lion`,order:7},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:yw},{id:`mock-exam-8`,title:`里昂模拟卷 8`,date:`2026-10-11`,catalog:{series:`lion`,order:8},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:bw},{id:`mock-exam-1`,title:`里昂模拟卷 1`,date:`2026-10-07`,catalog:{series:`lion`,order:1},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:pw},{id:`mock-exam-2`,title:`里昂模拟卷 2`,date:`2026-10-07`,catalog:{series:`lion`,order:2},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:mw},{id:`mock-exam-3`,title:`里昂模拟卷 3`,date:`2026-10-07`,catalog:{series:`lion`,order:3},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:hw},{id:`mock-exam-4`,title:`里昂模拟卷 4`,date:`2026-10-07`,catalog:{series:`lion`,order:4},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:gw},{id:`virtual-memory-10-2`,title:`10.2 虚拟存储和IO`,date:`2026-10-01`,materials:fw},{id:`wangdao-mock-set-2-major`,title:`王道模拟题第二套 · 第 1–32 题`,date:`2026-09-30`,catalog:{series:`wangdao`,order:4},materials:dw},{id:`wangdao-mock-set-1-major`,title:`王道模拟题第一套 · 综合题`,date:`2026-09-30`,catalog:{series:`wangdao`,order:3},materials:uw},{id:`real-exam-2026-analysis`,title:`26真题分析`,date:`2026-09-30`,catalog:`review`,materials:lw}];zw.unshift(qC(zw)),zw.unshift(ZC(zw)),zw.unshift(sw(zw));var Bw={"ds-real-2009-41":String.raw`### 最短路径问题
+题干与小问可选中复制，必要图表和程序直接裁自原图。`},...KS]},{id:`io-major-20261109`,title:`I/O 大题专题 · 真题与模拟题`,date:`2026-11-09`,catalog:`topic`,summary:`收录 3 道 408 真题（2009 中断与 DMA 开销、2016 异步串行与中断、2018 查询/中断/DMA 判定）与 9 道模拟卷 I/O 大题，覆盖程序查询、中断、DMA、缓冲与 SPOOLing；每题配完整题面、答案与推导。`,materials:GS},{id:`ds-application-major-20261021`,title:`数据结构应用大题专题 · 2009–2026 真题与模拟`,date:`2026-10-21`,catalog:`topic`,summary:`逐年核对 2009–2026 数据结构两道综合题：纳入 18 道大题（手算、画结构、性质分析，含 2022 第 42 题这一边界题），排除 17 道要求写算法代码的大题；另附 7 道模拟应用大题导航。每题配完整题面、逐问详解、基础知识与 SVG 图解。`,materials:US},{id:`graph-traversal-topology-20261016`,title:`图专题 · BFS、DFS 与拓扑排序`,date:`2026-10-16`,catalog:`topic`,summary:`3 张知识点卡、6 道原创单选与 3 道综合算法题；覆盖遍历模拟、最短路径、生成森林、判环、拓扑序计数与唯一性，附完整解析和程序复核。`,materials:[...Aw,...jw,...kw]},{id:`rare-topics`,title:`冷门知识专区`,date:`2026-10-09`,catalog:`rare`,summary:`收录用户提供的冷门考点，并扩展相近知识点、适用条件、易混区别与带完整答案的例题讲解；真实题源和改编例题分别标注。`,materials:Ow},{id:`mock-exam-5`,title:`里昂模拟卷 5`,date:`2026-10-11`,catalog:{series:`lion`,order:5},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:ww},{id:`mock-exam-6`,title:`里昂模拟卷 6`,date:`2026-10-11`,catalog:{series:`lion`,order:6},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:Tw},{id:`mock-exam-7`,title:`里昂模拟卷 7`,date:`2026-10-11`,catalog:{series:`lion`,order:7},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:Ew},{id:`mock-exam-8`,title:`里昂模拟卷 8`,date:`2026-10-11`,catalog:{series:`lion`,order:8},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。原卷未印参考答案，已独立推导与复核。`,materials:Dw},{id:`mock-exam-1`,title:`里昂模拟卷 1`,date:`2026-10-07`,catalog:{series:`lion`,order:1},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:bw},{id:`mock-exam-2`,title:`里昂模拟卷 2`,date:`2026-10-07`,catalog:{series:`lion`,order:2},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:xw},{id:`mock-exam-3`,title:`里昂模拟卷 3`,date:`2026-10-07`,catalog:{series:`lion`,order:3},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:Sw},{id:`mock-exam-4`,title:`里昂模拟卷 4`,date:`2026-10-07`,catalog:{series:`lion`,order:4},summary:`数据结构第 1～11、41～42 题；计算机组成原理第 12～22、43～44 题；操作系统第 23～32、45～46 题；计算机网络第 33～40、47 题。共 47 题，原卷未印参考答案，已独立推导与复核。`,materials:Cw},{id:`virtual-memory-10-2`,title:`10.2 虚拟存储和IO`,date:`2026-10-01`,materials:yw},{id:`wangdao-mock-set-2-major`,title:`王道模拟题第二套 · 第 1–32 题`,date:`2026-09-30`,catalog:{series:`wangdao`,order:4},materials:vw},{id:`wangdao-mock-set-1-major`,title:`王道模拟题第一套 · 综合题`,date:`2026-09-30`,catalog:{series:`wangdao`,order:3},materials:_w},{id:`real-exam-2026-analysis`,title:`26真题分析`,date:`2026-09-30`,catalog:`review`,materials:gw}];Kw.unshift(qC(Kw)),Kw.unshift(ZC(Kw)),Kw.unshift(mw(Kw));var qw={"ds-real-2009-41":String.raw`### 最短路径问题
 
 带权图 $G=(V,E)$，边权 $w(u,v)\ge 0$ 表示两点间距离。最短路径是使路径上边权之和最小的路径。注意“路径”在算法语境里通常指简单路径（顶点不重复），但在带权最短路中，非负权保证最优解一定可以取成简单路径，因为绕环只会增加长度。
 
@@ -47971,7 +49408,7 @@ $k$ 为常数时写 $O(n)$ 时间、$O(1)$ 空间。建堆 $O(k)$，之后每个
 
 - 全排序：$O(n\log n)$，比较次数多一个数量级；
 - 扫描 $k$ 趟：$O(kn)$，$k=10$ 时约 $10n$ 次比较；
-- 快速选择 / BFPRT：平均 / 最坏 $O(n)$，但要打乱数组、需递归栈，且必须能随机访问全部数据。`},Vw={"net-real-2009-37":String.raw`### CSMA/CD 的争用期与最小帧长
+- 快速选择 / BFPRT：平均 / 最坏 $O(n)$，但要打乱数组、需递归栈，且必须能随机访问全部数据。`},Jw={"net-real-2009-37":String.raw`### CSMA/CD 的争用期与最小帧长
 
 发送方必须在「最远端的碰撞信号传回来」之前仍在发送，才能检测到碰撞。因此一帧的发送时间不能短于往返传播时延：
 
@@ -48090,7 +49527,7 @@ $$RTT_{total} = 2 \times N_{objects}$$
 
 真题用于校准命题口径：条件写全、只有一个正确答案、计算量可控。模拟卷常把两个考点拼在一起，条件藏在括号里，适合查漏。
 
-做题顺序：先用真题确认公式，再用模拟卷练手速。`},Hw={"asm-2010-43":String.raw`### 指令格式与字段宽度
+做题顺序：先用真题确认公式，再用模拟卷练手速。`},Yw={"asm-2010-43":String.raw`### 指令格式与字段宽度
 
 定长指令字把一条指令切成若干字段，每个字段的位数决定它的表示能力：操作码 4 位 ⇒ 最多 16 条指令；寄存器号 3 位 ⇒ 最多 8 个寄存器；寻址方式 3 位 ⇒ 最多 8 种方式。
 
@@ -48220,7 +49657,7 @@ RISC 型 32 位指令按位段切分，例如 「slli」：funct7(31～25)、sha
 
 ### 32 位截断
 
-两数相加产生的第 33 位被丢弃，结果只保留低 32 位；这是补码运算的自然结果，不是错误。`},Uw={"jingcheng-exam-5-ds-q01":String.raw`### 指针修改的三个接口
+两数相加产生的第 33 位被丢弃，结果只保留低 32 位；这是补码运算的自然结果，不是错误。`},Xw={"jingcheng-exam-5-ds-q01":String.raw`### 指针修改的三个接口
 单链表只能沿 next 向后访问。交换相邻结点必须同时修复前驱的 next、两结点的 next，不能仅交换某一条边。先保存 q、r，再断链，可避免丢失后继。
 
 头结点不存有效元素，使第一对与后续结点采用相同代码。while 中先判断 p->next 非空，再访问其 next，利用短路求值保证安全。`,"jingcheng-exam-5-ds-q02":String.raw`### 环形数组与预留空位
@@ -48362,7 +49799,7 @@ SPOOLing用磁盘缓冲把独占设备请求转为排队服务。empty计数盘�
 关键生命周期：盘块从分配到打印完成一直占用；请求表从入队到出队占用。wait必须先满足资源条件再进入短临界区，慢速写文件和打印不能长期持有全局表锁。`,"jingcheng-exam-5-cn-q47":String.raw`### 地址、VLAN与封装的三个层次
 IP目的标识最终网络层接收者；以太网目的MAC标识当前二层链路接收者，路由时重新封装。交换机按VLAN划分广播域，跨交换机Trunk可插入4B的802.1Q标签。
 
-基础设施无线站发向分布式系统时ToDS=1，地址1=AP/BSSID、地址2=源站、地址3=最终目的。首次DHCP通常使用0.0.0.0→255.255.255.255的广播；广播域内接入的同VLAN服务器可直接收到。`},Ww={"jingcheng-exam-6-ds-q01":String.raw`### 链式存储中 O(1) 的前提
+基础设施无线站发向分布式系统时ToDS=1，地址1=AP/BSSID、地址2=源站、地址3=最终目的。首次DHCP通常使用0.0.0.0→255.255.255.255的广播；广播域内接入的同VLAN服务器可直接收到。`},Zw={"jingcheng-exam-6-ds-q01":String.raw`### 链式存储中 O(1) 的前提
 
 单链表只保存后继指针，删除某结点通常要取得其前驱，尾插也要找到尾结点。只给头指针时，定位最坏为 $O(n)$；取得相邻结点以后，真正的指针修改仅为 $O(1)$。
 
@@ -48578,7 +50015,7 @@ TCP 序号按字节计，SYN、FIN 各消耗一个序号，纯 ACK 不消耗。�
 
 主动关闭方收到对端 FIN 后回最后 ACK，进入 TIME_WAIT，等待 2MSL。若对端把 ACK 与 FIN 合并且立即返回，从首个 FIN 到本端开始 TIME_WAIT 最短为 1RTT，合计 $RTT+2MSL$，不是无条件 2RTT+2MSL。
 
-NAT 改写网络层地址，TCP 字节序号逻辑不变；边缘转换需要既有映射，本题已建立 Web 连接隐含这一前提。MSS 只限制每段数据量，不改变累计应用数据的序号总增量。`},Gw={"jingcheng-exam-7-ds-q01":String.raw`### 时间复杂度必须对各轮实际工作求和
+NAT 改写网络层地址，TCP 字节序号逻辑不变；边缘转换需要既有映射，本题已建立 Web 连接隐含这一前提。MSS 只限制每段数据量，不改变累计应用数据的序号总增量。`},Qw={"jingcheng-exam-7-ds-q01":String.raw`### 时间复杂度必须对各轮实际工作求和
 
 $O(g(n))$ 表示存在常数c、n₀，使n≥n₀时 $T(n)\le c g(n)$；$\Theta(g(n))$ 还需要同阶下界。循环次数不能只看嵌套层数，外层值变化很稀疏时，内层工作量应逐项相加。
 
@@ -49000,7 +50437,7 @@ CSMA/CA通过载波侦听、帧间间隔、随机退避与ACK降低冲突并确�
 
 发送时延为长度bit除以bit/s。数据帧结束、SIFS结束、ACK结束是三个独立时间点。其他站点要等ACK后再等DIFS，才能继续竞争；不能在数据帧刚结束时就立刻开始倒数。
 
-多个站点同时“产生发送请求”不等于同时发射射频信号。若DIFS尚未完成时听到别站开始发送，应延迟争用，而不是先假定发生碰撞。题目问数据帧完成时不包含随后的ACK。`},Kw={"jingcheng-exam-8-ds-q01":String.raw`### 树高递归与工作量
+多个站点同时“产生发送请求”不等于同时发射射频信号。若DIFS尚未完成时听到别站开始发送，应延迟争用，而不是先假定发生碰撞。题目问数据帧完成时不包含随后的ACK。`},$w={"jingcheng-exam-8-ds-q01":String.raw`### 树高递归与工作量
 二叉树高度（按结点层数）定义：空树高度0，非空树 $h(T)=1+\max(h(T_L),h(T_R))$。最大值运算必须先算出两棵子树的结果，并不是只沿最长路径走。
 
 设左子树nL个结点、右子树nR个结点，则 $T(n)=T(n_L)+T(n_R)+O(1)$，且 $n_L+n_R=n-1$。每个结点只归属一个子问题，故总时间 $\Theta(n)$；不能把两次递归机械写成 $2T(n-1)$。
@@ -49254,7 +50691,7 @@ DHCP通过Discover、Offer、Request、ACK租赁地址，客户端UDP68、服务
 交换机只从入帧的源MAC和入端口学习，广播帧的源也可学习；不从目的地址反推出设备端口。跨子网先ARP网关，远端服务器MAC不会穿透路由器来到本地二层域。
 
 ### NAT观察位置
-向外请求把私网源IP改为网关外网IP，返回分组在外网侧目的为该公网IP；查NAT映射后，内网侧目的恢复主机私网IP。第47题给定212.10.10.1只能据NAT题意回答网关外侧回包，不能编造H的租约具体地址。`},qw=String.raw`### 循环队列与指针约定
+向外请求把私网源IP改为网关外网IP，返回分组在外网侧目的为该公网IP；查NAT映射后，内网侧目的恢复主机私网IP。第47题给定212.10.10.1只能据NAT题意回答网关外侧回包，不能编造H的租约具体地址。`},eT=String.raw`### 循环队列与指针约定
 
 循环队列把长度为 $N$ 的数组首尾相接。**这里约定 front 指向队头元素，rear 指向下一次入队的写入位置**；若题目采用别的指针含义，公式也要重新推导。下标范围为 $0$ 至 $N-1$，推进一步都要对 $N$ 取模。
 
@@ -49323,7 +50760,7 @@ $$
 f_{\text{new}}=(f+1)\bmod N.
 $$
 
-**预留空位法的容量是 $N-1$；count 和 tag 法的容量是 $N$。三种方案的判满条件不能互相套用。**`,Jw=String.raw`### 栈与后进先出
+**预留空位法的容量是 $N-1$；count 和 tag 法的容量是 $N$。三种方案的判满条件不能互相套用。**`,tT=String.raw`### 栈与后进先出
 
 栈只允许在一端（栈顶）插入和删除，后进先出（LIFO）。它描述的是访问顺序，与是否连续存储无关。
 
@@ -49462,7 +50899,7 @@ $$
 
 处理完第一个 \* 时栈为 6 5 40，栈顶是 40、次栈顶是 5；最终结果为 **288**，选 B。
 
-**减号与除号的次序**：先出栈的是右操作数。若栈顶为 2、次栈顶为 6，遇到 / 必须算 $6/2=3$ 而不是 $2/6$；− 同理。本例只有加法与乘法，不受影响，但同源题型常在这里设错。`,Yw=String.raw`### 三种遍历序列
+**减号与除号的次序**：先出栈的是右操作数。若栈顶为 2、次栈顶为 6，遇到 / 必须算 $6/2=3$ 而不是 $2/6$；− 同理。本例只有加法与乘法，不受影响，但同源题型常在这里设错。`,nT=String.raw`### 三种遍历序列
 
 - 前序：根、左、右，序列首元素是根；
 - 中序：左、根、右；
@@ -49496,7 +50933,7 @@ $$
 
 ### 核对方法
 
-每轮切分都检查两段包含的元素**多重集合（multiset）相同**——关键字可能重复，只比较集合会把数量不同也当成相等；重建后再遍历一次，确认序列吻合。`,Xw=String.raw`### 构造哈夫曼树
+每轮切分都检查两段包含的元素**多重集合（multiset）相同**——关键字可能重复，只比较集合会把数量不同也当成相等；重建后再遍历一次，确认序列吻合。`,rT=String.raw`### 构造哈夫曼树
 
 - 每次取出权值最小的两棵树合并，新结点权值为两棵子树权值之和；
 - n 个叶子需要合并 n-1 次，得到 n-1 个内部结点。
@@ -49524,7 +50961,7 @@ $$
 
 ### 与判定树的关系
 
-哈夫曼树是带权路径长度最小的二叉树，也用在判定问题里。**这里的"最优判定树"指叶子不必按关键字有序排列的二叉判定情形**，也就是只要求加权路径长度最小；普通查找判定树还要求保持关键字有序，不能把哈夫曼树的结论直接套到那种有序判定树上。`,Zw=String.raw`### 朴素匹配的不足
+哈夫曼树是带权路径长度最小的二叉树，也用在判定问题里。**这里的"最优判定树"指叶子不必按关键字有序排列的二叉判定情形**，也就是只要求加权路径长度最小；普通查找判定树还要求保持关键字有序，不能把哈夫曼树的结论直接套到那种有序判定树上。`,iT=String.raw`### 朴素匹配的不足
 
 模式串在失配后若整体只右移一位，会丢弃已经匹配过的信息。KMP 利用"已匹配部分的最长相等真前后缀"，一次跳过若干位置。
 
@@ -49549,7 +50986,7 @@ $$
 ### 边界
 
 - 前缀与后缀必须"真"（不能取整个串），否则会得到错误的最长长度；
-- nextval 是进一步优化：当 T[j] 与 T[next[j]] 相同时可继续压缩回退位置。`,Qw=String.raw`### 邻接矩阵
+- nextval 是进一步优化：当 T[j] 与 T[next[j]] 相同时可继续压缩回退位置。`,aT=String.raw`### 邻接矩阵
 
 - 用 n 乘 n 数组 A，A[i][j] 表示边或弧 (i,j)（带权时存权值，0 或无穷表示无边）；
 - 空间 O(n^2)，与边数无关；
@@ -49575,7 +51012,7 @@ $$
 
 - 稀疏图且主要操作是查邻边、出边：选邻接表；
 - 稠密图或需要 O(1) 判断两点是否相邻：选邻接矩阵；
-- **十字链表对应有向图、邻接多重表对应无向图，不能对调**；顺序表本身没有出边语义。`,$w=String.raw`### 术语
+- **十字链表对应有向图、邻接多重表对应无向图，不能对调**；顺序表本身没有出边语义。`,oT=String.raw`### 术语
 
 AOE 网是带权有向图：顶点表示事件，有向边表示活动，边权表示活动持续时间。入度为 0 的顶点是源点（工程开始），出度为 0 的顶点是汇点（工程结束）。
 
@@ -49629,7 +51066,7 @@ $$
 
 ### 常见误区
 
-不要用"事件的最迟减最早"代替一条活动的余量；活动余量要分别取起点的事件最早时间和终点的事件最迟时间再减去边权。`,eT=String.raw`### 二叉搜索树（BST）
+不要用"事件的最迟减最早"代替一条活动的余量；活动余量要分别取起点的事件最早时间和终点的事件最迟时间再减去边权。`,sT=String.raw`### 二叉搜索树（BST）
 
 左子树所有关键字小于根、右子树所有关键字大于根；中序遍历得到递增序列。查找、插入、删除的时间与树高成正比：**平均 O(log n) 需要"输入随机或树形随机"的假设**；插入有序序列会退化成单链，最坏 O(n)。结点只需数据域和左右指针。
 
@@ -49656,7 +51093,7 @@ $$
 - 三者中序遍历都有序，但只有 AVL 与红黑树保证高度 O(log n)；
 - AVL 与红黑树平衡条件不同：AVL 更严格（高度差不超过 1），红黑树是近似平衡；
 - 两者最坏查找都是 O(log n)，只是常数因子不同，**不能断言红黑树查询一定优于 AVL**；
-- 一棵合法的红黑树不一定是 AVL 树。`,tT=String.raw`### 先区分搜索顺序与颜色约束
+- 一棵合法的红黑树不一定是 AVL 树。`,cT=String.raw`### 先区分搜索顺序与颜色约束
 
 红黑树首先是**二叉搜索树（BST）**：任一结点的左子树关键字都小于它，右子树关键字都大于它。只检查相邻父子大小不够；检查整棵树的中序序列是否严格递增，是另一种等价办法。本专题约定关键字互异。
 
@@ -49684,7 +51121,7 @@ AVL 要求每个结点左右子树的高度差至多 1；红黑树只约束红�
 
 ### 数颜色不要混入 NIL
 
-设 B、R 分别为黑、红实结点数。每个红实结点都有唯一的黑父结点，而一个黑父最多带两个红孩子，所以 R≤2B；**不能反推 R≤B**。NIL 不计入 n、B、R。`,nT=String.raw`### 修复的对象
+设 B、R 分别为黑、红实结点数。每个红实结点都有唯一的黑父结点，而一个黑父最多带两个红孩子，所以 R≤2B；**不能反推 R≤B**。NIL 不计入 n、B、R。`,lT=String.raw`### 修复的对象
 
 旋转保留 BST 中序顺序，只调整局部父子关系。新结点通常先按 BST 插入并标红，以免直接增加某条路径的黑高；若产生红父红子，再修复。以下采用一般红黑树的 CLRS 风格自底向上算法，不是左倾红黑树的另一套规则。
 
@@ -49713,7 +51150,7 @@ AVL 要求每个结点左右子树的高度差至多 1；红黑树只约束红�
 3. **兄弟黑、近侄红、远侄黑**：近侄染黑、兄弟染红，转兄弟，把它化成情况 4；不能漏掉下一步。
 4. **兄弟黑、远侄红**：兄弟取父原颜色，父和远侄染黑，向 x 的反方向转父，缺黑消除。
 
-按上述标准算法一次删除至多 3 次旋转，情况 2 的变色却可能多次上移。**常数次旋转不意味着一次删除只需常数时间**；查找、后继定位和修复的最坏总时间仍为 O(log n)。`,rT=String.raw`### 开放定址法
+按上述标准算法一次删除至多 3 次旋转，情况 2 的变色却可能多次上移。**常数次旋转不意味着一次删除只需常数时间**；查找、后继定位和修复的最坏总时间仍为 O(log n)。`,uT=String.raw`### 开放定址法
 
 发生冲突时按一个探测序列在表内寻找下一个空槽。表长记 m，装填因子=已存关键字数除以 m。
 
@@ -49739,7 +51176,7 @@ AVL 要求每个结点左右子树的高度差至多 1；红黑树只约束红�
 
 ### 逻辑删除（DELETED）
 
-**逻辑删除的槽不是空槽**：查找成功或失败遇到它都要继续往后探测，只有遇到从未使用过的空槽才停。因此删除标记会拉长失败查找长度，也影响成功查找的探测次数。表末尾要绕回表头继续数。`,iT=String.raw`### 稳定性的含义与判定
+**逻辑删除的槽不是空槽**：查找成功或失败遇到它都要继续往后探测，只有遇到从未使用过的空槽才停。因此删除标记会拉长失败查找长度，也影响成功查找的探测次数。表末尾要绕回表头继续数。`,dT=String.raw`### 稳定性的含义与判定
 
 排序前后，关键字相等的记录如果相对次序保持不变，则算法稳定；否则不稳定。判定方法：给相等关键字加不同标记，按该算法模拟一趟或若干趟，观察标记是否被交换跨越。
 
@@ -49763,7 +51200,7 @@ AVL 要求每个结点左右子树的高度差至多 1；红黑树只约束红�
 - **从优先级最低的关键字开始，逐趟排到优先级最高的关键字，且每趟都用稳定排序**；
 - 稳定排序会保留上一趟已经排好的次序，处理更高优先级关键字时，相等记录内部仍是上一趟的结果，于是整体等价于一次多关键字比较；
 - 若某趟算法本身不稳定，可以改用在语义上稳定的等价实现，使该趟不破坏已排好的次序；直接"比较时同时带上全部关键字"做一次排序，也是另一种正确做法；
-- 升序或降序只改变每趟内部的比较方向，不改变关键字的先后处理次序。`,aT=String.raw`### 堆的定义
+- 升序或降序只改变每趟内部的比较方向，不改变关键字的先后处理次序。`,fT=String.raw`### 堆的定义
 
 大根堆中每个结点不小于其孩子，小根堆反之。逻辑结构是完全二叉树，通常顺序存储；按下标从 1 起算时，结点 i 的孩子是 2i 与 2i+1，父结点是 i 除以 2 下取整。
 
@@ -49785,7 +51222,7 @@ AVL 要求每个结点左右子树的高度差至多 1；红黑树只约束红�
 
 从 m 个元素中选相关度最高的 n 个（n 远小于 m）：维护一个大小为 n 的小根堆，堆顶是当前入选者里最小的。顺序扫描每个元素，比堆顶大就替换堆顶并调整，否则丢弃。总代价 O(m log(n+1))（n=1 时也退化为 O(m)，与一次线性扫描同阶）。
 
-堆顶恰好是"当前候选中最差的"，所以能 O(1) 判断是否需要替换；若取最小的 n 个则改用大根堆。若最终还要求有序输出，需要另外对 n 个候选排序。`,oT=String.raw`### 从循环轮数到数量级
+堆顶恰好是"当前候选中最差的"，所以能 O(1) 判断是否需要替换；若取最小的 n 个则改用大根堆。若最终还要求有序输出，需要另外对 n 个候选排序。`,pT=String.raw`### 从循环轮数到数量级
 
 一层循环不等于线性。若循环的累计量随变量变化，应求"累计量达到输入规模时需要多少轮"，而不是数语句条数。
 
@@ -49808,7 +51245,7 @@ $$
 
 ### 边界处理
 
-常数系数、低阶项、循环内常数次操作都不改变渐近阶；只保留主导项。判断数量级时把循环次数写成关于 n 的式子，再取主导项。`,sT=String.raw`### 结点的度与树的度
+常数系数、低阶项、循环内常数次操作都不改变渐近阶；只保留主导项。判断数量级时把循环次数写成关于 n 的式子，再取主导项。`,mT=String.raw`### 结点的度与树的度
 
 结点的度等于它的孩子（子树）个数；树的度等于所有结点度的最大值。n 个结点的树必有 n-1 条边（除根外每个结点对应一条边），边数也等于各结点度数之和。
 
@@ -49825,7 +51262,7 @@ $$
 - **正则（严格）m 叉树**：只要求每个内部结点（非叶结点）恰有 m 个孩子，对叶子深度没有要求；
 - **满 m 叉树**：在教材约定里要求更严，除了每个内部结点恰有 m 个孩子，还要求所有叶子在同一层（等价于每层都排满）。
 
-因此"每个非叶结点都恰有 m 个孩子"只是正则 m 叉树，并不等同于满 m 叉树；只有再满足叶子同层才是满 m 叉树。二叉树中不存在度大于 2 的结点。`,cT=String.raw`### 定义与平衡因子
+因此"每个非叶结点都恰有 m 个孩子"只是正则 m 叉树，并不等同于满 m 叉树；只有再满足叶子同层才是满 m 叉树。二叉树中不存在度大于 2 的结点。`,hT=String.raw`### 定义与平衡因子
 
 AVL 树任意结点左右子树高度差不超过 1。平衡因子常定义为左子树高减右子树高，取值范围负一、零、正一；**有些教材用相反定义，按题面约定**。
 
@@ -49852,7 +51289,7 @@ $$
 
 ### 判断是否平衡
 
-一次后序遍历即可：空树高度 0、视为平衡；非空结点高度取左右子树高度的较大者加一，平衡当且仅当左右都平衡且高度差绝对值不超过 1。每个结点只处理一次，时间 O(n)，递归栈空间 O(h)。`,lT=String.raw`### 矩阵元素的含义
+一次后序遍历即可：空树高度 0、视为平衡；非空结点高度取左右子树高度的较大者加一，平衡当且仅当左右都平衡且高度差绝对值不超过 1。每个结点只处理一次，时间 O(n)，递归栈空间 O(h)。`,gT=String.raw`### 矩阵元素的含义
 
 A[i][j] 取 1（或权值）表示有弧 i 到 j，取 0（或无穷）表示无边。带权图把权值直接存入矩阵。
 
@@ -49881,7 +51318,7 @@ $$
 
 ### 稠密图的最小生成树选择
 
-完全图 K 有 n(n-1)/2 条边，邻接矩阵是满的。稠密图上**邻接矩阵实现的 Prim** 是 O(n^2)、与边数无关，通常优于 Kruskal 的 O(E log E)。但这不是算法的绝对优劣：堆优化的 Prim 复杂度为 O(E log V)，在稀疏图上同样适用；Kruskal 的长处在于稀疏图和对边排序的直观。`,uT=String.raw`### 前提
+完全图 K 有 n(n-1)/2 条边，邻接矩阵是满的。稠密图上**邻接矩阵实现的 Prim** 是 O(n^2)、与边数无关，通常优于 Kruskal 的 O(E log E)。但这不是算法的绝对优劣：堆优化的 Prim 复杂度为 O(E log V)，在稀疏图上同样适用；Kruskal 的长处在于稀疏图和对边排序的直观。`,_T=String.raw`### 前提
 
 顺序存储且按关键字有序，能随机访问任一元素。
 
@@ -49908,7 +51345,7 @@ $$
 
 ### 平均查找长度
 
-等概率成功时，把所有结点层数求和再除以结点数。`,dT=String.raw`### 外部排序框架
+等概率成功时，把所有结点层数求和再除以结点数。`,vT=String.raw`### 外部排序框架
 
 内存装不下全部记录时，先产生若干初始归并段，再反复做 k 路归并。
 
@@ -49931,7 +51368,7 @@ $$
 - 用于 k 路归并中反复选取当前最小元素。它是一棵完全二叉树：k 个归并段的当前元素放在叶结点，内部结点记录每次比较中的**败者**（胜者继续向上），另设结点保存最终胜者即全局最小。
 - 某段输出元素、换入下一个元素后，只需从对应叶结点沿路径重赛，比较次数不超过树高，即 O(log k)，就能拿到新的全局最小。
 - 朴素做法每输出一个元素要在 k 个元素之间完整比较，是 O(k)；败者树把这一步降到 O(log k)。
-- **败者树节省的是比较时间，辅助空间仍是 O(k)**，并不降为 O(1)。`,fT=String.raw`### 逻辑结构与存储结构
+- **败者树节省的是比较时间，辅助空间仍是 O(k)**，并不降为 O(1)。`,yT=String.raw`### 逻辑结构与存储结构
 
 逻辑结构（线性、树、图）描述数据元素之间的关系；同一逻辑结构可以有多种存储实现。**"线性结构"不等于"连续存储"**，链式存储也不只用于线性结构。
 
@@ -49952,7 +51389,7 @@ $$
 
 ### 判断题做法
 
-先看数据元素之间的逻辑关系，再看采用哪种物理存储；名字里带"顺序"的未必连续，带"链"的也未必与线性结构绑定。`,pT=String.raw`### 栈与函数调用
+先看数据元素之间的逻辑关系，再看采用哪种物理存储；名字里带"顺序"的未必连续，带"链"的也未必与线性结构绑定。`,bT=String.raw`### 栈与函数调用
 
 函数（含递归）调用时用栈保存返回地址、参数和局部变量。返回次序与调用次序相反，正符合后进先出。
 
@@ -49984,7 +51421,7 @@ $$
 
 ### 线索二叉树的遍历
 
-线索指向前驱或后继，找后继不需递归栈，也不需要访问标记数组，可沿线索顺序遍历。`,mT=String.raw`### 空指针域的数量
+线索指向前驱或后继，找后继不需递归栈，也不需要访问标记数组，可沿线索顺序遍历。`,xT=String.raw`### 空指针域的数量
 
 对非空二叉树（n≥1），n 个结点共有 2n 个孩子指针域，其中非空指针恰好对应 n-1 条父子边，所以空指针域为
 
@@ -50008,7 +51445,7 @@ $$
 
 ### 遍历方法
 
-从中序最左结点出发，反复取中序后继即可遍历全树。找后继：若右标志是线索，右指针就是后继；否则后继是右子树中最左的结点。找前驱对称。`,hT=String.raw`### 生成树与生成森林
+从中序最左结点出发，反复取中序后继即可遍历全树。找后继：若右标志是线索，右指针就是后继；否则后继是右子树中最左的结点。找前驱对称。`,ST=String.raw`### 生成树与生成森林
 
 连通图的生成树包含全部 n 个顶点和 n-1 条边，是极小的连通子图。非连通图的生成森林是各连通分量生成树之并；设共 n 个顶点、k 个连通分量，边数为
 
@@ -50028,7 +51465,7 @@ $$
 
 ### 辨析
 
-**Kruskal 按边扩展并且必须判环；Prim 按顶点扩展，每次看割边。** 两者都是贪心算法，都能得到最小生成树。最小生成树的总权值总是唯一确定的数值，但树的形态可能不唯一；所有边权互异是 MST 唯一的充分条件，不是必要条件。非连通图只能得到最小生成森林。`,gT=String.raw`### Dijkstra：单源最短路径
+**Kruskal 按边扩展并且必须判环；Prim 按顶点扩展，每次看割边。** 两者都是贪心算法，都能得到最小生成树。最小生成树的总权值总是唯一确定的数值，但树的形态可能不唯一；所有边权互异是 MST 唯一的充分条件，不是必要条件。非连通图只能得到最小生成森林。`,CT=String.raw`### Dijkstra：单源最短路径
 
 维护暂定距离，每轮从尚未确定的顶点中取出距离最小者并标记确定，再用它的出边松弛：
 
@@ -50058,7 +51495,7 @@ $$
 
 ### 选用
 
-单源、非负权用 Dijkstra；全源、可能有负权（无负环）用 Floyd。`,_T=String.raw`### 稀疏矩阵与压缩存储
+单源、非负权用 Dijkstra；全源、可能有负权（无负环）用 Floyd。`,wT=String.raw`### 稀疏矩阵与压缩存储
 
 非零元很少时按原矩阵存储浪费大量空间，需要压缩。稀疏指的是非零元数量少，与矩阵是否对称无关。
 
@@ -50072,7 +51509,7 @@ $$
 
 ### 选择依据
 
-只需顺序保存、按行遍历时用三元组表；需要沿行或列整体遍历、或频繁动态插入删除时用十字链表。十字链表**不提供按坐标 O(1) 的随机访问**，取某个元素 A[i][j] 仍要沿链查找。`,vT=String.raw`### 树、森林转二叉树（左孩子右兄弟）
+只需顺序保存、按行遍历时用三元组表；需要沿行或列整体遍历、或频繁动态插入删除时用十字链表。十字链表**不提供按坐标 O(1) 的随机访问**，取某个元素 A[i][j] 仍要沿链查找。`,TT=String.raw`### 树、森林转二叉树（左孩子右兄弟）
 
 - 每个结点：左孩子指向它的第一个孩子，右孩子指向它的下一个兄弟；
 - 森林转换时，第 k 棵树的根成为第 k-1 棵树根的右孩子；
@@ -50108,7 +51545,7 @@ $$
 
 ### 求最小高度的思路
 
-先证下界，再构造达到下界的安排。下界不只看层数：若最后一棵树的结点数大于 1，它的根下面至少还要有一层孩子。`,yT=String.raw`### 存储结构
+先证下界，再构造达到下界的安排。下界不只看层数：若最后一棵树的结点数大于 1，它的根下面至少还要有一层孩子。`,ET=String.raw`### 存储结构
 
 并查集用双亲表示法的森林实现：数组 parent 的下标表示元素，值表示父结点的下标，根指向自身（也可把根的值存成集合大小的相反数，便于按大小合并）。
 
@@ -50125,7 +51562,7 @@ $$
 
 ### 能力边界
 
-并查集**只高效支持合并与"是否同属一类"的查询，不支持高效删除或分裂**，也不记录元素之间的路径长度。Find 返回的是代表元，不是集合元素个数；用负的集合大小作为根的值只是一种存储技巧。`,bT=String.raw`### 定义（m 阶 B 树）
+并查集**只高效支持合并与"是否同属一类"的查询，不支持高效删除或分裂**，也不记录元素之间的路径长度。Find 返回的是代表元，不是集合元素个数；用负的集合大小作为根的值只是一种存储技巧。`,DT=String.raw`### 定义（m 阶 B 树）
 
 以下按**非空、m≥3** 的模型讨论。
 
@@ -50149,7 +51586,7 @@ $$
 
 根的特殊处理：若根变成 0 个关键字、但还有唯一一个孩子，就用这个孩子作为新的根，树高减 1；若根本来就是唯一的叶结点、删除后为空，则整棵树变成空树。
 
-借位时向左还是向右兄弟借，属于实现细节，**B 树的定义并没有强制优先向左兄弟借**。`,xT=String.raw`### 划分过程
+借位时向左还是向右兄弟借，属于实现细节，**B 树的定义并没有强制优先向左兄弟借**。`,OT=String.raw`### 划分过程
 
 取一个枢轴，一趟划分把子表分成小于枢轴与大于枢轴的两段。双向交替扫描的常见做法：右指针左移找第一个小于枢轴的元素，把它移到左端空位；左指针右移找第一个大于枢轴的元素，移到右端空位；重复直到两指针相遇，最后把枢轴放入相遇位置。相等元素的归属按题给方案。
 
@@ -50178,7 +51615,7 @@ $$
 
 ### 变体提醒
 
-三路划分、双枢轴等会改变相等元素的处理方式，稳定性与具体划分结果随之变化，必须按题目给出的划分方案模拟。`,ST=String.raw`### 二路归并
+三路划分、双枢轴等会改变相等元素的处理方式，稳定性与具体划分结果随之变化，必须按题目给出的划分方案模拟。`,kT=String.raw`### 二路归并
 
 把两个有序段合并成一个有序段：反复比较两段当前首元素，取较小者输出，代价与两段长度之和成正比。
 
@@ -50194,7 +51631,7 @@ $$
 
 ### 性质
 
-时间 O(n log n)，与初始序列无关；空间 O(n)；**稳定**（合并时相等元素取前一段的，保持相对次序）。`,CT=String.raw`### 递归求高度
+时间 O(n log n)，与初始序列无关；空间 O(n)；**稳定**（合并时相等元素取前一段的，保持相对次序）。`,AT=String.raw`### 递归求高度
 
 空树高度为 0；非空树高度为左右子树高度的较大者加一：
 
@@ -50218,7 +51655,7 @@ $$
 
 每个结点只处理一次，时间 O(n)、空间 O(h)。
 
-**如果先写一个求高度的函数，再对每个结点分别调用它检查，最坏会重复遍历后代，复杂度退化到 O(n^2)**，单链时最明显。`,wT=String.raw`### 基本性质
+**如果先写一个求高度的函数，再对每个结点分别调用它检查，最坏会重复遍历后代，复杂度退化到 O(n^2)**，单链时最明显。`,jT=String.raw`### 基本性质
 
 - 第 i 层最多有 2 的 i-1 次方个结点（根为第 1 层）；
 - 高度为 h 的二叉树最多有 2 的 h 次方减 1 个结点，最少有 h 个结点（单链）；
@@ -50258,7 +51695,7 @@ $$
 
 ### 高度与层数约定
 
-有的题目根在第 1 层、高度等于最大层数，有的按边数计高度，两者相差 1，做题前先确认。`,TT=String.raw`### 定义
+有的题目根在第 1 层、高度等于最大层数，有的按边数计高度，两者相差 1，做题前先确认。`,MT=String.raw`### 定义
 
 左子树所有关键字小于根、右子树所有关键字大于根（是否允许相等按题面）。**中序遍历得到递增序列**，这是 BST 最重要的性质。
 
@@ -50281,7 +51718,7 @@ $$
 
 ### 与中序线索树的联系
 
-中序线索树把空的左、右指针改指向前驱、后继。从中序最左结点出发反复取后继，可以遍历全树；**线索只是改变了空指针的指向，不改变 BST 的有序性，也不自动带来平衡**，查找仍然与树高有关。`,ET=String.raw`### 拓扑排序与有向环
+中序线索树把空的左、右指针改指向前驱、后继。从中序最左结点出发反复取后继，可以遍历全树；**线索只是改变了空指针的指向，不改变 BST 的有序性，也不自动带来平衡**，查找仍然与树高有关。`,NT=String.raw`### 拓扑排序与有向环
 
 拓扑排序每轮找一个入度为 0 的顶点删除，并把它出发的边删掉。存在有向环时无法删除全部顶点，**有环有向图不存在拓扑序列**。判断方法是拓扑排序输出的顶点数少于 n，或深度优先搜索中遇到回边。
 
@@ -50299,7 +51736,7 @@ $$
 
 ### 把字符串问题改写为路径问题
 
-字符串长度等于走过的边数，单顶点路径对应空串。判断一个字符串是否可能由某条路径拼出，可逐字符推进"当前可达顶点集合"，比凭图形直觉找路更可靠。端点、能否重复经过顶点都要按题面定义处理。`,DT=String.raw`### 基本思想
+字符串长度等于走过的边数，单顶点路径对应空串。判断一个字符串是否可能由某条路径拼出，可逐字符推进"当前可达顶点集合"，比凭图形直觉找路更可靠。端点、能否重复经过顶点都要按题面定义处理。`,PT=String.raw`### 基本思想
 
 从第 2 个元素起，把当前元素插入到前面已经排好序的部分中，始终维持前缀有序。
 
@@ -50325,7 +51762,7 @@ $$
 
 ### 相关变体
 
-用折半查找确定插入位置得到折半插入排序，比较次数降到 O(n log n) 量级，但元素移动次数不变，整体仍是 O(n^2)。`,OT=String.raw`### 一、程序语言与翻译
+用折半查找确定插入位置得到折半插入排序，比较次数降到 O(n log n) 量级，但元素移动次数不变，整体仍是 O(n^2)。`,FT=String.raw`### 一、程序语言与翻译
 - 机器语言：二进制机器指令序列，是 CPU 唯一能直接执行的语言，与具体机器绑定。
 - 汇编语言：用助记符和符号地址书写，与具体机器结构（指令集、可用寄存器、寻址方式）密切相关，须经汇编程序翻译成机器码；普通汇编语句一般一条对应一条机器指令，宏指令汇编时展开为多条机器指令，伪指令只用于指示汇编程序（定义数据、设定段），不产生机器指令。
 - 高级语言：与机器结构关系较松，但编译得到的目标代码仍依赖目标体系结构，CPU 不能直接执行源程序。
@@ -50342,7 +51779,7 @@ $$
 - 机器字长：CPU 一次能直接处理的二进制位数，通常由通用寄存器位数与 ALU 位数决定。
 - **机器字长不等于总线宽度**：CPU 外部数据总线宽度可能小于机器字长（8088 内部 16 位、外部数据总线 8 位）；机器字长也**不等于**指令字长、存储字长。
 - 存储字长：一次读写的位数；可编址单元宽度由编址方式决定——按字节编址时一个可编址单元是 8 位，与机器字长无关。
-- 术语口径按题面：题面说“主存单元”时要分清指可编址单元还是一次读写宽度，不能自动替换成机器字长。`,kT=String.raw`### 一、CPU 执行时间的三要素
+- 术语口径按题面：题面说“主存单元”时要分清指可编址单元还是一次读写宽度，不能自动替换成机器字长。`,IT=String.raw`### 一、CPU 执行时间的三要素
 $$
 T_{CPU}=\text{指令数}\times CPI\times \text{时钟周期}=\frac{\text{指令数}\times CPI}{\text{主频}}
 $$
@@ -50362,7 +51799,7 @@ n\ge \frac{p}{D},\qquad D=\frac{1}{S_0}-(1-p)
 $$
 **$D\le 0$ 时不存在有限线程数能达到目标**（$D=0$ 对应只能渐近逼近的极限；例如 p=0.8、S0=6 时 D<0，6 倍不可达）；p=0 时 S 恒为 1，目标 S0≤1 可达，否则不可达。
 - **线程数必须是整数，要用不等式边界核对，不能对近似小数随意取整；n=16 与 n=15 的结果可能刚好跨越目标加速比。**
-- 适用前提：问题规模固定、串行比例不变、忽略通信与调度开销。边界：p=0 时 S≡1；p=1 时 S=n（理想线性）。`,AT=String.raw`### 一、补码表示与定长运算
+- 适用前提：问题规模固定、串行比例不变、忽略通信与调度开销。边界：p=0 时 S≡1；p=1 时 S=n（理想线性）。`,LT=String.raw`### 一、补码表示与定长运算
 - n 位补码范围 −2^(n−1) ~ 2^(n−1)−1；负数补码 = 2^n − x 的绝对值；最高位为 1 时真值 = 编码 − 2^n。
 - 加减统一用加法器：$[x-y]_{\text{补}}=[x]_{\text{补}}+[-y]_{\text{补}}$，$[-y]_{\text{补}}$ 由 $[y]_{\text{补}}$ 连同符号位取反加 1 得到。
 - 拆字节：高字节 = 编码右移 8 位，低字节 = 编码与 0FFH 相与。
@@ -50381,7 +51818,7 @@ $$
 ### 四、结构体对齐
 - 每个成员的起始偏移必须是其对齐值（通常为自身长度）的整数倍，编译器插入填充字节；结构体总大小补齐为最大对齐值的整数倍。
 - **成员内某字节的地址 = 成员起始偏移 + 该字节在字段内的序号**，不要把对齐空隙当成字段数据。
-- 对齐浪费空间，但使成员按边界对齐、一次访存即可取出，提高访问速度。`,jT=String.raw`### 一、编码布局与真值公式
+- 对齐浪费空间，但使成员按边界对齐、一次访存即可取出，提高访问速度。`,RT=String.raw`### 一、编码布局与真值公式
 单精度 32 位 = 1 位符号 S + 8 位阶码 E + 23 位尾数 M；双精度 = 1 + 11 + 52。按 E 的取值分四类：
 - 规格化数（1≤E≤254）：隐含位为 1，
 $$
@@ -50405,7 +51842,7 @@ $$
 
 ### 三、规格化操作
 - 尾数左移消去前导 0（小数点右移）时必须同步减小阶码，才能保持数值不变；反之右移要增加阶码。
-- 解码流程：拆 S/E/M → 定类型 → 按对应公式求真值；阶码字段全 0 与非规格化、全 1 与特殊值要一起看。`,MT=String.raw`### 一、十进制到二进制的转换与舍入
+- 解码流程：拆 S/E/M → 定类型 → 按对应公式求真值；阶码字段全 0 与非规格化、全 1 与特殊值要一起看。`,zT=String.raw`### 一、十进制到二进制的转换与舍入
 步骤：
 1. 把十进制数写成二进制规格化形式，形如 1.f × 2^E（整数部分与小数部分分别转换）。
 2. 阶码字段 = E + bias（单精度 bias=127）。
@@ -50425,7 +51862,7 @@ $$
 - 单精度有效数含隐含位共 24 位（编号 0~23），对阶时保留两位附加位（G、R），其后信息由粘着位概括。以大阶数的 ULP 为单位，小阶数第 i 位右移 $\lvert\Delta E\rvert$ 后落到位置 $i+\lvert\Delta E\rvert$。
 - **单精度、就近取偶舍入下，同号相加时，$\lvert\Delta E\rvert\ge 25$ 可直接取大阶数；$\lvert\Delta E\rvert=25$ 时小阶数的最高有效位落在 R 位，$\lvert\Delta E\rvert>25$ 时才落在 R 位之后。** $\lvert\Delta E\rvert=24$ 时最高位可能落到 G 位，余数可达半个 ULP 或更大，仍可能改变大阶数。
 - **对减法或异号相加不能无条件套用 25**：大数绝对值恰为 2 的幂时，其下方浮点间距减半，阶差 25 仍可能改变结果（单精度下 $1-1.5\times 2^{-25}$ 的精确值 $1-3\times 2^{-26}$ 更靠近前驱 $1-2^{-24}$，正确舍入结果是前驱而非 1）。若要求覆盖一般有限规格化数的加减，统一充分界限为 $\lvert\Delta E\rvert\ge 26$。
-- 边界：本题所用教材口径是“就近舍入 + 两位附加位”的单精度简化约定，其界限 25 属该口径；尾数位宽、舍入方式或是否只讨论同号相加不同时，须按上面的条件重新推导。`,NT=String.raw`### 一、半导体存储器的分类与性质
+- 边界：本题所用教材口径是“就近舍入 + 两位附加位”的单精度简化约定，其界限 25 属该口径；尾数位宽、舍入方式或是否只讨论同号相加不同时，须按上面的条件重新推导。`,BT=String.raw`### 一、半导体存储器的分类与性质
 - DRAM：用电容电荷存信息，会漏电，需要周期性刷新；破坏性读出，读出后要重写；随机存取，行、列地址分两次送入（引脚复用）。
 - SRAM：触发器存储，速度快、集成度低、不需刷新，多用作 Cache。
 - ROM/FLASH：非易失，断电保持数据；**FLASH 属 EEPROM 一类，可电擦写、可重写，并非无法更新存储单元**；写入前以块为单位擦除、以页为单位读写，每块擦写次数有限。
@@ -50447,7 +51884,7 @@ $$
 - 闪存块有擦除次数上限，磨损均衡使各块擦除次数尽量平均，避免少数块先失效。
 - 动态磨损均衡：写入时在空闲块中优先选择擦除次数较少的块。
 - 静态磨损均衡：还会主动迁移长期不变的冷数据，释放年轻块承担写入，使各块擦除次数更均衡。
-- **两者针对的都是写与擦除（擦除次数才是寿命限制），与读无关；区别在于是否搬移冷数据，而不是读写分工。**`,PT=String.raw`### 一、存储芯片扩展
+- **两者针对的都是写与擦除（擦除次数才是寿命限制），与读无关；区别在于是否搬移冷数据，而不是读写分工。**`,VT=String.raw`### 一、存储芯片扩展
 - 位扩展：多片并联，地址线共用、数据线分别接不同数据位，增加数据位宽（字数不变）；片数 = 目标位宽 / 单片位宽。
 - 字扩展：多片分用不同地址范围，增加字数，需要片选译码。
 - 总容量 = 字数 × 位宽，所需芯片数 = 目标容量 / 单片容量；**先按字数判断是否需要字扩展、再按位宽判断位扩展，若单片字数已等于模块字数则只需位扩展。**
@@ -50466,7 +51903,7 @@ $$
 T=(N-1)\,t+d
 $$
 - 约束：t 不能小于“单模块访问周期 / 模块数”，否则模块来不及完成上一次访问。
-- **每次访问传输的位数由数据总线宽度和模块数据位宽决定；总线宽度与模块数不是同一回事。**`,FT=String.raw`### 一、三种映射方式
+- **每次访问传输的位数由数据总线宽度和模块数据位宽决定；总线宽度与模块数不是同一回事。**`,HT=String.raw`### 一、三种映射方式
 - 直接映射：每个主存块只能映射到唯一 Cache 行；行号 = 块号 mod 行数。
 - 全相联：主存块可放入任意一行，查找需比较全部标记。
 - k 路组相联：先由 组号 = 块号 mod 组数 定位到唯一一组，再在该组的 k 个行中任选；**“可进入任意一组的任意块”是全相联的说法，组相联只能进对应那一组。**
@@ -50495,7 +51932,7 @@ $$
 - 脏位（修改位）：写回法需要 1 位，替换时据此决定是否写回主存；写直达法不需要。
 - 替换算法状态：如 LRU 需要为组内 k 个块记录新旧次序。**LRU 状态位数依实现而定，不能把“每行 log2 k 位”当成所有 LRU 的最小信息量**：按组内全序（k! 种顺序）至少需 log2(k!) 位；按两两新旧关系实现需 k(k−1)/2 位；题面若直接给出“每行若干位 LRU 计数域”，则按该实现的口径计数。
 - 数据位 = 块大小（按字节计）× 8。
-- 行总位数 = 数据位 + 标记位 + 有效位 +（写回时）脏位 + 替换状态位。`,IT=String.raw`### 一、平均访存时间 AMAT
+- 行总位数 = 数据位 + 标记位 + 有效位 +（写回时）脏位 + 替换状态位。`,UT=String.raw`### 一、平均访存时间 AMAT
 设命中率为 h、缺失率为 1−h、Cache 访问时间 t_c、主存访问时间 t_m，**两种访问组织公式不同，不能混用**：
 - 串行（先查 Cache，未命中再访存）：
 $$
@@ -50517,7 +51954,7 @@ $$
 - 强制缺失（首次访问）、容量缺失（工作集超过容量）、冲突缺失（映射冲突，多块竞争同一行或同组）。
 - **提高关联度主要减轻冲突缺失，不能消除强制缺失与容量缺失。**
 - 直接映射与组相联都可能发生“刚被替换出的块马上又被访问”：冲突块交替访问且超过每组可容纳块数时，缺失率可达 100%。
-- 块大小的影响：块增大可减少强制缺失，但传输代价与冲突、容量缺失可能上升，需要综合权衡。`,LT=String.raw`### 一、局部性原理
+- 块大小的影响：块增大可减少强制缺失，但传输代价与冲突、容量缺失可能上升，需要综合权衡。`,WT=String.raw`### 一、局部性原理
 - 时间局部性：刚被访问的信息很快会被再次访问（循环变量、循环体）。
 - 空间局部性：某地址被访问后，其相邻地址很快会被访问（按行扫描数组）。
 - **按行优先存放的二维数组，按行扫描时相邻两次访问地址连续，空间局部性好；每个元素只访问一次的遍历，时间局部性差；保存在寄存器中并被循环反复读写的变量（下标、累加和）时间局部性好。**
@@ -50542,7 +51979,7 @@ $$
 $$
 \text{目标地址}=(\text{转移指令地址}+\text{指令字节数})+\text{偏移}
 $$
-再用目标地址反推位移：偏移 = 目标 − 基准，基准是“取指结束后的 PC”，按题面确定。`,RT=String.raw`### 一、页式虚拟存储器的地址转换
+再用目标地址反推位移：偏移 = 目标 − 基准，基准是“取指结束后的 PC”，按题面确定。`,GT=String.raw`### 一、页式虚拟存储器的地址转换
 - 虚拟地址 = 虚页号 VPN ∥ 页内偏移；物理地址 = 物理页号 PPN ∥ 页内偏移（页内偏移不变）。
 - 页大小 P = 2^d 时页内偏移 d 位，虚拟页数 = 虚拟地址空间大小 / P。
 - 页表项含物理页号与有效位，另有修改位、访问位等辅助字段；**有效位为 0 表示该页不在内存**，访问会触发缺页。
@@ -50564,7 +52001,7 @@ $$
 ### 四、页大小变化的影响
 - 页越大 → 页数（页表项数）越少 → 页表占用内存越少。
 - 页是分配单位，页越大，进程最后一页平均浪费的空间越大，内部碎片增大；分页系统不产生外部碎片。
-- **不能只凭“页更大”就断言整体性能更好**：缺页传输代价与访问局部性也会随页大小与访问模式变化。`,zT=String.raw`### 一、映射方式的适用范围
+- **不能只凭“页更大”就断言整体性能更好**：缺页传输代价与访问局部性也会随页大小与访问模式变化。`,KT=String.raw`### 一、映射方式的适用范围
 - 二路组相联中，主存块先由 组号 = 块号 mod 组数 定位到唯一一组，只能落在该组的两个行之一；**“可映射到任意一组的任意块”是全相联的描述。**
 - 直接映射则是每个块只有唯一行。关联度提高只减轻冲突缺失。
 
@@ -50577,7 +52014,7 @@ $$
 
 ### 四、结构体对齐
 - 插入填充字节会浪费内存，但成员按边界对齐后，一次访存即可取出，提高 CPU 访问速度。
-- **判据：先分清叙述说的是映射规则、页表组织、地址转换还是数据布局，再逐项核对，避免把“任意一组”与“某一组的任意块”混为一谈。**`,BT=String.raw`### 一、指令字长与操作码
+- **判据：先分清叙述说的是映射规则、页表组织、地址转换还是数据布局，再逐项核对，避免把“任意一组”与“某一组的任意块”混为一谈。**`,qT=String.raw`### 一、指令字长与操作码
 - 指令字长指一条指令的位数；机器字长是 CPU 一次处理的位数，**两者无必然相等或整数倍关系**；定长指令字与变长指令字都是常见设计。
 - 操作码与地址字段共享指令字长：
 $$
@@ -50598,7 +52035,7 @@ $$
 
 ### 四、移位操作
 - 算术右移空出的高位补符号位，保持负数语义；逻辑右移补 0；算术左移、逻辑左移都低位补 0。
-- 右移对应整除 2^k（对负数向下取整）；**算完之后再按定长补码求真值与溢出。**`,VT=String.raw`### 一、常见寻址方式与有效地址
+- 右移对应整除 2^k（对负数向下取整）；**算完之后再按定长补码求真值与溢出。**`,JT=String.raw`### 一、常见寻址方式与有效地址
 - 立即寻址：操作数 = 形式地址 A（指令中直接给出）。
 - 寄存器寻址：操作数 = (Rn)；直接寻址：EA = A。
 - 寄存器间接寻址：EA = (Rn)；变址寻址：EA = (IX) + A（IX 可变、A 不变）。
@@ -50618,7 +52055,7 @@ $$
 ### 三、数组元素地址
 - 一维数组：元素地址 = 基址 + 下标 × 元素字节数，故 下标 = (地址 − 基址) / 元素字节数。
 - 二维数组按行优先：线性偏移 = (i × 列数 + j) × 元素字节数。
-- 若地址差不是元素大小的整数倍，说明地址指向元素内部或首址不是元素边界，需要检查。`,HT=String.raw`### 一、时间并行与空间并行
+- 若地址差不是元素大小的整数倍，说明地址指向元素内部或首址不是元素边界，需要检查。`,YT=String.raw`### 一、时间并行与空间并行
 - 时间并行：同一套硬件在时间上重叠使用，典型是流水线；各子过程由不同功能部件承担、在时间上有序重叠。
 - 空间并行：重复设置资源让多个部件同时工作，典型是超标量（同一时刻发射多条指令）和增加处理器个数。
 - **判据：用“不同阶段是否重叠执行”判断流水线，用“每周期能发射几条指令”判断超标量。有重叠不自动意味着每周期能发射多条指令。**
@@ -50633,7 +52070,7 @@ $$
 ### 三、多处理器系统
 - 多处理器系统的常见所指是共享存储多处理器（SMP）：主存属于单一地址空间，必须解决共享存储的同步互斥问题。
 - **共享同一地址空间不等于访问时间一致**：UMA 各处理器访问时间一致；NUMA 也共享地址空间，但访问本地内存通常快于访问远程内存。
-- 增加处理器个数主要提高吞吐率或并行任务能力，未并行化的单个程序不会自动变快。`,UT=String.raw`### 一、流水线基本指标
+- 增加处理器个数主要提高吞吐率或并行任务能力，未并行化的单个程序不会自动变快。`,XT=String.raw`### 一、流水线基本指标
 - 时钟周期由最慢的流水段决定：T = max(各段时延)（是否另加锁存器开销按题面），**不能用平均时延或最快段**。
 - k 段流水线执行 n 条指令的理想周期数为 k + (n−1)；忽略启动与排空时常用 n 近似。
 $$
@@ -50652,7 +52089,7 @@ $$
 - 总周期 = 理想周期数 + 预测失败次数 × 罚时；预测失败次数 = 分支条数 × (1−准确率)。
 - **先把“失败次数”与“每次罚时”分开算再相乘，不要把分支比例直接当成预测错误率。**
 - 各种“气泡”（结构冒险、控制冒险、缺页等待）都按“每条指令平均分摊”累加到 CPI 上；若流水线 CPI 基线不是 1，用题给基线加额外项。
-- 按期望（平均值）计算时用次数 × 概率，不必穷举所有实际路径，但要说明采用的是期望口径。`,WT=String.raw`### 一、冒险的分类
+- 按期望（平均值）计算时用次数 × 概率，不必穷举所有实际路径，但要说明采用的是期望口径。`,ZT=String.raw`### 一、冒险的分类
 - 结构冒险：硬件资源冲突，同一部件被多条指令争用（如取指与访存抢存储器）。
 - 数据冒险：RAW（写后读，真相关，必须处理）、WAR（读后写，反相关）、WAW（写后写，输出相关）；后两者主要在乱序执行中出现。
 - 控制冒险：分支、跳转等在取指阶段还不能确定下一条指令地址时产生。
@@ -50672,7 +52109,7 @@ $$
 - 多条相关链同时存在时取所有约束中最紧的一个；**不能靠交换指令顺序消除依赖**（程序语义不允许）。
 - **控制冒险只由会改变 PC 的转移类指令引起**；ADD、LW 等之间的相关属数据冒险，不计入控制冒险条数。
 - 分支结果与目标地址确定得越早，需要冲刷的指令越少；延迟槽、静态/动态预测、提前计算目标地址都能减少损失。
-- 是否算作冒险与“实际是否需要停顿”是两件事：后者还取决于转发通路、读取与写回所处的流水段。`,GT=String.raw`### 一、CPU 的组成划分
+- 是否算作冒险与“实际是否需要停顿”是两件事：后者还取决于转发通路、读取与写回所处的流水段。`,QT=String.raw`### 一、CPU 的组成划分
 - CPU = 运算器 + 控制器。
 - 运算器：ALU、累加器、通用寄存器、程序状态字 PSW 等。
 - 控制器：程序计数器 PC、指令寄存器 IR、指令译码器 ID、微操作信号发生器、时序系统等。
@@ -50698,7 +52135,7 @@ $$
 - **以下 PC 更新规则仅针对“单周期取指部件、PC 只保存指令字地址”的模型**（32 位指令按 4 字节对齐时 PC 只存高 30 位，实际指令地址 = 字地址拼接两位 00）：顺序执行时 字地址 +1；分支成立时 字地址 +1+符号扩展位移；跳转由 PC 高位与目标字段拼接形成目标地址（伪直接寻址）。
 - **该单周期模型每周期完成一条指令、无需停顿，因此 PC 每周期都要更新，不另设写使能信号。** 这些结论随模型改变：若 PC 保存完整字节地址，4 字节定长指令的顺序下一条地址是 PC+4；多周期或流水线中因停顿需要保持 PC 时，才需要保持控制或写使能。
 - 符号扩展把短立即数按符号位扩展到位宽一致的位数，使位移可正可负。
-- 跳转范围：目标字段 26 位且 4 字节对齐时覆盖 2^28 字节，共 2^26 条指令。`,KT=String.raw`### 一、微程序控制的基本概念
+- 跳转范围：目标字段 26 位且 4 字节对齐时覆盖 2^28 字节，共 2^26 条指令。`,$T=String.raw`### 一、微程序控制的基本概念
 - 微命令：控制器发出、控制部件执行一个微操作的控制信号。
 - 微指令：一个节拍内发出的若干微命令，加上后继地址等控制信息。
 - 微程序：完成一条机器指令的一组微指令序列，存放在控制存储器 CM 中。
@@ -50721,7 +52158,7 @@ $$
 \lceil \log_2 N\rceil
 $$
 - 增量法（顺序执行，靠计数器）、计数器法等其他方式按题面编码形式分别计算。
-- **微指令长度 = 操作控制字段 + 下址字段 + 判别测试字段（题面给出才计）**，各字段分开算再相加，不要互相混算。`,qT=String.raw`### 一、总线的分类与结构
+- **微指令长度 = 操作控制字段 + 下址字段 + 判别测试字段（题面给出才计）**，各字段分开算再相加，不要互相混算。`,eE=String.raw`### 一、总线的分类与结构
 - 按连接对象分：片内总线、系统总线（数据总线、地址总线、控制总线）、通信总线。
 - 单总线结构：一条系统总线连接 CPU、主存和所有 I/O 设备，**同一时刻只能有一对设备传送数据**，主存与外设共享该总线。
 - 多总线结构：另设存储总线、局部总线、I/O 总线等，主存可经专用高速总线访问。
@@ -50738,7 +52175,7 @@ $$
 - 非分离事务：主设备发出请求后一直占用总线，直到从设备准备好并完成数据传送。
 - **分离事务：把一次事务拆成“请求”和“回答”两段，中间释放总线**，让其他主设备在从设备准备数据期间使用总线。
 - 突发（猝发）传送：一次给出起始地址和突发控制信息，随后连续传送多个数据拍，后续地址按约定递增或按指定模式生成，从而减少逐拍传送地址的开销。
-- **判据：定时方式解决“何时采样数据”，事务方式解决“一次总线能干什么”；两者不要混为一谈。**`,JT=String.raw`### 一、I/O 编址方式
+- **判据：定时方式解决“何时采样数据”，事务方式解决“一次总线能干什么”；两者不要混为一谈。**`,tE=String.raw`### 一、I/O 编址方式
 - 统一编址（存储器映射 I/O）：I/O 端口与主存共用同一地址空间，用普通访存指令访问，**不需要专用 I/O 指令**；代价是占用（减少）主存地址空间，接口需与内存统一译码、译码逻辑相对复杂。
 - 独立编址：I/O 与主存各有独立地址空间，**必须用专用 I/O 指令**，接口只译码端口地址并结合读写控制信号，不占用主存地址空间、译码较简单。
 - **判据：先看 I/O 寄存器是否占用统一地址空间，再看访问它用哪类指令。** 编址方式不直接决定外设速度，也不能由它推出是否采用中断。
@@ -50756,7 +52193,7 @@ $$
 $$
 f_{总线}\ge \frac{\sum \text{各设备字节率}}{\text{每个总线周期字节数}}\times \text{每个总线周期的时钟数}
 $$
-- **单位口径（1KB 取 1000B 还是 1024B、读写是否各占一个总线周期）会改变结果，按题面声明并在答案中注明。**`,YT=String.raw`### 一、中断的类型与控制位
+- **单位口径（1KB 取 1000B 还是 1024B、读写是否各占一个总线周期）会改变结果，按题面声明并在答案中注明。**`,nE=String.raw`### 一、中断的类型与控制位
 - 按来源分：内部异常（故障、自陷、终止）与外部中断；外部中断又分可屏蔽中断（INTR）与不可屏蔽中断（NMI）。
 - 中断请求由设备通过中断请求信号提出，记录在中断请求触发器中。
 - **开中断与关中断设置的是中断允许触发器（x86 的 IF 位）**：置位允许响应可屏蔽中断、清零屏蔽之。它不是中断请求寄存器、屏蔽寄存器，也不是向量寄存器。
@@ -50776,7 +52213,7 @@ $$
 - 中断向量是中断服务程序的入口地址；**中断向量表按中断类型号集中存放各入口地址**，CPU 以类型号作索引取入口地址（表项内容是入口地址，类型号只是索引）。
 - 多重中断（中断嵌套）标准顺序：关中断 → 保护现场 → 设置中断屏蔽字 → 开中断 → 执行服务程序 → 关中断 → 恢复现场与屏蔽字 → 开中断 → 中断返回。
 - 中断屏蔽字按中断源控制哪些请求可被屏蔽，用于实现嵌套优先级；优先级本身由优先级排队电路或优先级寄存器决定。
-- **中断响应造成的动作（硬件）与中断服务程序的软件动作要分开叙述。**`,XT=String.raw`### 一、DMA 工作过程
+- **中断响应造成的动作（硬件）与中断服务程序的软件动作要分开叙述。**`,rE=String.raw`### 一、DMA 工作过程
 - 传送前 CPU 初始化 DMA 控制器：把主存起始地址写入主存地址寄存器，把传送字数写入传送长度计数器，并设置传送方向、设备地址等。
 - 传送期间 DMA 控制器接管总线，直接在主存与设备之间搬数据。
 - **DMA 请求走“总线请求 / 总线响应”握手，与 CPU 是否开中断无关**；开中断只影响可屏蔽中断的响应。
@@ -50796,7 +52233,7 @@ $$
 对应计数器初值 = N − 1。
 - 每次传送后主存地址增加“每次传送字节数”；**必须保证所有字节地址不越界、不回绕，故要用末地址反推最大字数。**
 - 数据量 = 传送个数 × 每次传送的位数。
-- 边界：若题面把计数器初值直接定义为传送个数，或按“计满回绕溢出”终止，公式随之调整，按题面口径计算。`,ZT=String.raw`### 操作系统的发展与基本特征
+- 边界：若题面把计数器初值直接定义为传送个数，或按“计满回绕溢出”终止，公式随之调整，按题面口径计算。`,iE=String.raw`### 操作系统的发展与基本特征
 
 - **单道批处理**：内存中只驻留一道作业，CPU 等待慢速 I/O 时闲置；采用**脱机 I/O**——外围机先把数据输入到磁带、磁盘，主机再从该设备读入，使主机计算与外围机 I/O 并行，减少 CPU 等待并提高吞吐量。
 - **多道批处理**：内存中同时驻留多道作业，CPU 与 I/O、作业与作业并发执行。
@@ -50817,7 +52254,7 @@ $$
 - **空间复用**：把存储空间划分给多个进程或多个逻辑空间同时使用，例如把内存分区给多道程序驻留。**但"内存中同时驻留多个进程"只是多道并发，本身不等于虚拟内存**；虚拟内存要求只装入程序的一部分、其余按需从辅存调入，是逻辑地址空间可大于物理内存的机制，依赖请求调页、对换等内外存结合的机制。
 - 虚拟技术提供的是逻辑视图，并不改变物理资源的实际总量。
 
-判据：把"资源在同一时刻被多个使用者共同占用"与"系统提供了小于物理资源规模也成立的功能"分开看；判断虚拟内存要看是否存在按需调页或内外存交换。`,QT=String.raw`### 用户态、内核态与特权指令
+判据：把"资源在同一时刻被多个使用者共同占用"与"系统提供了小于物理资源规模也成立的功能"分开看；判断虚拟内存要看是否存在按需调页或内外存交换。`,aE=String.raw`### 用户态、内核态与特权指令
 
 CPU 用程序状态字（PSW）中的模式位区分用户态与内核态。
 
@@ -50841,7 +52278,7 @@ CPU 用程序状态字（PSW）中的模式位区分用户态与内核态。
 
 内核模式执行的是涉及特权指令或核心资源的操作。把可执行文件装入内存并启动进程（分配内存、建立页表与地址映射、创建进程、设置入口）属于此类。
 
-编译程序、链接程序、命令解释程序（shell）本身都是用户态程序；**shell 只是解析命令并代为发起 fork、exec 等系统调用，不等于 shell 自身在内核态执行**。`,$T=String.raw`### 进程的基本状态与转换
+编译程序、链接程序、命令解释程序（shell）本身都是用户态程序；**shell 只是解析命令并代为发起 fork、exec 等系统调用，不等于 shell 自身在内核态执行**。`,oE=String.raw`### 进程的基本状态与转换
 
 以下结论的适用范围是**标准三态模型**（就绪、运行、阻塞）且不引入挂起、实时抢占等额外机制的情况。
 
@@ -50858,14 +52295,14 @@ CPU 用程序状态字（PSW）中的模式位区分用户态与内核态。
 在就绪、阻塞之外引入挂起（静止）状态，形成就绪挂起、阻塞挂起，可用两个维度描述：活动性（在内存还是在外存）与就绪性（就绪还是阻塞）。
 
 - **只有涉及内存与辅存之间调出、调入的转换才发生内外存数据交换**，典型如就绪到就绪挂起（换出）、就绪挂起到就绪（换入）。
-- 运行到就绪、运行到阻塞、就绪到运行只改变 CPU 归属或等待条件，进程始终在内存中，不引起内外存交换。`,eE=String.raw`### 进程的创建与父子进程的共享关系
+- 运行到就绪、运行到阻塞、就绪到运行只改变 CPU 归属或等待条件，进程始终在内存中，不引起内外存交换。`,sE=String.raw`### 进程的创建与父子进程的共享关系
 
 fork 之后子进程获得父进程地址空间的一份逻辑副本；现代 UNIX 采用**写时复制**（COW）：只有某一方写入时才真正复制页，在此之前物理页可被父子共享。
 
 - **共享**：子进程复制父进程的打开文件描述符表，指向**同一系统打开文件表项**，从而共享文件偏移量等状态；只读的代码段（正文段）通常也被父子进程共享。
 - **不共享**：进程的执行上下文（通用寄存器、PC、PSW、栈、内核栈）各自独立，否则无法被独立调度；栈空间与可写数据也各自独立。
 
-判据：区分"进程自己地址空间中的对象"与"继承后仍指向同一内核对象"的资源。父子进程变量初值相同只说明复制发生，并不表示普通内存被直接共享。`,tE=String.raw`### 进程通信方式与共享内存
+判据：区分"进程自己地址空间中的对象"与"继承后仍指向同一内核对象"的资源。父子进程变量初值相同只说明复制发生，并不表示普通内存被直接共享。`,cE=String.raw`### 进程通信方式与共享内存
 
 常见通信方式有共享内存、管道、消息队列、信号量等。
 
@@ -50877,7 +52314,7 @@ fork 之后子进程获得父进程地址空间的一份逻辑副本；现代 UN
 
 共享内存只提供"共同可见的存储"，**不提供互斥，也不限制并发**。多个进程对同一区域做"读—改—写"会产生竞态；某一方的写何时被另一方观察到，还取决于同步与内存可见性约定（加锁、内存栅栏等），**共享物理页本身并不保证任意写都立刻、有序地对其他进程可见**。
 
-判据：把数据传输方式与访问同步协议分开分析；内核不代替程序做同步，共享地址也不会自动防止竞态。`,nE=String.raw`### 线程与进程
+判据：把数据传输方式与访问同步协议分开分析；内核不代替程序做同步，共享地址也不会自动防止竞态。`,lE=String.raw`### 线程与进程
 
 线程是 CPU 调度的基本单位，进程是资源分配的基本单位；同一进程内的线程共享地址空间、代码段和打开文件等资源，但各有自己的栈、寄存器和线程控制块。
 
@@ -50891,7 +52328,7 @@ fork 之后子进程获得父进程地址空间的一份逻辑副本；现代 UN
 多线程的价值在于把可并行的工作分开执行，或让多个任务在等待与处理期间交错推进。典型场景：矩阵乘法等可分割计算、Web 服务器并发处理请求、GUI 调试程序把输入、计算和跟踪分开处理。
 
 - 键盘输入来自单一设备，是**单一事件流**，为每个正在运行的应用各配一个驱动线程既无必要也不能让键盘事件并行产生，**不是多线程的特长**，还会带来调度与管理开销。
-- 多线程不自动消除同步开销；能否真正并行还取决于硬件核数与线程到处理机的映射。`,rE=String.raw`### 调度性能指标
+- 多线程不自动消除同步开销；能否真正并行还取决于硬件核数与线程到处理机的映射。`,uE=String.raw`### 调度性能指标
 
 设进程从提交到完成的全部时间单位为同一量纲。
 
@@ -50916,7 +52353,7 @@ $$
 - 在"一批作业同时到达、服务时间已知、非抢占、忽略调度开销"的前提下，SJF 使该批作业的平均等待时间和平均周转时间最小。
 - 局限：**SJF 要求服务时间已知或能被估计**，抢不到 CPU 的长作业可能长期得不到服务（饥饿）；**高响应比优先（HRRN）能缓解饥饿**，兼顾长短作业。
 
-判据：先分清优化目标（平均等待/平均周转），再讨论算法优劣；长作业的公平性问题不能与平均时间最优混为一谈。`,iE=String.raw`### 时间片轮转（RR）
+判据：先分清优化目标（平均等待/平均周转），再讨论算法优劣；长作业的公平性问题不能与平均时间最优混为一谈。`,dE=String.raw`### 时间片轮转（RR）
 
 就绪进程按 FIFO 排队，每个进程一次占用一个时间片 q，用完未完成则回到队尾。
 
@@ -50938,7 +52375,7 @@ $$
 $$
 
 - 被抢占进程的处理（回到原队列队首并保留本轮剩余时间片，或重新计时）必须按题给规则执行；同一时刻多个事件并发时也按题给优先级处理。
-- 增加一个紧急进程时，它按题给优先级插入并立即抢占，其余进程的相对顺序通常整体后移，但要按各自剩余时间片逐个重排。`,aE=String.raw`### 语句的数据依赖与前驱图
+- 增加一个紧急进程时，它按题给优先级插入并立即抢占，其余进程的相对顺序通常整体后移，但要按各自剩余时间片逐个重排。`,fE=String.raw`### 语句的数据依赖与前驱图
 
 把每条语句抽象为**读集合**与**写集合**，只有存在冲突时才必须规定先后次序。
 
@@ -50949,7 +52386,7 @@ $$
 
 前驱图用来表示必须保持的偏序关系；**题目没有要求"最简"时，前驱图不必去掉可由传递性推出的冗余边**，只要求它所规定的次序满足所有依赖即可。
 
-判据：先逐句列出读、写集合，再连接存在冲突的依赖边。若题目给出多条合法拓扑序，只说明这些语句之间**没有强制的先后**，并不表示它们一定能全部并行（还受处理机、资源等条件限制）。`,oE=String.raw`### 信号量与 P、V 操作
+判据：先逐句列出读、写集合，再连接存在冲突的依赖边。若题目给出多条合法拓扑序，只说明这些语句之间**没有强制的先后**，并不表示它们一定能全部并行（还受处理机、资源等条件限制）。`,pE=String.raw`### 信号量与 P、V 操作
 
 信号量是含整数值与等待队列的同步原语。
 
@@ -50978,7 +52415,7 @@ $$
 
 ### 用计数信号量表达资源与先后
 
-计数信号量的值可以表示"空闲医生数"一类资源数量；用信号量描述先后关系时，把事件图上的每一条等待依赖配一个初值为 0 的通知信号量，阻塞前先释放互斥锁，避免持锁等待后续事件。`,sE=String.raw`### 单缓冲区广播给多个消费者：通知必须每人一份
+计数信号量的值可以表示"空闲医生数"一类资源数量；用信号量描述先后关系时，把事件图上的每一条等待依赖配一个初值为 0 的通知信号量，阻塞前先释放互斥锁，避免持锁等待后续事件。`,mE=String.raw`### 单缓冲区广播给多个消费者：通知必须每人一份
 
 当一条消息必须被 k 个消费者各读一次时，**不能只用一个共享的计数信号量**：若 full 初值为 k，任一消费者都可能连续 k 次 P(full) 成功，把同一条消息读走多次，其他消费者一次也读不到。
 
@@ -50986,7 +52423,7 @@ $$
 - "缓冲区何时可被覆盖"由一个只有等所有消费者读完才成立的同步信号控制，例如用受 mutex 保护的共享计数记录尚未读取的人数，减到 0 的那名消费者执行 V(empty)。
 - 缓冲区互斥用 mutex；数据读写与计数在临界区内，生产与后续处理放在临界区外。
 
-判据：把"可写条件"与"哪个消费者可读"分别用信号量表达；逐一检查通知错发、同一消息被重复取走、消息被提前覆盖三种错误。`,cE=String.raw`### 合并缓冲区：信号量重新设置
+判据：把"可写条件"与"哪个消费者可读"分别用信号量表达；逐一检查通知错发、同一消息被重复取走、消息被提前覆盖三种错误。`,hE=String.raw`### 合并缓冲区：信号量重新设置
 
 两个独立缓冲区合并为一个共享缓冲区后，容量与产品不再按来源区分。
 
@@ -51003,7 +52440,7 @@ $$
 - 所有计数与缓冲区操作由同一 mutex 保护，产品数量改由共享计数管理，full 不再单独承担消费者排队；
 - 统一分配规则在锁内执行：只要有未预留产品和等待者，优先选择目标消费者，将其等待计数减 1、预留名额加 1，再 V 对应的私有信号量；消费者先释放 mutex 再去等待私有通知。
 
-判据：改变 CPU 优先级只影响谁先运行，不改变被唤醒者；要控制"谁先拿到产品"，需要私有通知与预留机制。`,lE=String.raw`### 管程与条件变量
+判据：改变 CPU 优先级只影响谁先运行，不改变被唤醒者；要控制"谁先拿到产品"，需要私有通知与预留机制。`,gE=String.raw`### 管程与条件变量
 
 管程把共享数据与操作封装在一起，**同一时刻只允许一个进程在管程内活动**（互斥由语言或运行时保证），管程内部的同步靠条件变量。
 
@@ -51019,7 +52456,7 @@ Swait(a,b) 是原子操作：**仅当 a、b 均大于 0 时，才同时将二者
 - 生产者：Swait(empty, mutex)，写入后 Ssignal(mutex, full)；
 - 消费者：Swait(full, mutex)，取出后 Ssignal(mutex, empty)。
 - **AND 信号量不等于两个普通 wait 依次执行**：两次独立 wait 之间不原子，可能在获得一个信号量后被阻塞而"部分占用资源"；AND 语义是"全得或全不得"。
-- 注意边界：普通 P 操作只要所有进程**统一申请顺序**（都先申请 empty/full，再申请 mutex），同样能正确解决生产者—消费者问题而不死锁；两者真正的区别只在原子性与是否可能部分占用，不能据此断言任何普通 P 顺序都必然死锁。`,uE=String.raw`### 用信号量表达累计产量的额度约束
+- 注意边界：普通 P 操作只要所有进程**统一申请顺序**（都先申请 empty/full，再申请 mutex），同样能正确解决生产者—消费者问题而不死锁；两者真正的区别只在原子性与是否可能部分占用，不能据此断言任何普通 P 顺序都必然死锁。`,_E=String.raw`### 用信号量表达累计产量的额度约束
 
 当约束的对象是两个生产者的**累计产量之差**，而不是仓库中各类产品的存量时，建模方法不同。
 
@@ -51062,7 +52499,7 @@ C:  while (1) {
     }
 ~~~
 
-判据：**不能用裸信号量的当前值直接等同于产量差**——当某进程已取得许可但尚未完成生产，或已在等待队列中阻塞时，信号量值与静态的产量差并不相等；正确论证要沿"许可如何流转"追踪累计产量。额度在每个生产事件上更新，生产动作放在 P(mutex) 之前，临界区只含实际的入库或出库。`,dE=String.raw`### 死锁的必要条件与预防
+判据：**不能用裸信号量的当前值直接等同于产量差**——当某进程已取得许可但尚未完成生产，或已在等待队列中阻塞时，信号量值与静态的产量差并不相等；正确论证要沿"许可如何流转"追踪累计产量。额度在每个生产事件上更新，生产动作放在 P(mutex) 之前，临界区只含实际的入库或出库。`,vE=String.raw`### 死锁的必要条件与预防
 
 死锁四个必要条件：**互斥、请求并保持、不可剥夺、循环等待**；破坏其中任一条件即可预防死锁。
 
@@ -51090,7 +52527,7 @@ $$
 R\ge n\times(m-1)+1
 $$
 
-时**一定不会发生死锁**；资源总数低于该下界时只是**可能**死锁，并非必然。`,fE=String.raw`### 动态分区分配算法
+时**一定不会发生死锁**；资源总数低于该下界时只是**可能**死锁，并非必然。`,yE=String.raw`### 动态分区分配算法
 
 分区分配按空闲分区链（或表）的查找策略区分：
 
@@ -51105,7 +52542,7 @@ $$
 
 - 判断算法要同时看**查找起点**与**最终选中的分区**：起点必须是题目给定位置的只有循环首次适应；按容量从小到大查找的是最佳适应，从大到小的是最坏适应。
 - 连续多次申请时，每分配一次就要更新空闲表，后续申请在**当前的**空闲分区上继续判断，不能用初始表重复计算。
-- 剩余空闲分区 = 未被触及的分区 + 被切分后剩下的尾部；注意切分后起始地址随分配位置变化，不能沿用原分区起始地址。`,pE=String.raw`### 伙伴算法
+- 剩余空闲分区 = 未被触及的分区 + 被切分后剩下的尾部；注意切分后起始地址随分配位置变化，不能沿用原分区起始地址。`,bE=String.raw`### 伙伴算法
 
 把内存按 2 的幂次划分成块，块大小为 2 的 k 次方个单位，**块的起始地址按块大小对齐**。
 
@@ -51114,7 +52551,7 @@ $$
 - **回收**：释放时若伙伴空闲就立即合并，并继续向上检查更高一阶的伙伴，直到伙伴被占用或已到最大块。
 - **内部碎片** = 实际获得块大小 − 请求大小；统计"已分配块的内部碎片总量"时只累加当前已分配的块。
 
-判据：**空闲总量足够不代表能分配成功**，还必须存在一个满足请求大小的连续空闲块。`,mE=String.raw`### 分页地址变换
+判据：**空闲总量足够不代表能分配成功**，还必须存在一个满足请求大小的连续空闲块。`,xE=String.raw`### 分页地址变换
 
 按字节编址时，页面大小为 2 的 p 次方字节，页内偏移占 p 位：
 
@@ -51139,7 +52576,7 @@ $$
 - **修改位（脏位）**：指示页面调入后是否被修改，决定换出时是否写回外存；
 - **外存地址**：记录页面在外存中的位置，缺页时按它调入。
 
-判据：**缺页发生的直接依据是状态位为 0，而不是访问跨过了页边界**。一次访问落在不同的页，只说明这次访问的对象在另一页；该页是否缺页，仍取决于它是否已在内存。把字段与它要回答的问题对应起来，存在位答"是否在内存"，修改位答"换出是否写回"，访问位答"淘汰谁"。`,hE=String.raw`### 多级页表
+判据：**缺页发生的直接依据是状态位为 0，而不是访问跨过了页边界**。一次访问落在不同的页，只说明这次访问的对象在另一页；该页是否缺页，仍取决于它是否已在内存。把字段与它要回答的问题对应起来，存在位答"是否在内存"，修改位答"换出是否写回"，访问位答"淘汰谁"。`,SE=String.raw`### 多级页表
 
 把虚拟页号再分成若干级索引，两级页表的逻辑地址形如
 
@@ -51171,7 +52608,7 @@ $$
 当页表项（如页目录项）中的大页标志位置 1 时，该表项**直接指向一个大页框，绕过下级页表**，地址的低若干位直接作为大页内偏移。此时地址转换所需访存次数减少，页内偏移位数相应增加。
 
 - **按页面类型分别用独立队列做 FIFO 是题目给出的策略**，便于按各自队列的装入时刻淘汰；它不是说任何系统都绝对不能让不同大小的页进入统一置换，实际系统可以把它们放在同一框架下管理。
-- 更新表项时按其所在表的基址与索引定位：页目录项地址 = 页目录基址 + 目录号 × 页目录项大小。`,gE=String.raw`### 常用页面置换算法
+- 更新表项时按其所在表的基址与索引定位：页目录项地址 = 页目录基址 + 目录号 × 页目录项大小。`,CE=String.raw`### 常用页面置换算法
 
 - **OPT（最佳置换）**：淘汰未来最长时间不再被访问的页，缺页数是**理想下界（最少）**，但不需预知未来，实际不可实现，只作比较基准；
 - **FIFO**：淘汰最早调入内存的页，**命中时不改变装入顺序**，实现简单但不考虑使用情况；
@@ -51200,7 +52637,7 @@ $$
 
 p 为缺页率。
 
-判据：**时间单位必须统一**，ns 与 ms 相差 10 的 6 次方倍；缺页服务时间通常远大于访存时间，平均访问时间往往由它主导。`,_E=String.raw`### 数组访问的页号序列
+判据：**时间单位必须统一**，ns 与 ms 相差 10 的 6 次方倍；缺页服务时间通常远大于访存时间，平均访问时间往往由它主导。`,wE=String.raw`### 数组访问的页号序列
 
 下面的元素下标公式在**数组首元素页对齐**、且**每页恰好存放 P 个完整元素**时成立：按行优先存放的 m×n 二维数组，从 0 编号时元素 (i,j) 的线性下标为 i×n+j，页号为
 
@@ -51229,7 +52666,7 @@ $$
 
 - 页框数 = 可用物理内存 ÷ 页大小；
 - 把普通访存、缺页服务与缺页后的重试分别列出：命中按访存时间计，缺页按题给的磁盘交换时间计，最后求和或按缺页率加权；
-- 对"每页只被访问一次、跨越大量页的顺序访问"，每次访问都可能缺页，总时间由缺页服务主导；具体页数与时间按题给的页大小与页框数计算。`,vE=String.raw`### 局部性原理与虚拟存储
+- 对"每页只被访问一次、跨越大量页的顺序访问"，每次访问都可能缺页，总时间由缺页服务主导；具体页数与时间按题给的页大小与页框数计算。`,TE=String.raw`### 局部性原理与虚拟存储
 
 局部性原理：程序在一段时间内往往只访问其地址空间的一部分。
 
@@ -51252,7 +52689,7 @@ $$
 - **可变分配全局置换**：块数可变；缺页时先看系统有无空闲物理块，有就直接分配给该进程（块数增加），无则从**整个系统所有进程**的页面中选一页换出，可能换出其他进程的页；
 - **可变分配局部置换**：块数可变，但只在本进程内置换，并按缺页率调整块数。
 
-判据：先看置换候选来自本进程还是全系统，再看块数是否可变；被锁定页、共享页等限制按题设处理。`,yE=String.raw`### 先区分两类“链接”
+判据：先看置换候选来自本进程还是全系统，再看块数是否可变；被锁定页、共享页等限制按题设处理。`,EE=String.raw`### 先区分两类“链接”
 
 **成组链接法管理文件系统尚未分配的空闲盘块**；文件的链接分配、FAT、索引分配解决的是“一个文件已经占用了哪些盘块、如何找到它们”。两者回答的问题不同，不能因为名字里都有“链接”就混用。
 
@@ -51309,7 +52746,7 @@ $$
 
 第一轮只有 $C-1$ 个真实块能与终止标记一起留在内存，第 $C$ 次回收写出；以后每 $C$ 次回收写出一次。随后把这 $F$ 个块全部分配出去，会读回这 $W$ 份组记录。**这个单向批处理计数不能直接套给任意交替分配与回收序列**：在满栈边界反复回收、又立即申请组长块，可以每轮都发生一次写出和一次读入。
 
-核对状态时只沿**当前内存栈可达的组链**数非零块号，不能把已经消费的旧记录再算一次。每次成功分配使真实空闲块总数减 1，每次合法回收使它加 1；换组本身不会凭空增加盘块。`,bE=String.raw`### 先把块数、位数和字节数分开
+核对状态时只沿**当前内存栈可达的组链**数非零块号，不能把已经消费的旧记录再算一次。每次成功分配使真实空闲块总数减 1，每次合法回收使它加 1；换组本身不会凭空增加盘块。`,DE=String.raw`### 先把块数、位数和字节数分开
 
 磁盘或卷的容量为 $D$ 字节，盘块大小为 $B$ 字节。若题设恰好整除，盘块总数为
 
@@ -51351,7 +52788,7 @@ $$
 - **计数法**：对连续空闲区间保存“起始块号、连续块数”；只有真正相邻的块才能合并成一个记录。
 - **FAT 等文件物理分配结构**：描述文件所占块的链接或映射。某些结构也记录空闲状态，但它与本专题的成组空闲栈不是同一种算法。
 
-若块号和长度字段各占 $a$ 字节，$F$ 个空闲块逐个列真实地址需要 $Fa$ 字节；若恰好组成 $r$ 个连续区间，计数法的成对字段需要 $2ra$ 字节。**这里只比较真实空闲块地址与区间字段**，不含计数头、终止标记、组间链接、对齐及盘块填充等开销，不是完整实现的内存或磁盘占用量。字段开销更小的条件是 $F>2r$，即平均区间长度大于 2。**成组链接法中的“组”是地址记录的打包，计数法中的“区间”才是物理连续性**。`,xE=String.raw`### 文件的逻辑结构与访问方式
+若块号和长度字段各占 $a$ 字节，$F$ 个空闲块逐个列真实地址需要 $Fa$ 字节；若恰好组成 $r$ 个连续区间，计数法的成对字段需要 $2ra$ 字节。**这里只比较真实空闲块地址与区间字段**，不含计数头、终止标记、组间链接、对齐及盘块填充等开销，不是完整实现的内存或磁盘占用量。字段开销更小的条件是 $F>2r$，即平均区间长度大于 2。**成组链接法中的“组”是地址记录的打包，计数法中的“区间”才是物理连续性**。`,OE=String.raw`### 文件的逻辑结构与访问方式
 
 逻辑结构是面向用户的组织形式。
 
@@ -51367,7 +52804,7 @@ $$
 - **目录结构**：单级、两级、多级（树形）。多级目录中不同目录下可存在同名文件，用路径名唯一标识，**解决了文件命名冲突**；
 - **打开文件**：读写文件前必须先打开，把文件信息读入内存的打开文件表；修改文件内容同样需要先打开。
 
-判据：分开文件内容、文件元数据、打开状态与目录组织四层对象；题目混用逻辑结构与物理结构的名词时逐项纠正。`,SE=String.raw`### 文件的物理结构
+判据：分开文件内容、文件元数据、打开状态与目录组织四层对象；题目混用逻辑结构与物理结构的名词时逐项纠正。`,kE=String.raw`### 文件的物理结构
 
 - **连续分配**：文件占用一段连续磁盘块，支持顺序与随机访问、速度快。典型的基本方案需要在建立文件时确定初始空间或预估文件大小；**文件增长时若紧邻的后续块已被占用，可能需要搬迁整个文件**（具体是否搬迁取决于实现与当时是否能为文件重新分配连续区）。
 - **隐式链接分配**：每块末尾保存下一块指针，块可散布在磁盘任意位置；增长时申请新块接到链尾，不移动已有数据块；只能顺序访问，且指针占用块内空间。
@@ -51397,7 +52834,7 @@ $$
 - **索引块内部若有头部、校验字段等题给保留空间，要先从索引块大小中扣除**；不能整除时向下取整，剩余不足一项的字节被浪费。
 - 最大可寻址数据块数 = 直接地址项数 + 各间接地址项的可覆盖块数（一级间接为 1 个索引块的地址数，二级间接为地址数的平方，依此类推）；
 - 最大文件长度 = 可寻址数据块数 × 数据块大小，**索引块本身不计入文件数据**；
-- 记录成组时每块可存记录数按题设给出的可用容量计算，已另行预留指针空间的不再重复扣减。`,CE=String.raw`### 硬链接与符号链接
+- 记录成组时每块可存记录数按题设给出的可用容量计算，已另行预留指针空间的不再重复扣减。`,AE=String.raw`### 硬链接与符号链接
 
 - **硬链接**：多个目录项指向同一索引结点（inode），建立硬链接只让该 inode 的**链接计数加 1，不复制文件内容**；inode 号只在单个文件系统内唯一，所以**硬链接不能跨文件系统**；**POSIX 中只有当链接计数为 0 且没有进程仍打开该文件时，文件才真正被回收**。新增内容写在同一 inode 下，后续追加的部分同样被共享。
 - **符号链接（软链接）**：是一个独立的新文件，有自己的 inode，内容是**目标路径名字符串**，自身链接计数从 1 开始；删除符号链接只是删掉这个路径名引用，**原文件本体仍在，可正常访问**。**短路径名通常直接内嵌在 inode 中，因此符号链接不一定额外占用数据块**。
@@ -51411,7 +52848,7 @@ $$
 
 **POSIX 现实**：符号链接的内容只作字符串处理，内核在本地命名空间做路径名解析；要指向另一台机器上的文件，需要 NFS、SMB 之类的网络文件服务把远端目录挂载为本地可解析路径，**符号链接不会因为写了远程地址就自动跨机取值**。考试按教材口径作答，理解时注意这一区别。
 
-判据：讨论磁盘空间、删除行为与引用计数时，区分目录项、链接自身与目标文件三者的生命周期。`,wE=String.raw`### I/O 软件的层次结构
+判据：讨论磁盘空间、删除行为与引用计数时，区分目录项、链接自身与目标文件三者的生命周期。`,jE=String.raw`### I/O 软件的层次结构
 
 按教材的抽象层次，自下而上为：硬件、中断处理程序、设备驱动程序、设备独立性软件、用户层 I/O 软件。
 
@@ -51426,7 +52863,7 @@ $$
 
 操作系统隐藏硬件实现细节，向上提供抽象模型。以磁盘为例，一个数据块的物理位置由柱面（磁道）号、盘面（磁头）号、扇区号共同确定，这三者是**被抽象掉的硬件细节**；文件系统把磁盘数据组织成文件，用户用**文件路径名**定位数据，路径名是抽象后提供给用户的逻辑描述方式，不是被抽象掉的对象。
 
-判据：区分文件系统的逻辑块位置、设备接口给出的地址与磁盘内部的几何位置；若题目给出柱面、磁头、扇区参数，则按该模型推导，不自行替换为另一种接口。`,TE=String.raw`### 三种 I/O 控制方式
+判据：区分文件系统的逻辑块位置、设备接口给出的地址与磁盘内部的几何位置；若题目给出柱面、磁头、扇区参数，则按该模型推导，不自行替换为另一种接口。`,ME=String.raw`### 三种 I/O 控制方式
 
 - **程序直接控制（查询）**：CPU 反复读设备状态寄存器直到设备就绪，再由 CPU 亲自把数据在设备控制器与主存之间搬运，**CPU 全程被占用**；
 - **中断控制方式**：CPU 发出 I/O 请求后可执行其他进程，设备完成时用中断通知，再由 CPU（中断服务程序）搬运数据，省掉等待但搬运仍由 CPU 参与；
@@ -51442,7 +52879,7 @@ $$
 - 中断控制方式：调用者发起请求后挂起等待，设备中断通知后由内核唤醒到就绪态，**阻塞**；
 - DMA 方式：数据传送由 DMA 控制器完成，但发起本次 I/O 的用户进程仍要等整块数据传完（在等待队列挂起），**阻塞**。
 
-判据：**中断、DMA 减少的是 CPU 的忙等，不等于调用进程不阻塞**；控制机制（查询、中断、DMA）与调用语义（阻塞、非阻塞）是两回事，采用中断或 DMA 不自动保证用户进程不阻塞。`,EE=String.raw`### 缓冲技术
+判据：**中断、DMA 减少的是 CPU 的忙等，不等于调用进程不阻塞**；控制机制（查询、中断、DMA）与调用语义（阻塞、非阻塞）是两回事，采用中断或 DMA 不自动保证用户进程不阻塞。`,NE=String.raw`### 缓冲技术
 
 缓冲在低速设备与高速 CPU 之间设置中间存储，缓解速度不匹配、减少中断频率、提高设备与 CPU 的并行度。
 
@@ -51461,7 +52898,7 @@ $$
 - 当 t_cpu 大于 t_in 时 CPU 侧是瓶颈，max 取 t_cpu，末块仍需完整的 t_cpu；
 - 公式已包含首块启动与末块排空。
 
-判据：画出设备输入、传送到用户工作区、CPU 处理各阶段的时间线，标出缓冲区何时释放，再数可重叠区间；所有时间用同一单位，并检查题设给出的阶段是否都能并行。`,DE=String.raw`### 磁盘访问时间与调度目标
+判据：画出设备输入、传送到用户工作区、CPU 处理各阶段的时间线，标出缓冲区何时释放，再数可重叠区间；所有时间用同一单位，并检查题设给出的阶段是否都能并行。`,PE=String.raw`### 磁盘访问时间与调度目标
 
 磁盘访问时间由寻道时间（磁头移到目标磁道）、旋转延迟（目标扇区转到磁头下）和传输时间组成；调度算法通过改变服务顺序减少寻道距离。
 
@@ -51470,7 +52907,7 @@ $$
 - **SCAN（电梯算法）**：磁头沿一个方向移动并服务沿途请求，到端点折返，**不会饥饿**，但对刚被扫描过、等待折返一端的磁道不利。
 - **C-SCAN**：只沿一个方向服务，到端点后直接快速返回起点、返回途中不服务，再重新同向扫描，消除 SCAN 对两端磁道的不公平，使各磁道等待时间更均匀。
 
-判据：画出磁道位置与当前移动方向，按算法规则排列请求，总移动距离沿执行序列相邻位置求和。FCFS 看到达顺序，SSTF 看当前位置距离，SCAN 类还要看方向与端点规则（端点是否服务按题设）。`,OE=String.raw`### 磁盘高速缓存与提高磁盘 I/O 速度的途径
+判据：画出磁道位置与当前移动方向，按算法规则排列请求，总移动距离沿执行序列相邻位置求和。FCFS 看到达顺序，SSTF 看当前位置距离，SCAN 类还要看方向与端点规则（端点是否服务按题设）。`,FE=String.raw`### 磁盘高速缓存与提高磁盘 I/O 速度的途径
 
 - **磁盘高速缓存（Disk Cache）**：在**内存**中为磁盘盘块设置缓冲区，保存某些盘块的副本；访问时先查缓存，命中则省去启动磁盘的操作。设计时需考虑数据如何交付给请求进程、采用什么置换策略、已修改的盘块何时写回磁盘。注意它位于内存，不要与磁盘控制器内部的缓存混为一谈。
 - **预读与延迟写**：预读提前把后续可能用到的盘块读入缓存；延迟写把修改暂留缓存、合并后再写回，减少实际磁盘写次数。
@@ -51478,7 +52915,7 @@ $$
 - **优化文件物理块分布**：减少寻道与旋转延迟。
 - **逻辑分区**：把物理盘划分为多个管理范围。**单纯做逻辑分区通常不改变文件的物理块分布，因而不保证提高 I/O 性能**；不过分区会影响磁盘空间的分配与管理方式，不能笼统断言分区对任何负载都毫无影响，只是它本身不是"提高 I/O 性能"的手段。
 
-判据：区分减少请求次数、减少寻道、缩短传输等待等不同的优化位置；缓存不保证所有请求命中，也不意味着每次修改都已持久化；只增加缓冲数量并不在所有工作负载下都保证更快。`,kE=String.raw`### 分层模型
+判据：区分减少请求次数、减少寻道、缩短传输等待等不同的优化位置；缓存不保证所有请求命中，也不意味着每次修改都已持久化；只增加缓冲数量并不在所有工作负载下都保证更快。`,IE=String.raw`### 分层模型
 
 **OSI 七层自下而上为：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层；TCP/IP 体系通常概括为四层：网络接口层、网际层（IP 层）、传输层、应用层。**
 
@@ -51502,7 +52939,7 @@ $$
 
 - **差错控制与帧同步属于数据链路层，不属于物理层。**
 - **路由选择属于网络层；端到端的可靠传输、流量控制、拥塞控制属于传输层。**
-- 不同层次都可以做流量控制，但对象不同：数据链路层控制相邻结点之间，传输层控制端到端进程之间。`,AE=String.raw`### 基本概念
+- 不同层次都可以做流量控制，但对象不同：数据链路层控制相邻结点之间，传输层控制端到端进程之间。`,LE=String.raw`### 基本概念
 
 - 码元：承载信息的基本信号单位，一个码元可携带 1 位或多位比特。
 - 数据率、波特率与每码元比特数 $n$ 的关系：
@@ -51527,7 +52964,7 @@ $$
 - 要求自同步、可容忍带宽加倍 → 曼彻斯特或差分曼彻斯特；若题目强调普通双极性 RZ（0 也是脉冲），则 RZ 也能自同步。
 - 环境噪声大、可能接线使电平整体翻转 → 差分曼彻斯特。
 - 传统 10 Mbit/s 以太网（10BASE-5/2/T）→ 曼彻斯特编码。
-- **判断“每个码元中点是否跳变”时，必须分别检查 0、1 两类码元；只看到名称含“归零”不能想当然。**`,jE=String.raw`### 比特差错的类型
+- **判断“每个码元中点是否跳变”时，必须分别检查 0、1 两类码元；只看到名称含“归零”不能想当然。**`,RE=String.raw`### 比特差错的类型
 
 - **随机差错**：由信道热噪声引起，错误位在时间上独立、分散。
 - **突发差错**：由外部干扰等引起，一段连续比特内出现多个错误。
@@ -51559,7 +52996,7 @@ $$
 
 自动重传请求 ARQ 分为停止-等待、后退 N 帧、选择重传三种，靠确认、超时重传与序号实现可靠传输。
 
-**关于“绝对可靠”的判断：在检错码、信道与重试时间都理想的前提下，ARQ 可提供可靠传输；但检错码可能漏检、信道持续故障、重试次数与等待时间受限时数据仍可能无法送达，因此不能说“绝对可靠”。**`,ME=String.raw`### 停止等待协议
+**关于“绝对可靠”的判断：在检错码、信道与重试时间都理想的前提下，ARQ 可提供可靠传输；但检错码可能漏检、信道持续故障、重试次数与等待时间受限时数据仍可能无法送达，因此不能说“绝对可靠”。**`,zE=String.raw`### 停止等待协议
 
 发送方每发一帧就等待确认，收到确认才发下一帧。一个成功周期为
 
@@ -51596,7 +53033,7 @@ $$
 
 其中 $RTT=2t_p$（忽略确认帧时延）。取满足上式的最小整数即最小窗口，再用 SR 或 GBN 的序号约束定位数。
 
-**易混：GBN 的窗口上限是 $2^{n}-1$，SR 等窗时是 $2^{n-1}$，两者不能混用。**`,NE=String.raw`### CSMA/CD 与最小帧长
+**易混：GBN 的窗口上限是 $2^{n}-1$，SR 等窗时是 $2^{n-1}$，两者不能混用。**`,BE=String.raw`### CSMA/CD 与最小帧长
 
 CSMA/CD 用于共享式（半双工）以太网：先听后发、边发边听、冲突停发、随机退避。**全双工链路不存在冲突，不运行 CSMA/CD。**
 
@@ -51622,7 +53059,7 @@ $$
 
 ### VLAN
 
-VLAN 在二层把一台交换机（或互联的交换机群）在逻辑上划分为多个广播域，每个 VLAN 内的广播帧不会串到其他 VLAN；VLAN 之间通信需要三层设备。**判断广播域个数，先看是否划分 VLAN。**`,PE=String.raw`### 码分多址 CDMA
+VLAN 在二层把一台交换机（或互联的交换机群）在逻辑上划分为多个广播域，每个 VLAN 内的广播帧不会串到其他 VLAN；VLAN 之间通信需要三层设备。**判断广播域个数，先看是否划分 VLAN。**`,VE=String.raw`### 码分多址 CDMA
 
 每站分配一个长度为 $n$ 的码片序列，各分量取 $+1$ 或 $-1$。规格化内积定义为
 
@@ -51641,7 +53078,7 @@ $$
 
 **判断一个候选码片能不能分配给某组，只需把它与每个已分配码片逐位相乘求和（等价于判断规格化内积）：只要有一项非 0 就不正交、不可用。** 若某站码片全为 $+1$，与它正交等价于候选序列各位之和为 0。
 
-**注意：严格“两两正交”是题目采用的理想模型。真实 CDMA 使用异步伪随机码，互相关只能做到很低、未必严格为零，接收时存在多址干扰；做题仍按“内积为 0”判正交。**`,FE=String.raw`### IPv4 地址与掩码
+**注意：严格“两两正交”是题目采用的理想模型。真实 CDMA 使用异步伪随机码，互相关只能做到很低、未必严格为零，接收时存在多址干扰；做题仍按“内积为 0”判正交。**`,HE=String.raw`### IPv4 地址与掩码
 
 IPv4 地址 32 位，分为网络号与主机号。子网掩码中 1 对应网络位、0 对应主机位，前缀长度 $/p$ 表示前 $p$ 位是网络位。
 
@@ -51676,7 +53113,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 - **0.0.0.0**：本网络本主机，用于源地址未知时（如 DHCP 发现）。
 - **私有地址**：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16，全局不唯一，**不能在公网直接路由**，通常经 NAT 后才能访问公网。
 
-**易错：直连的两台设备若配了不同前缀长度，某地址是否在“本网段”要按发送方自己的掩码判断；若双方按各自掩码都认为对方落在本网段内，仍可直接通信。结论要落到具体掩码与路由，不可一概而论。**`,IE=String.raw`### 基本特性
+**易错：直连的两台设备若配了不同前缀长度，某地址是否在“本网段”要按发送方自己的掩码判断；若双方按各自掩码都认为对方落在本网段内，仍可直接通信。结论要落到具体掩码与路由，不可一概而论。**`,UE=String.raw`### 基本特性
 
 - 地址长度 **128 位**，基本首部长度**固定 40 字节**；可选信息放到扩展首部，用“下一个首部”字段串联，扩展首部不改变基本首部长度。
 - IPv4 的首部校验和、选项字段在 IPv6 中被取消或改造。
@@ -51697,7 +53134,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 
 - **双栈**：设备同时运行 IPv4 与 IPv6 协议栈。
 - **隧道**：把 IPv6 数据报整体作为 IPv4 数据报的载荷，穿过只支持 IPv4 的网络，在隧道两端还原。
-- 也可用协议转换等方式过渡。`,LE=String.raw`### ARP 地址解析
+- 也可用协议转换等方式过渡。`,WE=String.raw`### ARP 地址解析
 
 作用：把同一链路（同一广播域）上的 IP 地址解析为 MAC 地址。
 
@@ -51717,7 +53154,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 
 - **MAC 地址逐跳更换**：每经过一条链路，帧的源 MAC 换成出接口 MAC，目的 MAC 换成下一跳 MAC。
 - **IP 地址端到端不变**：路由器只按目的 IP 转发，不改写源、目的 IP（除 NAT 等特殊情况）。
-- 需要发送分组而 ARP 缓存中没有下一跳的表项时，就对**下一跳 IP**发 ARP 请求，而不是对最终目的 IP。`,RE=String.raw`### NAT 与 NAPT
+- 需要发送分组而 ARP 缓存中没有下一跳的表项时，就对**下一跳 IP**发 ARP 请求，而不是对最终目的 IP。`,GE=String.raw`### NAT 与 NAPT
 
 - **NAT**：在私网与公网边界上转换 IP 地址，使多台私网主机可共享少量公网地址。
 - **NAPT（网络地址端口转换）**：在转换 IP 地址的同时转换传输层端口号，用“公网 IP 加端口”区分不同私网主机。
@@ -51736,7 +53173,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 ### 与普通路由器的区别
 
 - 普通路由器转发时至少要把 TTL 减 1 并重算 IP 首部校验和，不能说“不改任何字段”。
-- **选择下一跳路由依据目的 IP（网络前缀），而端口映射属于地址转换，不是选路的依据；NAPT 的映射表是“私网地址加端口 ↔ 公网地址加端口”的转换关系，与路由选路是两回事。**`,zE=String.raw`### RIP
+- **选择下一跳路由依据目的 IP（网络前缀），而端口映射属于地址转换，不是选路的依据；NAPT 的映射表是“私网地址加端口 ↔ 公网地址加端口”的转换关系，与路由选路是两回事。**`,KE=String.raw`### RIP
 
 - **距离向量算法**，基于 Bellman-Ford，只与相邻路由器交换自己的整张路由表。
 - 度量是**跳数**，**最大有效跳数为 15，16 表示不可达**，因此只适合小型网络。
@@ -51767,7 +53204,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 3. ABR 在骨干区（或其他区域）把对应的 **Type 3 Summary-LSA 置为 MaxAge 并重新泛洪**，即撤销通告。
 4. 其他区域的路由器收到 Type 3 更新后更新链路状态数据库，重算**区域间**路由并删除该路由。
 
-**要点：Type 1、Type 2 这类描述区内拓扑的 LSA 发生变化，才会牵动区内 SPF 重算；Type 3 是跨区摘要，逻辑上只需重算区域间路由，不必重跑骨干区内部的 Dijkstra。**`,BE=String.raw`### TCP 首部关键字段
+**要点：Type 1、Type 2 这类描述区内拓扑的 LSA 发生变化，才会牵动区内 SPF 重算；Type 3 是跨区摘要，逻辑上只需重算区域间路由，不必重跑骨干区内部的 Dijkstra。**`,qE=String.raw`### TCP 首部关键字段
 
 - 源端口、目的端口：各 16 位。
 - 序号：32 位，本报文段数据首字节的序号。
@@ -51797,7 +53234,7 @@ CIDR 用前缀长度表示地址块，如 192.168.1.0/24；多个连续小前缀
 
 已知 IPv4 分组与 TCP 首部时：应用层数据长度 $=$ IP 总长度 $-$ IP 首部长度 $-$ TCP 首部长度（TCP 首部长度等于数据偏移字段乘 4，可含选项，不总是 20B）。
 
-**确认号减 1 是“已按序收到的最后一个字节的序号”，不是已收字节数。** 要得到字节数，须取“最后序号 $-$ 初始序号”，并按 32 位模回绕处理；初始序号连同 SYN 占用的 1 个序号要一并扣除。`,VE=String.raw`### 基本量
+**确认号减 1 是“已按序收到的最后一个字节的序号”，不是已收字节数。** 要得到字节数，须取“最后序号 $-$ 初始序号”，并按 32 位模回绕处理；初始序号连同 SYN 占用的 1 个序号要一并扣除。`,JE=String.raw`### 基本量
 
 - 拥塞窗口 cwnd 与接收窗口 rwnd 共同决定发送窗口：
 
@@ -51821,7 +53258,7 @@ $$
 ### 题型的两个提醒
 
 - 408 题常按“理想逐 RTT 窗口模型”统计：每 RTT 发送量为当前 cwnd，然后按所处阶段更新 cwnd；把超时与快恢复当作拥塞周期边界，分别数清慢开始段与拥塞避免段的 RTT 数，最后乘 RTT 得时间。
-- **实际 RTO 由 RTT 的测量与安全边距共同决定，不能由理想化的固定 RTT 直接推断墙钟时间；理想模型只给出“理想往返、无额外排队”下的下限。**`,HE=String.raw`### 域名系统与服务器层次
+- **实际 RTO 由 RTT 的测量与安全边距共同决定，不能由理想化的固定 RTT 直接推断墙钟时间；理想模型只给出“理想往返、无额外排队”下的下限。**`,YE=String.raw`### 域名系统与服务器层次
 
 域名自右向左分级：根、顶级域、权限域名。DNS 服务器分为根域名服务器、顶级域名服务器、权限域名服务器，以及主机配置的本地域名服务器。
 
@@ -51846,7 +53283,7 @@ $$
 
 - 只有当 **DNS 服务器与目标 Web 服务器都在其他网段、且 ARP 与 DNS 缓存均为空**时，才表现为“先 ARP 默认网关（供 DNS 报文出去）→ DNS → 再处理 Web 服务器”。
 - 更一般地：每一跳只解析**该跳的下一跳** MAC——DNS 报文解析 DNS 服务器一侧的下一跳，HTTP 报文解析 Web 服务器一侧的下一跳。
-- 若 ARP 缓存或 DNS 缓存命中，就无需再次 ARP 或再次解析域名。`,UE=String.raw`### 报文格式（HTTP/1.x）
+- 若 ARP 缓存或 DNS 缓存命中，就无需再次 ARP 或再次解析域名。`,XE=String.raw`### 报文格式（HTTP/1.x）
 
 - 请求报文：请求行（方法、请求目标、版本）＋首部行＋空行＋实体。
 - 响应报文：状态行（版本、状态码、短语）＋首部行＋空行＋实体。
@@ -51865,7 +53302,7 @@ $$
 - **Connection: close**：服务器发完本响应后关闭 TCP 连接，该连接不再用于后续请求。
 - **HTTP/1.1 默认持久连接**，不发送 keep-alive 首部也可在同一 TCP 连接上复用；HTTP/1.0 需显式 keep-alive 才能复用。
 
-**易错：看到 Content-Length 先问它描述的是“本报文实体”还是“整个资源”；描述整个资源的是 Content-Range 斜杠后的数字。**`,WE=String.raw`### 端口分类
+**易错：看到 Content-Length 先问它描述的是“本报文实体”还是“整个资源”；描述整个资源的是 Content-Range 斜杠后的数字。**`,ZE=String.raw`### 端口分类
 
 - 熟知端口：0 至 1023，分配给常用服务。
 - 登记端口：1024 至 49151。
@@ -51888,7 +53325,7 @@ $$
 FTP 使用两条连接，控制连接固定 21 端口，**控制连接永远由客户端主动发起**。两种模式的区别只在数据连接由谁发起：
 
 - **主动模式（PORT）**：客户端用 PORT 命令告知自己的数据端口，服务器从自己的 20 端口**主动**连接客户端指定端口。
-- **被动模式（PASV）**：服务器打开一个临时端口并回给客户端，**等待客户端主动**连上该端口建立数据连接，适合客户端在防火墙或 NAT 之后的情形。`,GE=String.raw`### 作用与端口
+- **被动模式（PASV）**：服务器打开一个临时端口并回给客户端，**等待客户端主动**连上该端口建立数据连接，适合客户端在防火墙或 NAT 之后的情形。`,QE=String.raw`### 作用与端口
 
 DHCP 为主机动态分配 IP 地址、子网掩码、默认网关、DNS 服务器等配置。**服务器使用 UDP 67，客户端使用 UDP 68**，早期交互多采用广播。
 
@@ -51902,7 +53339,7 @@ DHCP 为主机动态分配 IP 地址、子网掩码、默认网关、DNS 服务�
 - 一个广播域内可部署多台 DHCP 服务器，客户端只选定一个；续租阶段可单播。
 - **客户端首次申请不需要预先知道 DHCP 服务器的 IP 地址**，靠广播发现。
 - **DHCP 支持地址保留（静态绑定）**，把某 MAC 与固定 IP 绑定，使指定主机总是获得同一地址。
-- 跨网段时可由 DHCP 中继代理转发请求。`,KE=String.raw`![以当前顶点 B 为例，切换边走字段](rare-adjacency-multilist/field-switch.svg)
+- 跨网段时可由 DHCP 中继代理转发请求。`,$E=String.raw`![以当前顶点 B 为例，切换边走字段](rare-adjacency-multilist/field-switch.svg)
 
 ### 真题怎么考（2024 年第 4 题）
 
@@ -51937,7 +53374,7 @@ ivex 与 ilink 必须配套，jvex 与 jlink 必须配套，不能交叉。两�
 
 ### 删除一条边
 
-先把它从**两端**的顶点链上摘掉：沿每条链找到它的前驱边结点，改前驱对应方向的指针域；若它本身就是链首，则改该顶点的 firstedge。两条链都摘干净，最后才释放这个边结点——顺序反了会留下悬空指针。边结点里没有前驱字段，仅有目标边地址时仍需沿链查找前驱；最坏为 O(deg(u)+deg(v))。已知两端前驱时，修改指针本身是 O(1)。`,qE=String.raw`![顶点结点与弧结点的字段布局](rare-orthogonal-list/ol-records.svg)
+先把它从**两端**的顶点链上摘掉：沿每条链找到它的前驱边结点，改前驱对应方向的指针域；若它本身就是链首，则改该顶点的 firstedge。两条链都摘干净，最后才释放这个边结点——顺序反了会留下悬空指针。边结点里没有前驱字段，仅有目标边地址时仍需沿链查找前驱；最坏为 O(deg(u)+deg(v))。已知两端前驱时，修改指针本身是 O(1)。`,eD=String.raw`![顶点结点与弧结点的字段布局](rare-orthogonal-list/ol-records.svg)
 
 **先分清两个词：** 图里的箭头是**弧**（有向边），记录里的箭头是**指针**（存的是地址）。弧的方向写进结点里，指针只负责把同类结点串成链。
 
@@ -51953,13 +53390,13 @@ ivex 与 ilink 必须配套，jvex 与 jlink 必须配套，不能交叉。两�
 
 **两条核对原则：** 出度之和 = 入度之和 = 弧数；链上的先后顺序由插入历史决定，图本身不规定。
 
-**头插一条新弧**要写 4 处：新结点的 hlink、tlink 先取两条旧链首，再把两个顶点入口改成新结点。顺序不能颠倒：先改入口再取旧值，读回的是新结点自己，旧链首从此丢失。`,JE=String.raw`![按E与F判定五类单精度位模式](rare-ieee754-special/classification.svg)
+**头插一条新弧**要写 4 处：新结点的 hlink、tlink 先取两条旧链首，再把两个顶点入口改成新结点。顺序不能颠倒：先改入口再取旧值，读回的是新结点自己，旧链首从此丢失。`,tD=String.raw`![按E与F判定五类单精度位模式](rare-ieee754-special/classification.svg)
 
-**规格数：** $(-1)^s2^{E-127}(1+F/2^{23})$。**非规格数：** $(-1)^s2^{-126}(F/2^{23})$，其中 F 是 23 位字段的无符号整数值；最小正非规格数为 $2^{-149}$。`,YE=String.raw`![从进位线区分CF借位与OF溢出](rare-comparison-flags/carry.svg)
+**规格数：** $(-1)^s2^{E-127}(1+F/2^{23})$。**非规格数：** $(-1)^s2^{-126}(F/2^{23})$，其中 F 是 23 位字段的无符号整数值；最小正非规格数为 $2^{-149}$。`,nD=String.raw`![从进位线区分CF借位与OF溢出](rare-comparison-flags/carry.svg)
 
 **对象是同宽 a−b。** CF 服务无符号解释；SF 与 OF 一起服务补码解释；ZF 管相等。
 
-设输入符号位为 $s_a,s_b$，截断差值符号位为 $s_r$：$OF=(s_a\oplus s_b)\land(s_a\oplus s_r)$。因此有符号小于用 $SF\oplus OF$，不是只用 OF。`,XE=String.raw`### 单链表的改链与删除
+设输入符号位为 $s_a,s_b$，截断差值符号位为 $s_r$：$OF=(s_a\oplus s_b)\land(s_a\oplus s_r)$。因此有符号小于用 $SF\oplus OF$，不是只用 OF。`,rD=String.raw`### 单链表的改链与删除
 
 next 只能向后走；改 next 前先保存原后继。删除非首结点时，先令前驱跳过待删结点，再释放它。释放后不能再访问其字段。头结点被删时，头指针必须相应改变。
 
@@ -51967,7 +53404,7 @@ next 只能向后走；改 next 前先保存原后继。删除非首结点时，
 
 “右侧存在更大值”可用右侧最大值判定：当前值严格小于右侧最大值才删除；相等保留。原地逆置把从右到左变为沿 next 前进，维护一个最大值即可；再逆置恢复原相对次序。
 
-迭代逆置用固定个数的指针，额外空间 O(1)；递归向尾部深入需要 O(n) 调用栈。结点由 new 分配时用 delete，malloc 分配时用 free。`,ZE=String.raw`### 带头结点的双向链表
+迭代逆置用固定个数的指针，额外空间 O(1)；递归向尾部深入需要 O(n) 调用栈。结点由 new 分配时用 delete，malloc 分配时用 free。`,iD=String.raw`### 带头结点的双向链表
 
 头结点 L 不存数据，L->next 指向首个数据结点。每个数据结点有 next 与 prior，插入时必须同时修正正向和反向链接；原后继不存在时，不能访问它的 prior。
 
@@ -51979,7 +53416,7 @@ next 只能向后走；改 next 前先保存原后继。删除非首结点时，
 
 ### 按题给代码计数
 
-只算 pre->next->data <= p->data 的求值；成功后移与失败停止的比较都计入，判空不计入。最好和最坏情况依赖扫描起点、方向与停止条件：本题每轮 pre=L，递增输入要扫描整个有序前缀；不能直接套从有序段末端向前扫描的数组版结论。`,QE=String.raw`### 换乘次数与边数
+只算 pre->next->data <= p->data 的求值；成功后移与失败停止的比较都计入，判空不计入。最好和最坏情况依赖扫描起点、方向与停止条件：本题每轮 pre=L，递增输入要扫描整个有序前缀；不能直接套从有序段末端向前扫描的数组版结论。`,aD=String.raw`### 换乘次数与边数
 
 从起点到终点每经过一个中间顶点换乘一次，h 条边对应 h−1 次换乘。换乘上限 r 次，就限制最多 r+1 条边；这不是无约束最短路，也不是最小化换乘次数。
 
@@ -51989,7 +53426,7 @@ d[k][v] 表示至多 k 条边到 v 的最小权和。转移既保留上一层的
 
 ### 无边与整数范围
 
-矩阵 INF 只表示那一对顶点没有直达边，不是所有有限路径和的上界。不可达用独立标记；非负 int 边的多边权和可超过 int，需要宽类型累加。若最小合法结果超出题定返回类型，不能用 -1 冒充不可达。`,$E=String.raw`### 保留原数组下标
+矩阵 INF 只表示那一对顶点没有直达边，不是所有有限路径和的上界。不可达用独立标记；非负 int 边的多边权和可超过 int，需要宽类型累加。若最小合法结果超出题定返回类型，不能用 -1 冒充不可达。`,oD=String.raw`### 保留原数组下标
 
 排序原数组会改变元素位置。若必须保持原数组，辅助数组 idx 可存原下标，再按 a[idx[i]] 的值排序；原数组只读，查到后返回 idx[mid]，不是 mid 或元素值。
 
@@ -51999,7 +53436,7 @@ d[k][v] 表示至多 k 条边到 v 的最小权和。转移既保留上一层的
 
 ### 一次预处理，多次查询
 
-选择有确定最坏 O(n log n) 的排序，如堆排序。索引占 O(n) 空间；二分每次 O(log n)，除已有索引外只需 O(1) 局部空间。预处理只做一次，同一份索引服务多次查询；若原数组的关键字改变，需要更新或重建索引。`,eD=String.raw`### 对称矩阵的压缩存储
+选择有确定最坏 O(n log n) 的排序，如堆排序。索引占 O(n) 空间；二分每次 O(log n)，除已有索引外只需 O(1) 局部空间。预处理只做一次，同一份索引服务多次查询；若原数组的关键字改变，需要更新或重建索引。`,sD=String.raw`### 对称矩阵的压缩存储
 
 $n$ 阶对称矩阵满足 $A[i][j]=A[j][i]$，只需存下三角（含主对角线）的 $n(n+1)/2$ 个元素，另一半由对称性还原。压缩的依据是**元素值成对重复**，与「非零元很少」的稀疏矩阵是两回事。
 
@@ -52034,7 +53471,7 @@ $$
 - 只存上三角并按行优先（1 起下标）：$k(i,j)=\dfrac{(i-1)(2n-i+2)}{2}+(j-i)$；
 - 按下三角列优先（1 起下标）：$k(i,j)=\dfrac{j(j-1)}{2}+(i-1)$。
 
-**判据：先定三件事——①存下三角还是上三角、②行优先还是列优先、③下标从 0 还是从 1——三者都确定后再代公式。** $i<j$ 时必须先交换行列；选项里常见的错误公式往往只差最后的行内偏移。`,tD=String.raw`### 深度优先遍历的规则
+**判据：先定三件事——①存下三角还是上三角、②行优先还是列优先、③下标从 0 还是从 1——三者都确定后再代公式。** $i<j$ 时必须先交换行列；选项里常见的错误公式往往只差最后的行内偏移。`,cD=String.raw`### 深度优先遍历的规则
 
 从起点出发，先访问起点并做访问标记；随后依次查看当前顶点的每个邻接点，遇到尚未访问的邻接点就立刻深入递归，直到当前顶点的邻接点全部访问过，再回溯到最近一个仍有未访问邻接点的祖先。
 
@@ -52056,7 +53493,7 @@ $$
 
 ### 与广度优先遍历的区别
 
-广度优先遍历用队列逐层扩展，序列中相邻两项通常属于同一层或相邻两层；深度优先遍历用栈（递归）深入到底再回溯，序列中相邻两项在图上往往相隔很远，但它们在递归栈中始终处于同一条路径上。`,nD=String.raw`### 问题的实质
+广度优先遍历用队列逐层扩展，序列中相邻两项通常属于同一层或相邻两层；深度优先遍历用栈（递归）深入到底再回溯，序列中相邻两项在图上往往相隔很远，但它们在递归栈中始终处于同一条路径上。`,lD=String.raw`### 问题的实质
 
 给定结点个数 $n$，高度能否唯一确定，等价于问："形状是否由 $n$ 唯一确定？" 只有形状固定了，高度才算得出来。
 
@@ -52083,7 +53520,7 @@ $$h=\lfloor\log_2 n\rfloor+1$$
 
 给定 $n$ 时，只有满二叉树与完全二叉树的高度能确定；哈夫曼树与二叉排序树只能给出高度的取值范围（从接近平衡的形状到单链）。
 
-判据：问自己"给定 $n$，树的形状唯一吗"。受结点数严格约束的（满、完全）唯一；由权值或插入次序决定的（哈夫曼、二叉排序）不唯一。**不要把"完全二叉树高度确定"的结论顺手套到哈夫曼树或二叉排序树上。**`,rD=String.raw`### 从快速排序到快速选择
+判据：问自己"给定 $n$，树的形状唯一吗"。受结点数严格约束的（满、完全）唯一；由权值或插入次序决定的（哈夫曼、二叉排序）不唯一。**不要把"完全二叉树高度确定"的结论顺手套到哈夫曼树或二叉排序树上。**`,uD=String.raw`### 从快速排序到快速选择
 
 求第 $k$ 大（或第 $k$ 小）的快速选择复用快速排序的划分：一趟划分之后枢轴归位，**它的下标本身就说明了它的名次**。
 
@@ -52113,7 +53550,7 @@ $$\text{平均 } O(nL),\qquad \text{最坏 } O(n^{2}L).$$
 
 ### 与直接排序的取舍
 
-先排序再取下标 $k-1$ 也正确，但要用自定义比较函数，时间约 $O(nL\log n)$，比快速选择慢。题目若明确"算法可以修改数组"，指向的就是原地划分的快速选择。`,iD=String.raw`### 一、低位交叉编址的最大带宽
+先排序再取下标 $k-1$ 也正确，但要用自定义比较函数，时间约 $O(nL\log n)$，比快速选择慢。题目若明确"算法可以修改数组"，指向的就是原地划分的快速选择。`,dD=String.raw`### 一、低位交叉编址的最大带宽
 
 低位交叉编址把连续的地址按模块号交替分配到各存储模块，控制器按固定节拍轮流启动各模块，使多次访问在时间上重叠。进入稳态后，每经过一个总线传输周期就向总线送出一个数据字。
 
@@ -52143,7 +53580,7 @@ $$B=\frac{W}{t_{bus}},\qquad \text{可完全流水的条件}\quad m\times t_{bus
 - **向后兼容**：旧机器上的软件能在新机器上运行（新机器兼容旧的软件），这是换代时必须保证的方向；
 - **向前兼容**：新机器上的软件能在旧机器上运行，一般不要求。
 
-判据：机器换代首先要保证已有软件继续可用，因此向后兼容比向前兼容重要，不要把两个方向写反。`,aD=String.raw`### 一、片内 Cache 与片外 Cache
+判据：机器换代首先要保证已有软件继续可用，因此向后兼容比向前兼容重要，不要把两个方向写反。`,fD=String.raw`### 一、片内 Cache 与片外 Cache
 
 Cache 按位置分片内（与 CPU 同一芯片）与片外。片内 Cache 与 CPU 同频工作、访问延迟小；片外 Cache 容量可以更大但延迟高。**"所有 CPU 都包含片内 Cache"这类绝对化说法不成立**：早期机器的 Cache 位于主板或 CPU 之外的芯片中，现代 CPU 才普遍把一级 Cache 做进片内。
 
@@ -52163,7 +53600,7 @@ Cache 按位置分片内（与 CPU 同一芯片）与片外。片内 Cache 与 C
 - **写直达（写直通，Write Through）**：写命中时同时修改 Cache 与主存，主存始终是最新数据，实现简单；代价是每次写都要访存，通常配合写缓冲；
 - **写回（Write Back）**：只修改 Cache 并置该行的修改位（脏位），该行被替换出去时才写回主存，访存次数少；代价是需要修改位，替换时要判断是否写回。
 
-**判据："数据修改只写入 Cache、不写入主存"是写回（配合修改位）的说法，不是写直达。** 写未命中时是否把该块调入 Cache（写分配与非写分配）是另一个独立维度，与写直达、写回不是同一件事。`,oD=String.raw`### 一、两种实现
+**判据："数据修改只写入 Cache、不写入主存"是写回（配合修改位）的说法，不是写直达。** 写未命中时是否把该块调入 Cache（写分配与非写分配）是另一个独立维度，与写直达、写回不是同一件事。`,pD=String.raw`### 一、两种实现
 
 - **寄存器堆栈（硬堆栈）**：用一组寄存器串接成栈，进出栈时数据在寄存器之间移动，速度最快，但寄存器数量有限，**容量小**；
 - **存储器堆栈（软堆栈）**：在主存中划出一段区域作栈，**栈顶由堆栈指针 SP 指示**，进出栈只改写 SP 与栈顶单元，**栈内其余数据不移动**。容量大，但每次访问都要访存，速度慢。
@@ -52188,7 +53625,7 @@ $$SP_{\text{new}}=SP-C;$$
 
 ### 四、可见性与容量
 
-寄存器堆栈随 CPU 内部寄存器数量受限，通常只保存很少的嵌套层次；存储器堆栈的深度只受内存容量限制，是子程序调用、保存现场与表达式求值的主要实现方式。`,sD=String.raw`### 一、多道批处理的时间账
+寄存器堆栈随 CPU 内部寄存器数量受限，通常只保存很少的嵌套层次；存储器堆栈的深度只受内存容量限制，是子程序调用、保存现场与表达式求值的主要实现方式。`,mD=String.raw`### 一、多道批处理的时间账
 
 多道批处理把多道作业同时驻留内存，使**处理机计算与 I/O 并行**：某作业做 I/O 时，处理机可以运行另一作业。收益来自这种重叠，而不是让两道计算同时进行——只有一台处理机时，各作业的计算阶段必须排队。
 
@@ -52215,7 +53652,7 @@ $$C=\sum_{i=1}^{k}c_i .$$
 - 把"I/O 与处理机可以并行"误解成"两道计算可以并行"，于是算出小于 $C$ 的结果；
 - 忘记最早到达的作业在 $0$ 时刻就要投入处理机，误以为可以等另一作业到达后统一安排，使处理机白白空转；
 - 只比较两道作业的 I/O 总时间来判断重叠程度，而忽略处理机才是决定完成时刻的瓶颈资源；
-- 若只有一台 I/O 设备，两道作业的 I/O 阶段也不能同时进行，此时要把它当作需要排队的第二个资源重新画时间线。`,cD=String.raw`### 三级调度
+- 若只有一台 I/O 设备，两道作业的 I/O 阶段也不能同时进行，此时要把它当作需要排队的第二个资源重新画时间线。`,hD=String.raw`### 三级调度
 
 - **高级调度（作业调度、长程调度）**：从外存的后备队列中挑选作业调入内存并建立进程，决定多道程度。**它主要用于批处理系统**；分时与实时系统一般不设高级调度。
 - **中级调度（内存调度、中程调度）**：把暂时不能运行的进程（如长期等待 I/O 的进程）调至外存挂起，条件具备时再换回内存。目的是**提高内存利用率与系统吞吐量**。
@@ -52239,7 +53676,7 @@ $$C=\sum_{i=1}^{k}c_i .$$
 
 ### 易混点
 
-中级调度是**进程级**的内外存对换（把整个进程换出、换入），与虚拟存储中**页级**的页面置换不是一回事；不要把中级调度当成页面置换。`,lD=String.raw`### 一、为什么需要重定位
+中级调度是**进程级**的内外存对换（把整个进程换出、换入），与虚拟存储中**页级**的页面置换不是一回事；不要把中级调度当成页面置换。`,gD=String.raw`### 一、为什么需要重定位
 
 程序中的地址是相对其自身起始位置而言的**逻辑地址（相对地址）**；装入内存后程序实际占用的起点是**物理地址**。把逻辑地址换算成物理地址的过程叫重定位，换算所用的基准值放在**重定位寄存器**中：
 
@@ -52267,7 +53704,7 @@ $$10000+5000=15000;$$
 - 静态：装入时由软件改写指令中的地址，改写后地址变了，程序不能移动；
 - 动态：运行时由硬件加基准值，指令不变，程序可以移动。
 
-**"运行时加基准"不等于"运行时修改指令"**，这是最常见的混淆点。"指令的操作数变成 15000"是静态重定位的结果，不是动态重定位。重定位寄存器由操作系统在调度该进程时装入，进程切换时必须更新。`,uD=String.raw`### 一、分页与碎片
+**"运行时加基准"不等于"运行时修改指令"**，这是最常见的混淆点。"指令的操作数变成 15000"是静态重定位的结果，不是动态重定位。重定位寄存器由操作系统在调度该进程时装入，进程切换时必须更新。`,_D=String.raw`### 一、分页与碎片
 
 分页把逻辑地址空间与物理内存都划分成大小相等的页与页框，**页的大小由机器决定，对用户透明**。
 
@@ -52291,7 +53728,7 @@ $$10000+5000=15000;$$
 
 ### 四、虚拟地址空间与物理地址空间
 
-**两者没有必然的大小关系。** 虚拟地址空间的大小由地址位数与操作系统约定决定，物理地址空间的大小由实际内存容量决定。虚拟空间可以大于物理空间（请求分页、交换），也可以小于或等于物理空间。见到"虚拟地址空间总是大于物理地址空间"这类绝对化表述即可判错。`,dD=String.raw`### 一、定义
+**两者没有必然的大小关系。** 虚拟地址空间的大小由地址位数与操作系统约定决定，物理地址空间的大小由实际内存容量决定。虚拟空间可以大于物理空间（请求分页、交换），也可以小于或等于物理空间。见到"虚拟地址空间总是大于物理地址空间"这类绝对化表述即可判错。`,vD=String.raw`### 一、定义
 
 进程在时刻 $t$ 的**工作集** $W(t,\Delta)$ 是指**从 $t$ 往前数 $\Delta$ 个时间单位（或 $\Delta$ 次访问）内，进程实际访问过的那些页面的集合**。
 
@@ -52314,7 +53751,7 @@ $$W(t,\Delta)=\{\text{窗口内访问过的页号}\}.$$
 
 ### 四、与置换状态的区别
 
-有的置换算法也用窗口 $\Delta$ 判断页面的"年龄"（例如工作集算法、WSClock），但计算工作集本身只需要"窗口内出现过的页面"这一条定义，不要把它与 FIFO 的装入次序、LRU 的最近使用次序混为一谈。`,fD=String.raw`### 一、通道是什么
+有的置换算法也用窗口 $\Delta$ 判断页面的"年龄"（例如工作集算法、WSClock），但计算工作集本身只需要"窗口内出现过的页面"这一条定义，不要把它与 FIFO 的装入次序、LRU 的最近使用次序混为一谈。`,yD=String.raw`### 一、通道是什么
 
 通道（I/O 处理机）是一种**有限功能的处理机**，有自己的一套通道指令（通道程序）。它接受 CPU 的委托，独立控制一台或多台外围设备与主存之间的数据传送，把 CPU 从繁琐的 I/O 控制中解脱出来。
 
@@ -52335,7 +53772,7 @@ $$W(t,\Delta)=\{\text{窗口内访问过的页号}\}.$$
 
 ### 四、判据
 
-问三件事：谁发起、谁搬运、谁善后。凡是要求某一级部件"完全脱离上一级自行发起"的说法都不成立；凡是"两级并行工作"的说法在通道方式下通常成立。另外不要把通道与设备控制器混为一谈：通道是比控制器更高级的 I/O 处理机，控制器只负责驱动具体设备。`,pD=String.raw`### 一、两种服务
+问三件事：谁发起、谁搬运、谁善后。凡是要求某一级部件"完全脱离上一级自行发起"的说法都不成立；凡是"两级并行工作"的说法在通道方式下通常成立。另外不要把通道与设备控制器混为一谈：通道是比控制器更高级的 I/O 处理机，控制器只负责驱动具体设备。`,bD=String.raw`### 一、两种服务
 
 - **虚电路服务**：通信前必须先建立一条逻辑连接（虚电路），路径上的每台路由器都要为这条连接保存状态（表项）；分组沿同一条路径按序到达，通信结束后拆除连接。它是**面向连接**的服务。
 - **数据报服务**：每个分组独立选路，路由器不保存连接状态；同一报文的不同分组可能走不同路径、到达次序可能颠倒，也可能丢失。它是**无连接、尽力而为**的服务。
@@ -52355,7 +53792,7 @@ $$W(t,\Delta)=\{\text{窗口内访问过的页号}\}.$$
 
 ### 四、互联网为什么采用数据报
 
-虚电路要在路径上保存状态，链路或结点故障时经过它的所有虚电路都要重新建立，故障影响面大；数据报中每个分组独立选路，某结点故障时其余分组可以绕行，网络的可扩展性与健壮性更好。可靠性可以交给端系统（TCP）实现——"网络层尽力而为、传输层保证可靠"正是这一分工。虚电路在有明确服务质量与资源预留需求的场合（如 ATM、MPLS 的某些用法）中仍有价值。`,mD=String.raw`### 一、导向传输介质
+虚电路要在路径上保存状态，链路或结点故障时经过它的所有虚电路都要重新建立，故障影响面大；数据报中每个分组独立选路，某结点故障时其余分组可以绕行，网络的可扩展性与健壮性更好。可靠性可以交给端系统（TCP）实现——"网络层尽力而为、传输层保证可靠"正是这一分工。虚电路在有明确服务质量与资源预留需求的场合（如 ATM、MPLS 的某些用法）中仍有价值。`,xD=String.raw`### 一、导向传输介质
 
 - **双绞线**：两根绝缘铜线绞合以抵消部分干扰。**非屏蔽双绞线（UTP）**没有屏蔽层，抗电磁干扰能力最弱，但便宜、端接简单，多用于接入段；**屏蔽双绞线（STP）**增加了屏蔽层，抗干扰能力有改善，但屏蔽层必须良好接地才有效，而且**传输的仍是电信号**，强电磁场中仍会感应出干扰电压。
 - **同轴电缆**：铜芯外裹金属屏蔽层，抗干扰能力优于双绞线，但仍靠电信号传输，强电磁干扰下无法保证信号不受影响。
@@ -52372,7 +53809,7 @@ $$W(t,\Delta)=\{\text{窗口内访问过的页号}\}.$$
 
 ### 三、成本与施工的现实取舍
 
-双绞线便宜、端接简单，还能在同一条线上同时传数据与供电（如给无线接入点、摄像头供电）；光纤两端需要光模块与激光器，端接要熔接或研磨。因此常见做法是"光纤到楼、双绞线入户到桌面"：主干、长距离与强干扰环境用光纤，末端几十米、成本敏感的接入段用双绞线；只有干扰极强的工业现场、变电站等场合才全段使用光纤。`,hD=String.raw`### 一、PPP 的组成与功能
+双绞线便宜、端接简单，还能在同一条线上同时传数据与供电（如给无线接入点、摄像头供电）；光纤两端需要光模块与激光器，端接要熔接或研磨。因此常见做法是"光纤到楼、双绞线入户到桌面"：主干、长距离与强干扰环境用光纤，末端几十米、成本敏感的接入段用双绞线；只有干扰极强的工业现场、变电站等场合才全段使用光纤。`,SD=String.raw`### 一、PPP 的组成与功能
 
 点对点协议 PPP 用于两个结点之间的**点对点链路**，由三部分组成：
 
@@ -52394,7 +53831,7 @@ PPP 既可运行在**同步链路**（如 SDH、SONET）上，也可运行在**�
 
 ### 四、与 HDLC 的区别
 
-HDLC 面向比特、有滑动窗口与序号，可提供可靠传输；PPP 不可靠、无序号无确认。两者都把 FCS 放在帧尾，但只有前者做重传。`,gD=String.raw`### 一、算法：16 位字的二进制反码求和
+HDLC 面向比特、有滑动窗口与序号，可提供可靠传输；PPP 不可靠、无序号无确认。两者都把 FCS 放在帧尾，但只有前者做重传。`,CD=String.raw`### 一、算法：16 位字的二进制反码求和
 
 IP 与 UDP（以及 TCP）的检验和都用同一套算法：
 
@@ -52421,7 +53858,7 @@ IP 与 UDP（以及 TCP）的检验和都用同一套算法：
 - IPv4 中 **UDP 的检验和是可选的**：字段置 0 表示发送方未计算，接收方跳过校验；为区分"不校验"与"算出来恰好为 0"，协议规定计算结果为 0 时发送方把它写成全 1；
 - IP 首部检验和必须计算，校验失败即丢弃该分组；
 - UDP 校验失败也丢弃（TCP 校验失败则丢弃并且不予确认）；
-- IPv6 取消了 IP 首部检验和，把差错检测交给链路层与传输层。`,_D=String.raw`### 调用次数与递归深度是两回事
+- IPv6 取消了 IP 首部检验和，把差错检测交给链路层与传输层。`,wD=String.raw`### 调用次数与递归深度是两回事
 
 递归写法的"时间复杂度"看**总调用次数**，"额外空间复杂度"看**递归栈的最大深度**，两条线不能互相替代。
 
@@ -52454,7 +53891,7 @@ $$
 
 ### 判据
 
-把"时间"和"空间"两条线分开核对：数调用次数得时间，数递归链深度得栈空间，数缓存条目得记忆化的空间；迭代写法则数循环次数与所用变量个数。任何把两条线混起来的描述（例如"深度 $O(n)$ 所以时间 $O(n)$"）都判为错误。`,vD=String.raw`### 栈与队列的典型应用
+把"时间"和"空间"两条线分开核对：数调用次数得时间，数递归链深度得栈空间，数缓存条目得记忆化的空间；迭代写法则数循环次数与所用变量个数。任何把两条线混起来的描述（例如"深度 $O(n)$ 所以时间 $O(n)$"）都判为错误。`,TD=String.raw`### 栈与队列的典型应用
 
 - **栈**（后进先出）：函数递归调用（保存返回地址与局部变量）、表达式括号匹配、中缀转后缀与后缀表达式求值、深度优先搜索的显式实现；
 - **队列**（先进先出）：二叉树的层序遍历、图的广度优先遍历、进程调度中的先来先服务与时间片轮转、打印缓冲。
@@ -52471,7 +53908,7 @@ $$
 
 链队列由动态结点构成、没有固定容量，**本就不会出现假溢出**。它必须同时维护队头指针和队尾指针，目的是让入队、出队都保持 $O(1)$，不是为了"避免假溢出"。
 
-**判据：分清三条线——栈/队列说的是访问顺序，双端队列说的是允许操作的两端，"假溢出"只与顺序存储的下标位置有关，链式结构不存在该问题。把链队列的指针维护说成"为避免假溢出"即错。`,yD=String.raw`### 完全图的边数
+**判据：分清三条线——栈/队列说的是访问顺序，双端队列说的是允许操作的两端，"假溢出"只与顺序存储的下标位置有关，链式结构不存在该问题。把链队列的指针维护说成"为避免假溢出"即错。`,ED=String.raw`### 完全图的边数
 
 - 无向完全图任意两顶点之间都有一条边，边数为组合数
 
@@ -52500,7 +53937,7 @@ $$
 - 邻接矩阵无论边有多少都开 $n$ 乘 $n$ 的数组，空间 $O(n^{2})$，**与边数无关**；
 - 邻接表空间 $O(n+E)$，适合稀疏图。
 
-**判据：完全图数边用组合数（无向还要除以 2）；有向图的度必须分开数入度、出度；生成树"含全部顶点、$n-1$ 条边"，不是原图所有边；邻接矩阵空间只由顶点数决定，写成 $O(n+E)$ 即错。`,bD=String.raw`### 分块查找（索引顺序查找）
+**判据：完全图数边用组合数（无向还要除以 2）；有向图的度必须分开数入度、出度；生成树"含全部顶点、$n-1$ 条边"，不是原图所有边；邻接矩阵空间只由顶点数决定，写成 $O(n+E)$ 即错。`,DD=String.raw`### 分块查找（索引顺序查找）
 
 把有序或分块有序的表分成若干块，另建索引表，每项存放该块的**最大关键字**与该块首地址。索引表中各块的最大关键字仍必须递增有序；块内可以无序。
 
@@ -52525,7 +53962,7 @@ $$
 
 ### 适用条件
 
-索引表必须按块的最大关键字有序；块数 $b$ 与块长 $s$ 的取值影响 ASL，块长与块数相近（约 $\sqrt{n}$）时较优。**判据：先按题面确认索引表与块内各自用顺序还是折半，再按每块实际元素个数加权，不能把块数直接当成块长。`,xD=String.raw`### 直接插入排序的第一趟
+索引表必须按块的最大关键字有序；块数 $b$ 与块长 $s$ 的取值影响 ASL，块长与块数相近（约 $\sqrt{n}$）时较优。**判据：先按题面确认索引表与块内各自用顺序还是折半，再按每块实际元素个数加权，不能把块数直接当成块长。`,OD=String.raw`### 直接插入排序的第一趟
 
 从第 2 个元素起，把当前元素插入到前面已排好序的前缀中，前缀始终有序。**第一趟只处理第 2 个元素**：把它与前一个元素比较并插入正确位置。
 
@@ -52546,7 +53983,7 @@ $$
 
 ### 判据
 
-**先把"分组"画出来再排序**：同一组内元素的下标相差 $d$，排序只在组内发生交换，不跨组。直接插入排序的第一趟只动前两个元素；希尔排序的第一趟动的是每一组自第二个元素起往后的同组元素。写下"分组—组内有序—回填"三步就不容易把两组结果拼错位。`,SD=String.raw`### 层序遍历与队列
+**先把"分组"画出来再排序**：同一组内元素的下标相差 $d$，排序只在组内发生交换，不跨组。直接插入排序的第一趟只动前两个元素；希尔排序的第一趟动的是每一组自第二个元素起往后的同组元素。写下"分组—组内有序—回填"三步就不容易把两组结果拼错位。`,kD=String.raw`### 层序遍历与队列
 
 二叉树层序遍历借助一个队列：根入队，然后每轮取队头结点访问，并把它的非空左、右孩子依次入队。队列天然把结点按层排好——队里总是"本层剩余结点"后面跟着"下一层已入队的结点"。
 
@@ -52568,7 +54005,7 @@ $$
 
 每个结点入队、出队各一次，时间 $O(n)$；队列最坏同时存放最宽一层的全部结点，空间 $O(n)$（若用深度优先的递归改写，额外空间为树高 $O(h)$，最坏仍是 $O(n)$）。
 
-**判据：先判空返回 0，再"按层冻结长度"——每轮用 cnt 锁定本层，出队 cnt 次并顺手入队非空孩子，用 cnt 更新最大值。凡把两个非空结点之间的空位置算进宽度、或把下一层结点混进本轮计数的写法都错。`,CD=String.raw`### 虚拟存储器与局部性
+**判据：先判空返回 0，再"按层冻结长度"——每轮用 cnt 锁定本层，出队 cnt 次并顺手入队非空孩子，用 cnt 更新最大值。凡把两个非空结点之间的空位置算进宽度、或把下一层结点混进本轮计数的写法都错。`,AD=String.raw`### 虚拟存储器与局部性
 
 虚拟存储器建立在局部性原理之上：程序在一段时间内只访问地址空间的一部分，因此可以只装入当前用到的页，其余按需从辅存调入，使逻辑地址空间可以大于物理内存。时间局部性指刚访问过的指令或数据很快会被再次访问，空间局部性指被访问的地址集中在邻近区域。
 
@@ -52584,7 +54021,7 @@ SRAM 用触发器存储，速度比 DRAM 快、集成度低、不需刷新，多
 
 主存与 Cache 之间以**块（行）为单位**交换数据。块越大，一次调入覆盖的相邻数据越多，可减少强制缺失；但块太大时块数变少，冲突缺失与容量缺失上升，传输代价也增大，**块大小会显著影响命中率**，需要综合权衡。
 
-**判据：逐条核对每句话的主体——局部性问的是访问模式，DRAM 刷新问的是以行为单位的周期性操作，SRAM/Cache 问的是器件特性，块大小问的是缺失率。不能把某一层的结论套到另一层。`,wD=String.raw`### 数值数据与逻辑数据在形式上没有差别
+**判据：逐条核对每句话的主体——局部性问的是访问模式，DRAM 刷新问的是以行为单位的周期性操作，SRAM/Cache 问的是器件特性，块大小问的是缺失率。不能把某一层的结论套到另一层。`,jD=String.raw`### 数值数据与逻辑数据在形式上没有差别
 
 同一串二进制位既可以解释为数值，也可以解释为逻辑数据，其位模式完全相同：
 
@@ -52595,7 +54032,7 @@ SRAM 用触发器存储，速度比 DRAM 快、集成度低、不需刷新，多
 
 计算机**不靠专门的标识位、也不靠分开存放或不同的运算器**来区分二者，而是由**指令的操作码**决定本指令按算术规律还是按位运算处理这串位：同一个加法器既能做算术加、也能做按位逻辑运算，由控制器按操作码发出的控制信号决定。
 
-**判据：数据本身不带类型标签，类型由"谁在用它、用什么指令用它"决定。凡声称用标识位、分开的寄存器或专用运算器来区分数值与逻辑数据的说法都不成立。`,TD=String.raw`### CISC 与 RISC 的指令特点
+**判据：数据本身不带类型标签，类型由"谁在用它、用什么指令用它"决定。凡声称用标识位、分开的寄存器或专用运算器来区分数值与逻辑数据的说法都不成立。`,MD=String.raw`### CISC 与 RISC 的指令特点
 
 - **CISC（复杂指令集）**：指令数量多、功能复杂，指令长度可以不等、格式规整性差，寻址方式多，一条指令可以完成较复杂的操作，甚至直接访存。
 - **RISC（精简指令集）**：指令数量少、格式规整、长度较固定，寻址方式少，采用 **Load/Store 结构**——只有取数、存数指令访问主存，运算指令只在寄存器之间进行；指令大多在一个时钟周期内完成，便于流水线。
@@ -52606,7 +54043,7 @@ SRAM 用触发器存储，速度比 DRAM 快、集成度低、不需刷新，多
 
 **但二者没有强制对应关系**：CISC 也可以用硬布线实现，RISC 也可以用微程序实现，只是从设计难度与速度考虑各有偏好。凡说"必须"的都不成立。
 
-**判据：RISC 的特征落在"指令规整、长度固定、寻址方式少、Load/Store"；CISC 落在"指令多而复杂、长度可变"；控制器实现方式只是通常偏好，不是定义，不能用它去否定某个特征。`,ED=String.raw`### 操作系统的四种基本结构
+**判据：RISC 的特征落在"指令规整、长度固定、寻址方式少、Load/Store"；CISC 落在"指令多而复杂、长度可变"；控制器实现方式只是通常偏好，不是定义，不能用它去否定某个特征。`,ND=String.raw`### 操作系统的四种基本结构
 
 - **分层结构**：把系统功能划分为若干层，**每层只依赖相邻下层提供的服务**，自下而上逐层抽象；结构清晰、便于验证，但层次划分困难、层间调用影响效率。
 - **模块化结构**：把功能拆成若干模块，模块之间通过接口调用，**支持按需动态加载与卸载模块**，灵活性好。
@@ -52619,7 +54056,7 @@ SRAM 用触发器存储，速度比 DRAM 快、集成度低、不需刷新，多
 - 模块化强调"可按需动态加载模块"，不是要求全部静态链接；
 - 分层强调"逐层单向依赖下层"。
 
-把"大部分服务放在用户空间"说成宏内核、或把"文件系统"算作微内核内核之内的功能，都是错的。`,DD=String.raw`### 缺页异常的识别
+把"大部分服务放在用户空间"说成宏内核、或把"文件系统"算作微内核内核之内的功能，都是错的。`,PD=String.raw`### 缺页异常的识别
 
 进程访问的页面不在内存（页表项状态位为 0）时，硬件产生缺页异常。缺页属于**内部异常（故障）**，在一条指令的执行过程中被检测到。
 
@@ -52640,7 +54077,7 @@ $$
 \text{恢复地址}=\text{引发缺页指令的地址}.
 $$
 
-**判据：缺页是"指令未完成"，所以断点回退到原指令；这与外部中断（在指令边界发生、返回的是下一条指令）不同。把断点改成"下一条指令"即错。`,OD=String.raw`### 程序的链接
+**判据：缺页是"指令未完成"，所以断点回退到原指令；这与外部中断（在指令边界发生、返回的是下一条指令）不同。把断点改成"下一条指令"即错。`,FD=String.raw`### 程序的链接
 
 把若干目标模块与库函数装配成完整程序的过程叫链接，按链接发生的时间分为三种：
 
@@ -52650,7 +54087,7 @@ $$
 
 ### 判据
 
-三者的区别在"什么时候链接、什么时候装入"：静态链接在运行前；装入时动态链接在装入阶段、把全部模块装入并链接；运行时动态链接把装入与链接**推迟到模块第一次被调用**。题面强调"仅当用户触发某功能时才装入并链接该模块"，对应的是**运行时动态链接**，而不是装入时动态链接——后者在装入阶段就会把模块装进来。`,kD=String.raw`### 文件系统的层次结构
+三者的区别在"什么时候链接、什么时候装入"：静态链接在运行前；装入时动态链接在装入阶段、把全部模块装入并链接；运行时动态链接把装入与链接**推迟到模块第一次被调用**。题面强调"仅当用户触发某功能时才装入并链接该模块"，对应的是**运行时动态链接**，而不是装入时动态链接——后者在装入阶段就会把模块装进来。`,ID=String.raw`### 文件系统的层次结构
 
 文件系统自上而下（或自下而上）可划分成若干层，靠近硬件的一端更接近 I/O 与盘块。**由近硬件到远硬件的顺序**为：
 
@@ -52662,7 +54099,7 @@ $$
 
 ### 判据
 
-越靠近硬件的一端越"物理"（设备、盘块、具体 I/O 命令），越远离硬件的一端越"逻辑"（文件名、目录、权限）。做题时按"谁直接与设备打交道"排序：设备排在最前，逻辑文件系统排在最后。`,AD=String.raw`### 目录项与文件控制块
+越靠近硬件的一端越"物理"（设备、盘块、具体 I/O 命令），越远离硬件的一端越"逻辑"（文件名、目录、权限）。做题时按"谁直接与设备打交道"排序：设备排在最前，逻辑文件系统排在最后。`,LD=String.raw`### 目录项与文件控制块
 
 文件控制块记录文件的全部说明与控制信息（文件名、物理位置、大小、权限、时间等），**不含文件内容**。目录由若干目录项组成，目录项与文件控制块的关系有两种实现：
 
@@ -52693,7 +54130,7 @@ $$
 
 ### 判据
 
-**把"读到目录项"和"读到文件控制块"当成两件事**：没有索引结点时目录项里就含文件控制块，平均次数只算目录检索；有索引结点时目录项只给编号，必须再加一次读索引结点的开销。先算一个盘块能放多少个目录项，再算总盘块数。`,jD=String.raw`### 位示图的位号与块号
+**把"读到目录项"和"读到文件控制块"当成两件事**：没有索引结点时目录项里就含文件控制块，平均次数只算目录检索；有索引结点时目录项只给编号，必须再加一次读索引结点的开销。先算一个盘块能放多少个目录项，再算总盘块数。`,RD=String.raw`### 位示图的位号与块号
 
 位示图用 1 位记录一个物理块的空闲情况，0 与 1 的含义按题面约定（常见是 0 空闲、1 已分配）。位号按**行优先**（从上到下、每行从左到右）依次对应物理块 0、1、2、…。若每行 $L$ 位，第 $r$ 行第 $c$ 列（均从 0 计）对应
 
@@ -52731,7 +54168,7 @@ $$
 
 例如 64MB 内存、4KB 页：$64\times1024\times1024/(4\times1024)=16384$ 块，位示图 $16384/8=2048\text{B}=2\text{KB}$。
 
-**判据：先把"位号 → 块号"的行优先换算写清楚，再按题给策略取块；校验方法是看取出的空闲块个数是否等于所需页数，并把最后一页的装入量与页大小相减核对碎片。`,MD=String.raw`### 时延带宽积
+**判据：先把"位号 → 块号"的行优先换算写清楚，再按题给策略取块；校验方法是看取出的空闲块个数是否等于所需页数，并把最后一页的装入量与页大小相减核对碎片。`,zD=String.raw`### 时延带宽积
 
 时延带宽积是"传播时延乘带宽"，表示链路上"正在飞行"的比特数，即链路能容纳的比特总量：
 
@@ -52753,7 +54190,7 @@ RTT 是从发送方发出数据到收到确认所经历的全部时间，**包�
 
 丢包率是分组在传输中丢失的比例，主要来源是路由器缓冲区溢出与传输差错。丢包率高通常说明网络拥塞，**但丢包率为 0 不等于没有拥塞**：排队时延可能已经很大，只是缓冲区尚未溢出；拥塞也可以表现为时延增大而非丢包。
 
-**判据：时延带宽积问"链路能装多少比特"，RTT 必须包含往返两段，利用率与时延同向变化，丢包率只是拥塞的一种表现而不是充要条件。`,ND=String.raw`### 物理层接口的四大特性
+**判据：时延带宽积问"链路能装多少比特"，RTT 必须包含往返两段，利用率与时延同向变化，丢包率只是拥塞的一种表现而不是充要条件。`,BD=String.raw`### 物理层接口的四大特性
 
 物理层接口标准从四个方面规定接口：
 
@@ -52769,7 +54206,7 @@ RTT 是从发送方发出数据到收到确认所经历的全部时间，**包�
 - 看到"某电平表示什么含义"归于功能特性；
 - 看到"先后顺序、时序"归于过程特性。
 
-四者中只有机械特性描述看得见摸得着的物理外形；凡涉及电压、含义、时序的都归入另外三项。`,PD=String.raw`### 使用场景
+四者中只有机械特性描述看得见摸得着的物理外形；凡涉及电压、含义、时序的都归入另外三项。`,VD=String.raw`### 使用场景
 
 CSMA/CA（冲突避免）用于 IEEE 802.11 无线局域网。无线环境难以像有线网那样"边发边听"检测冲突，因此改用**避免**而不是检测：先监听信道，空闲时再按规则等待一个帧间间隔后发送。
 
@@ -52795,7 +54232,7 @@ CSMA/CA（冲突避免）用于 IEEE 802.11 无线局域网。无线环境难以
 
 隐藏终端指两个站点彼此听不到、却同时向同一接收方发送而冲突。RTS/CTS 机制先由发送方向接收方发 RTS，接收方回 CTS，听到 CTS 的其他站点据此推迟发送，从而缓解隐藏终端问题；代价是增加握手开销与时延。
 
-**判据：IEEE 802.11 中 SIFS 短、DIFS 长；退避计时器"忙则冻结、闲则续减"；RTS/CTS 解决隐藏终端但增加开销。`,FD=String.raw`### 移动 IP 的基本角色
+**判据：IEEE 802.11 中 SIFS 短、DIFS 长；退避计时器"忙则冻结、闲则续减"；RTS/CTS 解决隐藏终端但增加开销。`,HD=String.raw`### 移动 IP 的基本角色
 
 移动 IP 让移动站在改变接入网络时仍能用**永久地址（归属地址）**被访问，涉及：
 
@@ -52811,7 +54248,7 @@ CSMA/CA（冲突避免）用于 IEEE 802.11 无线局域网。无线环境难以
 
 移动站发送时，在最基本的"三角路由"下可以以永久地址为源地址把分组交给外地代理转发给通信者，**不必先绕回归属代理**。只有当外地网络实施入口过滤、源地址不属于本网的分组会被丢弃时，才需要启用**反向隧道**：把报文先隧道送回归属代理，再由归属代理以永久地址为源转发。**反向隧道不是默认行为，题目未声明启用时，不能认为移动站发往通信者的分组必须先经过归属代理。**
 
-**判据：入方向"先到归属网络、由归属代理隧道转给外地代理"；出方向默认直接交给外地代理转发，只有启用反向隧道才绕回归属代理；内层源地址始终是永久地址。**`,ID=String.raw`### 优先队列与堆的复杂度
+**判据：入方向"先到归属网络、由归属代理隧道转给外地代理"；出方向默认直接交给外地代理转发，只有启用反向隧道才绕回归属代理；内层源地址始终是永久地址。**`,UD=String.raw`### 优先队列与堆的复杂度
 
 优先队列是「插入元素」与「取出最值」两种基本操作的抽象数据类型：最大优先队列每次取出最大关键字，最小优先队列取出最小关键字。它不规定实现方式，选型只看各项操作的时间要求。
 
@@ -52834,7 +54271,7 @@ $$
 - 平衡二叉排序树：查找、插入、删除都是 O(log n)，但把 n 个关键字逐个插入建树是 O(n log n)，做不到 O(n) 建队。
 - 只有堆同时满足**建队 O(n)** 与**插入、删除最值最坏 O(log n)**。
 
-判据：把「建队」「插入」「删除最值」三项要求分开核对，再取交集；只盯住其中一项就会把只满足部分要求的结构选进来。`,LD=String.raw`### 双端队列与受限形式
+判据：把「建队」「插入」「删除最值」三项要求分开核对，再取交集；只盯住其中一项就会把只满足部分要求的结构选进来。`,WD=String.raw`### 双端队列与受限形式
 
 双端队列允许在两端插入和删除。加上限制后就退化为更常见的结构：
 
@@ -52855,7 +54292,7 @@ $$
 
 栈的合法输出序列数是卡特兰数；双端队列的输出序列集合包含栈的输出序列，队列只得一种。两端插入、只从一端删除的形式介于两者之间，**不能直接套卡特兰数**，必须按限制逐项模拟枚举。
 
-判据：把「哪端可插入、哪端可删除」先写清，再逐元素模拟；用「序列是否看起来单调」之类的直觉代替模拟最容易漏掉合法或错认非法。`,RD=String.raw`### 二叉排序树的构造
+判据：把「哪端可插入、哪端可删除」先写清，再逐元素模拟；用「序列是否看起来单调」之类的直觉代替模拟最容易漏掉合法或错认非法。`,GD=String.raw`### 二叉排序树的构造
 
 按给定顺序把关键字逐个插入初始为空的二叉排序树：小于当前结点走左孩子，大于走右孩子，新结点总作为叶结点插入。**插入顺序不同则树形不同，平均查找长度也不同**，必须严格按题给顺序建树。
 
@@ -52881,7 +54318,7 @@ $$
 
 平衡二叉树与红黑树把树高控制在 O(log n)，ASL 为 O(log n)；插入有序序列会退化成单链，树高 n，成功 ASL 退化为 (n+1)/2 量级，失败仅有 n 个外部结点位置。折半查找的判定树与平衡二叉排序树同形，两者的 ASL 一致。
 
-判据：先按题给顺序画出树、标出每个关键字的层数再求和除以 n；建完树后用中序序列是否递增复核树形，比重新数一遍更可靠。`,zD=String.raw`### 有符号整型的转换：截断与扩展
+判据：先按题给顺序画出树、标出每个关键字的层数再求和除以 n；建完树后用中序序列是否递增复核树形，比重新数一遍更可靠。`,KD=String.raw`### 有符号整型的转换：截断与扩展
 
 定长补码的整型转换分两拍：**先按目标位数截断或扩展位模式，再按目标类型的符号性解释真值**。
 
@@ -52908,7 +54345,7 @@ $$
 
 以 32 位 int、16 位 short 为例：65535 的 32 位机器数是 0000FFFFH；截断为 16 位得 FFFFH，按有符号 16 位解释为 −1；符号扩展回 32 位得 FFFFFFFFH，真值仍为 −1。
 
-判据：**截断只看低位、扩展只看符号位**。不要把「数值超出目标类型范围」当成未定义行为而放弃按位推导——这类题只要求截断后复现补码；也不要在符号扩展时把高位补 0。`,BD=String.raw`### 磁盘存取时间的组成
+判据：**截断只看低位、扩展只看符号位**。不要把「数值超出目标类型范围」当成未定义行为而放弃按位推导——这类题只要求截断后复现补码；也不要在符号扩展时把高位补 0。`,qD=String.raw`### 磁盘存取时间的组成
 
 读或写一次数据的时间由三部分相加：
 
@@ -52947,7 +54384,7 @@ $$
 - 随机读多个块：每块都要重新计入寻道与旋转延迟；
 - 盘面数、磁道数这类参数只决定容量，**不进入存取时间公式**。
 
-判据：先把转速换算成「一圈多少毫秒」，再取半圈，最后加传输时间。最常见的错法是把整圈当成平均旋转延迟，或对连续文件重复计寻道。`,VD=String.raw`### Cache 的写策略
+判据：先把转速换算成「一圈多少毫秒」，再取半圈，最后加传输时间。最常见的错法是把整圈当成平均旋转延迟，或对连续文件重复计寻道。`,JD=String.raw`### Cache 的写策略
 
 写命中与写不命中各有两种策略，组合后共四种方案。
 
@@ -52971,7 +54408,7 @@ $$
 
 写回法需要 1 位脏位（修改位），写直达法不需要；替换时按脏位决定是否把该行写回主存。行总位数等于数据位加标记位加有效位，写回时再加脏位与替换状态位。
 
-判据：先判「写命中还是写不命中」，再判「写回还是写直达」，最后看是否写分配；把每一步「是否访存、是否调入块、是否置脏位」写出来，避免把写回法的写未命中漏计成缺失或把它误当写直达。`,HD=String.raw`### RISC 与 CISC 的设计取向
+判据：先判「写命中还是写不命中」，再判「写回还是写直达」，最后看是否写分配；把每一步「是否访存、是否调入块、是否置脏位」写出来，避免把写回法的写未命中漏计成缺失或把它误当写直达。`,YD=String.raw`### RISC 与 CISC 的设计取向
 
 CISC（复杂指令集）追求用一条指令完成较复杂的功能：指令数量多、长度不固定、寻址方式多、各条指令执行周期数差异大，实现上多用微程序控制器。
 
@@ -52991,7 +54428,7 @@ RISC（精简指令集）的典型特征：
 - **RISC 完成同样功能所需的指令条数通常比 CISC 多**（程序更长），不能反过来说 RISC 程序更短；
 - RISC 每条指令更简单，平均 CPI 更接近 1，配合流水线获得高性能，而不是靠单条指令的功能复杂。
 
-判据：逐条问「这属于哪一种设计取舍」；把「指令少」理解成「程序短」是最常见的概念错位。`,UD=String.raw`### 单周期数据通路的时钟周期
+判据：逐条问「这属于哪一种设计取舍」；把「指令少」理解成「程序短」是最常见的概念错位。`,XD=String.raw`### 单周期数据通路的时钟周期
 
 单周期 CPU 在一个时钟周期内完成一条指令，**时钟周期必须能容纳最慢的那类指令**：
 
@@ -53019,7 +54456,7 @@ $$
 - 寄存器堆的写延迟是否计入按题面：写回阶段只需保证数据在下一个时钟上升沿前就绪时，常不计入这条路径；
 - **时钟周期由最长路径决定，不能用平均延迟、也不能用最快的那条指令。**
 
-判据：为每类指令画一条串行链、分别求和、取最大值；核对时重点检查是否漏掉「多一次数据存储器访问」以及是否把取指重复计入。`,WD=String.raw`### 操作系统向用户提供的接口
+判据：为每类指令画一条串行链、分别求和、取最大值；核对时重点检查是否漏掉「多一次数据存储器访问」以及是否把取指重复计入。`,ZD=String.raw`### 操作系统向用户提供的接口
 
 操作系统通过接口把服务提供给使用者。判断某项是否算接口的标准是：**这一步是否进入操作系统、是否跨越用户态与内核态去请求服务**。
 
@@ -53033,7 +54470,7 @@ $$
 - 不封装系统调用的库函数（纯计算、字符串处理）同样不构成操作系统接口；
 - 系统调用本身就是操作系统提供的接口，不能把它当成「操作系统的内部实现」而排除在外。
 
-判据：逐项问「这一步会不会交给操作系统去做」；答案为否就排除。命令接口与图形接口面向用户，系统调用接口面向程序，三者都属于操作系统对外提供的接口。`,GD=String.raw`### 读者-写者问题
+判据：逐项问「这一步会不会交给操作系统去做」；答案为否就排除。命令接口与图形接口面向用户，系统调用接口面向程序，三者都属于操作系统对外提供的接口。`,QD=String.raw`### 读者-写者问题
 
 多个进程共享一份数据：读者只读、写者只写。约束是**写者与任何其他进程互斥**（写者独占），**读者之间可以同时访问**。读者与写者的优先次序由题给方案决定，方案不同则信号量设置不同。
 
@@ -53051,7 +54488,7 @@ $$
 - 等待队列为 FIFO 时，先到的请求先被唤醒，能避免某类进程长期得不到服务；队列不保证 FIFO 时，单靠信号量的 P、V 顺序不能保证公平；
 - 只保读者优先的方案里，读者不断到达会让写者饥饿；加入写者优先锁后，写者一到达就能挡住后来的读者。
 
-判据：把每个信号量「谁 P、谁 V、保护什么」列成一张对应表，再看题目问的量对应表中哪一项。`,KD=String.raw`### 连续分配中的两类碎片
+判据：把每个信号量「谁 P、谁 V、保护什么」列成一张对应表，再看题目问的量对应表中哪一项。`,$D=String.raw`### 连续分配中的两类碎片
 
 - **内部碎片**：分配给进程的分区大于其请求，分区内部未被使用的部分。固定分区与分页的最后一页都会产生内部碎片。
 - **外部碎片**：可变分区在反复分配与回收后，内存中出现大量彼此分散的小空闲区，**总容量足够却凑不出一块足够大的连续空间**给新作业。
@@ -53068,7 +54505,7 @@ $$
 
 分页把内存划分成固定大小的页框，进程按页离散装入，**不产生外部碎片**，只有最后一页的内部碎片；分段与可变分区一样会产生外部碎片，可用紧凑缓解，也可用离散分配从根本上避免。
 
-判据：先分清内、外碎片的成因（分配单位大于需求对应内部碎片，空闲区分散对应外部碎片），再由成因挑选对策；凡是「移动已用内存块、把空闲区合并」的技术，目标都指向外部碎片。`,qD=String.raw`### 日志与崩溃一致性
+判据：先分清内、外碎片的成因（分配单位大于需求对应内部碎片，空闲区分散对应外部碎片），再由成因挑选对策；凡是「移动已用内存块、把空闲区合并」的技术，目标都指向外部碎片。`,eO=String.raw`### 日志与崩溃一致性
 
 文件系统的一次元数据修改往往要写多个块（位图、索引结点、目录项等），中途掉电会留下**部分更新**的不一致状态。日志（write-ahead log）的做法是：**先把即将执行的修改作为日志记录写入磁盘并提交，再真正把元数据写回最终位置**；崩溃后按日志回放，未提交的记录直接丢弃。
 
@@ -53086,7 +54523,7 @@ $$
 2. 再把**元数据日志记录**写入日志，并写入**提交记录**；
 3. 最后把日志中的元数据写回它们在磁盘上的最终位置（检查点），这一步可与后续操作重叠。
 
-判据：记住两条依赖——**日志记录必须先于对应元数据落盘，数据块必须先于元数据日志的提交落盘**；把「数据、日志提交、元数据落盘」排成顺序再与选项逐项比对，顺序颠倒或把数据块放到提交之后的都不满足一致性。`,JD=String.raw`### 目录的本质
+判据：记住两条依赖——**日志记录必须先于对应元数据落盘，数据块必须先于元数据日志的提交落盘**；把「数据、日志提交、元数据落盘」排成顺序再与选项逐项比对，顺序颠倒或把数据块放到提交之后的都不满足一致性。`,tO=String.raw`### 目录的本质
 
 **目录在实现上就是一种文件**：它的内容是一系列**目录项**（例如「文件名加索引结点号」），占用盘块存放，访问方式与普通文件一致，即按文件名查目录项。UNIX/Linux 正是把目录作为一种文件类型；目录项本身不含文件内容。
 
@@ -53110,7 +54547,7 @@ $$
 
 一个目录能容纳的目录项数受**目录项长度与目录所占盘块数**限制：已分配的盘块装满且不允许扩展时，目录项数就有上限，并非只受磁盘容量限制。
 
-判据：把「目录就是内容为目录项的文件」作为基本认识；凡把「磁盘容量」当作唯一限制的选项，都要用索引结构与目录项长度去反驳。`,YD=String.raw`### 设备管理涉及的数据结构
+判据：把「目录就是内容为目录项的文件」作为基本认识；凡把「磁盘容量」当作唯一限制的选项，都要用索引结构与目录项长度去反驳。`,nO=String.raw`### 设备管理涉及的数据结构
 
 设备分配是「为某个进程分配一台设备」，既要查系统的设备资源表，又要把结果登记到进程身上，还要沿控制器、通道逐级检查，因此会涉及以下几种数据结构。
 
@@ -53124,7 +54561,7 @@ $$
 
 SDT 找设备 → DCT 看设备状态 → COCT 看控制器是否空闲 → CHCT 看通道是否空闲 → 结果记入进程的 PCB。链条上任一环节被用到，就说明该数据结构被涉及。
 
-判据：逐级问「这一步要不要查表、要不要登记」；设备是分配给进程的，分配结果必须落到 PCB，不能只记在设备表里。`,XD=String.raw`### 调制与载波的三要素
+判据：逐级问「这一步要不要查表、要不要登记」；设备是分配给进程的，分配结果必须落到 PCB，不能只记在设备表里。`,rO=String.raw`### 调制与载波的三要素
 
 调制用基带信号改变载波的参量，而载波只有三个参量可调：**振幅、频率、相位**。按「改变了哪一个参量」即可给调制方式归类。
 
@@ -53147,7 +54584,7 @@ $$
 
 同样的带宽下提高 M 可以换取更高的数据率，但星座点更密集、点间距离更小，抵抗噪声的能力下降，对信噪比的要求提高，这是折中而不是无代价的收益。
 
-判据：题目出现「同时调整振幅与相位」「一个码元携带多个比特」「星座图」等措辞即可锁定 QAM；只看数据率高低而不问「改变了哪个参量」容易误选 PSK 或 AM。`,ZD=String.raw`### PPP 的帧格式
+判据：题目出现「同时调整振幅与相位」「一个码元携带多个比特」「星座图」等措辞即可锁定 QAM；只看数据率高低而不问「改变了哪个参量」容易误选 PSK 或 AM。`,iO=String.raw`### PPP 的帧格式
 
 PPP 用于点对点链路，帧以标志字段 7E（01111110）作帧定界符，首尾各一个；地址字段固定为 FF、控制字段固定为 03；信息字段长度可变，末尾是校验字段。
 
@@ -53173,7 +54610,7 @@ $$
 
 同步链路按比特填充（零比特填充）：信息流中每出现 5 个连续 1 就插入一个 0，接收端把每 5 个连续 1 之后的 0 删去，以保证不会出现与标志字段相同的比特模式。这与字节填充是两套规则，不能混用。
 
-判据：**先剥掉帧首尾的 7E，再逐字节扫描**；遇到 7D 就与后一个字节成对还原。最容易错的是漏掉「7D 自身也要被转义」以及对整串数据统一异或。`,QD=String.raw`### 软件定义网络的基本思想
+判据：**先剥掉帧首尾的 7E，再逐字节扫描**；遇到 7D 就与后一个字节成对还原。最容易错的是漏掉「7D 自身也要被转义」以及对整串数据统一异或。`,aO=String.raw`### 软件定义网络的基本思想
 
 SDN 把传统路由器的**控制平面与数据平面分离**：
 
@@ -53193,7 +54630,7 @@ SDN 把传统路由器的**控制平面与数据平面分离**：
 - 「每台路由器独立运行分布式路由协议、自行维护路由表」是传统网络的模式，不是 SDN；
 - 控制器逻辑上集中，物理上可以做成分层或多副本以提高可靠性，这不改变其集中控制的本质。
 
-判据：先看转发决策由谁做出——设备自己算就是传统网络，由集中控制器下发流表就是 SDN。`,$D=String.raw`### UDP 的特性
+判据：先看转发决策由谁做出——设备自己算就是传统网络，由集中控制器下发流表就是 SDN。`,oO=String.raw`### UDP 的特性
 
 - **无连接**：发送数据前不需要建立连接，省去约一个往返时延的建连开销，也不维护连接状态；
 - **不可靠**：没有确认、重传与按序交付机制，报文可能丢失、重复或乱序；
@@ -53214,7 +54651,7 @@ SDN 把传统路由器的**控制平面与数据平面分离**：
 
 音视频与在线游戏能容忍少量丢包，但要求低时延、低抖动。TCP 的重传会引入额外时延，拥塞控制在大丢包时大幅降速，反而放大抖动；UDP 无连接、首部小、不做重传与拥塞控制，正好匹配这一类需求。
 
-判据：逐项反问「这是 UDP 的特征还是 TCP 的特征」，凡把「可靠传输」「拥塞控制」写到 UDP 头上的选项都是错的；需要低时延又要有可靠性与拥塞控制时，可在 UDP 之上由应用层补足（如 QUIC）。`,eO=String.raw`### 连接释放的状态转换
+判据：逐项反问「这是 UDP 的特征还是 TCP 的特征」，凡把「可靠传输」「拥塞控制」写到 UDP 头上的选项都是错的；需要低时延又要有可靠性与拥塞控制时，可在 UDP 之上由应用层补足（如 QUIC）。`,sO=String.raw`### 连接释放的状态转换
 
 TCP 释放连接通常需要四个报文段（FIN 与 ACK 分开发送）。约定：**FIN 占 1 个序号，纯 ACK 不占序号**。主动关闭方与被动关闭方的状态路径不同。
 
@@ -53232,7 +54669,7 @@ TCP 释放连接通常需要四个报文段（FIN 与 ACK 分开发送）。约�
 - **被动关闭方**：收到 FIN 后回 ACK，进入 CLOSE-WAIT（半关闭状态，仍可继续发送数据）；需要关闭时发送 FIN，进入 LAST-ACK，收到对方 ACK 后进入 CLOSED。
 - **CLOSE-WAIT 与 LAST-ACK 只出现在被动关闭方**；FIN-WAIT-1、FIN-WAIT-2、CLOSING、TIME-WAIT 只出现在主动关闭方（同时关闭是例外）。
 
-判据：先分清自己是主动关闭方还是被动关闭方，再看收到的报文段是否确认己方 FIN、是否置了 FIN，按上述情形查下一状态；用排除法时记住 CLOSE-WAIT、LAST-ACK 属于被动方，可先排除。`,tO=String.raw`### 逻辑结构与存储结构的关系
+判据：先分清自己是主动关闭方还是被动关闭方，再看收到的报文段是否确认己方 FIN、是否置了 FIN，按上述情形查下一状态；用排除法时记住 CLOSE-WAIT、LAST-ACK 属于被动方，可先排除。`,cO=String.raw`### 逻辑结构与存储结构的关系
 
 ### 一、逻辑结构与存储结构是一对多的关系
 
@@ -53268,7 +54705,7 @@ $$
 
 ### 四、四项辨析汇总
 
-"逻辑结构描述元素之间的逻辑关系、与具体存储实现无关"正确；"一种逻辑结构只能有一种存储结构"错误；"额外空间必须包含输入数据"错误；"$O(n^2)$ 表示恰好执行 $n^2$ 次"错误。`,nO=String.raw`### 有向无环图与公共子表达式
+"逻辑结构描述元素之间的逻辑关系、与具体存储实现无关"正确；"一种逻辑结构只能有一种存储结构"错误；"额外空间必须包含输入数据"错误；"$O(n^2)$ 表示恰好执行 $n^2$ 次"错误。`,lO=String.raw`### 有向无环图与公共子表达式
 
 ### 一、DAG 与表达式树的区别
 
@@ -53303,7 +54740,7 @@ $$
 
 - 操作数输出名字、算符输出算符，拼成的串就是该 DAG 的一种后缀（逆波兰）写法；
 - 用表达式树做后序会得到含重复片段的串，两者不一致是正常的，DAG 的结果串更短；
-- 核对时先画出结点及共享关系，标清每个结点的左右孩子，再按"左、右、根"逐层写出；被共享的结点第二次出现的位置不输出任何字符。`,rO=String.raw`### 置换选择排序与初始归并段
+- 核对时先画出结点及共享关系，标清每个结点的左右孩子，再按"左、右、根"逐层写出；被共享的结点第二次出现的位置不输出任何字符。`,uO=String.raw`### 置换选择排序与初始归并段
 
 ### 一、要解决的问题
 
@@ -53339,7 +54776,7 @@ $$
 
 - 阈值比较是"不小于"还是"大于"按题面规定：相等记录归入当前段还是下一段会改变段数；
 - 每段结束时工作区里通常还压着 w 条"小于阈值"的记录，它们直接成为下一段的初始内容，不再重新读入；
-- 与后续的 k 路归并、败者树是两件事：置换选择排序只负责生成初始归并段。`,iO=String.raw`### 周期串与最小重复次数
+- 与后续的 k 路归并、败者树是两件事：置换选择排序只负责生成初始归并段。`,dO=String.raw`### 周期串与最小重复次数
 
 ### 一、朴素子串匹配的代价
 
@@ -53393,7 +54830,7 @@ $$
 - 时间：外层 n 个起点、内层最多 m 次比较，为 $O(nm)$，失配提前退出只会更快；
 - 额外空间 $O(1)$：只用若干整型变量，不必真的拼出 $a^{k}$ 与 $a^{k+1}$；
 - 若先拼出 $a^{k}$、$a^{k+1}$ 再做两次子串匹配，时间同为 $O(nm)$，但要多花 $O(m)$ 的空间；
-- 边界：取模的模数是 n 而不是 m；b 含有 a 中不出现的字符时无可行起点，应返回 $-1$。`,aO=String.raw`### 磁盘记录的存放顺序与处理时间
+- 边界：取模的模数是 n 而不是 m；b 含有 a 中不出现的字符时无可行起点，应返回 $-1$。`,fO=String.raw`### 磁盘记录的存放顺序与处理时间
 
 ### 一、为什么"顺序存放"可能很慢
 
@@ -53420,7 +54857,7 @@ $$
 - 先算处理一条记录的时间相当于多少块（$t_{proc}/T_{rev}\times s$），据此决定每条记录后面要隔开几块；
 - 题目给若干候选存放顺序时逐个模拟：从当前块读出、处理、再看下一条记录在若干块之后，累加各自的等待时间；
 - 比较的是**按逻辑顺序处理完全部记录的总时间**，含读入时间、处理时间与旋转等待，取最小者；
-- 变量口径：转速为 r 转/分时 $T_{rev}=60/r$ 秒，每块旋转时间为 $T_{rev}/s$。`,oO=String.raw`### 双端口存储器与读写冲突
+- 变量口径：转速为 r 转/分时 $T_{rev}=60/r$ 秒，每块旋转时间为 $T_{rev}/s$。`,pO=String.raw`### 双端口存储器与读写冲突
 
 ### 一、结构特点
 
@@ -53444,7 +54881,7 @@ $$
 
 ### 四、判据
 
-题目给出若干访问组合时，逐项检查"地址是否相同"与"是否含写操作"，两项都成立才判为冲突；地址不同时必须判为不冲突，不能不加区分地一律判冲突。`,sO=String.raw`### Flynn 分类：指令流与数据流
+题目给出若干访问组合时，逐项检查"地址是否相同"与"是否含写操作"，两项都成立才判为冲突；地址不同时必须判为不冲突，不能不加区分地一律判冲突。`,mO=String.raw`### Flynn 分类：指令流与数据流
 
 ### 一、两个维度
 
@@ -53470,7 +54907,7 @@ $$
 
 - 流水线、超标量属于单处理器**内部**的并行（时间并行、指令级并行），不改变"一条指令流"这一事实，仍在 SISD 范畴；
 - 多核不是 MISD：MISD 是"多条指令流共享一条数据流"，而多核中每个核心各有自己的指令流与数据流；
-- 共享同一地址空间（SMP、UMA、NUMA）说的是存储与访存模型，不改变 Flynn 的分类结论。`,cO=String.raw`### 内部异常与外部中断的分类
+- 共享同一地址空间（SMP、UMA、NUMA）说的是存储与访存模型，不改变 Flynn 的分类结论。`,hO=String.raw`### 内部异常与外部中断的分类
 
 ### 一、按来源分两大类
 
@@ -53489,7 +54926,7 @@ $$
 
 - 故障与自陷由当前指令引起，同步发生；外部中断在**一条指令执行结束后**才可能被响应，与具体执行的是哪条指令无关；
 - 故障处理程序返回后可重执行引起异常的指令，自陷处理程序返回后从下一条指令继续；
-- 中断向量表的表项是中断服务程序的入口地址，中断类型号只是查表的索引。`,lO=String.raw`### 一般浮点数格式与规格化
+- 中断向量表的表项是中断服务程序的入口地址，中断类型号只是查表的索引。`,gO=String.raw`### 一般浮点数格式与规格化
 
 ### 一、格式的组成
 
@@ -53529,7 +54966,7 @@ $$
 3. **规格化**：结果尾数前导零过多时左规（阶码减一），尾数绝对值不小于 1 时右规（阶码加一）；
 4. **溢出判断**：阶码超出可表示范围即上溢；阶码小于最小可表示真值则下溢，按下溢规则处理。
 
-判据：先对阶再运算，最后一定要回到规格化形式，再判阶码是否越界——只做尾数运算而不判阶码会漏掉上溢。`,uO=String.raw`### TLB、页表与 Cache 的地址转换
+判据：先对阶再运算，最后一定要回到规格化形式，再判阶码是否越界——只做尾数运算而不判阶码会漏掉上溢。`,_O=String.raw`### TLB、页表与 Cache 的地址转换
 
 ### 一、虚拟地址与物理地址的字段
 
@@ -53576,7 +55013,7 @@ $$
 
 - 地址转换（虚到实）在访问 Cache 之前完成；用物理地址访存时按物理地址划分字段，不能用虚页号算 Cache 组号；
 - 数位宽的顺序是：先定页内偏移，再定组索引，最后用总位数减出标记位数；
-- 两处都要检查有效位：TLB 项有效才给出物理页框号，Cache 行有效才算命中。`,dO=String.raw`### 磁盘的物理格式化与逻辑格式化
+- 两处都要检查有效位：TLB 项有效才给出物理页框号，Cache 行有效才算命中。`,vO=String.raw`### 磁盘的物理格式化与逻辑格式化
 
 ### 一、物理格式化（低级格式化）
 
@@ -53600,7 +55037,7 @@ $$
 
 - "建立文件系统根目录""初始化磁盘空闲空间管理的数据结构""建立管理已分配空间的数据结构"都是**逻辑格式化**的工作；
 - 只有"初始化扇区的数据结构（扇区头尾与校验信息）"属于**物理格式化**；
-- 两者顺序固定：先物理格式化、再逻辑格式化；同一磁盘可以重做逻辑格式化而不必重做物理格式化。`,fO=String.raw`### 假脱机（SPOOLing）技术
+- 两者顺序固定：先物理格式化、再逻辑格式化；同一磁盘可以重做逻辑格式化而不必重做物理格式化。`,yO=String.raw`### 假脱机（SPOOLing）技术
 
 ### 一、组成
 
@@ -53623,7 +55060,7 @@ SPOOLing 在磁盘上开辟**输入井与输出井**，用磁盘缓冲区把低�
 - SPOOLing 本身**不提高 I/O 设备的物理传输速度**，只是把等待时间与其他活动重叠；
 - SPOOLing 的实现依赖**多道程序**与磁盘，单道批处理系统无法使用它。
 
-判据：把"共享设备、虚拟设备、并行"与"提高内存利用率、提高设备传输速率"分开，后者不是它的特点。`,pO=String.raw`### 磁盘阵列（RAID）
+判据：把"共享设备、虚拟设备、并行"与"提高内存利用率、提高设备传输速率"分开，后者不是它的特点。`,bO=String.raw`### 磁盘阵列（RAID）
 
 ### 一、RAID 能做什么
 
@@ -53645,7 +55082,7 @@ RAID 把多个独立的物理磁盘组合成一个逻辑磁盘，对外提供统
 - RAID1：镜像，可靠性高、空间利用率约 50%；
 - RAID5：分布式奇偶校验，兼顾速度、容量与可靠性。
 
-判据：区分"并行访问提高速度"与"冗余提高可靠性"两件事，再看选项谈的是容量、速度还是可靠性；提高单个磁盘容量这一类说法一定错。`,mO=String.raw`### 死锁检测与解除
+判据：区分"并行访问提高速度"与"冗余提高可靠性"两件事，再看选项谈的是容量、速度还是可靠性；提高单个磁盘容量这一类说法一定错。`,xO=String.raw`### 死锁检测与解除
 
 ### 一、数据结构
 
@@ -53685,7 +55122,7 @@ $$
 
 常用方法：**终止（撤销）进程**、**剥夺资源**、**回退（按检查点回滚）**。
 
-求"至少增加多少资源才能解除死锁"时：对某类资源逐个增加 1 个单位并重做检测，直到出现能全部完成的序列为止，取所需的最小增量。增加资源后必须**整表重算**，不能只看原先卡住的那一个进程。`,hO=String.raw`### 整批预留空间为什么需要额外的信号量
+求"至少增加多少资源才能解除死锁"时：对某类资源逐个增加 1 个单位并重做检测，直到出现能全部完成的序列为止，取所需的最小增量。增加资源后必须**整表重算**，不能只看原先卡住的那一个进程。`,SO=String.raw`### 整批预留空间为什么需要额外的信号量
 
 ### 一、问题
 
@@ -53712,7 +55149,7 @@ $$
 
 - P、V 各自是原语，但**多个 P 操作连写不构成一个原子动作**，需要额外互斥才能整体化；
 - 临界区内不得因等待资源而持锁睡眠：原有 mutex 只保护缓冲区读写与指针，不能兼任"预留"的互斥；
-- 若题面把"整批空间"当作一个资源单位（例如以批为单位的额度信号量），所需个数可能减少，须按题面给定的资源划分判断。`,gO=String.raw`### 磁盘存取时间与单/双缓冲
+- 若题面把"整批空间"当作一个资源单位（例如以批为单位的额度信号量），所需个数可能减少，须按题面给定的资源划分判断。`,CO=String.raw`### 磁盘存取时间与单/双缓冲
 
 ### 一、平均存取时间
 
@@ -53755,7 +55192,7 @@ $$
 - **双缓冲**下磁盘可在前一块进行"校验＋发送"的同时读入下一块，两个阶段重叠，故中间块取 $\max(t_{in},t_{cpu})$ 作为节拍；
 - 公式已含首块启动（$t_{in}$）与末块排空（$t_{cpu}$）；$t_{in}$ 明显大于 $t_{cpu}$ 时磁盘是瓶颈，反之 CPU 侧是瓶颈。
 
-判据：先算清每个阶段的单块时间，再画时间线数可重叠区间；所有时间用同一单位，注意转速与每道扇区数的换算。`,_O=String.raw`### 分组交换的传送时间
+判据：先算清每个阶段的单块时间，再画时间线数可重叠区间；所有时间用同一单位，注意转速与每道扇区数的换算。`,wO=String.raw`### 分组交换的传送时间
 
 ### 一、两个基本时延
 
@@ -53792,7 +55229,7 @@ $$
 
 ### 四、判据
 
-先算分组数（注意扣除分组头），再算单段的发送时延与传播时延，最后按"首分组走完全程、其余分组依次跟上"写总时间；传播时延是**每段各一次**，不要按分组数相乘，也不要把传播时延漏掉。`,vO=String.raw`### 奈氏准则与香农公式
+先算分组数（注意扣除分组头），再算单段的发送时延与传播时延，最后按"首分组走完全程、其余分组依次跟上"写总时间；传播时延是**每段各一次**，不要按分组数相乘，也不要把传播时延漏掉。`,TO=String.raw`### 奈氏准则与香农公式
 
 ### 一、码元、波特率与数据率
 
@@ -53836,7 +55273,7 @@ $$
 
 - 题给"带宽 W"时用奈氏公式或香农公式；
 - 题给"最高码元速率 B"与"振幅等级数 V"时，直接用 $R_b=B\log_2 V$，**不必再乘 2**；
-- 等级数与每码元比特数的换算：$V=2^{n}$，如 16 个等级对应每码元 4 位比特。`,yO=String.raw`### CSMA/CD 的退避时延
+- 等级数与每码元比特数的换算：$V=2^{n}$，如 16 个等级对应每码元 4 位比特。`,EO=String.raw`### CSMA/CD 的退避时延
 
 ### 一、争用期与时隙
 
@@ -53872,7 +55309,7 @@ $$
 
 - 第 1 次冲突时集合是 $\{0,1\}$，第 2 次是 $\{0,1,2,3\}$，依此类推；
 - 题给"退避时隙为 512 比特时间"时，先按数据率把 512 比特换算成时间，再乘题给的随机数 r；
-- 比特时间是"发送 1 比特所需的时间"，等于 $1/R$，不要把它与传播时延混为一谈。`,bO=String.raw`### IEEE 802.11 的 BSS 与 AP
+- 比特时间是"发送 1 比特所需的时间"，等于 $1/R$，不要把它与传播时延混为一谈。`,DO=String.raw`### IEEE 802.11 的 BSS 与 AP
 
 ### 一、基本术语
 
@@ -53899,7 +55336,7 @@ $$
 
 - 有 AP 的 BSS 内通信必须经 AP 中继，不能直发；
 - AP 的转发是**单播**给目的站点，不是广播；
-- 无线帧有多个地址字段（收地址、发地址、源地址、目的地址），经 AP 转发时源地址与目的地址仍是原始站点的地址，只有收地址与发地址逐段改变。`,xO=String.raw`### ICMP 报文与差错报告
+- 无线帧有多个地址字段（收地址、发地址、源地址、目的地址），经 AP 转发时源地址与目的地址仍是原始站点的地址，只有收地址与发地址逐段改变。`,OO=String.raw`### ICMP 报文与差错报告
 
 ### 一、定位与封装
 
@@ -53926,7 +55363,7 @@ ICMP 差错报告报文的目的 IP 地址通常是**引发该差错的那个数
 - **回送请求与回答**：用于测试两台主机之间的连通性（ping 使用它）；
 - 时间戳请求与回答、路由器询问与通告等。
 
-判据：先分清"差错报告"与"询问"两类，再逐条核对差错报告的触发条件与被禁止发送的情形。`,SO=String.raw`### VLSM 划分子网与 IPv4 分片
+判据：先分清"差错报告"与"询问"两类，再逐条核对差错报告的触发条件与被禁止发送的情形。`,kO=String.raw`### VLSM 划分子网与 IPv4 分片
 
 ### 一、VLSM 的基本做法
 
@@ -53973,7 +55410,7 @@ $$
 
 ### 四、判据
 
-VLSM 的关键是"够用即取最小 h、按需求从大到小排"，分片的关键是"片偏移除以 8、看清 MF 标志与新总长度"；两处都不能沿用等长子网划分或整包大小的直觉。`,CO=String.raw`### 一、BFS 走的是什么
+VLSM 的关键是"够用即取最小 h、按需求从大到小排"，分片的关键是"片偏移除以 8、看清 MF 标志与新总长度"；两处都不能沿用等长子网划分或整包大小的直觉。`,AO=String.raw`### 一、BFS 走的是什么
 
 广度优先搜索（BFS）从源点出发，按“距源点的边数”由近及远逐层访问顶点。它只需要一个**先进先出（FIFO）队列**：每次取队头顶点 $u$，把 $u$ 的、**尚未被发现**的邻接点依次放到队尾。
 
@@ -54029,7 +55466,7 @@ $$
 
 ### 六、还要记住的两点
 
-**自环与重边**不改变最短边数距离。无权图的自环不能增加最短路径条数；重边是否分别计为不同路径，要按题目约定。遍历序列仍以实际邻接表的扫描次序为准，边数统计也须明确重边口径。**队列空判据**是 front 与 rear 相等，不能拿 dist 或标记数组当判据。`,wO=String.raw`### DFS 的递归模型（本组三题共用）
+**自环与重边**不改变最短边数距离。无权图的自环不能增加最短路径条数；重边是否分别计为不同路径，要按题目约定。遍历序列仍以实际邻接表的扫描次序为准，边数统计也须明确重边口径。**队列空判据**是 front 与 rear 相等，不能拿 dist 或标记数组当判据。`,jO=String.raw`### DFS 的递归模型（本组三题共用）
 
 访问 $u$ 时按邻接表次序检查每个邻接点 $v$：$v$ 未访问就立即递归进入，$v$ 的子树处理完再回来检查下一个邻接点；$u$ 的邻接点全部检查完，$u$ 才算完成。三种颜色刻画进度：白 = 未发现，灰 = 已发现且邻接点未检查完（处在搜索路径上），黑 = 邻接点已全部检查完。
 
@@ -54075,7 +55512,7 @@ $$
 ### 参考
 
 - Princeton, *Algorithms, 4th Edition*, §4.1 Undirected Graphs：[algs4.cs.princeton.edu/41graph](https://algs4.cs.princeton.edu/41graph/)
-- Princeton, *Algorithms, 4th Edition*, §4.2 Directed Graphs：[algs4.cs.princeton.edu/42digraph](https://algs4.cs.princeton.edu/42digraph/)`,TO=String.raw`## 这一组三题共用的基础
+- Princeton, *Algorithms, 4th Edition*, §4.2 Directed Graphs：[algs4.cs.princeton.edu/42digraph](https://algs4.cs.princeton.edu/42digraph/)`,MO=String.raw`## 这一组三题共用的基础
 
 **1. 有向图的四个基本量。** 入度 indeg(v) = 指向 v 的边数；出度 = v 指出去的边数；重边按条数计，自环 $u\to u$ 同时算 1 入度 1 出度。路径是顶点序列，环是首尾重合的路径。可达关系沿有向边单向传播。
 
@@ -54094,8 +55531,8 @@ $$
 **8. 计数口径。** 拓扑序的个数 = 满足全部边约束的顶点排列个数（线性扩展数），顶点按编号区分，同一排列只数一次，与算法执行过程无关；上界是 $n!$。n 很小时可以直接穷举 $n!$ 个排列来核对。
 
 **9. 复杂度。** 邻接表 + 队列/栈：$O(V+E)$ 时间（建表与统计入度 $O(V+E)$，顶点各进出缓冲区一次，边各扫描一次）；辅助空间 $O(V)$，含邻接表共 $O(V+E)$。邻接矩阵：$O(V^2)$。缓冲区换成小根堆每次取最小编号：$O(E + V\log V)$，辅助空间 $O(V)$。DFS 逆后序也能求出拓扑序，但默认不带环检测，需额外维护"当前递归栈中"标记来发现回边。
-`,EO={...YS,...Bw,...Vw,...Hw,...Uw,...Ww,...Gw,...Kw,"graph-20261016-bfs-order":CO,"graph-20261016-bfs-distance":CO,"graph-20261016-bfs-count":CO,"graph-20261016-dfs-q01":wO,"graph-20261016-dfs-q02":wO,"graph-20261016-dfs-q03":wO,"graph-20261016-topo-q1":TO,"graph-20261016-topo-q2":TO,"graph-20261016-topo-q3":TO,"mock-exam-1-ds-q01":qw,"mock-exam-1-ds-q02":Jw,"mock-exam-1-ds-q03":Yw,"mock-exam-1-ds-q04":Xw,"mock-exam-1-ds-q05":Zw,"mock-exam-1-ds-q06":Qw,"mock-exam-1-ds-q07":$w,"mock-exam-1-ds-q08":eT,"mock-exam-1-ds-q09":rT,"mock-exam-1-ds-q10":iT,"mock-exam-1-ds-q11":aT,"mock-exam-1-co-q12":OT,"mock-exam-1-co-q13":AT,"mock-exam-1-co-q14":jT,"mock-exam-1-co-q15":NT,"mock-exam-1-co-q16":FT,"mock-exam-1-co-q17":IT,"mock-exam-1-co-q18":BT,"mock-exam-1-co-q19":VT,"mock-exam-1-co-q20":KT,"mock-exam-1-co-q21":HT,"mock-exam-1-co-q22":JT,"mock-exam-1-os-q23":ZT,"mock-exam-1-os-q24":oE,"mock-exam-1-os-q25":tE,"mock-exam-1-os-q26":rE,"mock-exam-1-os-q27":hE,"mock-exam-1-os-q28":mE,"mock-exam-1-os-q29":CE,"mock-exam-1-os-q30":SE,"mock-exam-1-os-q31":DE,"mock-exam-1-os-q32":TE,"mock-exam-1-cn-q33":kE,"mock-exam-1-cn-q34":AE,"mock-exam-1-cn-q35":ME,"mock-exam-1-cn-q36":FE,"mock-exam-1-cn-q37":zE,"mock-exam-1-cn-q38":NE,"mock-exam-1-cn-q39":VE,"mock-exam-1-cn-q40":HE,"mock-exam-1-co-q43":LT,"mock-exam-1-co-q44":WT,"mock-exam-1-os-q45":gE,"mock-exam-1-os-q46":sE,"mock-exam-1-cn-q47":LE,"mock-exam-2-ds-q01":oT,"mock-exam-2-ds-q02":Jw,"mock-exam-2-ds-q03":sT,"mock-exam-2-ds-q04":cT,"mock-exam-2-ds-q05":Qw,"mock-exam-2-ds-q06":lT,"mock-exam-2-ds-q07":rT,"mock-exam-2-ds-q08":Xw,"mock-exam-2-ds-q09":xT,"mock-exam-2-ds-q10":uT,"mock-exam-2-ds-q11":dT,"mock-exam-2-co-q12":OT,"mock-exam-2-co-q13":AT,"mock-exam-2-co-q14":AT,"mock-exam-2-co-q15":NT,"mock-exam-2-co-q16":FT,"mock-exam-2-co-q17":RT,"mock-exam-2-co-q18":VT,"mock-exam-2-co-q19":UT,"mock-exam-2-co-q20":qT,"mock-exam-2-co-q21":XT,"mock-exam-2-co-q22":YT,"mock-exam-2-os-q23":ZT,"mock-exam-2-os-q24":nE,"mock-exam-2-os-q25":$T,"mock-exam-2-os-q26":fE,"mock-exam-2-os-q27":vE,"mock-exam-2-os-q28":mE,"mock-exam-2-os-q29":OE,"mock-exam-2-os-q30":xE,"mock-exam-2-os-q31":SE,"mock-exam-2-os-q32":wE,"mock-exam-2-cn-q33":kE,"mock-exam-2-cn-q34":jE,"mock-exam-2-cn-q35":NE,"mock-exam-2-cn-q36":FE,"mock-exam-2-cn-q37":IE,"mock-exam-2-cn-q38":BE,"mock-exam-2-cn-q39":VE,"mock-exam-2-cn-q40":WE,"mock-exam-2-co-q43":JT,"mock-exam-2-co-q44":GT,"mock-exam-2-os-q45":oE,"mock-exam-2-os-q46":pE,"mock-exam-2-cn-q47":LE,"mock-exam-3-ds-q01":fT,"mock-exam-3-ds-q02":pT,"mock-exam-3-ds-q03":mT,"mock-exam-3-ds-q04":Yw,"mock-exam-3-ds-q05":hT,"mock-exam-3-ds-q06":gT,"mock-exam-3-ds-q07":hT,"mock-exam-3-ds-q08":cT,"mock-exam-3-ds-q09":dT,"mock-exam-3-ds-q10":iT,"mock-exam-3-ds-q11":aT,"mock-exam-3-co-q12":jT,"mock-exam-3-co-q13":zT,"mock-exam-3-co-q14":RT,"mock-exam-3-co-q15":LT,"mock-exam-3-co-q16":HT,"mock-exam-3-co-q17":VT,"mock-exam-3-co-q18":GT,"mock-exam-3-co-q19":WT,"mock-exam-3-co-q20":YT,"mock-exam-3-co-q21":XT,"mock-exam-3-co-q22":qT,"mock-exam-3-os-q23":QT,"mock-exam-3-os-q24":dE,"mock-exam-3-os-q25":dE,"mock-exam-3-os-q26":eE,"mock-exam-3-os-q27":gE,"mock-exam-3-os-q28":vE,"mock-exam-3-os-q29":EE,"mock-exam-3-os-q30":wE,"mock-exam-3-os-q31":vE,"mock-exam-3-os-q32":SE,"mock-exam-3-cn-q33":NE,"mock-exam-3-cn-q34":ME,"mock-exam-3-cn-q35":NE,"mock-exam-3-cn-q36":IE,"mock-exam-3-cn-q37":FE,"mock-exam-3-cn-q38":BE,"mock-exam-3-cn-q39":HE,"mock-exam-3-cn-q40":UE,"mock-exam-3-co-q43":LT,"mock-exam-3-co-q44":PT,"mock-exam-3-os-q45":lE,"mock-exam-3-os-q46":_E,"mock-exam-3-cn-q47":zE,"mock-exam-4-ds-q01":pT,"mock-exam-4-ds-q02":_T,"mock-exam-4-ds-q03":mT,"mock-exam-4-ds-q04":vT,"mock-exam-4-ds-q05":yT,"mock-exam-4-ds-q06":gT,"mock-exam-4-ds-q07":bT,"mock-exam-4-ds-q08":cT,"mock-exam-4-ds-q09":rT,"mock-exam-4-ds-q10":xT,"mock-exam-4-ds-q11":ST,"mock-exam-4-co-q12":kT,"mock-exam-4-co-q13":jT,"mock-exam-4-co-q14":AT,"mock-exam-4-co-q15":NT,"mock-exam-4-co-q16":RT,"mock-exam-4-co-q17":NT,"mock-exam-4-co-q18":KT,"mock-exam-4-co-q19":VT,"mock-exam-4-co-q20":UT,"mock-exam-4-co-q21":XT,"mock-exam-4-co-q22":YT,"mock-exam-4-os-q23":ZT,"mock-exam-4-os-q24":tE,"mock-exam-4-os-q25":rE,"mock-exam-4-os-q26":fE,"mock-exam-4-os-q27":dE,"mock-exam-4-os-q28":hE,"mock-exam-4-os-q29":CE,"mock-exam-4-os-q30":xE,"mock-exam-4-os-q31":SE,"mock-exam-4-os-q32":wE,"mock-exam-4-cn-q33":AE,"mock-exam-4-cn-q34":jE,"mock-exam-4-cn-q35":PE,"mock-exam-4-cn-q36":RE,"mock-exam-4-cn-q37":IE,"mock-exam-4-cn-q38":WE,"mock-exam-4-cn-q39":GE,"mock-exam-4-cn-q40":HE,"mock-exam-4-co-q43":BT,"mock-exam-4-co-q44":GT,"mock-exam-4-os-q45":cE,"mock-exam-4-os-q46":iE,"mock-exam-4-cn-q47":BE,"io-interrupt-dma-bus-clock":JT,"vm-lru-array-page-faults":_E,"wangdao-mock2-major-01":CT,"wangdao-mock2-major-02":Yw,"wangdao-mock2-major-03":wT,"wangdao-mock2-major-04":wT,"wangdao-mock2-major-05":TT,"wangdao-mock2-major-06":ET,"wangdao-mock2-major-07":$w,"wangdao-mock2-major-08":eT,"wangdao-mock2-major-09":bT,"wangdao-mock2-major-10":xT,"wangdao-mock2-major-11":aT,"wangdao-mock2-major-12":kT,"wangdao-mock2-major-13":AT,"wangdao-mock2-major-14":MT,"wangdao-mock2-major-15":PT,"wangdao-mock2-major-16":PT,"wangdao-mock2-major-17":IT,"wangdao-mock2-major-18":BT,"wangdao-mock2-major-19":WT,"wangdao-mock2-major-20":HT,"wangdao-mock2-major-21":qT,"wangdao-mock2-major-22":YT,"wangdao-mock2-major-23":QT,"wangdao-mock2-major-24":QT,"wangdao-mock2-major-25":$T,"wangdao-mock2-major-26":nE,"wangdao-mock2-major-27":iE,"wangdao-mock2-major-28":aE,"wangdao-mock2-major-29":_E,"wangdao-mock2-major-30":CE,"wangdao-mock2-major-31":TE,"wangdao-mock2-major-32":OE,"wangdao-mock1-major-41":lT,"wangdao-mock1-major-42":CT,"wangdao-mock1-major-43":LT,"wangdao-mock1-major-44":GT,"wangdao-mock1-major-45":uE,"wangdao-mock1-major-46":hE,"forest-to-binary-min-height":vT,"directed-graph-path-strings":ET,"insertion-sort-comparison-counts":DT,"system-hierarchy-levels":OT,"float32-12-1-rounding":MT,"isa-specified-things":OT,"kernel-mode-operations":QT,"rare-rbt-validity":tT,"rare-rbt-black-height":tT,"rare-rbt-insertion":nT,"rare-rbt-deletion":nT,"rare-rbt-recolor-cost":nT,"rare-grouped-allocation":yE,"rare-grouped-release":yE,"rare-grouped-empty":yE,"rare-grouped-batch-io":yE,"rare-grouped-capacity":bE,"rare-adjacency-multilist-trace":KE,"rare-orthogonal-list-trace":qE,"rare-ieee754-special-decode":JE,"rare-comparison-flags-trace":YE,"mock-exam-1-ds-q41":yT,"mock-exam-1-ds-q42":XE,"mock-exam-2-ds-q41":hT,"mock-exam-2-ds-q42":ZE,"mock-exam-3-ds-q41":QE,"mock-exam-3-ds-q42":dT,"mock-exam-4-ds-q41":gT,"mock-exam-4-ds-q42":$E,"rare-union-find-parent-trace":yT,"rare-union-find-rank-height":yT,"rare-union-find-kruskal":yT,"mock-exam-5-ds-q01":Qw,"mock-exam-5-ds-q02":fT,"mock-exam-5-ds-q03":Jw,"mock-exam-5-ds-q04":Yw,"mock-exam-5-ds-q05":tD,"mock-exam-5-ds-q06":ET,"mock-exam-5-ds-q07":gT,"mock-exam-5-ds-q08":bT,"mock-exam-5-ds-q09":nD,"mock-exam-5-ds-q10":rT,"mock-exam-5-ds-q11":iT,"mock-exam-5-co-q12":iD,"mock-exam-5-co-q13":jT,"mock-exam-5-co-q14":AT,"mock-exam-5-co-q15":aD,"mock-exam-5-co-q16":hE,"mock-exam-5-co-q17":GT,"mock-exam-5-co-q18":oD,"mock-exam-5-co-q19":YE,"mock-exam-5-co-q20":KT,"mock-exam-5-co-q21":XT,"mock-exam-5-co-q22":JT,"mock-exam-5-os-q23":sD,"mock-exam-5-os-q24":tE,"mock-exam-5-os-q25":cD,"mock-exam-5-os-q26":lD,"mock-exam-5-os-q27":uD,"mock-exam-5-os-q28":dD,"mock-exam-5-os-q29":xE,"mock-exam-5-os-q30":bE,"mock-exam-5-os-q31":DE,"mock-exam-5-os-q32":fD,"mock-exam-5-cn-q33":pD,"mock-exam-5-cn-q34":mD,"mock-exam-5-cn-q35":hD,"mock-exam-5-cn-q36":FE,"mock-exam-5-cn-q37":LE,"mock-exam-5-cn-q38":NE,"mock-exam-5-cn-q39":gD,"mock-exam-5-cn-q40":GE,"mock-exam-5-ds-q41":rD,"mock-exam-5-ds-q42":mT,"mock-exam-5-co-q43":FT,"mock-exam-5-co-q44":UT,"mock-exam-5-os-q45":oE,"mock-exam-5-os-q46":SE,"mock-exam-5-cn-q47":VE,"mock-exam-6-ds-q01":_D,"mock-exam-6-ds-q02":eD,"mock-exam-6-ds-q03":vD,"mock-exam-6-ds-q04":mT,"mock-exam-6-ds-q05":wT,"mock-exam-6-ds-q06":yD,"mock-exam-6-ds-q07":gT,"mock-exam-6-ds-q08":hT,"mock-exam-6-ds-q09":bD,"mock-exam-6-ds-q10":iT,"mock-exam-6-ds-q11":xD,"mock-exam-6-co-q12":kT,"mock-exam-6-co-q13":jT,"mock-exam-6-co-q14":IT,"mock-exam-6-co-q15":CD,"mock-exam-6-co-q16":RT,"mock-exam-6-co-q17":VT,"mock-exam-6-co-q18":wD,"mock-exam-6-co-q19":TD,"mock-exam-6-co-q20":WT,"mock-exam-6-co-q21":KT,"mock-exam-6-co-q22":YT,"mock-exam-6-os-q23":ED,"mock-exam-6-os-q24":rE,"mock-exam-6-os-q25":$T,"mock-exam-6-os-q26":dE,"mock-exam-6-os-q27":DD,"mock-exam-6-os-q28":hE,"mock-exam-6-os-q29":OD,"mock-exam-6-os-q30":kD,"mock-exam-6-os-q31":AD,"mock-exam-6-os-q32":DE,"mock-exam-6-cn-q33":MD,"mock-exam-6-cn-q34":ND,"mock-exam-6-cn-q35":jE,"mock-exam-6-cn-q36":PD,"mock-exam-6-cn-q37":jE,"mock-exam-6-cn-q38":zE,"mock-exam-6-cn-q39":FE,"mock-exam-6-cn-q40":FD,"mock-exam-6-ds-q41":SD,"mock-exam-6-ds-q42":rT,"mock-exam-6-co-q43":JT,"mock-exam-6-co-q44":GT,"mock-exam-6-os-q45":jD,"mock-exam-6-os-q46":oE,"mock-exam-6-cn-q47":BE,"mock-exam-7-ds-q01":ID,"mock-exam-7-ds-q02":fT,"mock-exam-7-ds-q03":eD,"mock-exam-7-ds-q04":LD,"mock-exam-7-ds-q05":Xw,"mock-exam-7-ds-q06":sT,"mock-exam-7-ds-q07":Zw,"mock-exam-7-ds-q08":hT,"mock-exam-7-ds-q09":RD,"mock-exam-7-ds-q10":dT,"mock-exam-7-ds-q11":uT,"mock-exam-7-co-q12":zD,"mock-exam-7-co-q13":LT,"mock-exam-7-co-q14":BD,"mock-exam-7-co-q15":VD,"mock-exam-7-co-q16":HD,"mock-exam-7-co-q17":BT,"mock-exam-7-co-q18":UT,"mock-exam-7-co-q19":UD,"mock-exam-7-co-q20":WT,"mock-exam-7-co-q21":qT,"mock-exam-7-co-q22":BT,"mock-exam-7-os-q23":WD,"mock-exam-7-os-q24":dE,"mock-exam-7-os-q25":rE,"mock-exam-7-os-q26":GD,"mock-exam-7-os-q27":gE,"mock-exam-7-os-q28":KD,"mock-exam-7-os-q29":qD,"mock-exam-7-os-q30":JD,"mock-exam-7-os-q31":YD,"mock-exam-7-os-q32":JT,"mock-exam-7-cn-q33":XD,"mock-exam-7-cn-q34":ZD,"mock-exam-7-cn-q35":ME,"mock-exam-7-cn-q36":QD,"mock-exam-7-cn-q37":zE,"mock-exam-7-cn-q38":$D,"mock-exam-7-cn-q39":WE,"mock-exam-7-cn-q40":eO,"mock-exam-7-ds-q41":xT,"mock-exam-7-ds-q42":$w,"mock-exam-7-co-q43":KT,"mock-exam-7-co-q44":VT,"mock-exam-7-os-q45":SE,"mock-exam-7-os-q46":mE,"mock-exam-7-cn-q47":FE,"mock-exam-8-ds-q01":tO,"mock-exam-8-ds-q02":ZE,"mock-exam-8-ds-q03":nO,"mock-exam-8-ds-q04":Yw,"mock-exam-8-ds-q05":tT,"mock-exam-8-ds-q06":lT,"mock-exam-8-ds-q07":hT,"mock-exam-8-ds-q08":uT,"mock-exam-8-ds-q09":bT,"mock-exam-8-ds-q10":xT,"mock-exam-8-ds-q11":rO,"mock-exam-8-co-q12":AT,"mock-exam-8-co-q13":aO,"mock-exam-8-co-q14":PT,"mock-exam-8-co-q15":LT,"mock-exam-8-co-q16":IT,"mock-exam-8-co-q17":PT,"mock-exam-8-co-q18":AT,"mock-exam-8-co-q19":oO,"mock-exam-8-co-q20":sO,"mock-exam-8-co-q21":qT,"mock-exam-8-co-q22":cO,"mock-exam-8-os-q23":ZT,"mock-exam-8-os-q24":eE,"mock-exam-8-os-q25":$T,"mock-exam-8-os-q26":hO,"mock-exam-8-os-q27":fE,"mock-exam-8-os-q28":yE,"mock-exam-8-os-q29":dO,"mock-exam-8-os-q30":xE,"mock-exam-8-os-q31":fO,"mock-exam-8-os-q32":pO,"mock-exam-8-cn-q33":_O,"mock-exam-8-cn-q34":vO,"mock-exam-8-cn-q35":yO,"mock-exam-8-cn-q36":bO,"mock-exam-8-cn-q37":xO,"mock-exam-8-cn-q38":RE,"mock-exam-8-cn-q39":VE,"mock-exam-8-cn-q40":UE,"mock-exam-8-ds-q41":iO,"mock-exam-8-ds-q42":aT,"mock-exam-8-co-q43":lO,"mock-exam-8-co-q44":uO,"mock-exam-8-os-q45":mO,"mock-exam-8-os-q46":gO,"mock-exam-8-cn-q47":SO},DO={"jingcheng-exam-5-co-q44":`每次先用虚地址查 TLB，再用物理地址查 Cache。两种命中分开计数；只有换出脏块才写回。`,"jingcheng-exam-8-co-q43":`先把两个数组换算成主存块，再看它们能否同时驻留。第（4）问的随机替换不能按 LRU 算。`,"jingcheng-exam-8-co-q44":`按「虚页号 → 页框号 → 物理地址 → Cache」走一遍。页表项无效时，先处理缺页。`,"mock-exam-5-co-q43":`先数 Cache 行和组。所有访问都落在同一组后，只需维护这组的四个标记。`,"mock-exam-8-co-q44":`页内偏移随地址翻译原样保留；块内偏移从物理地址的最低几位再取。`,"wangdao-mock1-major-43":`每问重新算「块号 → 行或组」。冲突消失后，再数每块首次访问的缺失。`,"mock-exam-1-co-q43":`先确认两个数组同页，再算首地址相差多少个 Cache 块。每读一个元素就紧接着写一个。`,"mock-exam-3-co-q43":`转移偏移用取指后的 PC；数据 Cache 只跟踪循环中的数据地址，不计取指。`,"jingcheng-exam-6-os-q46":`三种置换算法都从同一张原始页表开始。各自找出牺牲页，再复用它的页框。`,"jingcheng-exam-7-os-q45":`从给出的物理地址倒推用了哪个页框，再查原来是谁占这个页框。`,"jingcheng-exam-8-os-q46":`位示图决定可用页框，FIFO 决定换掉哪一页。命中不改变装入顺序。`,"mock-exam-6-os-q45":`先将作业大小除以页大小并向上取整，确定要找几个空位；位示图大小则按全内存算。`,"mock-exam-7-os-q46":`先拆成页号与偏移。算访存次数时，把读页表与最后一次取数据分开。`,"mock-exam-1-os-q45":`先列页号并逐次更新 LRU。缺页和不缺页各算一套时间，最后按比例加权。`,"mock-exam-3-os-q46":`先写一行或一列的页号序列，再判断下一轮访问时前一轮的页还在不在。`,"vm-lru-array-page-faults":`先写出循环结束时的驻留页。随机置换一问只看语句 3 会不会淘汰语句 4 要用的页。`,"wangdao-mock1-major-46":`从页目录判断页大小：4KB 页继续查二级页表；4MB 页直接用目录项，保留低 22 位偏移。`,"wangdao-2027-v5-q46":`把地址拆分、LRU 选页和调度分开。脏页只影响是否写回，I/O 完成后才唤醒并重试。`,"wangdao-2027-v6-q43":`虚页号查 TLB，物理地址查 Cache。读 short 需要在同一行取两个相邻字节，再按小端拼接。`,"wangdao-2027-v6-q45":`100B 一页，用整除取页号；单独画出 FIFO 和 LRU 的访问次序，时间题再区分初查与重试。`,"wangdao-2027-v8-q45":`先算页内偏移，再按 LRU 记录每次映射；缺页耗时不能漏算返回后重试取数。`},OO;function kO(){return OO||=new Promise((e,t)=>{let n=indexedDB.open(`course-notebook-images`,1),r=!1;n.onupgradeneeded=()=>{n.result.createObjectStore(`images`,{keyPath:`id`}).createIndex(`materialId`,`materialId`)},n.onerror=()=>{OO=void 0,t(n.error)},n.onblocked=()=>{r=!0,OO=void 0,t(Error(`图片存储被其他页面占用，请关闭其他讲义标签页后刷新。`))},n.onsuccess=()=>{let t=n.result;if(r){t.close();return}t.onversionchange=()=>{t.close(),OO=void 0},e(t)}}),OO}async function AO(e,t){let n=await kO();return new Promise((r,i)=>{let a=n.transaction(`images`,e);a.onabort=()=>i(a.error||Error(`图片存储操作失败。`));try{let e=t(a.objectStore(`images`));a.oncomplete=()=>r(e.result)}catch(e){a.abort(),i(e)}})}function jO(e){return AO(`readonly`,t=>t.index(`materialId`).getAll(e))}async function MO(e){e.length&&await AO(`readwrite`,t=>{for(let n=0;n<e.length-1;n++)t.add(e[n]);return t.add(e[e.length-1])})}async function NO(e){await AO(`readwrite`,t=>t.delete(e))}var PO={ds:`数据结构`,co:`计算机组成原理`,os:`操作系统`,cn:`计算机网络`,rare:`冷门专区`,other:`单题收录`},FO=[`ds`,`co`,`os`,`cn`,`rare`,`other`],IO=/^\s*(?:[（(]\s*[一二三四五六七八九十]+\s*[)）]|[一二三四五六七八九十]+\s*[、.．]|\d+\s*[、.．)])\s*/;function LO(e){for(let t of e.split(`
-`)){let e=t.trim();if(!e)continue;let n=(/^#{1,6}\s+(\S.*)$/.exec(e)?.[1]??e.replace(/^[*_>]+/,``).trim()).replace(IO,``).replace(/[：:]\s*$/,``).trim();if(n)return n.length>48?`${n.slice(0,47)}…`:n}return`未命名知识点`}function RO(e,t){let n=/-(ds|co|os|cn)-q\d+$/.exec(e);return n?.[1]?n[1]:t===`rare-topics`?`rare`:`other`}var zO=new Map;for(let e of zw)for(let t of e.materials)t.type===`题目`&&zO.set(t.id,{id:t.id,title:t.title,lessonId:e.id,lessonTitle:e.title,chapter:t.chapter,subject:RO(t.id,e.id),questionNumber:t.questionNumber});var BO=[...zO.values()],VO=new Map;for(let[e,t]of Object.entries(EO)){let n=VO.get(t);n?n.push(e):VO.set(t,[e])}var HO=[...VO].map(([e,t])=>{let n=[...t].sort(),r=[...new Set(n.map(e=>zO.get(e)?.subject??`other`))].sort((e,t)=>FO.indexOf(e)-FO.indexOf(t));return{key:n[0],label:LO(e),body:e,questionIds:n,subjects:r}}).sort((e,t)=>e.key.localeCompare(t.key));function UO(e,t){let n=new Map(t.map(e=>[e.id,e])),r=[...e].sort((e,t)=>{let n=FO.indexOf(e.subjects[0])-FO.indexOf(t.subjects[0]);return n===0?e.label.localeCompare(t.label,`zh-CN`):n}),i=e=>{let t=new Map(e.map((e,t)=>[e.key,t])),r=new Map;for(let i of e)for(let e of i.questionIds){if(!n.has(e))continue;let a=r.get(e);a?a.push(t.get(i.key)):r.set(e,[t.get(i.key)])}return[...n.values()].sort((t,n)=>{let i=r.get(t.id)??[e.length],a=r.get(n.id)??[e.length],o=i.reduce((e,t)=>e+t,0)/i.length-a.reduce((e,t)=>e+t,0)/a.length;return o===0?t.id.localeCompare(n.id):o})},a=i(r);for(let e=0;e<2;e+=1){let e=new Map(a.map((e,t)=>[e.id,t])),t=new Map;for(let n of r){let r=n.questionIds.filter(t=>e.has(t)).map(t=>e.get(t));t.set(n.key,r.length?r.reduce((e,t)=>e+t,0)/r.length:a.length)}r=[...r].sort((e,n)=>{let r=FO.indexOf(e.subjects[0])-FO.indexOf(n.subjects[0]);return r===0?t.get(e.key)-t.get(n.key):r}),a=i(r)}let o=new Set(a.map(e=>e.id)),s=r.flatMap(e=>e.questionIds.filter(e=>o.has(e)).map(t=>({from:e,to:n.get(t)})));return{knowledge:r,questions:a,edges:s}}var WO=296,GO=336,KO=168,qO=16,JO=24,YO=32,XO=12,ZO=62,QO=/[\u2E80-\u9FFF\uFF00-\uFFEF]/g;function $O(e,t){let n=(e.match(QO)??[]).length;return n*t+(e.length-n)*t*.56}function ek(e,t,n){if($O(e,n)<=t)return e;let r=e.length;for(;r>1&&$O(`${e.slice(0,r)}…`,n)>t;)--r;return`${e.slice(0,r)}…`}var tk=e=>qO+e*YO+JO/2,nk=[`all`,`ds`,`co`,`os`,`cn`,`rare`,`other`],rk={all:BO.length};for(let e of BO)rk[e.subject]=(rk[e.subject]??0)+1;var ik=HO.filter(e=>e.questionIds.length>1).length;function ak({hrefFor:e}){let[t,n]=(0,S.useState)(`all`),[r,i]=(0,S.useState)(``),[a,o]=(0,S.useState)(!0),[s,c]=(0,S.useState)(null),[l,u]=(0,S.useState)(null);(0,S.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.hash.slice(1)).get(`p`);c(e&&HO.some(t=>t.key===e)?e:null)}return e(),window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]);let d=l??s,{layout:f,counts:p,truncated:m}=(0,S.useMemo)(()=>{let e=r.trim().toLowerCase(),n=new Set;if(e){for(let t of HO)if(t.label.toLowerCase().includes(e))for(let e of t.questionIds)n.add(e)}let i=BO.filter(r=>(t===`all`||r.subject===t)&&(!e||n.has(r.id)||`${r.title} ${r.chapter} ${r.lessonTitle}`.toLowerCase().includes(e))),o=new Set(i.map(e=>e.id)),s=new Map,c=HO.filter(e=>{let t=e.questionIds.reduce((e,t)=>e+ +!!o.has(t),0);return s.set(e.key,t),t>0&&(!a||t>1)}),l=new Set;for(let e of c)for(let t of e.questionIds)o.has(t)&&l.add(t);let u=UO(c,i.filter(e=>l.has(e.id)));return{layout:u,counts:s,truncated:HO.length>u.knowledge.length||BO.length>u.questions.length}},[t,r,a]),h=new Map(f.knowledge.map((e,t)=>[e.key,t])),g=new Map(f.questions.map((e,t)=>[e.id,t])),_=d==null?null:h.has(d)?`knowledge`:`question`,v=new Set,y=new Set;for(let e of f.edges)_===`knowledge`&&e.from.key===d?y.add(e.to.id):_===`question`&&e.to.id===d&&v.add(e.from.key);let b=(e,t)=>_===`knowledge`?e===d:t===d,x=e=>!!d&&!(_===`knowledge`?e.key===d:v.has(e.key)),ee=e=>!!d&&!(_===`question`?e.id===d:y.has(e.id)),te=qO*2+WO+KO+GO,ne=qO*2+Math.max(f.knowledge.length,f.questions.length)*YO,re=qO+WO+KO;return(0,k.jsxs)(`section`,{className:`mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6`,"aria-label":`知识点关联图`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-end justify-between gap-4`,children:[(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`h1`,{className:`font-display text-2xl font-semibold`,children:`知识点关联图`}),(0,k.jsx)(`p`,{className:`mt-2 max-w-2xl text-sm leading-7 text-muted-foreground`,children:`左列是题下的「基础知识」块，右列是复用同一块的题目，连线表示这道题确实挂了这条知识点。一条线跨到多个题目，就是反复被考的位置。`})]}),(0,k.jsxs)(`output`,{className:`text-sm text-muted-foreground`,children:[f.knowledge.length,` 个知识点 · `,f.questions.length,` 道题 ·`,` `,f.edges.length,` 条连线`]})]}),(0,k.jsx)(`div`,{className:`mt-5 flex flex-wrap gap-2`,"aria-label":`按科目筛选`,children:nk.map(e=>(0,k.jsxs)(`button`,{className:`filter-chip ${t===e?`active`:``}`,"aria-pressed":t===e,onClick:()=>n(e),children:[e===`all`?`全部科目`:PO[e],(0,k.jsx)(`span`,{className:`ml-2 text-xs text-muted-foreground`,children:rk[e]??0})]},e))}),(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center gap-3`,children:[(0,k.jsxs)(`div`,{className:`relative min-w-64 flex-1`,children:[(0,k.jsx)(ve,{className:`absolute left-3 top-2.5 text-muted-foreground`,size:16}),(0,k.jsx)(`input`,{className:`search-input`,"aria-label":`搜索知识点或题目`,placeholder:`搜索知识点或题目…`,value:r,onChange:e=>i(e.target.value)})]}),(0,k.jsx)(`button`,{className:`filter-chip ${a?`active`:``}`,"aria-pressed":a,onClick:()=>o(!a),children:a?`只看被多题共用`:`显示全部（含 ${HO.length-ik} 个单题知识点）`}),s&&(0,k.jsx)(`a`,{className:`filter-chip`,href:`#view=graph`,children:`取消锁定`})]}),f.knowledge.length===0?(0,k.jsx)(`p`,{className:`mt-6 rounded-xl border border-border bg-muted p-6 text-center text-sm text-muted-foreground`,children:`没有符合条件的知识点。换个科目或关键词，或放开「只看被多题共用」。`}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`div`,{className:`mt-5 max-h-[70vh] overflow-auto rounded-xl border border-border bg-background`,children:(0,k.jsxs)(`svg`,{width:te,height:ne,viewBox:`0 0 ${te} ${ne}`,"aria-label":`知识点关联图：${f.knowledge.length} 个知识点关联 ${f.questions.length} 道题`,children:[(0,k.jsx)(`g`,{fill:`none`,children:f.edges.map(e=>{let t=b(e.from.key,e.to.id),n=tk(h.get(e.from.key)),r=tk(g.get(e.to.id));return(0,k.jsx)(`path`,{d:`M ${qO+WO} ${n} C ${qO+WO+ZO} ${n}, ${re-ZO} ${r}, ${re} ${r}`,stroke:`var(--repro-accent)`,strokeWidth:t&&d?1.8:1.1,style:{opacity:d?t?.9:.06:.3}},`${e.from.key}:${e.to.id}`)})}),(0,k.jsx)(`g`,{children:f.knowledge.map((e,t)=>{let n=_===`knowledge`&&d===e.key;return(0,k.jsxs)(`a`,{href:`#view=graph&p=${encodeURIComponent(e.key)}`,onMouseEnter:()=>u(e.key),onMouseLeave:()=>u(null),onFocus:()=>u(e.key),onBlur:()=>u(null),"aria-current":s===e.key?`true`:void 0,style:{cursor:`pointer`,opacity:x(e)?.35:1},children:[(0,k.jsx)(`title`,{children:`${e.label} · ${p.get(e.key)??0} 道题`}),(0,k.jsx)(`rect`,{x:qO,y:tk(t)-JO/2,width:WO,height:JO,rx:6,style:{fill:n?`var(--primary)`:`var(--accent)`,stroke:n?`var(--primary)`:`var(--input)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:qO+10,y:tk(t)+4,fontSize:XO,style:{fill:n?`var(--primary-foreground)`:`var(--accent-foreground)`},children:ek(e.label,WO-20,XO)}),(0,k.jsx)(`text`,{x:qO+WO+8,y:tk(t)+4,fontSize:XO,style:{fill:`var(--muted-foreground)`},children:p.get(e.key)??0})]},e.key)})}),(0,k.jsx)(`g`,{children:f.questions.map((t,n)=>{let r=_===`question`&&d===t.id,i=t.questionNumber===void 0?``:`第 ${t.questionNumber} 题 · `;return(0,k.jsxs)(`a`,{href:e(t.lessonId,t.id),onMouseEnter:()=>u(t.id),onMouseLeave:()=>u(null),style:{cursor:`pointer`,opacity:ee(t)?.35:1},children:[(0,k.jsx)(`title`,{children:`${t.lessonTitle} · ${i}${t.title}`}),(0,k.jsx)(`rect`,{x:re,y:tk(n)-JO/2,width:GO,height:JO,rx:6,style:{fill:r?`var(--primary)`:`var(--secondary)`,stroke:r?`var(--primary)`:`var(--border)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:re+10,y:tk(n)+4,fontSize:XO,style:{fill:r?`var(--primary-foreground)`:`var(--foreground)`},children:ek(`${i}${t.title}`,GO-20,XO)})]},t.id)})})]})}),(0,k.jsxs)(`p`,{className:`mt-3 text-xs leading-6 text-muted-foreground`,children:[`悬停任一节点高亮它的连线；点左侧知识点可锁定并生成可分享的链接，点右侧题目直接跳到该题。`,m&&` 当前筛选隐藏了其余节点。`,a&&` 已隐藏 ${HO.length-ik} 个只服务单道题的知识点。`]})]})]})}function ok({topics:e,label:t=`交互讲解`}){let[n,r]=(0,S.useState)(0),i=e[n];return(0,k.jsxs)(`section`,{className:`mt-6 rounded-xl border border-border bg-muted p-4 sm:p-5`,"aria-label":t,children:[(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-sm font-semibold text-primary`,children:t}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`点开每一问，按步骤走一遍`})]}),(0,k.jsx)(`div`,{className:`mb-4 flex flex-wrap gap-2`,role:`tablist`,"aria-label":`题目小问`,children:e.map((e,t)=>(0,k.jsx)(`button`,{type:`button`,role:`tab`,"aria-selected":t===n,onClick:()=>r(t),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(t===n?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e.label},e.id))}),(0,k.jsx)(`div`,{role:`tabpanel`,"aria-label":i.label,children:i.content})]})}function sk({steps:e,unit:t=`步`,ariaLabel:n}){let[r,i]=(0,S.useState)(0),a=e[r];return(0,k.jsxs)(`div`,{"aria-label":n,children:[a.visual&&(0,k.jsx)(`div`,{className:`mb-3`,children:a.visual}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:a.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:a.detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between gap-2`,children:[(0,k.jsxs)(`button`,{type:`button`,onClick:()=>i(Math.max(0,r-1)),disabled:r===0,className:`action-button disabled:opacity-40`,children:[(0,k.jsx)(ce,{size:16}),`上一步`]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[`第 `,r+1,` / `,e.length,` `,t]}),(0,k.jsxs)(`button`,{type:`button`,onClick:()=>i(Math.min(e.length-1,r+1)),disabled:r===e.length-1,className:`action-button disabled:opacity-40`,children:[`下一步`,(0,k.jsx)(le,{size:16})]})]})]})}function ck({fields:e,caption:t}){let[n,r]=(0,S.useState)(0);return(0,k.jsxs)(`div`,{children:[t&&(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:t}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,role:`group`,"aria-label":`地址字段`,children:e.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,"aria-pressed":t===n,onClick:()=>r(t),className:`min-w-0 flex-1 rounded-md border p-3 text-left transition-colors `+(t===n?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-lg font-semibold tracking-wider`,children:e.bits}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:e.name})]},e.name))}),(0,k.jsx)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:e[n].detail})]})}function $({label:e,value:t,hint:n}){return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-lg tabular-nums`,children:t}),n&&(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:n})]})}var lk=[{op:`初始状态`,parent:[1,2,3,4,5,6,7,8,9],detail:`9 个单元素集合，每个结点都是根，高度都是 1。`},{op:`Union(1,2)`,parent:[2,2,3,4,5,6,7,8,9],detail:`同高 1，编号大的 2 当根，高度变 2。`},{op:`Union(3,4)`,parent:[2,2,4,4,5,6,7,8,9],detail:`同高 1，4 当根，高度变 2。`},{op:`Union(5,6)`,parent:[2,2,4,4,6,6,7,8,9],detail:`同高 1，6 当根，高度变 2。`},{op:`Union(7,8)`,parent:[2,2,4,4,6,6,8,8,9],detail:`同高 1，8 当根，高度变 2。`},{op:`Union(2,4)`,parent:[2,4,4,4,6,6,8,8,9],detail:`两树同高 2，4 当根，高度变 3。`},{op:`Union(8,9)`,parent:[2,4,4,4,6,6,8,8,8],detail:`9 高 1，矮树挂到高树根 8，高度仍是 2。`},{op:`Union(6,8)`,parent:[2,4,4,4,6,8,8,8,8],detail:`两树同高 2，8 当根，高度变 3。`},{op:`Find(5)`,parent:[2,4,4,4,6,8,8,8,8],path:[5,6,8],detail:`5→6→8 返回 8；U1 不压缩，双亲一个也不改。`},{op:`Union(4,8)`,parent:[2,4,4,8,6,8,8,8,8],detail:`两树同高 3，8 当根，高度变 4，只剩一棵树。`},{op:`Find(1)`,parent:[2,4,4,8,6,8,8,8,8],path:[1,2,4,8],detail:`1→2→4→8 返回 8；最长路径 8→4→2→1 共四层。`}],uk=[{op:`初始状态`,parent:[1,2,3,4,5,6,7,8,9],detail:`9 个单元素集合，每个集合大小都是 1。`},{op:`Union(1,2)`,parent:[2,2,3,4,5,6,7,8,9],detail:`大小相同，编号大的 2 当根，集合大小变 2。`},{op:`Union(3,4)`,parent:[2,2,4,4,5,6,7,8,9],detail:`大小相同，4 当根，集合大小变 2。`},{op:`Union(5,6)`,parent:[2,2,4,4,6,6,7,8,9],detail:`大小相同，6 当根，集合大小变 2。`},{op:`Union(7,8)`,parent:[2,2,4,4,6,6,8,8,9],detail:`大小相同，8 当根，集合大小变 2。`},{op:`Union(2,4)`,parent:[2,4,4,4,6,6,8,8,9],detail:`两集合各 2 个结点，4 当根，集合大小变 4。`},{op:`Union(8,9)`,parent:[2,4,4,4,6,6,8,8,8],detail:`9 的集合只有 1 个结点，挂到根 8，大小变 3。`},{op:`Union(6,8)`,parent:[2,4,4,4,6,8,8,8,8],detail:`6 的集合 2 个 < 8 的集合 3 个，6 挂到 8，大小变 5。`},{op:`Find(5)`,parent:[2,4,4,4,8,8,8,8,8],path:[5,6,8],detail:`5→6→8 返回 8；压缩后 5、6 直接指向 8，7、9 不动。`},{op:`Union(4,8)`,parent:[2,4,4,8,8,8,8,8,8],detail:`4 的集合 4 个 < 8 的 5 个，4 挂到 8，大小变 9；孩子不搬。`},{op:`Find(1)`,parent:[8,8,4,8,8,8,8,8,8],path:[1,2,4,8],detail:`1→2→4→8 返回 8；压缩 1、2、4，3 不在路径上仍指 4。`}];function dk(e,t){return e.flatMap((e,n)=>n+1!==e&&e===t?[n+1]:[])}function fk(e,t){let n=dk(e,t);return 1+(n.length?Math.max(...n.map(t=>fk(e,t))):0)}function pk({id:e,parent:t,path:n}){let r=dk(t,e);return(0,k.jsxs)(`li`,{children:[(0,k.jsx)(`span`,{className:`inline-flex h-7 min-w-7 items-center justify-center rounded-md border px-1.5 font-mono text-sm `+(n.includes(e)?`border-primary bg-primary text-primary-foreground`:`border-border bg-card`),children:e}),r.length>0&&(0,k.jsx)(`ul`,{className:`ml-3.5 border-l border-border pl-3`,children:r.map(e=>(0,k.jsx)(pk,{id:e,parent:t,path:n},e))})]})}function mk({parent:e,path:t=[],metric:n}){let r=e.flatMap((e,t)=>e===t+1?[t+1]:[]),i=t=>e.reduce((n,r,i)=>{let a=i+1;for(;e[a-1]!==a;)a=e[a-1];return a===t?n+1:n},0);return(0,k.jsx)(`div`,{className:`flex flex-wrap items-start gap-5 rounded-lg border border-border bg-card p-3`,children:r.map(r=>(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`ul`,{children:(0,k.jsx)(pk,{id:r,parent:e,path:t})}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:n===`height`?`高度 ${fk(e,r)}`:`大小 ${i(r)} · 高 ${fk(e,r)}`})]},r))})}function hk({parent:e,caption:t}){return(0,k.jsxs)(`div`,{className:`mt-2`,children:[(0,k.jsx)(`p`,{className:`mb-1 text-xs text-muted-foreground`,children:t}),(0,k.jsx)(`div`,{className:`grid grid-cols-9 gap-1 text-center text-xs`,children:e.map((e,t)=>(0,k.jsxs)(`div`,{className:`rounded border border-border bg-card py-1`,children:[(0,k.jsx)(`span`,{className:`block text-muted-foreground`,children:t+1}),(0,k.jsx)(`span`,{className:`block font-mono font-semibold`,children:e})]},t))})]})}function gk(e,t){return e.map(e=>({title:e.op,detail:e.detail,visual:(0,k.jsxs)(`div`,{children:[e.path&&(0,k.jsxs)(`p`,{className:`mb-2 font-mono text-sm`,children:[`查找路径：`,e.path.join(` → `),`，返回 `,e.path[e.path.length-1]]}),(0,k.jsx)(mk,{parent:e.parent,path:e.path,metric:t}),(0,k.jsx)(hk,{parent:e.parent,caption:`双亲数组（根指向自己）`})]})}))}function _k(){return(0,k.jsx)(ok,{topics:[{id:`u1`,label:`① 按高度合并 U1`,content:(0,k.jsx)(sk,{steps:gk(lk,`height`)})},{id:`u2`,label:`② 按大小合并 U2`,content:(0,k.jsx)(sk,{steps:gk(uk,`size`)})},{id:`result`,label:`③ 结论对照`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`U1 最终根`,value:`8`,hint:`高度 4，8→4→2→1`}),(0,k.jsx)($,{label:`U2 最终根`,value:`8`,hint:`仍有 8→4→3 三层`}),(0,k.jsx)($,{label:`Find(5)`,value:`5→6→8`,hint:`返回 8`}),(0,k.jsx)($,{label:`Find(1)`,value:`1→2→4→8`,hint:`返回 8`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`U1：`}),`只按高度合并，Find 不压缩，最后是一棵高 4 的树。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`U2：`}),`按集合大小合并，每次 Find 立即压缩；压缩只改访问过的路径，结点 3 仍指向 4。`]})]}),(0,k.jsx)(hk,{parent:[2,4,4,8,6,8,8,8,8],caption:`U1 最终双亲数组`}),(0,k.jsx)(hk,{parent:[8,8,4,8,8,8,8,8,8],caption:`U2 最终双亲数组`})]})}]})}var vk=[{title:`首结点 8 必保留`,detail:`逆置后首结点是原尾结点，右侧没有结点，suffixMax 记为 8。`,list:[8,3,13,2,5],max:8,verdict:`保留 8`},{title:`3 < 8，删除 3`,detail:`右侧最大值 8 严格大于 3，摘链删除；suffixMax 不变。`,list:[8,3,13,2,5],drop:1,max:8,verdict:`删除 3`},{title:`13 ≥ 8，保留 13`,detail:`13 不小于 suffixMax，保留并更新 suffixMax = 13。`,list:[8,13,2,5],max:13,verdict:`保留 13`},{title:`2 < 13，删除 2`,detail:`2 的右侧最大值是 13，严格大于 2，删除。`,list:[8,13,2,5],drop:2,max:13,verdict:`删除 2`},{title:`5 < 13，删除 5`,detail:`5 的右侧最大值是 13，删除；扫描结束。`,list:[8,13,5],drop:2,max:13,verdict:`删除 5`},{title:`筛除完成：8→13`,detail:`保留下来的结点都满足右侧没有更大值，等待再逆置。`,list:[8,13],max:13,verdict:`扫描结束`}];function yk({list:e,drop:t}){return(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`head →`}),e.map((n,r)=>(0,k.jsxs)(`span`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`inline-flex h-9 min-w-9 items-center justify-center rounded-md border px-2 font-mono `+(t===r?`border-destructive bg-destructive/10 text-destructive line-through`:`border-border bg-secondary/40`),children:n}),r<e.length-1&&(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`→`})]},r)),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`→ ∧`})]})}function bk(){return(0,k.jsx)(ok,{topics:[{id:`reverse`,label:`① 先逆置`,content:(0,k.jsx)(sk,{steps:[{title:`原链表 5→2→13→3→8`,detail:`每个结点是否删除，只看它右侧的最大值，而不是紧邻的 next。`,visual:(0,k.jsx)(yk,{list:[5,2,13,3,8]})},{title:`逆置后 8→3→13→2→5`,detail:`原来的右侧变成已经扫描过的一侧，一个 suffixMax 就能代表右侧最大值。`,visual:(0,k.jsx)(yk,{list:[8,3,13,2,5]})}]})},{id:`scan`,label:`② 维护最大值并删除`,content:(0,k.jsx)(sk,{steps:vk.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(yk,{list:e.list,drop:e.drop}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`suffixMax（已扫描最大值）`,value:e.max}),(0,k.jsx)($,{label:`本步判定`,value:e.verdict,hint:`严格小于才删除，相等保留`})]})]})}))})},{id:`back`,label:`③ 再逆置`,content:(0,k.jsx)(sk,{steps:[{title:`把 8→13 逆置`,detail:`筛除时链表是反的，最后再逆置一次，恢复保留结点的原相对次序。`,visual:(0,k.jsx)(yk,{list:[8,13]})},{title:`结果 13→8`,detail:`13 右侧没有更大值，8 右侧有 13，所以只保留这两个。`,visual:(0,k.jsx)(yk,{list:[13,8]})}]})},{id:`cost`,label:`④ 复杂度`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`时间复杂度`,value:`Θ(n)`,hint:`两次逆置 + 一次筛除`}),(0,k.jsx)($,{label:`额外空间`,value:`O(1)`,hint:`几个指针和一个整数`}),(0,k.jsx)($,{label:`相等值`,value:`保留`,hint:`只删严格小于`}),(0,k.jsx)($,{label:`题例结果`,value:`13→8`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`关键：`}),`删除 3 后前驱不前进，从 prev->next 继续；先摘链再释放，避免访问已释放结点。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`边界：`}),`严格递减链表原样保留，严格递增链表只留尾结点。`]})]})]})}]})}var xk=[[0,0,4,null,null],[0,0,3,7,null],[4,3,0,1,6],[null,7,1,0,2],[null,null,6,2,0]],Sk=[0,1,2,3,4],Ck=[{visited:[0],lowcost:[0,0,4,null,null],pick:null,sum:0,title:`初始：S = {0}`,detail:`lowcost[j] 直接抄 Edge[0][j]，visited[0] = 1。顶点 1 的候选边权已经是 0。`},{visited:[0,1],lowcost:[0,0,3,7,null],pick:{v:1,via:0,w:0},sum:0,title:`第 1 轮：选 0–1，权 0`,detail:`0 权边也是合法边权：归属只看 visited，lowcost 只存候选边权，两者不能合并。`},{visited:[0,1,2],lowcost:[0,0,3,1,6],pick:{v:2,via:1,w:3},sum:3,title:`第 2 轮：选 1–2，权 3`,detail:`用 Edge[2][*] 松弛：lowcost[3] 由 7 降到 1，lowcost[4] 记为 6。`},{visited:[0,1,2,3],lowcost:[0,0,3,1,2],pick:{v:3,via:2,w:1},sum:4,title:`第 3 轮：选 2–3，权 1`,detail:`lowcost[4] 由 6 降到 2，走 3–4 比 2–4 便宜。`},{visited:[0,1,2,3,4],lowcost:[0,0,3,1,2],pick:{v:4,via:3,w:2},sum:6,title:`第 4 轮：选 3–4，权 2`,detail:`5 个顶点全部并入，返回 6。选出的边：0–1(0)、1–2(3)、2–3(1)、3–4(2)。`}];function wk({visited:e,pick:t}){return(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`mx-auto border-collapse text-center text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 font-medium`,children:`i \\ j`}),Sk.map(t=>(0,k.jsxs)(`th`,{className:`p-1 font-medium `+(e.includes(t)?`text-primary`:``),children:[`j=`,t]},t))]})}),(0,k.jsx)(`tbody`,{children:xk.map((n,r)=>(0,k.jsxs)(`tr`,{children:[(0,k.jsxs)(`th`,{className:`p-1 text-xs font-medium `+(e.includes(r)?`text-primary`:`text-muted-foreground`),children:[`i=`,r]}),n.map((n,i)=>{let a=t!==null&&(t.via===r&&t.v===i||t.v===r&&t.via===i),o=e.includes(r)&&e.includes(i);return(0,k.jsx)(`td`,{className:`border p-1.5 font-mono tabular-nums `+(a?`border-primary bg-primary/15 font-semibold`:o?`border-border bg-secondary/50`:`border-border/60 text-muted-foreground`),children:n===null?`∞`:n},i)})]},r))})]})})}function Tk({round:e}){return(0,k.jsx)(`div`,{className:`grid grid-cols-5 gap-2`,children:e.lowcost.map((t,n)=>{let r=e.visited.includes(n);return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border p-2 text-center `+(r?`bg-secondary/50`:`bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`lowcost[`,n,`]`]}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-lg tabular-nums `+(r?`text-muted-foreground`:``),children:r?`—`:t===null?`∞`:t}),(0,k.jsx)(`span`,{className:`mt-0.5 block text-xs text-muted-foreground`,children:r?`已并入`:`候选`})]},n)})})}var Ek=[[`visited 与 lowcost 分开`,`题面允许 0 权边，不能用权值是否为 0 代替“是否在 S 中”。`],[`比较用严格 <`,`min 初值为 INT_MAX，写成 <= 会把“无边”哨兵当成候选边。`],[`松弛直取边权`,`lowcost[j] = Edge[k][j]，不是 lowcost[k] + Edge[k][j]（那是 Dijkstra）。`],[`先处理 n <= 1`,`单顶点没有生成树边，直接返回 0。`]];function Dk(){let[e,t]=(0,S.useState)(0),n=Ck[e];return(0,k.jsx)(ok,{topics:[{id:`matrix`,label:`① 邻接矩阵`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`对角线为 0，∞ 表示 INT_MAX（无边），其余为边权；矩阵对称。`}),(0,k.jsx)(wk,{visited:[],pick:null}),(0,k.jsx)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[[`零权边`,`Edge[0][1] = 0 是真实边权。若用 lowcost[j] == 0 判断“已在 S 中”，这条边会被漏选。`],[`INT_MAX 哨兵`,`它只表示“无边”，不是边权；选最小边必须用严格小于，否则会把哨兵选进来。`]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block text-xs text-muted-foreground`,children:e}),t]},e))})]})},{id:`prim`,label:`② Prim 逐轮`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(wk,{visited:n.visited,pick:n.pick}),(0,k.jsx)(`div`,{className:`mt-3`,children:(0,k.jsx)(Tk,{round:n})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`本轮选中边`,value:n.pick?`${n.pick.via}–${n.pick.v}`:`—`,hint:`跨切割最小边`}),(0,k.jsx)($,{label:`边权`,value:n.pick?n.pick.w:`—`}),(0,k.jsx)($,{label:`累计 sum`,value:n.sum}),(0,k.jsx)($,{label:`已并入 |S|`,value:`${n.visited.length} / 5`})]}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:n.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:n.detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between gap-2`,children:[(0,k.jsxs)(`button`,{type:`button`,onClick:()=>t(Math.max(0,e-1)),disabled:e===0,className:`action-button disabled:opacity-40`,children:[(0,k.jsx)(ce,{size:16}),`上一步`]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[`第 `,e+1,` / `,Ck.length,` 步`]}),(0,k.jsxs)(`button`,{type:`button`,onClick:()=>t(Math.min(Ck.length-1,e+1)),disabled:e===Ck.length-1,className:`action-button disabled:opacity-40`,children:[`下一步`,(0,k.jsx)(le,{size:16})]})]})]})},{id:`code`,label:`③ 代码要点`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:Ek.map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{className:`block text-sm`,children:e}),(0,k.jsx)(`span`,{className:`mt-1 block text-sm leading-6 text-muted-foreground`,children:t})]},e))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`时间复杂度`,value:`O(n²)`,hint:`每轮两次 O(n) 扫描`}),(0,k.jsx)($,{label:`空间复杂度`,value:`O(n)`,hint:`visited + lowcost`}),(0,k.jsx)($,{label:`外层轮数`,value:`n − 1`,hint:`每次并入一个顶点`}),(0,k.jsx)($,{label:`示例返回`,value:`6`,hint:`0+3+1+2`})]})]})}]})}var Ok=[{code:`p->next = pre->next;`,why:`先把插入位置的原后继 s 存进 p->next。必须最先做：空 3 会覆盖 pre->next，晚取就丢了 s。`},{code:`pre->next->prior = p;`,why:`插在中间时原后继 s 存在，把它的前驱改成 p。插到表尾时 pre->next 为空，外面已有 if 判断。`},{code:`pre->next = p;`,why:`把 p 接到 pre 之后，正向链变成 pre → p → s。`},{code:`p->prior = pre;`,why:`补反向链。p 一定有前驱（至少是头结点 L），所以这一条不用判空。`}],kk=[{ins:5,checks:`2≤5 ✓，pre->next 为空停`,count:1,sorted:`{2,5}`},{ins:3,checks:`2≤3 ✓，5≤3 ✗`,count:2,sorted:`{2,3,5}`},{ins:5,checks:`2≤5 ✓，3≤5 ✓，5≤5 ✓，到表尾停`,count:3,sorted:`{2,3,5,5}`},{ins:1,checks:`2≤1 ✗`,count:1,sorted:`{1,2,3,5,5}`},{ins:4,checks:`1≤4 ✓，2≤4 ✓，3≤4 ✓，5≤4 ✗`,count:4,sorted:`{1,2,3,4,5,5}`}],Ak=kk.reduce((e,t)=>e+t.count,0),jk=[{title:`空 1：先存旧后继`,detail:`pre 后面原本是 s。把 s 记进 p->next，此刻 pre->next 还没动。`,fwd:`pre → s`,back:`pre ← s`,third:[`p->next`,`s`,`旧后继已保存`]},{title:`空 2：原后继的前驱改指 p`,detail:`只有插在中间才执行。s 为空（插到表尾）就跳过，否则会解引用空指针。`,fwd:`pre → s`,back:`pre ← p ← s`,third:[`条件`,`pre->next ≠ NULL`,`插到表尾时不做`]},{title:`空 3：正向接上 p`,detail:`pre->next 由 s 改成 p，正向链完整：pre → p → s。`,fwd:`pre → p → s`,back:`pre ← p ← s`,third:[`p->next`,`s`,``]},{title:`空 4：补 p 的前驱`,detail:`反向链最后一段接上，四条指针全部接正；p 的前驱至少是头结点，无需判空。`,fwd:`pre → p → s`,back:`pre ← p ← s`,third:[`p->prior`,`pre`,`一定有前驱`]}];function Mk({index:e,open:t,onOpen:n}){return(0,k.jsx)(`button`,{type:`button`,onClick:n,"aria-pressed":t,className:`rounded-md border px-2 py-0.5 font-mono text-xs transition-colors sm:text-sm `+(t?`border-ring bg-accent text-foreground`:`border-input bg-muted hover:bg-accent`),children:t?Ok[e].code:`________ ${e+1}`})}function Nk(){let[e,t]=(0,S.useState)([]),[n,r]=(0,S.useState)(null),i=e=>{t(t=>t.includes(e)?t:[...t,e]),r(e)};return(0,k.jsx)(ok,{topics:[{id:`code`,label:`① 补全四个空`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-8 sm:text-sm`,children:[(0,k.jsx)(`div`,{children:`void sort(DiLinkList L) {`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`DiLNode *p, *pre, *q;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`p = L->next->next;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`L->next->next = NULL;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`while (p != NULL) {`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`q = p->next;`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`pre = L;`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`while (pre->next != NULL && pre->next->data <= p->data)`}),(0,k.jsx)(`div`,{className:`pl-12`,children:`pre = pre->next;`}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(Mk,{index:0,open:e.includes(0),onOpen:()=>i(0)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 1`})]}),(0,k.jsx)(`div`,{className:`pl-8`,children:`if (pre->next != NULL)`}),(0,k.jsxs)(`div`,{className:`pl-12`,children:[(0,k.jsx)(Mk,{index:1,open:e.includes(1),onOpen:()=>i(1)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 2`})]}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(Mk,{index:2,open:e.includes(2),onOpen:()=>i(2)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 3`})]}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(Mk,{index:3,open:e.includes(3),onOpen:()=>i(3)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 4`})]}),(0,k.jsx)(`div`,{className:`pl-8`,children:`p = q;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`}`}),(0,k.jsx)(`div`,{children:`}`})]}),(0,k.jsx)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4 text-sm leading-7`,children:n===null?(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`点任意一个空：先想这行改的是哪条链，再看答案。`}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`strong`,{className:`block font-mono text-primary`,children:Ok[n].code}),(0,k.jsx)(`span`,{className:`mt-2 block text-muted-foreground`,children:Ok[n].why})]})})]})},{id:`chain`,label:`② 指针怎么接`,content:(0,k.jsx)(sk,{steps:jk.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`正向链`,value:e.fwd}),(0,k.jsx)($,{label:`反向链`,value:e.back}),(0,k.jsx)($,{label:e.third[0],value:e.third[1],hint:e.third[2]||void 0})]})}))})},{id:`count`,label:`③ 比较次数`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:[`初始序列 `,`{2,5,3,5,1,4}`,`；只统计 `,`pre->next->data <= p->data`,` 的求值，判空不算。`]}),(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[520px] text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`轮次`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`待插入`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`比较过程`}),(0,k.jsx)(`th`,{className:`px-3 py-2 text-right font-medium`,children:`次数`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`有序段`})]})}),(0,k.jsxs)(`tbody`,{children:[kk.map((e,t)=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums text-muted-foreground`,children:t+1}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:e.ins}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs`,children:e.checks}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-right font-mono font-semibold tabular-nums`,children:e.count}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs text-muted-foreground`,children:e.sorted})]},t)),(0,k.jsxs)(`tr`,{className:`border-t-2 border-border bg-secondary/40`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-semibold`,colSpan:3,children:`合计`}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-right font-mono text-base font-semibold tabular-nums`,children:Ak}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-xs text-muted-foreground`,children:`1+2+3+1+4`})]})]})]})}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`第二个 5 遇到相等的 5 仍然后移（条件用 <=），所以插到先出现的 5 之后，排序稳定。`})]})},{id:`cases`,label:`④ 最好最坏`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`严格递增`,value:`n(n−1)/2`,hint:`每轮扫到表尾`}),(0,k.jsx)($,{label:`严格递减`,value:`n − 1`,hint:`每轮第一次就比较失败`}),(0,k.jsx)($,{label:`时间复杂度`,value:`O(n²)`,hint:`比较次数与 n² 同阶`}),(0,k.jsx)($,{label:`稳定性`,value:`稳定`,hint:`相等时继续后移`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`本题代码每轮令 pre = L 从头扫描，递增输入要一路走到尾部，`,(0,k.jsx)(`span`,{className:`font-mono`,children:` 0+1+…+(n−1) = n(n−1)/2 `}),`次，是 Θ(n²)；数组版插入排序从有序段末端向前比较，递增输入只需 n−1 次。差别来自扫描方向，不是双向链表做不到。`]})]})}]})}var Pk=1/0,Fk=5,Ik=[[0,1,0],[1,2,0],[2,3,0],[3,4,0],[0,4,5]];function Lk(){let e=Array.from({length:Fk},(e,t)=>t===0?0:Pk),t=[];for(let n=1;n<=3;n+=1){let n=e.slice(),r=[];for(let[t,i,a]of Ik){if(e[t]===Pk)continue;let o=e[t]+a;o<n[i]&&(r.push({from:t,to:i,w:a,cand:o,before:n[i]}),n[i]=o)}t.push({prev:e,cur:n,relax:r}),e=n}return t}var Rk=Lk(),zk=e=>e===Pk?`∞`:String(e);function Bk({label:e,values:t,changed:n}){return(0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-12 shrink-0 font-mono text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`div`,{className:`flex flex-1 gap-1.5`,children:t.map((e,t)=>(0,k.jsxs)(`div`,{className:`flex-1 rounded-lg border p-1.5 text-center `+(n.includes(t)?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`v`,t]}),(0,k.jsx)(`strong`,{className:`block font-mono text-sm tabular-nums`,children:zk(e)})]},t))})]})}function Vk(){let[e,t]=(0,S.useState)(0),n=Rk[e],r=n.relax.map(e=>e.to),i=n.cur.filter(e=>e!==Pk).length;return(0,k.jsx)(ok,{topics:[{id:`state`,label:`① 状态定义`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`换乘上限`,value:`2 次`,hint:`中间顶点 ≤2 个`}),(0,k.jsx)($,{label:`边数上限`,value:`3 条`,hint:`换乘次数 + 1`}),(0,k.jsx)($,{label:`递推轮数`,value:`3 轮`,hint:`k = 1, 2, 3`}),(0,k.jsx)($,{label:`答案`,value:`d₃[t]`,hint:`不可达返回 −1`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 font-mono text-xs leading-6 sm:text-sm`,children:[`d₀[s] = 0，d₀[v] = ∞（v ≠ s）`,(0,k.jsx)(`br`,{}),`d_k[v] = min( d_{k−1}[v], min{ d_{k−1}[i] + w(i,v) } )`]}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-6 text-muted-foreground`,children:`第一项 d_{k−1}[v] 表示本轮不用新边，所以 d_k 是「至多 k 条边」，不是「恰好 k 条边」。`})]})},{id:`rounds`,label:`② 逐轮松弛`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`反例图：0→1→2→3→4 每条边权 0，另有直达边 0→4 权 5；求 0 到 4 至多 3 条边的最小总等待`}),(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q41-round`,children:[(0,k.jsx)(`span`,{children:`拖动查看每一轮`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` / 3 轮`]})]}),(0,k.jsx)(`input`,{id:`q41-round`,type:`range`,min:0,max:2,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`space-y-2`,children:[(0,k.jsx)(Bk,{label:`prev`,values:n.prev,changed:[]}),(0,k.jsx)(Bk,{label:`cur`,values:n.cur,changed:r})]}),(0,k.jsxs)(`ul`,{className:`mt-3 space-y-1.5`,children:[n.relax.length===0&&(0,k.jsx)(`li`,{className:`text-sm text-muted-foreground`,children:`本轮没有更短的候选，cur 与 prev 完全相同。`}),n.relax.map(e=>(0,k.jsxs)(`li`,{className:`rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs`,children:[e.from,` → `,e.to,`：prev[`,e.from,`] `,zk(n.prev[e.from]),` + `,e.w,` = `,e.cand,`，cur[`,e.to,`] 由 `,zk(e.before),` 降为 `,e.cand]},`${e.from}-${e.to}`))]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`轮次 k`,value:e+1}),(0,k.jsx)($,{label:`本轮松弛`,value:`${n.relax.length} 条边`}),(0,k.jsx)($,{label:`可达顶点`,value:`${i} / 5`}),(0,k.jsx)($,{label:`d_k[4]`,value:zk(n.cur[4])})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`每轮只从 prev 加一条边：0→1、0→4 在第 1 轮松弛，1→2 要等第 2 轮，2→3 要等第 3 轮。`})]})},{id:`answer`,label:`③ 答案与复杂度`,content:(0,k.jsx)(sk,{steps:[{title:`三轮后 d₃[4] = 5`,detail:`0→1→2→3→4 那条 0 权链要 4 条边，三轮只到 3 条边；合法方案只剩直达边 0→4，权 5。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`无约束最短路`,value:`0`,hint:`用了 4 条边，非法`}),(0,k.jsx)($,{label:`至多 3 条边`,value:`5`,hint:`0→4 直达`}),(0,k.jsx)($,{label:`d₃[4]`,value:`5`,hint:`三轮结束`}),(0,k.jsx)($,{label:`不可达`,value:`−1`,hint:`d₃[t] 仍为 ∞`})]})},{title:`单数组就地松弛会多走边`,detail:`同一轮里 0→1、1→2、2→3、3→4 会连锁更新，一轮就走完 4 条边，d[4] 被错算成 0。`},{title:`「至多」不是「恰好」`,detail:`0→2 权 2、2→3 权 1、0→3 权 9：至多 3 条边的最优是 3（只用 2 条边），只算恰好 3 条边会漏掉。`},{title:`复杂度`,detail:`每轮检查全部 n² 个有序顶点对，共 3 轮；额外空间只有 prev、cur 两个长度为 n 的数组。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`时间`,value:`O(3n²) = O(n²)`}),(0,k.jsx)($,{label:`额外空间`,value:`O(n)`})]})}]})}]})}var Hk=1e3,Uk=20,Wk=Hk/Uk,Gk=5,Kk=Wk/Gk,qk=Wk*2,Jk=Gk-1,Yk=Wk*2,Xk=qk+Yk*2,Zk=[{label:`初始`,groups:[`1`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`10`],passes:0,io:qk},{label:`第 1 趟后`,groups:[`1–4`,`5–8`,`9–10`],passes:1,io:qk+Yk},{label:`第 2 趟后`,groups:[`1–3`],passes:2,io:Xk}];function Qk(){let[e,t]=(0,S.useState)(0),[n,r]=(0,S.useState)(!1),i=Zk[e],a=n?[5,4,9,2]:[5,1,9,2];return(0,k.jsx)(ok,{topics:[{id:`runs`,label:`① 初始归并段`,content:(0,k.jsx)(sk,{steps:[{title:`1000 条记录 ÷ 20 条/块 = 50 个数据块`,detail:`记录数除以每块能存的记录数，得到文件占用的磁盘块数。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`记录数`,value:Hk}),(0,k.jsx)($,{label:`每块记录数`,value:Uk}),(0,k.jsx)($,{label:`数据块数`,value:`${Wk} 块`})]})},{title:`50 块 ÷ 5 块/段 = 10 个初始归并段`,detail:`内存一次装 5 块，排好序写出就是一段，所以段数等于数据块数除以 5。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`内存工作区`,value:`${Gk} 块`}),(0,k.jsx)($,{label:`初始归并段`,value:`${Kk} 个`})]})},{title:`生成阶段要 100 次块 I/O`,detail:`50 块读进内存、排好再写回磁盘，读 50 次加写 50 次，共 100 次。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`读`,value:`50 块`}),(0,k.jsx)($,{label:`写`,value:`50 块`}),(0,k.jsx)($,{label:`合计`,value:`100 次`,hint:`块 I/O`})]})}]})},{id:`passes`,label:`② 路数与趟数`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:[`内存 5 块 = k 个输入缓冲 + 1 个输出缓冲，故 k + 1 ≤ 5，最大归并路数 k = `,Jk]}),(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q42-stage`,children:[(0,k.jsx)(`span`,{children:`拖动查看归并推进`}),(0,k.jsx)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:i.label})]}),(0,k.jsx)(`input`,{id:`q42-stage`,type:`range`,min:0,max:2,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsx)(`div`,{className:`space-y-2`,children:Zk.map((t,n)=>(0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-16 shrink-0 text-xs text-muted-foreground`,children:t.label}),(0,k.jsx)(`div`,{className:`flex flex-1 flex-wrap gap-1`,children:t.groups.map(t=>(0,k.jsx)(`span`,{className:`rounded-md border px-1.5 py-0.5 font-mono text-xs `+(n===e?`border-primary bg-accent`:`border-border bg-card text-muted-foreground`),children:t},t))}),(0,k.jsxs)(`span`,{className:`shrink-0 font-mono text-xs tabular-nums`,children:[t.groups.length,` 段`]})]},t.label))}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`段数按 ⌈段数 / 4⌉ 收拢：10 → ⌈10/4⌉ = 3 → ⌈3/4⌉ = 1，共 2 趟归并。`}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`最大归并路数`,value:`k = ${Jk}`}),(0,k.jsx)($,{label:`已完成趟数`,value:`${i.passes} 趟`}),(0,k.jsx)($,{label:`每趟块 I/O`,value:`${Yk} 次`,hint:`50 读 + 50 写`}),(0,k.jsx)($,{label:`累计块 I/O`,value:`${i.io} 次`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`总块 I/O = 100（生成）+ 2 × 100（两趟归并）= `,Xk,` 次。`]})]})},{id:`loser`,label:`③ 败者树`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`固定 4 个叶结点，内部结点记「败者」段号，冠军另外保存；不足 4 路用 +∞ 虚拟段补足`}),(0,k.jsxs)(`div`,{className:`space-y-2 text-center`,children:[(0,k.jsxs)(`div`,{className:`mx-auto w-44 rounded-lg border border-primary bg-accent px-2 py-1`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`根：败者`}),(0,k.jsx)(`strong`,{className:`font-mono tabular-nums`,children:n?`4`:`2`})]}),(0,k.jsx)(`div`,{className:`mx-auto grid w-full max-w-sm grid-cols-2 gap-2`,children:[{v:`5`,d:`左子树`},{v:`9`,d:`右子树`}].map(e=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card px-2 py-1`,children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[e.d,`：败者`]}),(0,k.jsx)(`strong`,{className:`font-mono tabular-nums`,children:e.v})]},e.d))}),(0,k.jsx)(`div`,{className:`grid grid-cols-4 gap-2`,children:a.map((e,t)=>(0,k.jsxs)(`div`,{className:`rounded-lg border p-2 `+(t===1?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`段`,t+1,` 队首`]}),(0,k.jsx)(`strong`,{className:`block font-mono tabular-nums`,children:e})]},t))})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`button`,{type:`button`,onClick:()=>r(!n),className:`action-button`,children:n?`还原到调整前`:`输出 1，段②补入 4`}),(0,k.jsxs)(`span`,{className:`font-mono text-sm tabular-nums`,children:[`冠军 = `,n?2:1]})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`叶结点`,value:`4 个`,hint:`含虚拟段`}),(0,k.jsx)($,{label:`树高`,value:`⌈log₂4⌉ = 2`}),(0,k.jsx)($,{label:`建树比较`,value:`k − 1 = 3 次`}),(0,k.jsx)($,{label:`每次调整`,value:`2 次`,hint:`叶到根两层`})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`输出 1 后从该段补入 4：4 与左子树的败者 5 比较胜出上浮，再与根的败者 2 比较，2 成为新冠军——只比 2 次，不必重比四个队首。`})]})}]})}var $k=1024e3,eA=32,tA=$k/eA,nA=tA+2048/eA;function rA(){let[e,t]=(0,S.useState)(0),n=tA+Math.floor(e/2),r=nA+Math.floor(e/2),i=n%64==r%64,a=e%2==0,o=8*(e+1),s=8*Math.ceil((e+1)/2);return(0,k.jsx)(ok,{topics:[{id:`page`,label:`① 是否同页`,content:(0,k.jsx)(sk,{steps:[{title:`每个数组占 2KB`,detail:`128 × 4 个 int × 4B = 2048B。a 的虚拟地址范围是 0x80490000～0x804907FF。`,visual:(0,k.jsx)($,{label:`数组 a 大小`,value:`2048 B = 2 KB`,hint:`128 行 × 4 列 × 4 字节`})},{title:`b 紧接在 a 后面`,detail:`b 从 0x80490800 开始，到 0x80490FFF 结束。两个数组首尾相接，中间没有空隙。`,visual:(0,k.jsx)($,{label:`数组 b 虚拟地址范围`,value:`0x80490800 ～ 0x80490FFF`})},{title:`整段落在同一个 4KB 页内`,detail:`页大小 4KB = 0x1000，页按 0x1000 对齐。0x80490000～0x80490FFF 正好是一个页，所以 a、b 同页。`,visual:(0,k.jsx)($,{label:`结论`,value:`同页`,hint:`0x80490000 是 0x1000 的整数倍，页内偏移 0～0xFFF`})}]})},{id:`fields`,label:`② 地址字段`,content:(0,k.jsx)(ck,{caption:`32 位物理地址，Cache 数据区 2KB、块 32B、直接映射`,fields:[{name:`标记 Tag`,bits:`21 位`,detail:`块内偏移 5 位 + 行号 6 位 = 11 位，剩下 32 − 11 = 21 位作标记。`},{name:`行号 Index`,bits:`6 位`,detail:`行数 = 2KB ÷ 32B = 64 行，log₂64 = 6 位，直接映射时行号就是块号对 64 取余。`},{name:`块内偏移 Offset`,bits:`5 位`,detail:`块大小 32B，log₂32 = 5 位，用来在块内定位具体字节。`}]})},{id:`blocks`,label:`③ 块号`,content:(0,k.jsx)(sk,{steps:[{title:`a[0][0] 的物理地址`,detail:`虚拟地址 0x80490000 对应的物理地址是 0x000fa000，直接除以块大小 32 得到块号。`,visual:(0,k.jsx)($,{label:`a[0][0] 块号`,value:`32000`,hint:`0x000fa000 ÷ 32 = 1024000 ÷ 32`})},{title:`一行只有 16B，占半个块`,detail:`a[2][0] 相对首地址偏移 2 × 4 × 4B = 32B，正好跨过一个整块，所以块号加 1。`,visual:(0,k.jsx)($,{label:`a[2][0] 块号`,value:`32001`,hint:`0x000fa020 ÷ 32`})},{title:`为什么 a[0] 和 a[1] 同块`,detail:`一行 4 个 int 共 16B，两块才能装下 32B 的块，所以第 0、1 行共用第 32000 块，第 2、3 行共用第 32001 块。`,visual:(0,k.jsx)($,{label:`a[0][·] 与 a[1][·]`,value:`同属第 32000 块`,hint:`16B + 16B = 32B 恰好一块`})}]})},{id:`miss`,label:`④ 缺失率`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q43-row`,children:[(0,k.jsx)(`span`,{children:`拖动查看第 i 轮循环（0～127）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`i = `,e]})]}),(0,k.jsx)(`input`,{id:`q43-row`,type:`range`,min:`0`,max:`127`,step:`1`,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`a 的块号`,value:n}),(0,k.jsx)($,{label:`b 的块号`,value:r}),(0,k.jsx)($,{label:`同一 Cache 行`,value:i?`是`:`否`,hint:`块号对 64 取余相同`}),(0,k.jsx)($,{label:`2 路组号`,value:n%32,hint:`块号对 32 取余`}),(0,k.jsx)($,{label:`本轮 2 路`,value:a?`缺失`:`命中`,hint:a?`换到新块，两条路都空`:`与上一轮同一对块，已在路中`}),(0,k.jsx)($,{label:`本轮直接映射`,value:`缺失`,hint:`两块抢同一行，每次访问都换出`})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`直接映射`}),`读 a、写 b 交替进行，两块抢同一行，每次都把对方换出。`,(0,k.jsxs)(`span`,{className:`mt-1 block font-mono tabular-nums`,children:[`累计缺失 `,o,` / `,8*(e+1),` 次`]})]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`2 路组相联（LRU）`}),`两块可以同时驻留在同一组的两条路里，只有换到新块时才缺。`,(0,k.jsxs)(`span`,{className:`mt-1 block font-mono tabular-nums`,children:[`累计缺失 `,s,` / `,8*(e+1),` 次`]})]})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`每轮 4 个元素、每个元素读 a 写 b 共 2 次访问，所以每轮 8 次。`}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`直接映射：`}),`1024 / 1024 = `,(0,k.jsx)(`strong`,{children:`100%`}),`。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`2 路组相联：`}),`只有 i 为偶数的 64 轮各缺 2 次，128 / 1024 = `,(0,k.jsx)(`strong`,{children:`12.5%`}),`。`]})]})]})}]})}var iA=[`IF`,`ID`,`EX`,`MEM`,`WB`],aA=15,oA=[{text:`add  $t4, $t1, $t0`,fetch:1,detail:`写 $t4；读 $t1（a 首址）、$t0（字节偏移）。`},{text:`nop`,fetch:2,detail:`占位，等 $t4 在第 5 周期写回。`},{text:`nop`,fetch:3,detail:`占位。`},{text:`nop`,fetch:4,detail:`占位。`},{text:`lw   $t5, 0($t4)`,fetch:5,detail:`用 $t4 作访存地址，写 $t5。ID 在第 6 周期，晚于写回。`},{text:`add  $t7, $t2, $t0`,fetch:6,detail:`写 $t7；读 $t2（b 首址）、$t0。`},{text:`nop`,fetch:7,detail:`占位，等 $t7 在第 10 周期写回。`},{text:`nop`,fetch:8,detail:`占位。`},{text:`nop`,fetch:9,detail:`占位。`},{text:`sw   $t5, 0($t7)`,fetch:10,detail:`读 $t5 作数据、$t7 作地址；ID 在第 11 周期。`},{text:`addi $t0, $t0, 4`,fetch:11,detail:`写 $t0，供下一轮迭代使用。`}],sA={"0:5":!0,"4:6":!0,"5:10":!0,"9:11":!0};function cA(e,t){let n=t-e.fetch;return n>=0&&n<iA.length?iA[n]:``}function lA(){let[e,t]=(0,S.useState)(0);return(0,k.jsx)(ok,{topics:[{id:`regs`,label:`① 寄存器角色`,content:(0,k.jsx)(sk,{steps:[{title:`$t1 存 a 的首地址`,detail:`add $t4,$t1,$t0 把基址与偏移相加，得到 a[i][j] 的地址。`,visual:(0,k.jsx)($,{label:`基址寄存器`,value:`$t1 = &a[0][0]`})},{title:`$t2 存 b 的首地址`,detail:`第三条指令用 $t2 加同一个偏移，所以两数组元素下标一一对应。`,visual:(0,k.jsx)($,{label:`基址寄存器`,value:`$t2 = &b[0][0]`})},{title:`$t0 存字节偏移`,detail:`一个 int 占 4 字节，行优先存放，每轮加 4 指向下一个元素。`,visual:(0,k.jsx)($,{label:`偏移量`,value:`$t0 = 4×(4i+j)`,hint:`addi $t0,$t0,4 推进一轮`})}]})},{id:`raw`,label:`② RAW 相关`,content:(0,k.jsx)(sk,{steps:[{title:`1 → 2：$t4`,detail:`add 写 $t4，lw 立刻拿 $t4 当访存地址，必须先写后读。`,visual:(0,k.jsx)($,{label:`相关`,value:`1 → 2`,hint:`寄存器 $t4`})},{title:`2 → 4：$t5`,detail:`lw 把 M[EA] 读进 $t5，sw 把 $t5 当待存数据写出。`,visual:(0,k.jsx)($,{label:`相关`,value:`2 → 4`,hint:`寄存器 $t5`})},{title:`3 → 4：$t7`,detail:`add 写 $t7，sw 用 $t7 算存储地址 EA，这是最晚的一条约束。`,visual:(0,k.jsx)($,{label:`相关`,value:`3 → 4`,hint:`寄存器 $t7`})},{title:`$t0 不算 RAW`,detail:`指令 5 写 $t0，而 1、3 读 $t0 在它之前，是 WAR；跨迭代的 RAW 不在本题范围。`,visual:(0,k.jsx)($,{label:`涉及 $t0`,value:`WAR（反相关）`,hint:`题目只考虑本次迭代内的 RAW`})}]})},{id:`nop`,label:`③ nop 与时间线`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground`,children:[(0,k.jsx)(`span`,{children:`点指令名看说明；深色格是「生产者 WB」与「消费者 ID」这对冲突点`}),(0,k.jsx)(`span`,{className:`font-mono`,children:`共 6 个 nop`})]}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[680px] border-collapse text-xs`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium text-muted-foreground`,children:`指令`}),Array.from({length:aA},(e,t)=>(0,k.jsx)(`th`,{className:`p-1 font-mono font-medium text-muted-foreground`,children:t+1},t))]})}),(0,k.jsx)(`tbody`,{children:oA.map((n,r)=>(0,k.jsxs)(`tr`,{className:r===e?`bg-accent/60`:``,children:[(0,k.jsx)(`td`,{className:`whitespace-nowrap p-1 font-mono`,children:(0,k.jsx)(`button`,{type:`button`,onClick:()=>t(r),className:`rounded px-1 text-left hover:underline`,children:n.text})}),Array.from({length:aA},(e,t)=>{let i=cA(n,t+1),a=sA[`${r}:${t+1}`];return(0,k.jsx)(`td`,{className:`border border-border/60 p-1 text-center font-mono `+(a?`bg-primary font-semibold text-primary-foreground`:i?`bg-card`:``),children:i},t)})]},r))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`font-mono`,children:oA[e].text}),(0,k.jsx)(`p`,{className:`mt-1 text-muted-foreground`,children:oA[e].detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`1 后插 nop`,value:`3`,hint:`$t4 第 5 周期才写回`}),(0,k.jsx)($,{label:`2 后插 nop`,value:`0`,hint:`已被后面的等待覆盖`}),(0,k.jsx)($,{label:`3 后插 nop`,value:`3`,hint:`$t7 第 10 周期才写回`}),(0,k.jsx)($,{label:`nop 总数`,value:`6`,hint:`最少值`})]})]})}]})}var uA=4096,dA=[30001,4086,4100,8200,3012,12600,2023,17e3,8201,12601],fA=dA.map(e=>Math.floor(e/uA)),pA=[[7],[7,0],[7,0,1],[0,1,2],[1,2,0],[2,0,3],[2,3,0],[3,0,4],[0,4,2],[4,2,3]],mA=[null,null,null,7,null,1,null,2,3,0],hA=[!1,!1,!1,!1,!0,!1,!0,!1,!1,!1],gA=.2*120,_A=.8*220,vA=20000232;function yA(){let[e,t]=(0,S.useState)(0),n=pA[e],r=hA.slice(0,e+1).filter(e=>!e).length;return(0,k.jsx)(ok,{topics:[{id:`pages`,label:`① 页号序列`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`页大小 4KB = 4096B，页号 = ⌊逻辑地址 ÷ 4096⌋`}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[420px] border-collapse text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`次序`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`逻辑地址`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`÷ 4096`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`页号`})]})}),(0,k.jsx)(`tbody`,{children:dA.map((e,t)=>(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono tabular-nums text-muted-foreground`,children:t+1}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono tabular-nums`,children:e}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono tabular-nums text-muted-foreground`,children:(e/uA).toFixed(3)}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono font-semibold tabular-nums`,children:fA[t]})]},e))})]})}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 font-mono text-sm leading-6`,children:`7, 0, 1, 2, 0, 3, 0, 4, 2, 3`})]})},{id:`lru`,label:`② LRU 置换`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q45-step`,children:[(0,k.jsx)(`span`,{children:`拖动查看每次访问后的页框`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` / 10 次`]})]}),(0,k.jsx)(`input`,{id:`q45-step`,type:`range`,min:0,max:9,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsx)(`div`,{className:`grid grid-cols-3 gap-2`,children:[0,1,2].map(t=>{let r=n[t];return(0,k.jsxs)(`div`,{className:`rounded-lg border p-3 text-center `+(r===fA[e]?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`页框 `,t+1]}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-2xl tabular-nums`,children:r??`—`}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:r===void 0?`空`:t<n.length-1?`较久未用`:`最近使用`})]},t)})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`本次页号`,value:fA[e]}),(0,k.jsx)($,{label:`结果`,value:hA[e]?`命中`:`缺页`,hint:mA[e]===null?void 0:`淘汰页 ${mA[e]}`}),(0,k.jsx)($,{label:`累计缺页`,value:`${r} / ${e+1}`}),(0,k.jsx)($,{label:`缺页率`,value:`${Math.round(r/(e+1)*100)}%`})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`命中也要更新次序：第 5 次访问页 0，它立刻变成「最近使用」，所以第 6 次淘汰的是页 1。`})]})},{id:`time`,label:`③ 平均访问时间`,content:(0,k.jsx)(sk,{steps:[{title:`不缺页：按 20% 命中率加权`,detail:`命中 20+100，未命中再查一次页表 20+100+100，加权得 200ns。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`TLB 命中 20%`,value:`120 ns`}),(0,k.jsx)($,{label:`TLB 未命中 80%`,value:`220 ns`}),(0,k.jsx)($,{label:`加权`,value:`200 ns`,hint:`${gA} + ${_A}`})]})},{title:`缺页：25ms 之外还有两段`,detail:`发现缺页前 TLB+页表 120ns；处理完重执行且 TLB 命中，再 120ns。`,visual:(0,k.jsx)($,{label:`单次缺页总耗时`,value:`25 000 240 ns`,hint:`120 + 25ms + 120`})},{title:`按 8:2 加权`,detail:`10 次里 8 次缺页、2 次不缺页，缺页项几乎独占结果。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`0.8 × 缺页`,value:`20 000 192 ns`}),(0,k.jsx)($,{label:`0.2 × 不缺页`,value:`40 ns`})]})},{title:`平均访问时间`,detail:`缺页处理时间以 ms 计，普通访存以 ns 计，后者对结果几乎没有影响。`,visual:(0,k.jsx)($,{label:`平均访问时间`,value:`${(vA/1e6).toFixed(6)} ms`,hint:`≈ 20.00ms；缺页 8 次、缺页率 80%`})}]})}]})}var bA={empty:1,mutex:1,fullB:0,fullC:0,fullD:0,count:0},xA=[{title:`初始状态`,detail:`empty=1 表示缓冲区空、首条消息可直接写；三个通知量都为 0。`,s:bA},{title:`A：P(empty)`,detail:`申请写入资格，empty 变 0。若三人还没读完上一条，A 就阻塞在这里。`,s:{...bA,empty:0}},{title:`A：P(mutex) → 写入 → V(mutex)`,detail:`临界区内写缓冲区并把 count 置 3，表示这条消息待三人读取。`,s:{...bA,empty:0,count:3}},{title:`A：V(fullB) V(fullC) V(fullD)`,detail:`分别通知三个消费者，每人一个私有信号量，各只能读一次。`,s:{empty:0,mutex:1,fullB:1,fullC:1,fullD:1,count:3}},{title:`B：P(fullB) → 读 → count=2`,detail:`B 取走自己那份通知，临界区内读取并登记完成，不是最后一个读者。`,s:{empty:0,mutex:1,fullB:0,fullC:1,fullD:1,count:2}},{title:`C：P(fullC) → 读 → count=1`,detail:`C 同理。此时只剩 D 未读，A 仍被 empty=0 挡在写入之前。`,s:{empty:0,mutex:1,fullB:0,fullC:0,fullD:1,count:1}},{title:`D：P(fullD) → 读 → count=0 → V(empty)`,detail:`count 减到 0 说明三人读完，由最后这名读者归还可写资格。`,s:{empty:1,mutex:1,fullB:0,fullC:0,fullD:0,count:0}},{title:`A：写第二条消息`,detail:`empty 已为 1，P(empty) 通过，A 覆盖缓冲区并把 count 重新置 3。`,s:{empty:0,mutex:1,fullB:0,fullC:0,fullD:0,count:3}}];function SA({s:e}){return(0,k.jsx)(`div`,{className:`grid grid-cols-3 gap-2 sm:grid-cols-6`,children:[[`empty`,e.empty],[`mutex`,e.mutex],[`fullB`,e.fullB],[`fullC`,e.fullC],[`fullD`,e.fullD],[`count`,e.count]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border p-2 text-center `+(t>0?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tabular-nums`,children:t})]},e))})}function CA(){return(0,k.jsx)(ok,{topics:[{id:`sem`,label:`① 信号量定义`,content:(0,k.jsx)(`div`,{className:`space-y-2 text-sm leading-6`,children:[[`mutex = 1`,`缓冲区互斥：任何进程读写缓冲区前都要 P，读完 V。`],[`empty = 1`,`缓冲区可写：初值 1，首条消息直接写；由最后一名读者 V。`],[`fullB = fullC = fullD = 0`,`每人一个私有通知，保证同一条消息对每人恰好可见一次。`],[`count = 0`,`当前消息尚未读取的人数，A 每写一条置 3，受 mutex 保护。`]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{className:`block font-mono`,children:e}),(0,k.jsx)(`span`,{className:`mt-1 block text-muted-foreground`,children:t})]},e))})},{id:`why`,label:`② 为什么不能只用一个 full`,content:(0,k.jsx)(sk,{steps:[{title:`若设 full = 3`,detail:`A 写一条消息后 V(full) 三次，看起来「有三份可读」。`,visual:(0,k.jsx)($,{label:`错误设计`,value:`full = 3`,hint:`三个消费者共享一个计数`})},{title:`B 连续 P(full) 三次都成功`,detail:`信号量不认人，B 会把同一条消息读三遍。`,visual:(0,k.jsx)($,{label:`后果`,value:`B 读 3 次`,hint:`同一条消息被重复消费`})},{title:`C、D 一次也读不到`,detail:`计数被 B 抽干，C、D 永久阻塞，消息内容也早已被覆盖。`,visual:(0,k.jsx)($,{label:`后果`,value:`C、D 饿死`,hint:`违反「每人恰好一次」`})}]})},{id:`trace`,label:`③ 事件推演`,content:(0,k.jsx)(sk,{steps:xA.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsx)(SA,{s:e.s})}))})},{id:`code`,label:`④ 伪代码`,content:(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs leading-6`,children:`semaphore mutex=1, empty=1, fullB=0, fullC=0, fullD=0;
+`,NO={...YS,...qw,...Jw,...Yw,...Xw,...Zw,...Qw,...$w,"graph-20261016-bfs-order":AO,"graph-20261016-bfs-distance":AO,"graph-20261016-bfs-count":AO,"graph-20261016-dfs-q01":jO,"graph-20261016-dfs-q02":jO,"graph-20261016-dfs-q03":jO,"graph-20261016-topo-q1":MO,"graph-20261016-topo-q2":MO,"graph-20261016-topo-q3":MO,"mock-exam-1-ds-q01":eT,"mock-exam-1-ds-q02":tT,"mock-exam-1-ds-q03":nT,"mock-exam-1-ds-q04":rT,"mock-exam-1-ds-q05":iT,"mock-exam-1-ds-q06":aT,"mock-exam-1-ds-q07":oT,"mock-exam-1-ds-q08":sT,"mock-exam-1-ds-q09":uT,"mock-exam-1-ds-q10":dT,"mock-exam-1-ds-q11":fT,"mock-exam-1-co-q12":FT,"mock-exam-1-co-q13":LT,"mock-exam-1-co-q14":RT,"mock-exam-1-co-q15":BT,"mock-exam-1-co-q16":HT,"mock-exam-1-co-q17":UT,"mock-exam-1-co-q18":qT,"mock-exam-1-co-q19":JT,"mock-exam-1-co-q20":$T,"mock-exam-1-co-q21":YT,"mock-exam-1-co-q22":tE,"mock-exam-1-os-q23":iE,"mock-exam-1-os-q24":pE,"mock-exam-1-os-q25":cE,"mock-exam-1-os-q26":uE,"mock-exam-1-os-q27":SE,"mock-exam-1-os-q28":xE,"mock-exam-1-os-q29":AE,"mock-exam-1-os-q30":kE,"mock-exam-1-os-q31":PE,"mock-exam-1-os-q32":ME,"mock-exam-1-cn-q33":IE,"mock-exam-1-cn-q34":LE,"mock-exam-1-cn-q35":zE,"mock-exam-1-cn-q36":HE,"mock-exam-1-cn-q37":KE,"mock-exam-1-cn-q38":BE,"mock-exam-1-cn-q39":JE,"mock-exam-1-cn-q40":YE,"mock-exam-1-co-q43":WT,"mock-exam-1-co-q44":ZT,"mock-exam-1-os-q45":CE,"mock-exam-1-os-q46":mE,"mock-exam-1-cn-q47":WE,"mock-exam-2-ds-q01":pT,"mock-exam-2-ds-q02":tT,"mock-exam-2-ds-q03":mT,"mock-exam-2-ds-q04":hT,"mock-exam-2-ds-q05":aT,"mock-exam-2-ds-q06":gT,"mock-exam-2-ds-q07":uT,"mock-exam-2-ds-q08":rT,"mock-exam-2-ds-q09":OT,"mock-exam-2-ds-q10":_T,"mock-exam-2-ds-q11":vT,"mock-exam-2-co-q12":FT,"mock-exam-2-co-q13":LT,"mock-exam-2-co-q14":LT,"mock-exam-2-co-q15":BT,"mock-exam-2-co-q16":HT,"mock-exam-2-co-q17":GT,"mock-exam-2-co-q18":JT,"mock-exam-2-co-q19":XT,"mock-exam-2-co-q20":eE,"mock-exam-2-co-q21":rE,"mock-exam-2-co-q22":nE,"mock-exam-2-os-q23":iE,"mock-exam-2-os-q24":lE,"mock-exam-2-os-q25":oE,"mock-exam-2-os-q26":yE,"mock-exam-2-os-q27":TE,"mock-exam-2-os-q28":xE,"mock-exam-2-os-q29":FE,"mock-exam-2-os-q30":OE,"mock-exam-2-os-q31":kE,"mock-exam-2-os-q32":jE,"mock-exam-2-cn-q33":IE,"mock-exam-2-cn-q34":RE,"mock-exam-2-cn-q35":BE,"mock-exam-2-cn-q36":HE,"mock-exam-2-cn-q37":UE,"mock-exam-2-cn-q38":qE,"mock-exam-2-cn-q39":JE,"mock-exam-2-cn-q40":ZE,"mock-exam-2-co-q43":tE,"mock-exam-2-co-q44":QT,"mock-exam-2-os-q45":pE,"mock-exam-2-os-q46":bE,"mock-exam-2-cn-q47":WE,"mock-exam-3-ds-q01":yT,"mock-exam-3-ds-q02":bT,"mock-exam-3-ds-q03":xT,"mock-exam-3-ds-q04":nT,"mock-exam-3-ds-q05":ST,"mock-exam-3-ds-q06":CT,"mock-exam-3-ds-q07":ST,"mock-exam-3-ds-q08":hT,"mock-exam-3-ds-q09":vT,"mock-exam-3-ds-q10":dT,"mock-exam-3-ds-q11":fT,"mock-exam-3-co-q12":RT,"mock-exam-3-co-q13":KT,"mock-exam-3-co-q14":GT,"mock-exam-3-co-q15":WT,"mock-exam-3-co-q16":YT,"mock-exam-3-co-q17":JT,"mock-exam-3-co-q18":QT,"mock-exam-3-co-q19":ZT,"mock-exam-3-co-q20":nE,"mock-exam-3-co-q21":rE,"mock-exam-3-co-q22":eE,"mock-exam-3-os-q23":aE,"mock-exam-3-os-q24":vE,"mock-exam-3-os-q25":vE,"mock-exam-3-os-q26":sE,"mock-exam-3-os-q27":CE,"mock-exam-3-os-q28":TE,"mock-exam-3-os-q29":NE,"mock-exam-3-os-q30":jE,"mock-exam-3-os-q31":TE,"mock-exam-3-os-q32":kE,"mock-exam-3-cn-q33":BE,"mock-exam-3-cn-q34":zE,"mock-exam-3-cn-q35":BE,"mock-exam-3-cn-q36":UE,"mock-exam-3-cn-q37":HE,"mock-exam-3-cn-q38":qE,"mock-exam-3-cn-q39":YE,"mock-exam-3-cn-q40":XE,"mock-exam-3-co-q43":WT,"mock-exam-3-co-q44":VT,"mock-exam-3-os-q45":gE,"mock-exam-3-os-q46":wE,"mock-exam-3-cn-q47":KE,"mock-exam-4-ds-q01":bT,"mock-exam-4-ds-q02":wT,"mock-exam-4-ds-q03":xT,"mock-exam-4-ds-q04":TT,"mock-exam-4-ds-q05":ET,"mock-exam-4-ds-q06":CT,"mock-exam-4-ds-q07":DT,"mock-exam-4-ds-q08":hT,"mock-exam-4-ds-q09":uT,"mock-exam-4-ds-q10":OT,"mock-exam-4-ds-q11":kT,"mock-exam-4-co-q12":IT,"mock-exam-4-co-q13":RT,"mock-exam-4-co-q14":LT,"mock-exam-4-co-q15":BT,"mock-exam-4-co-q16":GT,"mock-exam-4-co-q17":BT,"mock-exam-4-co-q18":$T,"mock-exam-4-co-q19":JT,"mock-exam-4-co-q20":XT,"mock-exam-4-co-q21":rE,"mock-exam-4-co-q22":nE,"mock-exam-4-os-q23":iE,"mock-exam-4-os-q24":cE,"mock-exam-4-os-q25":uE,"mock-exam-4-os-q26":yE,"mock-exam-4-os-q27":vE,"mock-exam-4-os-q28":SE,"mock-exam-4-os-q29":AE,"mock-exam-4-os-q30":OE,"mock-exam-4-os-q31":kE,"mock-exam-4-os-q32":jE,"mock-exam-4-cn-q33":LE,"mock-exam-4-cn-q34":RE,"mock-exam-4-cn-q35":VE,"mock-exam-4-cn-q36":GE,"mock-exam-4-cn-q37":UE,"mock-exam-4-cn-q38":ZE,"mock-exam-4-cn-q39":QE,"mock-exam-4-cn-q40":YE,"mock-exam-4-co-q43":qT,"mock-exam-4-co-q44":QT,"mock-exam-4-os-q45":hE,"mock-exam-4-os-q46":dE,"mock-exam-4-cn-q47":qE,"io-interrupt-dma-bus-clock":tE,"vm-lru-array-page-faults":wE,"wangdao-mock2-major-01":AT,"wangdao-mock2-major-02":nT,"wangdao-mock2-major-03":jT,"wangdao-mock2-major-04":jT,"wangdao-mock2-major-05":MT,"wangdao-mock2-major-06":NT,"wangdao-mock2-major-07":oT,"wangdao-mock2-major-08":sT,"wangdao-mock2-major-09":DT,"wangdao-mock2-major-10":OT,"wangdao-mock2-major-11":fT,"wangdao-mock2-major-12":IT,"wangdao-mock2-major-13":LT,"wangdao-mock2-major-14":zT,"wangdao-mock2-major-15":VT,"wangdao-mock2-major-16":VT,"wangdao-mock2-major-17":UT,"wangdao-mock2-major-18":qT,"wangdao-mock2-major-19":ZT,"wangdao-mock2-major-20":YT,"wangdao-mock2-major-21":eE,"wangdao-mock2-major-22":nE,"wangdao-mock2-major-23":aE,"wangdao-mock2-major-24":aE,"wangdao-mock2-major-25":oE,"wangdao-mock2-major-26":lE,"wangdao-mock2-major-27":dE,"wangdao-mock2-major-28":fE,"wangdao-mock2-major-29":wE,"wangdao-mock2-major-30":AE,"wangdao-mock2-major-31":ME,"wangdao-mock2-major-32":FE,"wangdao-mock1-major-41":gT,"wangdao-mock1-major-42":AT,"wangdao-mock1-major-43":WT,"wangdao-mock1-major-44":QT,"wangdao-mock1-major-45":_E,"wangdao-mock1-major-46":SE,"forest-to-binary-min-height":TT,"directed-graph-path-strings":NT,"insertion-sort-comparison-counts":PT,"system-hierarchy-levels":FT,"float32-12-1-rounding":zT,"isa-specified-things":FT,"kernel-mode-operations":aE,"rare-rbt-validity":cT,"rare-rbt-black-height":cT,"rare-rbt-insertion":lT,"rare-rbt-deletion":lT,"rare-rbt-recolor-cost":lT,"rare-grouped-allocation":EE,"rare-grouped-release":EE,"rare-grouped-empty":EE,"rare-grouped-batch-io":EE,"rare-grouped-capacity":DE,"rare-adjacency-multilist-trace":$E,"rare-orthogonal-list-trace":eD,"rare-ieee754-special-decode":tD,"rare-comparison-flags-trace":nD,"mock-exam-1-ds-q41":ET,"mock-exam-1-ds-q42":rD,"mock-exam-2-ds-q41":ST,"mock-exam-2-ds-q42":iD,"mock-exam-3-ds-q41":aD,"mock-exam-3-ds-q42":vT,"mock-exam-4-ds-q41":CT,"mock-exam-4-ds-q42":oD,"rare-union-find-parent-trace":ET,"rare-union-find-rank-height":ET,"rare-union-find-kruskal":ET,"mock-exam-5-ds-q01":aT,"mock-exam-5-ds-q02":yT,"mock-exam-5-ds-q03":tT,"mock-exam-5-ds-q04":nT,"mock-exam-5-ds-q05":cD,"mock-exam-5-ds-q06":NT,"mock-exam-5-ds-q07":CT,"mock-exam-5-ds-q08":DT,"mock-exam-5-ds-q09":lD,"mock-exam-5-ds-q10":uT,"mock-exam-5-ds-q11":dT,"mock-exam-5-co-q12":dD,"mock-exam-5-co-q13":RT,"mock-exam-5-co-q14":LT,"mock-exam-5-co-q15":fD,"mock-exam-5-co-q16":SE,"mock-exam-5-co-q17":QT,"mock-exam-5-co-q18":pD,"mock-exam-5-co-q19":nD,"mock-exam-5-co-q20":$T,"mock-exam-5-co-q21":rE,"mock-exam-5-co-q22":tE,"mock-exam-5-os-q23":mD,"mock-exam-5-os-q24":cE,"mock-exam-5-os-q25":hD,"mock-exam-5-os-q26":gD,"mock-exam-5-os-q27":_D,"mock-exam-5-os-q28":vD,"mock-exam-5-os-q29":OE,"mock-exam-5-os-q30":DE,"mock-exam-5-os-q31":PE,"mock-exam-5-os-q32":yD,"mock-exam-5-cn-q33":bD,"mock-exam-5-cn-q34":xD,"mock-exam-5-cn-q35":SD,"mock-exam-5-cn-q36":HE,"mock-exam-5-cn-q37":WE,"mock-exam-5-cn-q38":BE,"mock-exam-5-cn-q39":CD,"mock-exam-5-cn-q40":QE,"mock-exam-5-ds-q41":uD,"mock-exam-5-ds-q42":xT,"mock-exam-5-co-q43":HT,"mock-exam-5-co-q44":XT,"mock-exam-5-os-q45":pE,"mock-exam-5-os-q46":kE,"mock-exam-5-cn-q47":JE,"mock-exam-6-ds-q01":wD,"mock-exam-6-ds-q02":sD,"mock-exam-6-ds-q03":TD,"mock-exam-6-ds-q04":xT,"mock-exam-6-ds-q05":jT,"mock-exam-6-ds-q06":ED,"mock-exam-6-ds-q07":CT,"mock-exam-6-ds-q08":ST,"mock-exam-6-ds-q09":DD,"mock-exam-6-ds-q10":dT,"mock-exam-6-ds-q11":OD,"mock-exam-6-co-q12":IT,"mock-exam-6-co-q13":RT,"mock-exam-6-co-q14":UT,"mock-exam-6-co-q15":AD,"mock-exam-6-co-q16":GT,"mock-exam-6-co-q17":JT,"mock-exam-6-co-q18":jD,"mock-exam-6-co-q19":MD,"mock-exam-6-co-q20":ZT,"mock-exam-6-co-q21":$T,"mock-exam-6-co-q22":nE,"mock-exam-6-os-q23":ND,"mock-exam-6-os-q24":uE,"mock-exam-6-os-q25":oE,"mock-exam-6-os-q26":vE,"mock-exam-6-os-q27":PD,"mock-exam-6-os-q28":SE,"mock-exam-6-os-q29":FD,"mock-exam-6-os-q30":ID,"mock-exam-6-os-q31":LD,"mock-exam-6-os-q32":PE,"mock-exam-6-cn-q33":zD,"mock-exam-6-cn-q34":BD,"mock-exam-6-cn-q35":RE,"mock-exam-6-cn-q36":VD,"mock-exam-6-cn-q37":RE,"mock-exam-6-cn-q38":KE,"mock-exam-6-cn-q39":HE,"mock-exam-6-cn-q40":HD,"mock-exam-6-ds-q41":kD,"mock-exam-6-ds-q42":uT,"mock-exam-6-co-q43":tE,"mock-exam-6-co-q44":QT,"mock-exam-6-os-q45":RD,"mock-exam-6-os-q46":pE,"mock-exam-6-cn-q47":qE,"mock-exam-7-ds-q01":UD,"mock-exam-7-ds-q02":yT,"mock-exam-7-ds-q03":sD,"mock-exam-7-ds-q04":WD,"mock-exam-7-ds-q05":rT,"mock-exam-7-ds-q06":mT,"mock-exam-7-ds-q07":iT,"mock-exam-7-ds-q08":ST,"mock-exam-7-ds-q09":GD,"mock-exam-7-ds-q10":vT,"mock-exam-7-ds-q11":_T,"mock-exam-7-co-q12":KD,"mock-exam-7-co-q13":WT,"mock-exam-7-co-q14":qD,"mock-exam-7-co-q15":JD,"mock-exam-7-co-q16":YD,"mock-exam-7-co-q17":qT,"mock-exam-7-co-q18":XT,"mock-exam-7-co-q19":XD,"mock-exam-7-co-q20":ZT,"mock-exam-7-co-q21":eE,"mock-exam-7-co-q22":qT,"mock-exam-7-os-q23":ZD,"mock-exam-7-os-q24":vE,"mock-exam-7-os-q25":uE,"mock-exam-7-os-q26":QD,"mock-exam-7-os-q27":CE,"mock-exam-7-os-q28":$D,"mock-exam-7-os-q29":eO,"mock-exam-7-os-q30":tO,"mock-exam-7-os-q31":nO,"mock-exam-7-os-q32":tE,"mock-exam-7-cn-q33":rO,"mock-exam-7-cn-q34":iO,"mock-exam-7-cn-q35":zE,"mock-exam-7-cn-q36":aO,"mock-exam-7-cn-q37":KE,"mock-exam-7-cn-q38":oO,"mock-exam-7-cn-q39":ZE,"mock-exam-7-cn-q40":sO,"mock-exam-7-ds-q41":OT,"mock-exam-7-ds-q42":oT,"mock-exam-7-co-q43":$T,"mock-exam-7-co-q44":JT,"mock-exam-7-os-q45":kE,"mock-exam-7-os-q46":xE,"mock-exam-7-cn-q47":HE,"mock-exam-8-ds-q01":cO,"mock-exam-8-ds-q02":iD,"mock-exam-8-ds-q03":lO,"mock-exam-8-ds-q04":nT,"mock-exam-8-ds-q05":cT,"mock-exam-8-ds-q06":gT,"mock-exam-8-ds-q07":ST,"mock-exam-8-ds-q08":_T,"mock-exam-8-ds-q09":DT,"mock-exam-8-ds-q10":OT,"mock-exam-8-ds-q11":uO,"mock-exam-8-co-q12":LT,"mock-exam-8-co-q13":fO,"mock-exam-8-co-q14":VT,"mock-exam-8-co-q15":WT,"mock-exam-8-co-q16":UT,"mock-exam-8-co-q17":VT,"mock-exam-8-co-q18":LT,"mock-exam-8-co-q19":pO,"mock-exam-8-co-q20":mO,"mock-exam-8-co-q21":eE,"mock-exam-8-co-q22":hO,"mock-exam-8-os-q23":iE,"mock-exam-8-os-q24":sE,"mock-exam-8-os-q25":oE,"mock-exam-8-os-q26":SO,"mock-exam-8-os-q27":yE,"mock-exam-8-os-q28":EE,"mock-exam-8-os-q29":vO,"mock-exam-8-os-q30":OE,"mock-exam-8-os-q31":yO,"mock-exam-8-os-q32":bO,"mock-exam-8-cn-q33":wO,"mock-exam-8-cn-q34":TO,"mock-exam-8-cn-q35":EO,"mock-exam-8-cn-q36":DO,"mock-exam-8-cn-q37":OO,"mock-exam-8-cn-q38":GE,"mock-exam-8-cn-q39":JE,"mock-exam-8-cn-q40":XE,"mock-exam-8-ds-q41":dO,"mock-exam-8-ds-q42":fT,"mock-exam-8-co-q43":gO,"mock-exam-8-co-q44":_O,"mock-exam-8-os-q45":xO,"mock-exam-8-os-q46":CO,"mock-exam-8-cn-q47":kO},PO={"jingcheng-exam-5-co-q44":`每次先用虚地址查 TLB，再用物理地址查 Cache。两种命中分开计数；只有换出脏块才写回。`,"jingcheng-exam-8-co-q43":`先把两个数组换算成主存块，再看它们能否同时驻留。第（4）问的随机替换不能按 LRU 算。`,"jingcheng-exam-8-co-q44":`按「虚页号 → 页框号 → 物理地址 → Cache」走一遍。页表项无效时，先处理缺页。`,"mock-exam-5-co-q43":`先数 Cache 行和组。所有访问都落在同一组后，只需维护这组的四个标记。`,"mock-exam-8-co-q44":`页内偏移随地址翻译原样保留；块内偏移从物理地址的最低几位再取。`,"wangdao-mock1-major-43":`每问重新算「块号 → 行或组」。冲突消失后，再数每块首次访问的缺失。`,"mock-exam-1-co-q43":`先确认两个数组同页，再算首地址相差多少个 Cache 块。每读一个元素就紧接着写一个。`,"mock-exam-3-co-q43":`转移偏移用取指后的 PC；数据 Cache 只跟踪循环中的数据地址，不计取指。`,"jingcheng-exam-6-os-q46":`三种置换算法都从同一张原始页表开始。各自找出牺牲页，再复用它的页框。`,"jingcheng-exam-7-os-q45":`从给出的物理地址倒推用了哪个页框，再查原来是谁占这个页框。`,"jingcheng-exam-8-os-q46":`位示图决定可用页框，FIFO 决定换掉哪一页。命中不改变装入顺序。`,"mock-exam-6-os-q45":`先将作业大小除以页大小并向上取整，确定要找几个空位；位示图大小则按全内存算。`,"mock-exam-7-os-q46":`先拆成页号与偏移。算访存次数时，把读页表与最后一次取数据分开。`,"mock-exam-1-os-q45":`先列页号并逐次更新 LRU。缺页和不缺页各算一套时间，最后按比例加权。`,"mock-exam-3-os-q46":`先写一行或一列的页号序列，再判断下一轮访问时前一轮的页还在不在。`,"vm-lru-array-page-faults":`先写出循环结束时的驻留页。随机置换一问只看语句 3 会不会淘汰语句 4 要用的页。`,"wangdao-mock1-major-46":`从页目录判断页大小：4KB 页继续查二级页表；4MB 页直接用目录项，保留低 22 位偏移。`,"wangdao-2027-v5-q46":`把地址拆分、LRU 选页和调度分开。脏页只影响是否写回，I/O 完成后才唤醒并重试。`,"wangdao-2027-v6-q43":`虚页号查 TLB，物理地址查 Cache。读 short 需要在同一行取两个相邻字节，再按小端拼接。`,"wangdao-2027-v6-q45":`100B 一页，用整除取页号；单独画出 FIFO 和 LRU 的访问次序，时间题再区分初查与重试。`,"wangdao-2027-v8-q45":`先算页内偏移，再按 LRU 记录每次映射；缺页耗时不能漏算返回后重试取数。`},FO;function IO(){return FO||=new Promise((e,t)=>{let n=indexedDB.open(`course-notebook-images`,1),r=!1;n.onupgradeneeded=()=>{n.result.createObjectStore(`images`,{keyPath:`id`}).createIndex(`materialId`,`materialId`)},n.onerror=()=>{FO=void 0,t(n.error)},n.onblocked=()=>{r=!0,FO=void 0,t(Error(`图片存储被其他页面占用，请关闭其他讲义标签页后刷新。`))},n.onsuccess=()=>{let t=n.result;if(r){t.close();return}t.onversionchange=()=>{t.close(),FO=void 0},e(t)}}),FO}async function LO(e,t){let n=await IO();return new Promise((r,i)=>{let a=n.transaction(`images`,e);a.onabort=()=>i(a.error||Error(`图片存储操作失败。`));try{let e=t(a.objectStore(`images`));a.oncomplete=()=>r(e.result)}catch(e){a.abort(),i(e)}})}function RO(e){return LO(`readonly`,t=>t.index(`materialId`).getAll(e))}async function zO(e){e.length&&await LO(`readwrite`,t=>{for(let n=0;n<e.length-1;n++)t.add(e[n]);return t.add(e[e.length-1])})}async function BO(e){await LO(`readwrite`,t=>t.delete(e))}var VO={ds:`数据结构`,co:`计算机组成原理`,os:`操作系统`,cn:`计算机网络`,rare:`冷门专区`,other:`单题收录`},HO=[`ds`,`co`,`os`,`cn`,`rare`,`other`],UO=/^\s*(?:[（(]\s*[一二三四五六七八九十]+\s*[)）]|[一二三四五六七八九十]+\s*[、.．]|\d+\s*[、.．)])\s*/;function WO(e){for(let t of e.split(`
+`)){let e=t.trim();if(!e)continue;let n=(/^#{1,6}\s+(\S.*)$/.exec(e)?.[1]??e.replace(/^[*_>]+/,``).trim()).replace(UO,``).replace(/[：:]\s*$/,``).trim();if(n)return n.length>48?`${n.slice(0,47)}…`:n}return`未命名知识点`}function GO(e,t){let n=/-(ds|co|os|cn)-q\d+$/.exec(e);return n?.[1]?n[1]:t===`rare-topics`?`rare`:`other`}var KO=new Map;for(let e of Kw)for(let t of e.materials)t.type===`题目`&&KO.set(t.id,{id:t.id,title:t.title,lessonId:e.id,lessonTitle:e.title,chapter:t.chapter,subject:GO(t.id,e.id),questionNumber:t.questionNumber});var qO=[...KO.values()],JO=new Map;for(let[e,t]of Object.entries(NO)){let n=JO.get(t);n?n.push(e):JO.set(t,[e])}var YO=[...JO].map(([e,t])=>{let n=[...t].sort(),r=[...new Set(n.map(e=>KO.get(e)?.subject??`other`))].sort((e,t)=>HO.indexOf(e)-HO.indexOf(t));return{key:n[0],label:WO(e),body:e,questionIds:n,subjects:r}}).sort((e,t)=>e.key.localeCompare(t.key));function XO(e,t){let n=new Map(t.map(e=>[e.id,e])),r=[...e].sort((e,t)=>{let n=HO.indexOf(e.subjects[0])-HO.indexOf(t.subjects[0]);return n===0?e.label.localeCompare(t.label,`zh-CN`):n}),i=e=>{let t=new Map(e.map((e,t)=>[e.key,t])),r=new Map;for(let i of e)for(let e of i.questionIds){if(!n.has(e))continue;let a=r.get(e);a?a.push(t.get(i.key)):r.set(e,[t.get(i.key)])}return[...n.values()].sort((t,n)=>{let i=r.get(t.id)??[e.length],a=r.get(n.id)??[e.length],o=i.reduce((e,t)=>e+t,0)/i.length-a.reduce((e,t)=>e+t,0)/a.length;return o===0?t.id.localeCompare(n.id):o})},a=i(r);for(let e=0;e<2;e+=1){let e=new Map(a.map((e,t)=>[e.id,t])),t=new Map;for(let n of r){let r=n.questionIds.filter(t=>e.has(t)).map(t=>e.get(t));t.set(n.key,r.length?r.reduce((e,t)=>e+t,0)/r.length:a.length)}r=[...r].sort((e,n)=>{let r=HO.indexOf(e.subjects[0])-HO.indexOf(n.subjects[0]);return r===0?t.get(e.key)-t.get(n.key):r}),a=i(r)}let o=new Set(a.map(e=>e.id)),s=r.flatMap(e=>e.questionIds.filter(e=>o.has(e)).map(t=>({from:e,to:n.get(t)})));return{knowledge:r,questions:a,edges:s}}var ZO=296,QO=336,$O=168,ek=16,tk=24,nk=32,rk=12,ik=62,ak=/[\u2E80-\u9FFF\uFF00-\uFFEF]/g;function ok(e,t){let n=(e.match(ak)??[]).length;return n*t+(e.length-n)*t*.56}function sk(e,t,n){if(ok(e,n)<=t)return e;let r=e.length;for(;r>1&&ok(`${e.slice(0,r)}…`,n)>t;)--r;return`${e.slice(0,r)}…`}var ck=e=>ek+e*nk+tk/2,lk=[`all`,`ds`,`co`,`os`,`cn`,`rare`,`other`],uk={all:qO.length};for(let e of qO)uk[e.subject]=(uk[e.subject]??0)+1;var dk=YO.filter(e=>e.questionIds.length>1).length;function fk({hrefFor:e}){let[t,n]=(0,S.useState)(`all`),[r,i]=(0,S.useState)(``),[a,o]=(0,S.useState)(!0),[s,c]=(0,S.useState)(null),[l,u]=(0,S.useState)(null);(0,S.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.hash.slice(1)).get(`p`);c(e&&YO.some(t=>t.key===e)?e:null)}return e(),window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]);let d=l??s,{layout:f,counts:p,truncated:m}=(0,S.useMemo)(()=>{let e=r.trim().toLowerCase(),n=new Set;if(e){for(let t of YO)if(t.label.toLowerCase().includes(e))for(let e of t.questionIds)n.add(e)}let i=qO.filter(r=>(t===`all`||r.subject===t)&&(!e||n.has(r.id)||`${r.title} ${r.chapter} ${r.lessonTitle}`.toLowerCase().includes(e))),o=new Set(i.map(e=>e.id)),s=new Map,c=YO.filter(e=>{let t=e.questionIds.reduce((e,t)=>e+ +!!o.has(t),0);return s.set(e.key,t),t>0&&(!a||t>1)}),l=new Set;for(let e of c)for(let t of e.questionIds)o.has(t)&&l.add(t);let u=XO(c,i.filter(e=>l.has(e.id)));return{layout:u,counts:s,truncated:YO.length>u.knowledge.length||qO.length>u.questions.length}},[t,r,a]),h=new Map(f.knowledge.map((e,t)=>[e.key,t])),g=new Map(f.questions.map((e,t)=>[e.id,t])),_=d==null?null:h.has(d)?`knowledge`:`question`,v=new Set,y=new Set;for(let e of f.edges)_===`knowledge`&&e.from.key===d?y.add(e.to.id):_===`question`&&e.to.id===d&&v.add(e.from.key);let b=(e,t)=>_===`knowledge`?e===d:t===d,x=e=>!!d&&!(_===`knowledge`?e.key===d:v.has(e.key)),ee=e=>!!d&&!(_===`question`?e.id===d:y.has(e.id)),te=ek*2+ZO+$O+QO,ne=ek*2+Math.max(f.knowledge.length,f.questions.length)*nk,re=ek+ZO+$O;return(0,k.jsxs)(`section`,{className:`mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6`,"aria-label":`知识点关联图`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-end justify-between gap-4`,children:[(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`h1`,{className:`font-display text-2xl font-semibold`,children:`知识点关联图`}),(0,k.jsx)(`p`,{className:`mt-2 max-w-2xl text-sm leading-7 text-muted-foreground`,children:`左列是题下的「基础知识」块，右列是复用同一块的题目，连线表示这道题确实挂了这条知识点。一条线跨到多个题目，就是反复被考的位置。`})]}),(0,k.jsxs)(`output`,{className:`text-sm text-muted-foreground`,children:[f.knowledge.length,` 个知识点 · `,f.questions.length,` 道题 ·`,` `,f.edges.length,` 条连线`]})]}),(0,k.jsx)(`div`,{className:`mt-5 flex flex-wrap gap-2`,"aria-label":`按科目筛选`,children:lk.map(e=>(0,k.jsxs)(`button`,{className:`filter-chip ${t===e?`active`:``}`,"aria-pressed":t===e,onClick:()=>n(e),children:[e===`all`?`全部科目`:VO[e],(0,k.jsx)(`span`,{className:`ml-2 text-xs text-muted-foreground`,children:uk[e]??0})]},e))}),(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center gap-3`,children:[(0,k.jsxs)(`div`,{className:`relative min-w-64 flex-1`,children:[(0,k.jsx)(ve,{className:`absolute left-3 top-2.5 text-muted-foreground`,size:16}),(0,k.jsx)(`input`,{className:`search-input`,"aria-label":`搜索知识点或题目`,placeholder:`搜索知识点或题目…`,value:r,onChange:e=>i(e.target.value)})]}),(0,k.jsx)(`button`,{className:`filter-chip ${a?`active`:``}`,"aria-pressed":a,onClick:()=>o(!a),children:a?`只看被多题共用`:`显示全部（含 ${YO.length-dk} 个单题知识点）`}),s&&(0,k.jsx)(`a`,{className:`filter-chip`,href:`#view=graph`,children:`取消锁定`})]}),f.knowledge.length===0?(0,k.jsx)(`p`,{className:`mt-6 rounded-xl border border-border bg-muted p-6 text-center text-sm text-muted-foreground`,children:`没有符合条件的知识点。换个科目或关键词，或放开「只看被多题共用」。`}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`div`,{className:`mt-5 max-h-[70vh] overflow-auto rounded-xl border border-border bg-background`,children:(0,k.jsxs)(`svg`,{width:te,height:ne,viewBox:`0 0 ${te} ${ne}`,"aria-label":`知识点关联图：${f.knowledge.length} 个知识点关联 ${f.questions.length} 道题`,children:[(0,k.jsx)(`g`,{fill:`none`,children:f.edges.map(e=>{let t=b(e.from.key,e.to.id),n=ck(h.get(e.from.key)),r=ck(g.get(e.to.id));return(0,k.jsx)(`path`,{d:`M ${ek+ZO} ${n} C ${ek+ZO+ik} ${n}, ${re-ik} ${r}, ${re} ${r}`,stroke:`var(--repro-accent)`,strokeWidth:t&&d?1.8:1.1,style:{opacity:d?t?.9:.06:.3}},`${e.from.key}:${e.to.id}`)})}),(0,k.jsx)(`g`,{children:f.knowledge.map((e,t)=>{let n=_===`knowledge`&&d===e.key;return(0,k.jsxs)(`a`,{href:`#view=graph&p=${encodeURIComponent(e.key)}`,onMouseEnter:()=>u(e.key),onMouseLeave:()=>u(null),onFocus:()=>u(e.key),onBlur:()=>u(null),"aria-current":s===e.key?`true`:void 0,style:{cursor:`pointer`,opacity:x(e)?.35:1},children:[(0,k.jsx)(`title`,{children:`${e.label} · ${p.get(e.key)??0} 道题`}),(0,k.jsx)(`rect`,{x:ek,y:ck(t)-tk/2,width:ZO,height:tk,rx:6,style:{fill:n?`var(--primary)`:`var(--accent)`,stroke:n?`var(--primary)`:`var(--input)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:ek+10,y:ck(t)+4,fontSize:rk,style:{fill:n?`var(--primary-foreground)`:`var(--accent-foreground)`},children:sk(e.label,ZO-20,rk)}),(0,k.jsx)(`text`,{x:ek+ZO+8,y:ck(t)+4,fontSize:rk,style:{fill:`var(--muted-foreground)`},children:p.get(e.key)??0})]},e.key)})}),(0,k.jsx)(`g`,{children:f.questions.map((t,n)=>{let r=_===`question`&&d===t.id,i=t.questionNumber===void 0?``:`第 ${t.questionNumber} 题 · `;return(0,k.jsxs)(`a`,{href:e(t.lessonId,t.id),onMouseEnter:()=>u(t.id),onMouseLeave:()=>u(null),style:{cursor:`pointer`,opacity:ee(t)?.35:1},children:[(0,k.jsx)(`title`,{children:`${t.lessonTitle} · ${i}${t.title}`}),(0,k.jsx)(`rect`,{x:re,y:ck(n)-tk/2,width:QO,height:tk,rx:6,style:{fill:r?`var(--primary)`:`var(--secondary)`,stroke:r?`var(--primary)`:`var(--border)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:re+10,y:ck(n)+4,fontSize:rk,style:{fill:r?`var(--primary-foreground)`:`var(--foreground)`},children:sk(`${i}${t.title}`,QO-20,rk)})]},t.id)})})]})}),(0,k.jsxs)(`p`,{className:`mt-3 text-xs leading-6 text-muted-foreground`,children:[`悬停任一节点高亮它的连线；点左侧知识点可锁定并生成可分享的链接，点右侧题目直接跳到该题。`,m&&` 当前筛选隐藏了其余节点。`,a&&` 已隐藏 ${YO.length-dk} 个只服务单道题的知识点。`]})]})]})}function pk({topics:e,label:t=`交互讲解`}){let[n,r]=(0,S.useState)(0),i=e[n];return(0,k.jsxs)(`section`,{className:`mt-6 rounded-xl border border-border bg-muted p-4 sm:p-5`,"aria-label":t,children:[(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-sm font-semibold text-primary`,children:t}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`点开每一问，按步骤走一遍`})]}),(0,k.jsx)(`div`,{className:`mb-4 flex flex-wrap gap-2`,role:`tablist`,"aria-label":`题目小问`,children:e.map((e,t)=>(0,k.jsx)(`button`,{type:`button`,role:`tab`,"aria-selected":t===n,onClick:()=>r(t),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(t===n?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e.label},e.id))}),(0,k.jsx)(`div`,{role:`tabpanel`,"aria-label":i.label,children:i.content})]})}function mk({steps:e,unit:t=`步`,ariaLabel:n}){let[r,i]=(0,S.useState)(0),a=e[r];return(0,k.jsxs)(`div`,{"aria-label":n,children:[a.visual&&(0,k.jsx)(`div`,{className:`mb-3`,children:a.visual}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:a.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:a.detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between gap-2`,children:[(0,k.jsxs)(`button`,{type:`button`,onClick:()=>i(Math.max(0,r-1)),disabled:r===0,className:`action-button disabled:opacity-40`,children:[(0,k.jsx)(ce,{size:16}),`上一步`]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[`第 `,r+1,` / `,e.length,` `,t]}),(0,k.jsxs)(`button`,{type:`button`,onClick:()=>i(Math.min(e.length-1,r+1)),disabled:r===e.length-1,className:`action-button disabled:opacity-40`,children:[`下一步`,(0,k.jsx)(le,{size:16})]})]})]})}function hk({fields:e,caption:t}){let[n,r]=(0,S.useState)(0);return(0,k.jsxs)(`div`,{children:[t&&(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:t}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,role:`group`,"aria-label":`地址字段`,children:e.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,"aria-pressed":t===n,onClick:()=>r(t),className:`min-w-0 flex-1 rounded-md border p-3 text-left transition-colors `+(t===n?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-lg font-semibold tracking-wider`,children:e.bits}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:e.name})]},e.name))}),(0,k.jsx)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:e[n].detail})]})}function $({label:e,value:t,hint:n}){return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-lg tabular-nums`,children:t}),n&&(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:n})]})}var gk=[{op:`初始状态`,parent:[1,2,3,4,5,6,7,8,9],detail:`9 个单元素集合，每个结点都是根，高度都是 1。`},{op:`Union(1,2)`,parent:[2,2,3,4,5,6,7,8,9],detail:`同高 1，编号大的 2 当根，高度变 2。`},{op:`Union(3,4)`,parent:[2,2,4,4,5,6,7,8,9],detail:`同高 1，4 当根，高度变 2。`},{op:`Union(5,6)`,parent:[2,2,4,4,6,6,7,8,9],detail:`同高 1，6 当根，高度变 2。`},{op:`Union(7,8)`,parent:[2,2,4,4,6,6,8,8,9],detail:`同高 1，8 当根，高度变 2。`},{op:`Union(2,4)`,parent:[2,4,4,4,6,6,8,8,9],detail:`两树同高 2，4 当根，高度变 3。`},{op:`Union(8,9)`,parent:[2,4,4,4,6,6,8,8,8],detail:`9 高 1，矮树挂到高树根 8，高度仍是 2。`},{op:`Union(6,8)`,parent:[2,4,4,4,6,8,8,8,8],detail:`两树同高 2，8 当根，高度变 3。`},{op:`Find(5)`,parent:[2,4,4,4,6,8,8,8,8],path:[5,6,8],detail:`5→6→8 返回 8；U1 不压缩，双亲一个也不改。`},{op:`Union(4,8)`,parent:[2,4,4,8,6,8,8,8,8],detail:`两树同高 3，8 当根，高度变 4，只剩一棵树。`},{op:`Find(1)`,parent:[2,4,4,8,6,8,8,8,8],path:[1,2,4,8],detail:`1→2→4→8 返回 8；最长路径 8→4→2→1 共四层。`}],_k=[{op:`初始状态`,parent:[1,2,3,4,5,6,7,8,9],detail:`9 个单元素集合，每个集合大小都是 1。`},{op:`Union(1,2)`,parent:[2,2,3,4,5,6,7,8,9],detail:`大小相同，编号大的 2 当根，集合大小变 2。`},{op:`Union(3,4)`,parent:[2,2,4,4,5,6,7,8,9],detail:`大小相同，4 当根，集合大小变 2。`},{op:`Union(5,6)`,parent:[2,2,4,4,6,6,7,8,9],detail:`大小相同，6 当根，集合大小变 2。`},{op:`Union(7,8)`,parent:[2,2,4,4,6,6,8,8,9],detail:`大小相同，8 当根，集合大小变 2。`},{op:`Union(2,4)`,parent:[2,4,4,4,6,6,8,8,9],detail:`两集合各 2 个结点，4 当根，集合大小变 4。`},{op:`Union(8,9)`,parent:[2,4,4,4,6,6,8,8,8],detail:`9 的集合只有 1 个结点，挂到根 8，大小变 3。`},{op:`Union(6,8)`,parent:[2,4,4,4,6,8,8,8,8],detail:`6 的集合 2 个 < 8 的集合 3 个，6 挂到 8，大小变 5。`},{op:`Find(5)`,parent:[2,4,4,4,8,8,8,8,8],path:[5,6,8],detail:`5→6→8 返回 8；压缩后 5、6 直接指向 8，7、9 不动。`},{op:`Union(4,8)`,parent:[2,4,4,8,8,8,8,8,8],detail:`4 的集合 4 个 < 8 的 5 个，4 挂到 8，大小变 9；孩子不搬。`},{op:`Find(1)`,parent:[8,8,4,8,8,8,8,8,8],path:[1,2,4,8],detail:`1→2→4→8 返回 8；压缩 1、2、4，3 不在路径上仍指 4。`}];function vk(e,t){return e.flatMap((e,n)=>n+1!==e&&e===t?[n+1]:[])}function yk(e,t){let n=vk(e,t);return 1+(n.length?Math.max(...n.map(t=>yk(e,t))):0)}function bk({id:e,parent:t,path:n}){let r=vk(t,e);return(0,k.jsxs)(`li`,{children:[(0,k.jsx)(`span`,{className:`inline-flex h-7 min-w-7 items-center justify-center rounded-md border px-1.5 font-mono text-sm `+(n.includes(e)?`border-primary bg-primary text-primary-foreground`:`border-border bg-card`),children:e}),r.length>0&&(0,k.jsx)(`ul`,{className:`ml-3.5 border-l border-border pl-3`,children:r.map(e=>(0,k.jsx)(bk,{id:e,parent:t,path:n},e))})]})}function xk({parent:e,path:t=[],metric:n}){let r=e.flatMap((e,t)=>e===t+1?[t+1]:[]),i=t=>e.reduce((n,r,i)=>{let a=i+1;for(;e[a-1]!==a;)a=e[a-1];return a===t?n+1:n},0);return(0,k.jsx)(`div`,{className:`flex flex-wrap items-start gap-5 rounded-lg border border-border bg-card p-3`,children:r.map(r=>(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`ul`,{children:(0,k.jsx)(bk,{id:r,parent:e,path:t})}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:n===`height`?`高度 ${yk(e,r)}`:`大小 ${i(r)} · 高 ${yk(e,r)}`})]},r))})}function Sk({parent:e,caption:t}){return(0,k.jsxs)(`div`,{className:`mt-2`,children:[(0,k.jsx)(`p`,{className:`mb-1 text-xs text-muted-foreground`,children:t}),(0,k.jsx)(`div`,{className:`grid grid-cols-9 gap-1 text-center text-xs`,children:e.map((e,t)=>(0,k.jsxs)(`div`,{className:`rounded border border-border bg-card py-1`,children:[(0,k.jsx)(`span`,{className:`block text-muted-foreground`,children:t+1}),(0,k.jsx)(`span`,{className:`block font-mono font-semibold`,children:e})]},t))})]})}function Ck(e,t){return e.map(e=>({title:e.op,detail:e.detail,visual:(0,k.jsxs)(`div`,{children:[e.path&&(0,k.jsxs)(`p`,{className:`mb-2 font-mono text-sm`,children:[`查找路径：`,e.path.join(` → `),`，返回 `,e.path[e.path.length-1]]}),(0,k.jsx)(xk,{parent:e.parent,path:e.path,metric:t}),(0,k.jsx)(Sk,{parent:e.parent,caption:`双亲数组（根指向自己）`})]})}))}function wk(){return(0,k.jsx)(pk,{topics:[{id:`u1`,label:`① 按高度合并 U1`,content:(0,k.jsx)(mk,{steps:Ck(gk,`height`)})},{id:`u2`,label:`② 按大小合并 U2`,content:(0,k.jsx)(mk,{steps:Ck(_k,`size`)})},{id:`result`,label:`③ 结论对照`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`U1 最终根`,value:`8`,hint:`高度 4，8→4→2→1`}),(0,k.jsx)($,{label:`U2 最终根`,value:`8`,hint:`仍有 8→4→3 三层`}),(0,k.jsx)($,{label:`Find(5)`,value:`5→6→8`,hint:`返回 8`}),(0,k.jsx)($,{label:`Find(1)`,value:`1→2→4→8`,hint:`返回 8`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`U1：`}),`只按高度合并，Find 不压缩，最后是一棵高 4 的树。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`U2：`}),`按集合大小合并，每次 Find 立即压缩；压缩只改访问过的路径，结点 3 仍指向 4。`]})]}),(0,k.jsx)(Sk,{parent:[2,4,4,8,6,8,8,8,8],caption:`U1 最终双亲数组`}),(0,k.jsx)(Sk,{parent:[8,8,4,8,8,8,8,8,8],caption:`U2 最终双亲数组`})]})}]})}var Tk=[{title:`首结点 8 必保留`,detail:`逆置后首结点是原尾结点，右侧没有结点，suffixMax 记为 8。`,list:[8,3,13,2,5],max:8,verdict:`保留 8`},{title:`3 < 8，删除 3`,detail:`右侧最大值 8 严格大于 3，摘链删除；suffixMax 不变。`,list:[8,3,13,2,5],drop:1,max:8,verdict:`删除 3`},{title:`13 ≥ 8，保留 13`,detail:`13 不小于 suffixMax，保留并更新 suffixMax = 13。`,list:[8,13,2,5],max:13,verdict:`保留 13`},{title:`2 < 13，删除 2`,detail:`2 的右侧最大值是 13，严格大于 2，删除。`,list:[8,13,2,5],drop:2,max:13,verdict:`删除 2`},{title:`5 < 13，删除 5`,detail:`5 的右侧最大值是 13，删除；扫描结束。`,list:[8,13,5],drop:2,max:13,verdict:`删除 5`},{title:`筛除完成：8→13`,detail:`保留下来的结点都满足右侧没有更大值，等待再逆置。`,list:[8,13],max:13,verdict:`扫描结束`}];function Ek({list:e,drop:t}){return(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`head →`}),e.map((n,r)=>(0,k.jsxs)(`span`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`inline-flex h-9 min-w-9 items-center justify-center rounded-md border px-2 font-mono `+(t===r?`border-destructive bg-destructive/10 text-destructive line-through`:`border-border bg-secondary/40`),children:n}),r<e.length-1&&(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`→`})]},r)),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`→ ∧`})]})}function Dk(){return(0,k.jsx)(pk,{topics:[{id:`reverse`,label:`① 先逆置`,content:(0,k.jsx)(mk,{steps:[{title:`原链表 5→2→13→3→8`,detail:`每个结点是否删除，只看它右侧的最大值，而不是紧邻的 next。`,visual:(0,k.jsx)(Ek,{list:[5,2,13,3,8]})},{title:`逆置后 8→3→13→2→5`,detail:`原来的右侧变成已经扫描过的一侧，一个 suffixMax 就能代表右侧最大值。`,visual:(0,k.jsx)(Ek,{list:[8,3,13,2,5]})}]})},{id:`scan`,label:`② 维护最大值并删除`,content:(0,k.jsx)(mk,{steps:Tk.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(Ek,{list:e.list,drop:e.drop}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`suffixMax（已扫描最大值）`,value:e.max}),(0,k.jsx)($,{label:`本步判定`,value:e.verdict,hint:`严格小于才删除，相等保留`})]})]})}))})},{id:`back`,label:`③ 再逆置`,content:(0,k.jsx)(mk,{steps:[{title:`把 8→13 逆置`,detail:`筛除时链表是反的，最后再逆置一次，恢复保留结点的原相对次序。`,visual:(0,k.jsx)(Ek,{list:[8,13]})},{title:`结果 13→8`,detail:`13 右侧没有更大值，8 右侧有 13，所以只保留这两个。`,visual:(0,k.jsx)(Ek,{list:[13,8]})}]})},{id:`cost`,label:`④ 复杂度`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`时间复杂度`,value:`Θ(n)`,hint:`两次逆置 + 一次筛除`}),(0,k.jsx)($,{label:`额外空间`,value:`O(1)`,hint:`几个指针和一个整数`}),(0,k.jsx)($,{label:`相等值`,value:`保留`,hint:`只删严格小于`}),(0,k.jsx)($,{label:`题例结果`,value:`13→8`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`关键：`}),`删除 3 后前驱不前进，从 prev->next 继续；先摘链再释放，避免访问已释放结点。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`边界：`}),`严格递减链表原样保留，严格递增链表只留尾结点。`]})]})]})}]})}var Ok=[[0,0,4,null,null],[0,0,3,7,null],[4,3,0,1,6],[null,7,1,0,2],[null,null,6,2,0]],kk=[0,1,2,3,4],Ak=[{visited:[0],lowcost:[0,0,4,null,null],pick:null,sum:0,title:`初始：S = {0}`,detail:`lowcost[j] 直接抄 Edge[0][j]，visited[0] = 1。顶点 1 的候选边权已经是 0。`},{visited:[0,1],lowcost:[0,0,3,7,null],pick:{v:1,via:0,w:0},sum:0,title:`第 1 轮：选 0–1，权 0`,detail:`0 权边也是合法边权：归属只看 visited，lowcost 只存候选边权，两者不能合并。`},{visited:[0,1,2],lowcost:[0,0,3,1,6],pick:{v:2,via:1,w:3},sum:3,title:`第 2 轮：选 1–2，权 3`,detail:`用 Edge[2][*] 松弛：lowcost[3] 由 7 降到 1，lowcost[4] 记为 6。`},{visited:[0,1,2,3],lowcost:[0,0,3,1,2],pick:{v:3,via:2,w:1},sum:4,title:`第 3 轮：选 2–3，权 1`,detail:`lowcost[4] 由 6 降到 2，走 3–4 比 2–4 便宜。`},{visited:[0,1,2,3,4],lowcost:[0,0,3,1,2],pick:{v:4,via:3,w:2},sum:6,title:`第 4 轮：选 3–4，权 2`,detail:`5 个顶点全部并入，返回 6。选出的边：0–1(0)、1–2(3)、2–3(1)、3–4(2)。`}];function jk({visited:e,pick:t}){return(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`mx-auto border-collapse text-center text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 font-medium`,children:`i \\ j`}),kk.map(t=>(0,k.jsxs)(`th`,{className:`p-1 font-medium `+(e.includes(t)?`text-primary`:``),children:[`j=`,t]},t))]})}),(0,k.jsx)(`tbody`,{children:Ok.map((n,r)=>(0,k.jsxs)(`tr`,{children:[(0,k.jsxs)(`th`,{className:`p-1 text-xs font-medium `+(e.includes(r)?`text-primary`:`text-muted-foreground`),children:[`i=`,r]}),n.map((n,i)=>{let a=t!==null&&(t.via===r&&t.v===i||t.v===r&&t.via===i),o=e.includes(r)&&e.includes(i);return(0,k.jsx)(`td`,{className:`border p-1.5 font-mono tabular-nums `+(a?`border-primary bg-primary/15 font-semibold`:o?`border-border bg-secondary/50`:`border-border/60 text-muted-foreground`),children:n===null?`∞`:n},i)})]},r))})]})})}function Mk({round:e}){return(0,k.jsx)(`div`,{className:`grid grid-cols-5 gap-2`,children:e.lowcost.map((t,n)=>{let r=e.visited.includes(n);return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border p-2 text-center `+(r?`bg-secondary/50`:`bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`lowcost[`,n,`]`]}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-lg tabular-nums `+(r?`text-muted-foreground`:``),children:r?`—`:t===null?`∞`:t}),(0,k.jsx)(`span`,{className:`mt-0.5 block text-xs text-muted-foreground`,children:r?`已并入`:`候选`})]},n)})})}var Nk=[[`visited 与 lowcost 分开`,`题面允许 0 权边，不能用权值是否为 0 代替“是否在 S 中”。`],[`比较用严格 <`,`min 初值为 INT_MAX，写成 <= 会把“无边”哨兵当成候选边。`],[`松弛直取边权`,`lowcost[j] = Edge[k][j]，不是 lowcost[k] + Edge[k][j]（那是 Dijkstra）。`],[`先处理 n <= 1`,`单顶点没有生成树边，直接返回 0。`]];function Pk(){let[e,t]=(0,S.useState)(0),n=Ak[e];return(0,k.jsx)(pk,{topics:[{id:`matrix`,label:`① 邻接矩阵`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`对角线为 0，∞ 表示 INT_MAX（无边），其余为边权；矩阵对称。`}),(0,k.jsx)(jk,{visited:[],pick:null}),(0,k.jsx)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[[`零权边`,`Edge[0][1] = 0 是真实边权。若用 lowcost[j] == 0 判断“已在 S 中”，这条边会被漏选。`],[`INT_MAX 哨兵`,`它只表示“无边”，不是边权；选最小边必须用严格小于，否则会把哨兵选进来。`]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block text-xs text-muted-foreground`,children:e}),t]},e))})]})},{id:`prim`,label:`② Prim 逐轮`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(jk,{visited:n.visited,pick:n.pick}),(0,k.jsx)(`div`,{className:`mt-3`,children:(0,k.jsx)(Mk,{round:n})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`本轮选中边`,value:n.pick?`${n.pick.via}–${n.pick.v}`:`—`,hint:`跨切割最小边`}),(0,k.jsx)($,{label:`边权`,value:n.pick?n.pick.w:`—`}),(0,k.jsx)($,{label:`累计 sum`,value:n.sum}),(0,k.jsx)($,{label:`已并入 |S|`,value:`${n.visited.length} / 5`})]}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:n.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:n.detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex items-center justify-between gap-2`,children:[(0,k.jsxs)(`button`,{type:`button`,onClick:()=>t(Math.max(0,e-1)),disabled:e===0,className:`action-button disabled:opacity-40`,children:[(0,k.jsx)(ce,{size:16}),`上一步`]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[`第 `,e+1,` / `,Ak.length,` 步`]}),(0,k.jsxs)(`button`,{type:`button`,onClick:()=>t(Math.min(Ak.length-1,e+1)),disabled:e===Ak.length-1,className:`action-button disabled:opacity-40`,children:[`下一步`,(0,k.jsx)(le,{size:16})]})]})]})},{id:`code`,label:`③ 代码要点`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:Nk.map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{className:`block text-sm`,children:e}),(0,k.jsx)(`span`,{className:`mt-1 block text-sm leading-6 text-muted-foreground`,children:t})]},e))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`时间复杂度`,value:`O(n²)`,hint:`每轮两次 O(n) 扫描`}),(0,k.jsx)($,{label:`空间复杂度`,value:`O(n)`,hint:`visited + lowcost`}),(0,k.jsx)($,{label:`外层轮数`,value:`n − 1`,hint:`每次并入一个顶点`}),(0,k.jsx)($,{label:`示例返回`,value:`6`,hint:`0+3+1+2`})]})]})}]})}var Fk=[{code:`p->next = pre->next;`,why:`先把插入位置的原后继 s 存进 p->next。必须最先做：空 3 会覆盖 pre->next，晚取就丢了 s。`},{code:`pre->next->prior = p;`,why:`插在中间时原后继 s 存在，把它的前驱改成 p。插到表尾时 pre->next 为空，外面已有 if 判断。`},{code:`pre->next = p;`,why:`把 p 接到 pre 之后，正向链变成 pre → p → s。`},{code:`p->prior = pre;`,why:`补反向链。p 一定有前驱（至少是头结点 L），所以这一条不用判空。`}],Ik=[{ins:5,checks:`2≤5 ✓，pre->next 为空停`,count:1,sorted:`{2,5}`},{ins:3,checks:`2≤3 ✓，5≤3 ✗`,count:2,sorted:`{2,3,5}`},{ins:5,checks:`2≤5 ✓，3≤5 ✓，5≤5 ✓，到表尾停`,count:3,sorted:`{2,3,5,5}`},{ins:1,checks:`2≤1 ✗`,count:1,sorted:`{1,2,3,5,5}`},{ins:4,checks:`1≤4 ✓，2≤4 ✓，3≤4 ✓，5≤4 ✗`,count:4,sorted:`{1,2,3,4,5,5}`}],Lk=Ik.reduce((e,t)=>e+t.count,0),Rk=[{title:`空 1：先存旧后继`,detail:`pre 后面原本是 s。把 s 记进 p->next，此刻 pre->next 还没动。`,fwd:`pre → s`,back:`pre ← s`,third:[`p->next`,`s`,`旧后继已保存`]},{title:`空 2：原后继的前驱改指 p`,detail:`只有插在中间才执行。s 为空（插到表尾）就跳过，否则会解引用空指针。`,fwd:`pre → s`,back:`pre ← p ← s`,third:[`条件`,`pre->next ≠ NULL`,`插到表尾时不做`]},{title:`空 3：正向接上 p`,detail:`pre->next 由 s 改成 p，正向链完整：pre → p → s。`,fwd:`pre → p → s`,back:`pre ← p ← s`,third:[`p->next`,`s`,``]},{title:`空 4：补 p 的前驱`,detail:`反向链最后一段接上，四条指针全部接正；p 的前驱至少是头结点，无需判空。`,fwd:`pre → p → s`,back:`pre ← p ← s`,third:[`p->prior`,`pre`,`一定有前驱`]}];function zk({index:e,open:t,onOpen:n}){return(0,k.jsx)(`button`,{type:`button`,onClick:n,"aria-pressed":t,className:`rounded-md border px-2 py-0.5 font-mono text-xs transition-colors sm:text-sm `+(t?`border-ring bg-accent text-foreground`:`border-input bg-muted hover:bg-accent`),children:t?Fk[e].code:`________ ${e+1}`})}function Bk(){let[e,t]=(0,S.useState)([]),[n,r]=(0,S.useState)(null),i=e=>{t(t=>t.includes(e)?t:[...t,e]),r(e)};return(0,k.jsx)(pk,{topics:[{id:`code`,label:`① 补全四个空`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-8 sm:text-sm`,children:[(0,k.jsx)(`div`,{children:`void sort(DiLinkList L) {`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`DiLNode *p, *pre, *q;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`p = L->next->next;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`L->next->next = NULL;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`while (p != NULL) {`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`q = p->next;`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`pre = L;`}),(0,k.jsx)(`div`,{className:`pl-8`,children:`while (pre->next != NULL && pre->next->data <= p->data)`}),(0,k.jsx)(`div`,{className:`pl-12`,children:`pre = pre->next;`}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(zk,{index:0,open:e.includes(0),onOpen:()=>i(0)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 1`})]}),(0,k.jsx)(`div`,{className:`pl-8`,children:`if (pre->next != NULL)`}),(0,k.jsxs)(`div`,{className:`pl-12`,children:[(0,k.jsx)(zk,{index:1,open:e.includes(1),onOpen:()=>i(1)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 2`})]}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(zk,{index:2,open:e.includes(2),onOpen:()=>i(2)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 3`})]}),(0,k.jsxs)(`div`,{className:`pl-8`,children:[(0,k.jsx)(zk,{index:3,open:e.includes(3),onOpen:()=>i(3)}),(0,k.jsx)(`span`,{className:`ml-2 text-muted-foreground`,children:`// 4`})]}),(0,k.jsx)(`div`,{className:`pl-8`,children:`p = q;`}),(0,k.jsx)(`div`,{className:`pl-4`,children:`}`}),(0,k.jsx)(`div`,{children:`}`})]}),(0,k.jsx)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4 text-sm leading-7`,children:n===null?(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`点任意一个空：先想这行改的是哪条链，再看答案。`}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`strong`,{className:`block font-mono text-primary`,children:Fk[n].code}),(0,k.jsx)(`span`,{className:`mt-2 block text-muted-foreground`,children:Fk[n].why})]})})]})},{id:`chain`,label:`② 指针怎么接`,content:(0,k.jsx)(mk,{steps:Rk.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`正向链`,value:e.fwd}),(0,k.jsx)($,{label:`反向链`,value:e.back}),(0,k.jsx)($,{label:e.third[0],value:e.third[1],hint:e.third[2]||void 0})]})}))})},{id:`count`,label:`③ 比较次数`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:[`初始序列 `,`{2,5,3,5,1,4}`,`；只统计 `,`pre->next->data <= p->data`,` 的求值，判空不算。`]}),(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[520px] text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`轮次`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`待插入`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`比较过程`}),(0,k.jsx)(`th`,{className:`px-3 py-2 text-right font-medium`,children:`次数`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`有序段`})]})}),(0,k.jsxs)(`tbody`,{children:[Ik.map((e,t)=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums text-muted-foreground`,children:t+1}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:e.ins}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs`,children:e.checks}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-right font-mono font-semibold tabular-nums`,children:e.count}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs text-muted-foreground`,children:e.sorted})]},t)),(0,k.jsxs)(`tr`,{className:`border-t-2 border-border bg-secondary/40`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-semibold`,colSpan:3,children:`合计`}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-right font-mono text-base font-semibold tabular-nums`,children:Lk}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-xs text-muted-foreground`,children:`1+2+3+1+4`})]})]})]})}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`第二个 5 遇到相等的 5 仍然后移（条件用 <=），所以插到先出现的 5 之后，排序稳定。`})]})},{id:`cases`,label:`④ 最好最坏`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`严格递增`,value:`n(n−1)/2`,hint:`每轮扫到表尾`}),(0,k.jsx)($,{label:`严格递减`,value:`n − 1`,hint:`每轮第一次就比较失败`}),(0,k.jsx)($,{label:`时间复杂度`,value:`O(n²)`,hint:`比较次数与 n² 同阶`}),(0,k.jsx)($,{label:`稳定性`,value:`稳定`,hint:`相等时继续后移`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`本题代码每轮令 pre = L 从头扫描，递增输入要一路走到尾部，`,(0,k.jsx)(`span`,{className:`font-mono`,children:` 0+1+…+(n−1) = n(n−1)/2 `}),`次，是 Θ(n²)；数组版插入排序从有序段末端向前比较，递增输入只需 n−1 次。差别来自扫描方向，不是双向链表做不到。`]})]})}]})}var Vk=1/0,Hk=5,Uk=[[0,1,0],[1,2,0],[2,3,0],[3,4,0],[0,4,5]];function Wk(){let e=Array.from({length:Hk},(e,t)=>t===0?0:Vk),t=[];for(let n=1;n<=3;n+=1){let n=e.slice(),r=[];for(let[t,i,a]of Uk){if(e[t]===Vk)continue;let o=e[t]+a;o<n[i]&&(r.push({from:t,to:i,w:a,cand:o,before:n[i]}),n[i]=o)}t.push({prev:e,cur:n,relax:r}),e=n}return t}var Gk=Wk(),Kk=e=>e===Vk?`∞`:String(e);function qk({label:e,values:t,changed:n}){return(0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-12 shrink-0 font-mono text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`div`,{className:`flex flex-1 gap-1.5`,children:t.map((e,t)=>(0,k.jsxs)(`div`,{className:`flex-1 rounded-lg border p-1.5 text-center `+(n.includes(t)?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`v`,t]}),(0,k.jsx)(`strong`,{className:`block font-mono text-sm tabular-nums`,children:Kk(e)})]},t))})]})}function Jk(){let[e,t]=(0,S.useState)(0),n=Gk[e],r=n.relax.map(e=>e.to),i=n.cur.filter(e=>e!==Vk).length;return(0,k.jsx)(pk,{topics:[{id:`state`,label:`① 状态定义`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`换乘上限`,value:`2 次`,hint:`中间顶点 ≤2 个`}),(0,k.jsx)($,{label:`边数上限`,value:`3 条`,hint:`换乘次数 + 1`}),(0,k.jsx)($,{label:`递推轮数`,value:`3 轮`,hint:`k = 1, 2, 3`}),(0,k.jsx)($,{label:`答案`,value:`d₃[t]`,hint:`不可达返回 −1`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 font-mono text-xs leading-6 sm:text-sm`,children:[`d₀[s] = 0，d₀[v] = ∞（v ≠ s）`,(0,k.jsx)(`br`,{}),`d_k[v] = min( d_{k−1}[v], min{ d_{k−1}[i] + w(i,v) } )`]}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-6 text-muted-foreground`,children:`第一项 d_{k−1}[v] 表示本轮不用新边，所以 d_k 是「至多 k 条边」，不是「恰好 k 条边」。`})]})},{id:`rounds`,label:`② 逐轮松弛`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`反例图：0→1→2→3→4 每条边权 0，另有直达边 0→4 权 5；求 0 到 4 至多 3 条边的最小总等待`}),(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q41-round`,children:[(0,k.jsx)(`span`,{children:`拖动查看每一轮`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` / 3 轮`]})]}),(0,k.jsx)(`input`,{id:`q41-round`,type:`range`,min:0,max:2,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`space-y-2`,children:[(0,k.jsx)(qk,{label:`prev`,values:n.prev,changed:[]}),(0,k.jsx)(qk,{label:`cur`,values:n.cur,changed:r})]}),(0,k.jsxs)(`ul`,{className:`mt-3 space-y-1.5`,children:[n.relax.length===0&&(0,k.jsx)(`li`,{className:`text-sm text-muted-foreground`,children:`本轮没有更短的候选，cur 与 prev 完全相同。`}),n.relax.map(e=>(0,k.jsxs)(`li`,{className:`rounded-lg border border-border bg-card px-3 py-1.5 font-mono text-xs`,children:[e.from,` → `,e.to,`：prev[`,e.from,`] `,Kk(n.prev[e.from]),` + `,e.w,` = `,e.cand,`，cur[`,e.to,`] 由 `,Kk(e.before),` 降为 `,e.cand]},`${e.from}-${e.to}`))]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`轮次 k`,value:e+1}),(0,k.jsx)($,{label:`本轮松弛`,value:`${n.relax.length} 条边`}),(0,k.jsx)($,{label:`可达顶点`,value:`${i} / 5`}),(0,k.jsx)($,{label:`d_k[4]`,value:Kk(n.cur[4])})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`每轮只从 prev 加一条边：0→1、0→4 在第 1 轮松弛，1→2 要等第 2 轮，2→3 要等第 3 轮。`})]})},{id:`answer`,label:`③ 答案与复杂度`,content:(0,k.jsx)(mk,{steps:[{title:`三轮后 d₃[4] = 5`,detail:`0→1→2→3→4 那条 0 权链要 4 条边，三轮只到 3 条边；合法方案只剩直达边 0→4，权 5。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`无约束最短路`,value:`0`,hint:`用了 4 条边，非法`}),(0,k.jsx)($,{label:`至多 3 条边`,value:`5`,hint:`0→4 直达`}),(0,k.jsx)($,{label:`d₃[4]`,value:`5`,hint:`三轮结束`}),(0,k.jsx)($,{label:`不可达`,value:`−1`,hint:`d₃[t] 仍为 ∞`})]})},{title:`单数组就地松弛会多走边`,detail:`同一轮里 0→1、1→2、2→3、3→4 会连锁更新，一轮就走完 4 条边，d[4] 被错算成 0。`},{title:`「至多」不是「恰好」`,detail:`0→2 权 2、2→3 权 1、0→3 权 9：至多 3 条边的最优是 3（只用 2 条边），只算恰好 3 条边会漏掉。`},{title:`复杂度`,detail:`每轮检查全部 n² 个有序顶点对，共 3 轮；额外空间只有 prev、cur 两个长度为 n 的数组。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`时间`,value:`O(3n²) = O(n²)`}),(0,k.jsx)($,{label:`额外空间`,value:`O(n)`})]})}]})}]})}var Yk=1e3,Xk=20,Zk=Yk/Xk,Qk=5,$k=Zk/Qk,eA=Zk*2,tA=Qk-1,nA=Zk*2,rA=eA+nA*2,iA=[{label:`初始`,groups:[`1`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`10`],passes:0,io:eA},{label:`第 1 趟后`,groups:[`1–4`,`5–8`,`9–10`],passes:1,io:eA+nA},{label:`第 2 趟后`,groups:[`1–3`],passes:2,io:rA}];function aA(){let[e,t]=(0,S.useState)(0),[n,r]=(0,S.useState)(!1),i=iA[e],a=n?[5,4,9,2]:[5,1,9,2];return(0,k.jsx)(pk,{topics:[{id:`runs`,label:`① 初始归并段`,content:(0,k.jsx)(mk,{steps:[{title:`1000 条记录 ÷ 20 条/块 = 50 个数据块`,detail:`记录数除以每块能存的记录数，得到文件占用的磁盘块数。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`记录数`,value:Yk}),(0,k.jsx)($,{label:`每块记录数`,value:Xk}),(0,k.jsx)($,{label:`数据块数`,value:`${Zk} 块`})]})},{title:`50 块 ÷ 5 块/段 = 10 个初始归并段`,detail:`内存一次装 5 块，排好序写出就是一段，所以段数等于数据块数除以 5。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`内存工作区`,value:`${Qk} 块`}),(0,k.jsx)($,{label:`初始归并段`,value:`${$k} 个`})]})},{title:`生成阶段要 100 次块 I/O`,detail:`50 块读进内存、排好再写回磁盘，读 50 次加写 50 次，共 100 次。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`读`,value:`50 块`}),(0,k.jsx)($,{label:`写`,value:`50 块`}),(0,k.jsx)($,{label:`合计`,value:`100 次`,hint:`块 I/O`})]})}]})},{id:`passes`,label:`② 路数与趟数`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:[`内存 5 块 = k 个输入缓冲 + 1 个输出缓冲，故 k + 1 ≤ 5，最大归并路数 k = `,tA]}),(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q42-stage`,children:[(0,k.jsx)(`span`,{children:`拖动查看归并推进`}),(0,k.jsx)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:i.label})]}),(0,k.jsx)(`input`,{id:`q42-stage`,type:`range`,min:0,max:2,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsx)(`div`,{className:`space-y-2`,children:iA.map((t,n)=>(0,k.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-16 shrink-0 text-xs text-muted-foreground`,children:t.label}),(0,k.jsx)(`div`,{className:`flex flex-1 flex-wrap gap-1`,children:t.groups.map(t=>(0,k.jsx)(`span`,{className:`rounded-md border px-1.5 py-0.5 font-mono text-xs `+(n===e?`border-primary bg-accent`:`border-border bg-card text-muted-foreground`),children:t},t))}),(0,k.jsxs)(`span`,{className:`shrink-0 font-mono text-xs tabular-nums`,children:[t.groups.length,` 段`]})]},t.label))}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`段数按 ⌈段数 / 4⌉ 收拢：10 → ⌈10/4⌉ = 3 → ⌈3/4⌉ = 1，共 2 趟归并。`}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`最大归并路数`,value:`k = ${tA}`}),(0,k.jsx)($,{label:`已完成趟数`,value:`${i.passes} 趟`}),(0,k.jsx)($,{label:`每趟块 I/O`,value:`${nA} 次`,hint:`50 读 + 50 写`}),(0,k.jsx)($,{label:`累计块 I/O`,value:`${i.io} 次`})]}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`总块 I/O = 100（生成）+ 2 × 100（两趟归并）= `,rA,` 次。`]})]})},{id:`loser`,label:`③ 败者树`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`固定 4 个叶结点，内部结点记「败者」段号，冠军另外保存；不足 4 路用 +∞ 虚拟段补足`}),(0,k.jsxs)(`div`,{className:`space-y-2 text-center`,children:[(0,k.jsxs)(`div`,{className:`mx-auto w-44 rounded-lg border border-primary bg-accent px-2 py-1`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`根：败者`}),(0,k.jsx)(`strong`,{className:`font-mono tabular-nums`,children:n?`4`:`2`})]}),(0,k.jsx)(`div`,{className:`mx-auto grid w-full max-w-sm grid-cols-2 gap-2`,children:[{v:`5`,d:`左子树`},{v:`9`,d:`右子树`}].map(e=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card px-2 py-1`,children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[e.d,`：败者`]}),(0,k.jsx)(`strong`,{className:`font-mono tabular-nums`,children:e.v})]},e.d))}),(0,k.jsx)(`div`,{className:`grid grid-cols-4 gap-2`,children:a.map((e,t)=>(0,k.jsxs)(`div`,{className:`rounded-lg border p-2 `+(t===1?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`段`,t+1,` 队首`]}),(0,k.jsx)(`strong`,{className:`block font-mono tabular-nums`,children:e})]},t))})]}),(0,k.jsxs)(`div`,{className:`mt-3 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`button`,{type:`button`,onClick:()=>r(!n),className:`action-button`,children:n?`还原到调整前`:`输出 1，段②补入 4`}),(0,k.jsxs)(`span`,{className:`font-mono text-sm tabular-nums`,children:[`冠军 = `,n?2:1]})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`叶结点`,value:`4 个`,hint:`含虚拟段`}),(0,k.jsx)($,{label:`树高`,value:`⌈log₂4⌉ = 2`}),(0,k.jsx)($,{label:`建树比较`,value:`k − 1 = 3 次`}),(0,k.jsx)($,{label:`每次调整`,value:`2 次`,hint:`叶到根两层`})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`输出 1 后从该段补入 4：4 与左子树的败者 5 比较胜出上浮，再与根的败者 2 比较，2 成为新冠军——只比 2 次，不必重比四个队首。`})]})}]})}var oA=1024e3,sA=32,cA=oA/sA,lA=cA+2048/sA;function uA(){let[e,t]=(0,S.useState)(0),n=cA+Math.floor(e/2),r=lA+Math.floor(e/2),i=n%64==r%64,a=e%2==0,o=8*(e+1),s=8*Math.ceil((e+1)/2);return(0,k.jsx)(pk,{topics:[{id:`page`,label:`① 是否同页`,content:(0,k.jsx)(mk,{steps:[{title:`每个数组占 2KB`,detail:`128 × 4 个 int × 4B = 2048B。a 的虚拟地址范围是 0x80490000～0x804907FF。`,visual:(0,k.jsx)($,{label:`数组 a 大小`,value:`2048 B = 2 KB`,hint:`128 行 × 4 列 × 4 字节`})},{title:`b 紧接在 a 后面`,detail:`b 从 0x80490800 开始，到 0x80490FFF 结束。两个数组首尾相接，中间没有空隙。`,visual:(0,k.jsx)($,{label:`数组 b 虚拟地址范围`,value:`0x80490800 ～ 0x80490FFF`})},{title:`整段落在同一个 4KB 页内`,detail:`页大小 4KB = 0x1000，页按 0x1000 对齐。0x80490000～0x80490FFF 正好是一个页，所以 a、b 同页。`,visual:(0,k.jsx)($,{label:`结论`,value:`同页`,hint:`0x80490000 是 0x1000 的整数倍，页内偏移 0～0xFFF`})}]})},{id:`fields`,label:`② 地址字段`,content:(0,k.jsx)(hk,{caption:`32 位物理地址，Cache 数据区 2KB、块 32B、直接映射`,fields:[{name:`标记 Tag`,bits:`21 位`,detail:`块内偏移 5 位 + 行号 6 位 = 11 位，剩下 32 − 11 = 21 位作标记。`},{name:`行号 Index`,bits:`6 位`,detail:`行数 = 2KB ÷ 32B = 64 行，log₂64 = 6 位，直接映射时行号就是块号对 64 取余。`},{name:`块内偏移 Offset`,bits:`5 位`,detail:`块大小 32B，log₂32 = 5 位，用来在块内定位具体字节。`}]})},{id:`blocks`,label:`③ 块号`,content:(0,k.jsx)(mk,{steps:[{title:`a[0][0] 的物理地址`,detail:`虚拟地址 0x80490000 对应的物理地址是 0x000fa000，直接除以块大小 32 得到块号。`,visual:(0,k.jsx)($,{label:`a[0][0] 块号`,value:`32000`,hint:`0x000fa000 ÷ 32 = 1024000 ÷ 32`})},{title:`一行只有 16B，占半个块`,detail:`a[2][0] 相对首地址偏移 2 × 4 × 4B = 32B，正好跨过一个整块，所以块号加 1。`,visual:(0,k.jsx)($,{label:`a[2][0] 块号`,value:`32001`,hint:`0x000fa020 ÷ 32`})},{title:`为什么 a[0] 和 a[1] 同块`,detail:`一行 4 个 int 共 16B，两块才能装下 32B 的块，所以第 0、1 行共用第 32000 块，第 2、3 行共用第 32001 块。`,visual:(0,k.jsx)($,{label:`a[0][·] 与 a[1][·]`,value:`同属第 32000 块`,hint:`16B + 16B = 32B 恰好一块`})}]})},{id:`miss`,label:`④ 缺失率`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q43-row`,children:[(0,k.jsx)(`span`,{children:`拖动查看第 i 轮循环（0～127）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`i = `,e]})]}),(0,k.jsx)(`input`,{id:`q43-row`,type:`range`,min:`0`,max:`127`,step:`1`,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`a 的块号`,value:n}),(0,k.jsx)($,{label:`b 的块号`,value:r}),(0,k.jsx)($,{label:`同一 Cache 行`,value:i?`是`:`否`,hint:`块号对 64 取余相同`}),(0,k.jsx)($,{label:`2 路组号`,value:n%32,hint:`块号对 32 取余`}),(0,k.jsx)($,{label:`本轮 2 路`,value:a?`缺失`:`命中`,hint:a?`换到新块，两条路都空`:`与上一轮同一对块，已在路中`}),(0,k.jsx)($,{label:`本轮直接映射`,value:`缺失`,hint:`两块抢同一行，每次访问都换出`})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`直接映射`}),`读 a、写 b 交替进行，两块抢同一行，每次都把对方换出。`,(0,k.jsxs)(`span`,{className:`mt-1 block font-mono tabular-nums`,children:[`累计缺失 `,o,` / `,8*(e+1),` 次`]})]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`2 路组相联（LRU）`}),`两块可以同时驻留在同一组的两条路里，只有换到新块时才缺。`,(0,k.jsxs)(`span`,{className:`mt-1 block font-mono tabular-nums`,children:[`累计缺失 `,s,` / `,8*(e+1),` 次`]})]})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`每轮 4 个元素、每个元素读 a 写 b 共 2 次访问，所以每轮 8 次。`}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`直接映射：`}),`1024 / 1024 = `,(0,k.jsx)(`strong`,{children:`100%`}),`。`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`2 路组相联：`}),`只有 i 为偶数的 64 轮各缺 2 次，128 / 1024 = `,(0,k.jsx)(`strong`,{children:`12.5%`}),`。`]})]})]})}]})}var dA=[`IF`,`ID`,`EX`,`MEM`,`WB`],fA=15,pA=[{text:`add  $t4, $t1, $t0`,fetch:1,detail:`写 $t4；读 $t1（a 首址）、$t0（字节偏移）。`},{text:`nop`,fetch:2,detail:`占位，等 $t4 在第 5 周期写回。`},{text:`nop`,fetch:3,detail:`占位。`},{text:`nop`,fetch:4,detail:`占位。`},{text:`lw   $t5, 0($t4)`,fetch:5,detail:`用 $t4 作访存地址，写 $t5。ID 在第 6 周期，晚于写回。`},{text:`add  $t7, $t2, $t0`,fetch:6,detail:`写 $t7；读 $t2（b 首址）、$t0。`},{text:`nop`,fetch:7,detail:`占位，等 $t7 在第 10 周期写回。`},{text:`nop`,fetch:8,detail:`占位。`},{text:`nop`,fetch:9,detail:`占位。`},{text:`sw   $t5, 0($t7)`,fetch:10,detail:`读 $t5 作数据、$t7 作地址；ID 在第 11 周期。`},{text:`addi $t0, $t0, 4`,fetch:11,detail:`写 $t0，供下一轮迭代使用。`}],mA={"0:5":!0,"4:6":!0,"5:10":!0,"9:11":!0};function hA(e,t){let n=t-e.fetch;return n>=0&&n<dA.length?dA[n]:``}function gA(){let[e,t]=(0,S.useState)(0);return(0,k.jsx)(pk,{topics:[{id:`regs`,label:`① 寄存器角色`,content:(0,k.jsx)(mk,{steps:[{title:`$t1 存 a 的首地址`,detail:`add $t4,$t1,$t0 把基址与偏移相加，得到 a[i][j] 的地址。`,visual:(0,k.jsx)($,{label:`基址寄存器`,value:`$t1 = &a[0][0]`})},{title:`$t2 存 b 的首地址`,detail:`第三条指令用 $t2 加同一个偏移，所以两数组元素下标一一对应。`,visual:(0,k.jsx)($,{label:`基址寄存器`,value:`$t2 = &b[0][0]`})},{title:`$t0 存字节偏移`,detail:`一个 int 占 4 字节，行优先存放，每轮加 4 指向下一个元素。`,visual:(0,k.jsx)($,{label:`偏移量`,value:`$t0 = 4×(4i+j)`,hint:`addi $t0,$t0,4 推进一轮`})}]})},{id:`raw`,label:`② RAW 相关`,content:(0,k.jsx)(mk,{steps:[{title:`1 → 2：$t4`,detail:`add 写 $t4，lw 立刻拿 $t4 当访存地址，必须先写后读。`,visual:(0,k.jsx)($,{label:`相关`,value:`1 → 2`,hint:`寄存器 $t4`})},{title:`2 → 4：$t5`,detail:`lw 把 M[EA] 读进 $t5，sw 把 $t5 当待存数据写出。`,visual:(0,k.jsx)($,{label:`相关`,value:`2 → 4`,hint:`寄存器 $t5`})},{title:`3 → 4：$t7`,detail:`add 写 $t7，sw 用 $t7 算存储地址 EA，这是最晚的一条约束。`,visual:(0,k.jsx)($,{label:`相关`,value:`3 → 4`,hint:`寄存器 $t7`})},{title:`$t0 不算 RAW`,detail:`指令 5 写 $t0，而 1、3 读 $t0 在它之前，是 WAR；跨迭代的 RAW 不在本题范围。`,visual:(0,k.jsx)($,{label:`涉及 $t0`,value:`WAR（反相关）`,hint:`题目只考虑本次迭代内的 RAW`})}]})},{id:`nop`,label:`③ nop 与时间线`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground`,children:[(0,k.jsx)(`span`,{children:`点指令名看说明；深色格是「生产者 WB」与「消费者 ID」这对冲突点`}),(0,k.jsx)(`span`,{className:`font-mono`,children:`共 6 个 nop`})]}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[680px] border-collapse text-xs`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium text-muted-foreground`,children:`指令`}),Array.from({length:fA},(e,t)=>(0,k.jsx)(`th`,{className:`p-1 font-mono font-medium text-muted-foreground`,children:t+1},t))]})}),(0,k.jsx)(`tbody`,{children:pA.map((n,r)=>(0,k.jsxs)(`tr`,{className:r===e?`bg-accent/60`:``,children:[(0,k.jsx)(`td`,{className:`whitespace-nowrap p-1 font-mono`,children:(0,k.jsx)(`button`,{type:`button`,onClick:()=>t(r),className:`rounded px-1 text-left hover:underline`,children:n.text})}),Array.from({length:fA},(e,t)=>{let i=hA(n,t+1),a=mA[`${r}:${t+1}`];return(0,k.jsx)(`td`,{className:`border border-border/60 p-1 text-center font-mono `+(a?`bg-primary font-semibold text-primary-foreground`:i?`bg-card`:``),children:i},t)})]},r))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`font-mono`,children:pA[e].text}),(0,k.jsx)(`p`,{className:`mt-1 text-muted-foreground`,children:pA[e].detail})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`1 后插 nop`,value:`3`,hint:`$t4 第 5 周期才写回`}),(0,k.jsx)($,{label:`2 后插 nop`,value:`0`,hint:`已被后面的等待覆盖`}),(0,k.jsx)($,{label:`3 后插 nop`,value:`3`,hint:`$t7 第 10 周期才写回`}),(0,k.jsx)($,{label:`nop 总数`,value:`6`,hint:`最少值`})]})]})}]})}var _A=4096,vA=[30001,4086,4100,8200,3012,12600,2023,17e3,8201,12601],yA=vA.map(e=>Math.floor(e/_A)),bA=[[7],[7,0],[7,0,1],[0,1,2],[1,2,0],[2,0,3],[2,3,0],[3,0,4],[0,4,2],[4,2,3]],xA=[null,null,null,7,null,1,null,2,3,0],SA=[!1,!1,!1,!1,!0,!1,!0,!1,!1,!1],CA=.2*120,wA=.8*220,TA=20000232;function EA(){let[e,t]=(0,S.useState)(0),n=bA[e],r=SA.slice(0,e+1).filter(e=>!e).length;return(0,k.jsx)(pk,{topics:[{id:`pages`,label:`① 页号序列`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`页大小 4KB = 4096B，页号 = ⌊逻辑地址 ÷ 4096⌋`}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[420px] border-collapse text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`次序`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`逻辑地址`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`÷ 4096`}),(0,k.jsx)(`th`,{className:`p-1 text-right font-medium`,children:`页号`})]})}),(0,k.jsx)(`tbody`,{children:vA.map((e,t)=>(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono tabular-nums text-muted-foreground`,children:t+1}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono tabular-nums`,children:e}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono tabular-nums text-muted-foreground`,children:(e/_A).toFixed(3)}),(0,k.jsx)(`td`,{className:`p-1 text-right font-mono font-semibold tabular-nums`,children:yA[t]})]},e))})]})}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 font-mono text-sm leading-6`,children:`7, 0, 1, 2, 0, 3, 0, 4, 2, 3`})]})},{id:`lru`,label:`② LRU 置换`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q45-step`,children:[(0,k.jsx)(`span`,{children:`拖动查看每次访问后的页框`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` / 10 次`]})]}),(0,k.jsx)(`input`,{id:`q45-step`,type:`range`,min:0,max:9,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsx)(`div`,{className:`grid grid-cols-3 gap-2`,children:[0,1,2].map(t=>{let r=n[t];return(0,k.jsxs)(`div`,{className:`rounded-lg border p-3 text-center `+(r===yA[e]?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsxs)(`span`,{className:`block text-xs text-muted-foreground`,children:[`页框 `,t+1]}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-2xl tabular-nums`,children:r??`—`}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:r===void 0?`空`:t<n.length-1?`较久未用`:`最近使用`})]},t)})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`本次页号`,value:yA[e]}),(0,k.jsx)($,{label:`结果`,value:SA[e]?`命中`:`缺页`,hint:xA[e]===null?void 0:`淘汰页 ${xA[e]}`}),(0,k.jsx)($,{label:`累计缺页`,value:`${r} / ${e+1}`}),(0,k.jsx)($,{label:`缺页率`,value:`${Math.round(r/(e+1)*100)}%`})]}),(0,k.jsx)(`p`,{className:`mt-3 text-sm leading-6 text-muted-foreground`,children:`命中也要更新次序：第 5 次访问页 0，它立刻变成「最近使用」，所以第 6 次淘汰的是页 1。`})]})},{id:`time`,label:`③ 平均访问时间`,content:(0,k.jsx)(mk,{steps:[{title:`不缺页：按 20% 命中率加权`,detail:`命中 20+100，未命中再查一次页表 20+100+100，加权得 200ns。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`TLB 命中 20%`,value:`120 ns`}),(0,k.jsx)($,{label:`TLB 未命中 80%`,value:`220 ns`}),(0,k.jsx)($,{label:`加权`,value:`200 ns`,hint:`${CA} + ${wA}`})]})},{title:`缺页：25ms 之外还有两段`,detail:`发现缺页前 TLB+页表 120ns；处理完重执行且 TLB 命中，再 120ns。`,visual:(0,k.jsx)($,{label:`单次缺页总耗时`,value:`25 000 240 ns`,hint:`120 + 25ms + 120`})},{title:`按 8:2 加权`,detail:`10 次里 8 次缺页、2 次不缺页，缺页项几乎独占结果。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`0.8 × 缺页`,value:`20 000 192 ns`}),(0,k.jsx)($,{label:`0.2 × 不缺页`,value:`40 ns`})]})},{title:`平均访问时间`,detail:`缺页处理时间以 ms 计，普通访存以 ns 计，后者对结果几乎没有影响。`,visual:(0,k.jsx)($,{label:`平均访问时间`,value:`${(TA/1e6).toFixed(6)} ms`,hint:`≈ 20.00ms；缺页 8 次、缺页率 80%`})}]})}]})}var DA={empty:1,mutex:1,fullB:0,fullC:0,fullD:0,count:0},OA=[{title:`初始状态`,detail:`empty=1 表示缓冲区空、首条消息可直接写；三个通知量都为 0。`,s:DA},{title:`A：P(empty)`,detail:`申请写入资格，empty 变 0。若三人还没读完上一条，A 就阻塞在这里。`,s:{...DA,empty:0}},{title:`A：P(mutex) → 写入 → V(mutex)`,detail:`临界区内写缓冲区并把 count 置 3，表示这条消息待三人读取。`,s:{...DA,empty:0,count:3}},{title:`A：V(fullB) V(fullC) V(fullD)`,detail:`分别通知三个消费者，每人一个私有信号量，各只能读一次。`,s:{empty:0,mutex:1,fullB:1,fullC:1,fullD:1,count:3}},{title:`B：P(fullB) → 读 → count=2`,detail:`B 取走自己那份通知，临界区内读取并登记完成，不是最后一个读者。`,s:{empty:0,mutex:1,fullB:0,fullC:1,fullD:1,count:2}},{title:`C：P(fullC) → 读 → count=1`,detail:`C 同理。此时只剩 D 未读，A 仍被 empty=0 挡在写入之前。`,s:{empty:0,mutex:1,fullB:0,fullC:0,fullD:1,count:1}},{title:`D：P(fullD) → 读 → count=0 → V(empty)`,detail:`count 减到 0 说明三人读完，由最后这名读者归还可写资格。`,s:{empty:1,mutex:1,fullB:0,fullC:0,fullD:0,count:0}},{title:`A：写第二条消息`,detail:`empty 已为 1，P(empty) 通过，A 覆盖缓冲区并把 count 重新置 3。`,s:{empty:0,mutex:1,fullB:0,fullC:0,fullD:0,count:3}}];function kA({s:e}){return(0,k.jsx)(`div`,{className:`grid grid-cols-3 gap-2 sm:grid-cols-6`,children:[[`empty`,e.empty],[`mutex`,e.mutex],[`fullB`,e.fullB],[`fullC`,e.fullC],[`fullD`,e.fullD],[`count`,e.count]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border p-2 text-center `+(t>0?`border-primary bg-accent`:`border-border bg-card`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-xs text-muted-foreground`,children:e}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tabular-nums`,children:t})]},e))})}function AA(){return(0,k.jsx)(pk,{topics:[{id:`sem`,label:`① 信号量定义`,content:(0,k.jsx)(`div`,{className:`space-y-2 text-sm leading-6`,children:[[`mutex = 1`,`缓冲区互斥：任何进程读写缓冲区前都要 P，读完 V。`],[`empty = 1`,`缓冲区可写：初值 1，首条消息直接写；由最后一名读者 V。`],[`fullB = fullC = fullD = 0`,`每人一个私有通知，保证同一条消息对每人恰好可见一次。`],[`count = 0`,`当前消息尚未读取的人数，A 每写一条置 3，受 mutex 保护。`]].map(([e,t])=>(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{className:`block font-mono`,children:e}),(0,k.jsx)(`span`,{className:`mt-1 block text-muted-foreground`,children:t})]},e))})},{id:`why`,label:`② 为什么不能只用一个 full`,content:(0,k.jsx)(mk,{steps:[{title:`若设 full = 3`,detail:`A 写一条消息后 V(full) 三次，看起来「有三份可读」。`,visual:(0,k.jsx)($,{label:`错误设计`,value:`full = 3`,hint:`三个消费者共享一个计数`})},{title:`B 连续 P(full) 三次都成功`,detail:`信号量不认人，B 会把同一条消息读三遍。`,visual:(0,k.jsx)($,{label:`后果`,value:`B 读 3 次`,hint:`同一条消息被重复消费`})},{title:`C、D 一次也读不到`,detail:`计数被 B 抽干，C、D 永久阻塞，消息内容也早已被覆盖。`,visual:(0,k.jsx)($,{label:`后果`,value:`C、D 饿死`,hint:`违反「每人恰好一次」`})}]})},{id:`trace`,label:`③ 事件推演`,content:(0,k.jsx)(mk,{steps:OA.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsx)(kA,{s:e.s})}))})},{id:`code`,label:`④ 伪代码`,content:(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 text-xs leading-6`,children:`semaphore mutex=1, empty=1, fullB=0, fullC=0, fullD=0;
 int count = 0;                    /* 受 mutex 保护 */
 
 A() { while (1) {
@@ -54112,21 +55549,21 @@ consumer(ready) { while (1) {
     处理消息;
 } }
 
-B(){ consumer(fullB); }  C(){ consumer(fullC); }  D(){ consumer(fullD); }`})}]})}var wA=`72-56-7F-2B-09-35`,TA=`86-23-D7-FA-20-0B`,EA=`FF-FF-FF-FF-FF-FF`;function DA({dst:e,src:t,ip:n,note:r}){return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 font-mono text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`目的 MAC `}),(0,k.jsx)(`strong`,{children:e})]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`源 MAC　 `}),t]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`IP 头部　`}),n]}),(0,k.jsx)(`p`,{className:`mt-1 font-sans text-xs text-muted-foreground`,children:r})]})}function OA(){return(0,k.jsx)(ok,{topics:[{id:`same`,label:`① 同网段三问`,content:(0,k.jsx)(sk,{steps:[{title:`ARP 请求：只能广播`,detail:`7.23 不知道 7.14 的 MAC，目的 MAC 填全 1；查询的 IP 是 192.168.7.14。`,visual:(0,k.jsx)(DA,{dst:EA,src:wA,ip:`谁是 192.168.7.14？`,note:`广播帧，交换机 S1 向本广播域内所有端口泛洪`})},{title:`ARP 响应：单播回请求方`,detail:`只有 192.168.7.14 认领该 IP，于是单播回应，目的 MAC 是 7.23 的地址。`,visual:(0,k.jsx)(DA,{dst:wA,src:TA,ip:`192.168.7.14 的 MAC 是 86-23-D7-FA-20-0B`,note:`响应帧是单播，不广播`})},{title:`数据帧：下一跳就是目的主机`,detail:`二者同处 192.168.7.0/24，目的 MAC 直接填 7.14，经交换机转发，不经路由器。`,visual:(0,k.jsx)(DA,{dst:TA,src:wA,ip:`192.168.7.23 → 192.168.7.14`,note:`同网段，默认网关不参与`})}]})},{id:`cross`,label:`② 跨网段`,content:(0,k.jsx)(sk,{steps:[{title:`先判网段：不同`,detail:`7.88 在 192.168.7.0/24，8.13 在 192.168.8.0/24，属于两个广播域。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`源`,value:`192.168.7.88`,hint:`左侧局域网`}),(0,k.jsx)($,{label:`目的`,value:`192.168.8.13`,hint:`右侧局域网`})]})},{title:`不能直接 ARP 到 8.13`,detail:`ARP 请求是广播帧，路由器不转发广播，所以它问不到另一个网段的主机。`,visual:(0,k.jsx)($,{label:`结论`,value:`不能`,hint:`ARP 广播被 R1 挡住`})},{title:`它应 ARP 默认网关 R12`,detail:`跨网段时下一跳是网关，7.88 需要的是 R1 在本局域网接口 R12 的 MAC。`,visual:(0,k.jsx)($,{label:`7.88 要解析`,value:`R12 的 MAC`,hint:`同处 192.168.7.0/24`})},{title:`能直接 ARP 8.13 的是 R11`,detail:`R11 与 8.13 同处 192.168.8.0/24，只有它在这个广播域里发得出 ARP 请求。`,visual:(0,k.jsx)($,{label:`可解析 8.13 的接口`,value:`R11`,hint:`R1 右侧接口`})}]})},{id:`hops`,label:`③ 逐跳帧头`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`IP 地址端到端不变，MAC 地址每跳改写`}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[520px] border-collapse text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`跳`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`源 MAC`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`目的 MAC`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`IP 分组`})]})}),(0,k.jsxs)(`tbody`,{children:[(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`1`}),(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`7.88 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono font-semibold`,children:`R12 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono text-xs`,children:`7.88 → 8.13`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`2`}),(0,k.jsx)(`td`,{className:`p-1 font-mono font-semibold`,children:`R11 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`8.13 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono text-xs`,children:`7.88 → 8.13`})]})]})]})}),(0,k.jsxs)(`div`,{className:`mt-3 space-y-2 text-sm leading-6`,children:[(0,k.jsxs)(`p`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{children:`R1 收到帧后：`}),`剥去二层帧头、查路由表，发现 192.168.8.0/24 直连在 R11 上。`]}),(0,k.jsxs)(`p`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{children:`从 R11 重新封装：`}),`源 MAC 换成 R11，目的 MAC 换成 8.13；若缓存里没有就先在右侧广播 ARP。`]}),(0,k.jsxs)(`p`,{className:`rounded-lg bg-accent/70 p-3`,children:[(0,k.jsx)(`strong`,{children:`记住：`}),`交换机只在本广播域内二层转发，跨网段必须经路由器。`]})]})]})}]})}var kA=5e8,AA=400,jA=[{id:`mouse`,name:`鼠标`,queries:50,basis:`题给最低频率 50 次/s`,cpuTime:`40 μs`},{id:`floppy`,name:`软盘`,queries:5e4,basis:`0.1MB/s ÷ 2B = 5×10⁴ 次/s`,cpuTime:`40 ms`},{id:`disk`,name:`硬盘`,queries:5e5,basis:`8MB/s ÷ 16B = 5×10⁵ 次/s`,cpuTime:`0.4 s`}],MA=[{id:`poll`,name:`程序查询`,device:`鼠标`,cost:`0.004%`,cpu:`CPU 反复查接口状态，一直忙等`,why:`开销可忽略，忙等代价很小`},{id:`int`,name:`中断`,device:`软盘`,cost:`4%`,cpu:`设备就绪时打断 CPU，平时 CPU 干别的`,why:`4% 已不可忽略，不宜忙等`},{id:`dma`,name:`DMA`,device:`硬盘`,cost:`40%`,cpu:`DMA 控制器成块搬运，每块结束才中断一次`,why:`40% 太高，必须把搬运交给 DMA`}];function NA(e){let t=e*AA/kA*100;return t<.01?`${t.toFixed(3)}%`:`${t.toFixed(0)}%`}function PA(){let[e,t]=(0,S.useState)(`mouse`),[n,r]=(0,S.useState)(`poll`),i=jA.find(t=>t.id===e)??jA[0],a=MA.find(e=>e.id===n)??MA[0];return(0,k.jsx)(ok,{topics:[{id:`cost`,label:`① 一次查询`,content:(0,k.jsx)(sk,{steps:[{title:`主频 500MHz，一个周期 2ns`,detail:`周期 = 1 ÷ 5×10⁸ s = 2ns。所有开销都要先换算成秒。`,visual:(0,k.jsx)($,{label:`时钟周期`,value:`2 ns`,hint:`1 / 500MHz`})},{title:`一次查询 400 个周期`,detail:`进入查询程序、访问接口、返回，一共 400 周期 = 800ns。`,visual:(0,k.jsx)($,{label:`一次查询耗时`,value:`800 ns`,hint:`400 × 2ns`})},{title:`开销 = 每秒查几次 × 800ns`,detail:`先求每秒查询次数，再乘每次耗时，得到每秒被轮询占用的 CPU 时间。`,visual:(0,k.jsx)($,{label:`计算口径`,value:`次数/s × 800ns`,hint:`结果除以 1s 即为占用百分比`})}]})},{id:`devices`,label:`② 三设备开销`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:jA.map(n=>(0,k.jsx)(`button`,{type:`button`,"aria-pressed":n.id===e,onClick:()=>t(n.id),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(n.id===e?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:n.name},n.id))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`每次查询`,value:`800 ns`,hint:`400 周期`}),(0,k.jsx)($,{label:`每秒查询次数`,value:i.queries.toLocaleString(`en-US`),hint:i.basis}),(0,k.jsx)($,{label:`每秒 CPU 时间`,value:i.cpuTime,hint:`次数 × 800ns`}),(0,k.jsx)($,{label:`CPU 占用`,value:NA(i.queries),hint:`占 1 秒的比例`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`查询频率 = 设备数据率 ÷ 每次查询可传字节数，不是数据率本身。`})]})},{id:`modes`,label:`③ 选方式`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:MA.map(e=>(0,k.jsx)(`button`,{type:`button`,"aria-pressed":e.id===n,onClick:()=>r(e.id),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(e.id===n?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e.name},e.id))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`本题对应设备`,value:a.device}),(0,k.jsx)($,{label:`该设备轮询开销`,value:a.cost,hint:`程序查询方式下的 CPU 占用`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`CPU 做什么`}),a.cpu,(0,k.jsxs)(`span`,{className:`mt-1 block text-muted-foreground`,children:[`理由：`,a.why]})]}),(0,k.jsx)(`div`,{className:`mt-3 space-y-2`,children:jA.map(e=>{let t=e.queries*AA/kA*100;return(0,k.jsxs)(`div`,{className:`flex items-center gap-2 text-xs`,children:[(0,k.jsx)(`span`,{className:`w-10 shrink-0`,children:e.name}),(0,k.jsx)(`span`,{className:`h-2 flex-1 overflow-hidden rounded-full bg-card`,children:(0,k.jsx)(`span`,{className:`block h-full rounded-full bg-primary`,style:{width:`${Math.max(2,t/40*100)}%`}})}),(0,k.jsx)(`span`,{className:`w-14 shrink-0 text-right font-mono tabular-nums`,children:NA(e.queries)})]},e.id)})})]})}]})}var FA=[{id:`registers`,label:`① Y 与 Z`},{id:`decode`,label:`② 指令译码`},{id:`shift`,label:`③ 左移乘 8`},{id:`cycles`,label:`④ 六周期`}],IA=[{title:`第 1 步：一个操作数先进入 Y`,detail:`单总线一次只能传送一个数。先让 MDR 经总线把访存得到的操作数送入 Y，Y 就能稳定保存 ALU 的第一个输入。`,parts:[`MDR`,`Y`],edges:[`MDR-BUS`,`BUS-Y`]},{title:`第 2 步：另一个操作数经总线参与运算`,detail:`R3 把另一个操作数送上总线，ALU 同时读取总线和 Y；运算结果在这一拍锁存到 Z。`,parts:[`R3`,`Y`,`ALU`,`Z`],edges:[`R3-BUS`,`BUS-ALU`,`Y-ALU`,`ALU-Z`]},{title:`第 3 步：Z 再把结果写回 R3`,detail:`因为 ALU 的结果先暂存在 Z，下一拍才能通过总线写回 R3。Y 与 Z 都不是通用寄存器。`,parts:[`Z`,`R3`],edges:[`Z-BUS`,`BUS-R3`]}],LA=[{title:`第 1 拍：R2 → MAR`,detail:`R2 存的是地址，不是要相加的数据。先经单总线把地址送给 MAR，主存才知道要访问哪里。`,parts:[`R2`,`MAR`],edges:[`R2-BUS`,`BUS-MAR`]},{title:`第 2 拍：主存读操作第 1 拍`,detail:`MAR 指定地址，主存开始读取 M[R2]。题目规定一次读访存共需 2 拍，此时不能并行做其他微操作。`,parts:[`MAR`,`M`],edges:[`MAR-M`]},{title:`第 3 拍：主存读操作第 2 拍，数据 → MDR`,detail:`主存读操作完成，取出的操作数锁存到 MDR。注意：MDR 还不是 ALU 的输入寄存器 Y。`,parts:[`M`,`MDR`],edges:[`M-MDR`]},{title:`第 4 拍：MDR → Y`,detail:`通过单总线，将 MDR 中的数据送入 Y，为下一拍 ALU 加法准备第一个操作数。`,parts:[`MDR`,`Y`],edges:[`MDR-BUS`,`BUS-Y`]},{title:`第 5 拍：R3 经总线与 Y 相加 → Z`,detail:`R3 在总线上提供第二个输入；ALU 计算 Y + R3，并在同一拍把结果锁存到 Z。不能在这一拍直接写回 R3。`,parts:[`R3`,`Y`,`ALU`,`Z`],edges:[`R3-BUS`,`BUS-ALU`,`Y-ALU`,`ALU-Z`]},{title:`第 6 拍：Z → R3`,detail:`Z 中保存的求和结果通过总线写回 R3，指令执行完成。总共 1 + 2 + 1 + 1 + 1 = 6 拍。`,parts:[`Z`,`R3`],edges:[`Z-BUS`,`BUS-R3`]}],RA=[{id:`M`,label:`主存`,sub:`Memory`,x:14,y:114,w:112,h:48},{id:`MAR`,label:`MAR`,sub:`地址寄存器`,x:159,y:43,w:92,h:47},{id:`MDR`,label:`MDR`,sub:`数据寄存器`,x:159,y:112,w:92,h:47},{id:`Y`,label:`Y`,sub:`输入暂存`,x:159,y:212,w:92,h:47},{id:`ALU`,label:`ALU`,sub:`算术逻辑单元`,x:159,y:278,w:92,h:47},{id:`Z`,label:`Z`,sub:`结果暂存`,x:159,y:344,w:92,h:47},{id:`R2`,label:`R2`,sub:`地址来源`,x:386,y:43,w:92,h:47},{id:`R3`,label:`R3`,sub:`加数 / 目的`,x:386,y:112,w:92,h:47}],zA=[{id:`R2-BUS`,d:`M386 67 H330`},{id:`BUS-MAR`,d:`M330 67 H251`},{id:`MAR-M`,d:`M159 67 H138 V128 H126`},{id:`M-MDR`,d:`M126 146 H159`},{id:`MDR-BUS`,d:`M251 138 H330`},{id:`BUS-Y`,d:`M330 236 H251`},{id:`R3-BUS`,d:`M386 138 H330`},{id:`BUS-ALU`,d:`M330 300 H251`},{id:`Y-ALU`,d:`M205 259 V278`},{id:`ALU-Z`,d:`M205 325 V344`},{id:`Z-BUS`,d:`M251 368 H330`},{id:`BUS-R3`,d:`M330 171 H365 V148 H386`}];function BA({frame:e}){let t=e.edges.some(e=>e.includes(`BUS`));return(0,k.jsxs)(`div`,{className:`rounded-xl border border-border bg-card p-2 sm:p-3`,children:[(0,k.jsxs)(`svg`,{viewBox:`0 0 500 412`,role:`img`,"aria-label":`单总线结构示意图，深色高亮当前微操作涉及的部件与连接线`,className:`mx-auto block h-auto w-full max-w-[570px]`,children:[(0,k.jsxs)(`defs`,{children:[(0,k.jsx)(`marker`,{id:`q44-arrow`,viewBox:`0 0 8 8`,refX:`7`,refY:`4`,markerWidth:`6`,markerHeight:`6`,orient:`auto-start-reverse`,children:(0,k.jsx)(`path`,{d:`M0 0 L8 4 L0 8 Z`,fill:`var(--muted-foreground)`})}),(0,k.jsx)(`marker`,{id:`q44-active-arrow`,viewBox:`0 0 8 8`,refX:`7`,refY:`4`,markerWidth:`6`,markerHeight:`6`,orient:`auto-start-reverse`,children:(0,k.jsx)(`path`,{d:`M0 0 L8 4 L0 8 Z`,fill:`var(--warm-accent)`})})]}),(0,k.jsx)(`path`,{d:`M330 25 V395`,stroke:t?`var(--warm-accent)`:`var(--input)`,strokeWidth:t?5:3,strokeLinecap:`round`,fill:`none`}),(0,k.jsx)(`text`,{x:`344`,y:`27`,fontSize:`13`,fill:`var(--muted-foreground)`,children:`单总线`}),zA.map(t=>{let n=e.edges.includes(t.id);return(0,k.jsx)(`path`,{d:t.d,fill:`none`,stroke:n?`var(--warm-accent)`:`var(--input)`,strokeWidth:n?3.2:1.5,strokeLinejoin:`round`,markerEnd:n?`url(#q44-active-arrow)`:`url(#q44-arrow)`},t.id)}),RA.map(t=>{let n=e.parts.includes(t.id);return(0,k.jsxs)(`g`,{children:[(0,k.jsx)(`rect`,{x:t.x,y:t.y,width:t.w,height:t.h,rx:`8`,fill:n?`var(--accent)`:`var(--card)`,stroke:n?`var(--warm-accent)`:`var(--border)`,strokeWidth:n?2.5:1.4}),(0,k.jsx)(`text`,{x:t.x+t.w/2,y:t.y+20,fontSize:`16`,textAnchor:`middle`,fontWeight:n?700:500,fill:`var(--foreground)`,children:t.label}),(0,k.jsx)(`text`,{x:t.x+t.w/2,y:t.y+37,fontSize:`12`,textAnchor:`middle`,fill:`var(--muted-foreground)`,children:t.sub})]},t.id)})]}),(0,k.jsx)(`p`,{className:`mt-2 text-center text-xs leading-5 text-muted-foreground`,children:`简化数据流示意（以原题图为准）；深色表示当前步骤，灰色为其他通路。`})]})}function VA({index:e,count:t,onChange:n,unit:r=`步`}){return(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center justify-between gap-3`,children:[(0,k.jsxs)(`button`,{type:`button`,className:`inline-flex h-9 items-center gap-1 rounded-md border border-input bg-card px-3 text-sm transition-colors hover:bg-accent disabled:opacity-40 disabled:hover:bg-card`,disabled:e===0,onClick:()=>n(e-1),children:[(0,k.jsx)(ce,{size:16}),` 上一`,r]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[e+1,` / `,t,` `,r]}),(0,k.jsxs)(`button`,{type:`button`,className:`inline-flex h-9 items-center gap-1 rounded-md bg-primary px-3 text-sm text-primary-foreground transition-colors hover:bg-primary/90`,onClick:()=>n(e===t-1?0:e+1),children:[e===t-1?(0,k.jsx)(_e,{size:16}):null,e===t-1?`重新演示`:`下一`+r,e===t-1?null:(0,k.jsx)(le,{size:16})]})]})}var HA=[{name:`OP2 · 操作码`,bits:`1010`,detail:`高 4 位是 1010，对应 STORE（写存储器），不是 LOAD（1001）。`},{name:`Rs/Rd · 寄存器号`,bits:`10`,detail:`二进制 10 = 十进制 2，所以选中 R2。STORE 使用源寄存器 Rs。`},{name:`保留位`,bits:`00`,detail:`格式 2 第一个字节的低 2 位固定为 00，不表示寄存器或地址。`},{name:`第二字节 · 绝对地址`,bits:`00100011`,detail:`第二字节 23H 是存储器地址：M[23H]，不是立即数 23H。`}],UA=[{code:`LOAD  R0, [23H]`,title:`从内存取出 y`,detail:`R0 ← M[23H]，此时内存尚未改变。`},{code:`MOV   R1, #3`,title:`把移位位数 3 放入 R1`,detail:`#3 是立即数，不是地址为 3 的存储单元。`},{code:`SAL   R0, R1`,title:`左移 3 位相当于乘 8`,detail:`R0 ← R0 << 3。题目已说明不考虑溢出。`},{code:`STORE R0, [23H]`,title:`写回变量 y`,detail:`M[23H] ← R0，完成 y=y*8。`}];function WA(e){return e.toString(2).padStart(8,`0`)}function GA(){let[e,t]=(0,S.useState)(`registers`),[n,r]=(0,S.useState)(0),[i,a]=(0,S.useState)(0),[o,s]=(0,S.useState)(5),[c,l]=(0,S.useState)(0),[u,d]=(0,S.useState)(0),f=o*8,p=c===3?f:o,m=c>=2?f:o,h=c>=1?`3`:`—`,g=e===`cycles`?LA[u]:IA[n];return(0,k.jsxs)(`section`,{"aria-label":`第44题交互式图解`,className:`min-w-0 overflow-hidden rounded-xl border border-border bg-muted`,children:[(0,k.jsxs)(`div`,{className:`border-b border-border px-4 py-4 sm:px-5`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-base font-semibold text-primary`,children:`交互式图解 · 单总线与指令执行`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`里昂第二套 · 第 44 题`})]}),(0,k.jsx)(`p`,{className:`mt-1 text-sm leading-6 text-muted-foreground`,children:`点击切换四个小问；可以逐步观察寄存器、机器码与时钟周期的变化。`})]}),(0,k.jsx)(`div`,{role:`tablist`,"aria-label":`第44题的四个小问`,className:`grid grid-cols-2 gap-2 border-b border-border p-3 sm:grid-cols-4`,children:FA.map(n=>(0,k.jsx)(`button`,{type:`button`,role:`tab`,"aria-selected":e===n.id,onClick:()=>t(n.id),className:`min-h-11 rounded-md border px-2 py-2 text-center text-sm font-medium transition-colors `+(e===n.id?`border-ring bg-accent text-foreground`:`border-input bg-card text-foreground hover:bg-accent`),children:n.label},n.id))}),(0,k.jsxs)(`div`,{role:`tabpanel`,className:`p-4 sm:p-5`,children:[e===`registers`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`div`,{className:`mb-3 flex flex-wrap gap-2`,children:IA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>r(t),"aria-pressed":t===n,className:`rounded-md border px-3 py-1.5 text-xs transition-colors `+(t===n?`border-ring bg-accent font-semibold text-foreground`:`border-input bg-card text-muted-foreground hover:bg-accent hover:text-foreground`),children:[`步骤 `,t+1]},e.title))}),(0,k.jsx)(BA,{frame:g}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:g.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:g.detail})]}),(0,k.jsx)(VA,{index:n,count:IA.length,onChange:r})]}),e===`decode`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`p`,{className:`mb-3 text-sm leading-6 text-muted-foreground`,children:[`机器码 `,(0,k.jsx)(`strong`,{className:`text-foreground`,children:`A8H 23H`}),`；点选不同的位段，看看它们分别代表什么。`]}),(0,k.jsx)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-4`,children:HA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>a(t),"aria-pressed":i===t,className:`min-w-0 rounded-md border p-3 text-left transition-colors `+(t===i?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-lg font-semibold tracking-wider`,children:e.bits}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:e.name})]},e.name))}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:HA[i].name}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7`,children:HA[i].detail})]}),(0,k.jsxs)(`div`,{className:`mt-4 rounded-lg bg-accent/70 p-4 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`译码结果：`}),(0,k.jsx)(`code`,{children:`STORE R2, [23H]`})]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`功能：`}),`M[23H] ← (R2)`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`寻址：`}),`R2 为寄存器直接寻址；[23H] 为直接寻址。`]})]})]}),e===`shift`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q44-y-value`,children:[(0,k.jsx)(`span`,{children:`试着修改初始 y 的值（0～31，避免 8 位溢出）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`y = `,o]})]}),(0,k.jsx)(`input`,{id:`q44-y-value`,type:`range`,min:`0`,max:`31`,step:`1`,value:o,onChange:e=>s(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`原始 y · 8 位二进制`}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tracking-wider tabular-nums`,children:WA(o)})]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`左移 3 位 · y × 8`}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tracking-wider tabular-nums`,children:WA(f)})]})]}),(0,k.jsx)(`div`,{className:`mt-4 space-y-2`,children:UA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>l(t),"aria-pressed":c===t,className:`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors `+(t===c?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`grid size-7 shrink-0 place-items-center rounded-full border border-border text-xs`,children:t+1}),(0,k.jsx)(`span`,{className:`min-w-0 font-mono text-[13px] sm:text-sm`,children:e.code})]},e.code))}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:UA[c].title}),(0,k.jsx)(`p`,{className:`mt-1 text-sm leading-6 text-muted-foreground`,children:UA[c].detail}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm`,children:[(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`R0`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:m})]}),(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`R1`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:h})]}),(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`M[23H]`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:p})]})]})]}),(0,k.jsx)(VA,{index:c,count:UA.length,onChange:l,unit:`条`})]}),e===`cycles`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`p`,{className:`mb-3 text-sm leading-6 text-muted-foreground`,children:[`执行 `,(0,k.jsx)(`code`,{children:`R3 ← (R3) + M[R2]`}),`。取指、译码已完成；访存占两拍且不与其他操作重叠。`]}),(0,k.jsx)(`div`,{className:`mb-4 grid grid-cols-3 gap-2 sm:grid-cols-6`,role:`group`,"aria-label":`选择时钟周期`,children:LA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,"aria-pressed":u===t,onClick:()=>d(t),className:`rounded-md border px-2 py-2 text-center text-sm tabular-nums transition-colors `+(u===t?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:[`第 `,t+1,` 拍`]},e.title))}),(0,k.jsx)(BA,{frame:g}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:g.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:g.detail})]}),(0,k.jsx)(`div`,{className:`mt-3 text-sm font-semibold`,children:`最少 6 个时钟周期：1（送 MAR）+ 2（访存）+ 1（送 Y）+ 1（ALU → Z）+ 1（写回）`}),(0,k.jsx)(VA,{index:u,count:LA.length,onChange:d,unit:`拍`})]})]})]})}var KA=[{name:`mutex`,role:`挂号机互斥`,init:`1`,who:`病人 P，病人 V`},{name:`idle`,role:`空闲医生名额`,init:`n`,who:`病人 P，医生 V`},{name:`patient`,role:`已挂号待诊疗的病人`,init:`0`,who:`医生 P，病人 V`}],qA=String.raw`Patient() {
+B(){ consumer(fullB); }  C(){ consumer(fullC); }  D(){ consumer(fullD); }`})}]})}var jA=`72-56-7F-2B-09-35`,MA=`86-23-D7-FA-20-0B`,NA=`FF-FF-FF-FF-FF-FF`;function PA({dst:e,src:t,ip:n,note:r}){return(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 font-mono text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`目的 MAC `}),(0,k.jsx)(`strong`,{children:e})]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`源 MAC　 `}),t]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`IP 头部　`}),n]}),(0,k.jsx)(`p`,{className:`mt-1 font-sans text-xs text-muted-foreground`,children:r})]})}function FA(){return(0,k.jsx)(pk,{topics:[{id:`same`,label:`① 同网段三问`,content:(0,k.jsx)(mk,{steps:[{title:`ARP 请求：只能广播`,detail:`7.23 不知道 7.14 的 MAC，目的 MAC 填全 1；查询的 IP 是 192.168.7.14。`,visual:(0,k.jsx)(PA,{dst:NA,src:jA,ip:`谁是 192.168.7.14？`,note:`广播帧，交换机 S1 向本广播域内所有端口泛洪`})},{title:`ARP 响应：单播回请求方`,detail:`只有 192.168.7.14 认领该 IP，于是单播回应，目的 MAC 是 7.23 的地址。`,visual:(0,k.jsx)(PA,{dst:jA,src:MA,ip:`192.168.7.14 的 MAC 是 86-23-D7-FA-20-0B`,note:`响应帧是单播，不广播`})},{title:`数据帧：下一跳就是目的主机`,detail:`二者同处 192.168.7.0/24，目的 MAC 直接填 7.14，经交换机转发，不经路由器。`,visual:(0,k.jsx)(PA,{dst:MA,src:jA,ip:`192.168.7.23 → 192.168.7.14`,note:`同网段，默认网关不参与`})}]})},{id:`cross`,label:`② 跨网段`,content:(0,k.jsx)(mk,{steps:[{title:`先判网段：不同`,detail:`7.88 在 192.168.7.0/24，8.13 在 192.168.8.0/24，属于两个广播域。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2`,children:[(0,k.jsx)($,{label:`源`,value:`192.168.7.88`,hint:`左侧局域网`}),(0,k.jsx)($,{label:`目的`,value:`192.168.8.13`,hint:`右侧局域网`})]})},{title:`不能直接 ARP 到 8.13`,detail:`ARP 请求是广播帧，路由器不转发广播，所以它问不到另一个网段的主机。`,visual:(0,k.jsx)($,{label:`结论`,value:`不能`,hint:`ARP 广播被 R1 挡住`})},{title:`它应 ARP 默认网关 R12`,detail:`跨网段时下一跳是网关，7.88 需要的是 R1 在本局域网接口 R12 的 MAC。`,visual:(0,k.jsx)($,{label:`7.88 要解析`,value:`R12 的 MAC`,hint:`同处 192.168.7.0/24`})},{title:`能直接 ARP 8.13 的是 R11`,detail:`R11 与 8.13 同处 192.168.8.0/24，只有它在这个广播域里发得出 ARP 请求。`,visual:(0,k.jsx)($,{label:`可解析 8.13 的接口`,value:`R11`,hint:`R1 右侧接口`})}]})},{id:`hops`,label:`③ 逐跳帧头`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`IP 地址端到端不变，MAC 地址每跳改写`}),(0,k.jsx)(`div`,{className:`overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full min-w-[520px] border-collapse text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`跳`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`源 MAC`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`目的 MAC`}),(0,k.jsx)(`th`,{className:`p-1 text-left font-medium`,children:`IP 分组`})]})}),(0,k.jsxs)(`tbody`,{children:[(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`1`}),(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`7.88 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono font-semibold`,children:`R12 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono text-xs`,children:`7.88 → 8.13`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border/60`,children:[(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`2`}),(0,k.jsx)(`td`,{className:`p-1 font-mono font-semibold`,children:`R11 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono`,children:`8.13 的 MAC`}),(0,k.jsx)(`td`,{className:`p-1 font-mono text-xs`,children:`7.88 → 8.13`})]})]})]})}),(0,k.jsxs)(`div`,{className:`mt-3 space-y-2 text-sm leading-6`,children:[(0,k.jsxs)(`p`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{children:`R1 收到帧后：`}),`剥去二层帧头、查路由表，发现 192.168.8.0/24 直连在 R11 上。`]}),(0,k.jsxs)(`p`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`strong`,{children:`从 R11 重新封装：`}),`源 MAC 换成 R11，目的 MAC 换成 8.13；若缓存里没有就先在右侧广播 ARP。`]}),(0,k.jsxs)(`p`,{className:`rounded-lg bg-accent/70 p-3`,children:[(0,k.jsx)(`strong`,{children:`记住：`}),`交换机只在本广播域内二层转发，跨网段必须经路由器。`]})]})]})}]})}var IA=5e8,LA=400,RA=[{id:`mouse`,name:`鼠标`,queries:50,basis:`题给最低频率 50 次/s`,cpuTime:`40 μs`},{id:`floppy`,name:`软盘`,queries:5e4,basis:`0.1MB/s ÷ 2B = 5×10⁴ 次/s`,cpuTime:`40 ms`},{id:`disk`,name:`硬盘`,queries:5e5,basis:`8MB/s ÷ 16B = 5×10⁵ 次/s`,cpuTime:`0.4 s`}],zA=[{id:`poll`,name:`程序查询`,device:`鼠标`,cost:`0.004%`,cpu:`CPU 反复查接口状态，一直忙等`,why:`开销可忽略，忙等代价很小`},{id:`int`,name:`中断`,device:`软盘`,cost:`4%`,cpu:`设备就绪时打断 CPU，平时 CPU 干别的`,why:`4% 已不可忽略，不宜忙等`},{id:`dma`,name:`DMA`,device:`硬盘`,cost:`40%`,cpu:`DMA 控制器成块搬运，每块结束才中断一次`,why:`40% 太高，必须把搬运交给 DMA`}];function BA(e){let t=e*LA/IA*100;return t<.01?`${t.toFixed(3)}%`:`${t.toFixed(0)}%`}function VA(){let[e,t]=(0,S.useState)(`mouse`),[n,r]=(0,S.useState)(`poll`),i=RA.find(t=>t.id===e)??RA[0],a=zA.find(e=>e.id===n)??zA[0];return(0,k.jsx)(pk,{topics:[{id:`cost`,label:`① 一次查询`,content:(0,k.jsx)(mk,{steps:[{title:`主频 500MHz，一个周期 2ns`,detail:`周期 = 1 ÷ 5×10⁸ s = 2ns。所有开销都要先换算成秒。`,visual:(0,k.jsx)($,{label:`时钟周期`,value:`2 ns`,hint:`1 / 500MHz`})},{title:`一次查询 400 个周期`,detail:`进入查询程序、访问接口、返回，一共 400 周期 = 800ns。`,visual:(0,k.jsx)($,{label:`一次查询耗时`,value:`800 ns`,hint:`400 × 2ns`})},{title:`开销 = 每秒查几次 × 800ns`,detail:`先求每秒查询次数，再乘每次耗时，得到每秒被轮询占用的 CPU 时间。`,visual:(0,k.jsx)($,{label:`计算口径`,value:`次数/s × 800ns`,hint:`结果除以 1s 即为占用百分比`})}]})},{id:`devices`,label:`② 三设备开销`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:RA.map(n=>(0,k.jsx)(`button`,{type:`button`,"aria-pressed":n.id===e,onClick:()=>t(n.id),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(n.id===e?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:n.name},n.id))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`每次查询`,value:`800 ns`,hint:`400 周期`}),(0,k.jsx)($,{label:`每秒查询次数`,value:i.queries.toLocaleString(`en-US`),hint:i.basis}),(0,k.jsx)($,{label:`每秒 CPU 时间`,value:i.cpuTime,hint:`次数 × 800ns`}),(0,k.jsx)($,{label:`CPU 占用`,value:BA(i.queries),hint:`占 1 秒的比例`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`查询频率 = 设备数据率 ÷ 每次查询可传字节数，不是数据率本身。`})]})},{id:`modes`,label:`③ 选方式`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:zA.map(e=>(0,k.jsx)(`button`,{type:`button`,"aria-pressed":e.id===n,onClick:()=>r(e.id),className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(e.id===n?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e.name},e.id))}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`本题对应设备`,value:a.device}),(0,k.jsx)($,{label:`该设备轮询开销`,value:a.cost,hint:`程序查询方式下的 CPU 占用`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`CPU 做什么`}),a.cpu,(0,k.jsxs)(`span`,{className:`mt-1 block text-muted-foreground`,children:[`理由：`,a.why]})]}),(0,k.jsx)(`div`,{className:`mt-3 space-y-2`,children:RA.map(e=>{let t=e.queries*LA/IA*100;return(0,k.jsxs)(`div`,{className:`flex items-center gap-2 text-xs`,children:[(0,k.jsx)(`span`,{className:`w-10 shrink-0`,children:e.name}),(0,k.jsx)(`span`,{className:`h-2 flex-1 overflow-hidden rounded-full bg-card`,children:(0,k.jsx)(`span`,{className:`block h-full rounded-full bg-primary`,style:{width:`${Math.max(2,t/40*100)}%`}})}),(0,k.jsx)(`span`,{className:`w-14 shrink-0 text-right font-mono tabular-nums`,children:BA(e.queries)})]},e.id)})})]})}]})}var HA=[{id:`registers`,label:`① Y 与 Z`},{id:`decode`,label:`② 指令译码`},{id:`shift`,label:`③ 左移乘 8`},{id:`cycles`,label:`④ 六周期`}],UA=[{title:`第 1 步：一个操作数先进入 Y`,detail:`单总线一次只能传送一个数。先让 MDR 经总线把访存得到的操作数送入 Y，Y 就能稳定保存 ALU 的第一个输入。`,parts:[`MDR`,`Y`],edges:[`MDR-BUS`,`BUS-Y`]},{title:`第 2 步：另一个操作数经总线参与运算`,detail:`R3 把另一个操作数送上总线，ALU 同时读取总线和 Y；运算结果在这一拍锁存到 Z。`,parts:[`R3`,`Y`,`ALU`,`Z`],edges:[`R3-BUS`,`BUS-ALU`,`Y-ALU`,`ALU-Z`]},{title:`第 3 步：Z 再把结果写回 R3`,detail:`因为 ALU 的结果先暂存在 Z，下一拍才能通过总线写回 R3。Y 与 Z 都不是通用寄存器。`,parts:[`Z`,`R3`],edges:[`Z-BUS`,`BUS-R3`]}],WA=[{title:`第 1 拍：R2 → MAR`,detail:`R2 存的是地址，不是要相加的数据。先经单总线把地址送给 MAR，主存才知道要访问哪里。`,parts:[`R2`,`MAR`],edges:[`R2-BUS`,`BUS-MAR`]},{title:`第 2 拍：主存读操作第 1 拍`,detail:`MAR 指定地址，主存开始读取 M[R2]。题目规定一次读访存共需 2 拍，此时不能并行做其他微操作。`,parts:[`MAR`,`M`],edges:[`MAR-M`]},{title:`第 3 拍：主存读操作第 2 拍，数据 → MDR`,detail:`主存读操作完成，取出的操作数锁存到 MDR。注意：MDR 还不是 ALU 的输入寄存器 Y。`,parts:[`M`,`MDR`],edges:[`M-MDR`]},{title:`第 4 拍：MDR → Y`,detail:`通过单总线，将 MDR 中的数据送入 Y，为下一拍 ALU 加法准备第一个操作数。`,parts:[`MDR`,`Y`],edges:[`MDR-BUS`,`BUS-Y`]},{title:`第 5 拍：R3 经总线与 Y 相加 → Z`,detail:`R3 在总线上提供第二个输入；ALU 计算 Y + R3，并在同一拍把结果锁存到 Z。不能在这一拍直接写回 R3。`,parts:[`R3`,`Y`,`ALU`,`Z`],edges:[`R3-BUS`,`BUS-ALU`,`Y-ALU`,`ALU-Z`]},{title:`第 6 拍：Z → R3`,detail:`Z 中保存的求和结果通过总线写回 R3，指令执行完成。总共 1 + 2 + 1 + 1 + 1 = 6 拍。`,parts:[`Z`,`R3`],edges:[`Z-BUS`,`BUS-R3`]}],GA=[{id:`M`,label:`主存`,sub:`Memory`,x:14,y:114,w:112,h:48},{id:`MAR`,label:`MAR`,sub:`地址寄存器`,x:159,y:43,w:92,h:47},{id:`MDR`,label:`MDR`,sub:`数据寄存器`,x:159,y:112,w:92,h:47},{id:`Y`,label:`Y`,sub:`输入暂存`,x:159,y:212,w:92,h:47},{id:`ALU`,label:`ALU`,sub:`算术逻辑单元`,x:159,y:278,w:92,h:47},{id:`Z`,label:`Z`,sub:`结果暂存`,x:159,y:344,w:92,h:47},{id:`R2`,label:`R2`,sub:`地址来源`,x:386,y:43,w:92,h:47},{id:`R3`,label:`R3`,sub:`加数 / 目的`,x:386,y:112,w:92,h:47}],KA=[{id:`R2-BUS`,d:`M386 67 H330`},{id:`BUS-MAR`,d:`M330 67 H251`},{id:`MAR-M`,d:`M159 67 H138 V128 H126`},{id:`M-MDR`,d:`M126 146 H159`},{id:`MDR-BUS`,d:`M251 138 H330`},{id:`BUS-Y`,d:`M330 236 H251`},{id:`R3-BUS`,d:`M386 138 H330`},{id:`BUS-ALU`,d:`M330 300 H251`},{id:`Y-ALU`,d:`M205 259 V278`},{id:`ALU-Z`,d:`M205 325 V344`},{id:`Z-BUS`,d:`M251 368 H330`},{id:`BUS-R3`,d:`M330 171 H365 V148 H386`}];function qA({frame:e}){let t=e.edges.some(e=>e.includes(`BUS`));return(0,k.jsxs)(`div`,{className:`rounded-xl border border-border bg-card p-2 sm:p-3`,children:[(0,k.jsxs)(`svg`,{viewBox:`0 0 500 412`,role:`img`,"aria-label":`单总线结构示意图，深色高亮当前微操作涉及的部件与连接线`,className:`mx-auto block h-auto w-full max-w-[570px]`,children:[(0,k.jsxs)(`defs`,{children:[(0,k.jsx)(`marker`,{id:`q44-arrow`,viewBox:`0 0 8 8`,refX:`7`,refY:`4`,markerWidth:`6`,markerHeight:`6`,orient:`auto-start-reverse`,children:(0,k.jsx)(`path`,{d:`M0 0 L8 4 L0 8 Z`,fill:`var(--muted-foreground)`})}),(0,k.jsx)(`marker`,{id:`q44-active-arrow`,viewBox:`0 0 8 8`,refX:`7`,refY:`4`,markerWidth:`6`,markerHeight:`6`,orient:`auto-start-reverse`,children:(0,k.jsx)(`path`,{d:`M0 0 L8 4 L0 8 Z`,fill:`var(--warm-accent)`})})]}),(0,k.jsx)(`path`,{d:`M330 25 V395`,stroke:t?`var(--warm-accent)`:`var(--input)`,strokeWidth:t?5:3,strokeLinecap:`round`,fill:`none`}),(0,k.jsx)(`text`,{x:`344`,y:`27`,fontSize:`13`,fill:`var(--muted-foreground)`,children:`单总线`}),KA.map(t=>{let n=e.edges.includes(t.id);return(0,k.jsx)(`path`,{d:t.d,fill:`none`,stroke:n?`var(--warm-accent)`:`var(--input)`,strokeWidth:n?3.2:1.5,strokeLinejoin:`round`,markerEnd:n?`url(#q44-active-arrow)`:`url(#q44-arrow)`},t.id)}),GA.map(t=>{let n=e.parts.includes(t.id);return(0,k.jsxs)(`g`,{children:[(0,k.jsx)(`rect`,{x:t.x,y:t.y,width:t.w,height:t.h,rx:`8`,fill:n?`var(--accent)`:`var(--card)`,stroke:n?`var(--warm-accent)`:`var(--border)`,strokeWidth:n?2.5:1.4}),(0,k.jsx)(`text`,{x:t.x+t.w/2,y:t.y+20,fontSize:`16`,textAnchor:`middle`,fontWeight:n?700:500,fill:`var(--foreground)`,children:t.label}),(0,k.jsx)(`text`,{x:t.x+t.w/2,y:t.y+37,fontSize:`12`,textAnchor:`middle`,fill:`var(--muted-foreground)`,children:t.sub})]},t.id)})]}),(0,k.jsx)(`p`,{className:`mt-2 text-center text-xs leading-5 text-muted-foreground`,children:`简化数据流示意（以原题图为准）；深色表示当前步骤，灰色为其他通路。`})]})}function JA({index:e,count:t,onChange:n,unit:r=`步`}){return(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center justify-between gap-3`,children:[(0,k.jsxs)(`button`,{type:`button`,className:`inline-flex h-9 items-center gap-1 rounded-md border border-input bg-card px-3 text-sm transition-colors hover:bg-accent disabled:opacity-40 disabled:hover:bg-card`,disabled:e===0,onClick:()=>n(e-1),children:[(0,k.jsx)(ce,{size:16}),` 上一`,r]}),(0,k.jsxs)(`span`,{className:`text-sm tabular-nums text-muted-foreground`,children:[e+1,` / `,t,` `,r]}),(0,k.jsxs)(`button`,{type:`button`,className:`inline-flex h-9 items-center gap-1 rounded-md bg-primary px-3 text-sm text-primary-foreground transition-colors hover:bg-primary/90`,onClick:()=>n(e===t-1?0:e+1),children:[e===t-1?(0,k.jsx)(_e,{size:16}):null,e===t-1?`重新演示`:`下一`+r,e===t-1?null:(0,k.jsx)(le,{size:16})]})]})}var YA=[{name:`OP2 · 操作码`,bits:`1010`,detail:`高 4 位是 1010，对应 STORE（写存储器），不是 LOAD（1001）。`},{name:`Rs/Rd · 寄存器号`,bits:`10`,detail:`二进制 10 = 十进制 2，所以选中 R2。STORE 使用源寄存器 Rs。`},{name:`保留位`,bits:`00`,detail:`格式 2 第一个字节的低 2 位固定为 00，不表示寄存器或地址。`},{name:`第二字节 · 绝对地址`,bits:`00100011`,detail:`第二字节 23H 是存储器地址：M[23H]，不是立即数 23H。`}],XA=[{code:`LOAD  R0, [23H]`,title:`从内存取出 y`,detail:`R0 ← M[23H]，此时内存尚未改变。`},{code:`MOV   R1, #3`,title:`把移位位数 3 放入 R1`,detail:`#3 是立即数，不是地址为 3 的存储单元。`},{code:`SAL   R0, R1`,title:`左移 3 位相当于乘 8`,detail:`R0 ← R0 << 3。题目已说明不考虑溢出。`},{code:`STORE R0, [23H]`,title:`写回变量 y`,detail:`M[23H] ← R0，完成 y=y*8。`}];function ZA(e){return e.toString(2).padStart(8,`0`)}function QA(){let[e,t]=(0,S.useState)(`registers`),[n,r]=(0,S.useState)(0),[i,a]=(0,S.useState)(0),[o,s]=(0,S.useState)(5),[c,l]=(0,S.useState)(0),[u,d]=(0,S.useState)(0),f=o*8,p=c===3?f:o,m=c>=2?f:o,h=c>=1?`3`:`—`,g=e===`cycles`?WA[u]:UA[n];return(0,k.jsxs)(`section`,{"aria-label":`第44题交互式图解`,className:`min-w-0 overflow-hidden rounded-xl border border-border bg-muted`,children:[(0,k.jsxs)(`div`,{className:`border-b border-border px-4 py-4 sm:px-5`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-baseline justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-base font-semibold text-primary`,children:`交互式图解 · 单总线与指令执行`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`里昂第二套 · 第 44 题`})]}),(0,k.jsx)(`p`,{className:`mt-1 text-sm leading-6 text-muted-foreground`,children:`点击切换四个小问；可以逐步观察寄存器、机器码与时钟周期的变化。`})]}),(0,k.jsx)(`div`,{role:`tablist`,"aria-label":`第44题的四个小问`,className:`grid grid-cols-2 gap-2 border-b border-border p-3 sm:grid-cols-4`,children:HA.map(n=>(0,k.jsx)(`button`,{type:`button`,role:`tab`,"aria-selected":e===n.id,onClick:()=>t(n.id),className:`min-h-11 rounded-md border px-2 py-2 text-center text-sm font-medium transition-colors `+(e===n.id?`border-ring bg-accent text-foreground`:`border-input bg-card text-foreground hover:bg-accent`),children:n.label},n.id))}),(0,k.jsxs)(`div`,{role:`tabpanel`,className:`p-4 sm:p-5`,children:[e===`registers`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsx)(`div`,{className:`mb-3 flex flex-wrap gap-2`,children:UA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>r(t),"aria-pressed":t===n,className:`rounded-md border px-3 py-1.5 text-xs transition-colors `+(t===n?`border-ring bg-accent font-semibold text-foreground`:`border-input bg-card text-muted-foreground hover:bg-accent hover:text-foreground`),children:[`步骤 `,t+1]},e.title))}),(0,k.jsx)(qA,{frame:g}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:g.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:g.detail})]}),(0,k.jsx)(JA,{index:n,count:UA.length,onChange:r})]}),e===`decode`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`p`,{className:`mb-3 text-sm leading-6 text-muted-foreground`,children:[`机器码 `,(0,k.jsx)(`strong`,{className:`text-foreground`,children:`A8H 23H`}),`；点选不同的位段，看看它们分别代表什么。`]}),(0,k.jsx)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-4`,children:YA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>a(t),"aria-pressed":i===t,className:`min-w-0 rounded-md border p-3 text-left transition-colors `+(t===i?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`block font-mono text-lg font-semibold tracking-wider`,children:e.bits}),(0,k.jsx)(`span`,{className:`mt-1 block text-xs text-muted-foreground`,children:e.name})]},e.name))}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:YA[i].name}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7`,children:YA[i].detail})]}),(0,k.jsxs)(`div`,{className:`mt-4 rounded-lg bg-accent/70 p-4 text-sm leading-7`,children:[(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`译码结果：`}),(0,k.jsx)(`code`,{children:`STORE R2, [23H]`})]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`功能：`}),`M[23H] ← (R2)`]}),(0,k.jsxs)(`p`,{children:[(0,k.jsx)(`strong`,{children:`寻址：`}),`R2 为寄存器直接寻址；[23H] 为直接寻址。`]})]})]}),e===`shift`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q44-y-value`,children:[(0,k.jsx)(`span`,{children:`试着修改初始 y 的值（0～31，避免 8 位溢出）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`y = `,o]})]}),(0,k.jsx)(`input`,{id:`q44-y-value`,type:`range`,min:`0`,max:`31`,step:`1`,value:o,onChange:e=>s(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`原始 y · 8 位二进制`}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tracking-wider tabular-nums`,children:ZA(o)})]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:`左移 3 位 · y × 8`}),(0,k.jsx)(`strong`,{className:`mt-1 block font-mono text-xl tracking-wider tabular-nums`,children:ZA(f)})]})]}),(0,k.jsx)(`div`,{className:`mt-4 space-y-2`,children:XA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,onClick:()=>l(t),"aria-pressed":c===t,className:`flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors `+(t===c?`border-ring bg-accent`:`border-input bg-card hover:bg-accent`),children:[(0,k.jsx)(`span`,{className:`grid size-7 shrink-0 place-items-center rounded-full border border-border text-xs`,children:t+1}),(0,k.jsx)(`span`,{className:`min-w-0 font-mono text-[13px] sm:text-sm`,children:e.code})]},e.code))}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-3 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:XA[c].title}),(0,k.jsx)(`p`,{className:`mt-1 text-sm leading-6 text-muted-foreground`,children:XA[c].detail}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm`,children:[(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`R0`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:m})]}),(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`R1`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:h})]}),(0,k.jsxs)(`div`,{className:`rounded-md bg-secondary p-2`,children:[`M[23H]`,(0,k.jsx)(`br`,{}),(0,k.jsx)(`strong`,{children:p})]})]})]}),(0,k.jsx)(JA,{index:c,count:XA.length,onChange:l,unit:`条`})]}),e===`cycles`&&(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`p`,{className:`mb-3 text-sm leading-6 text-muted-foreground`,children:[`执行 `,(0,k.jsx)(`code`,{children:`R3 ← (R3) + M[R2]`}),`。取指、译码已完成；访存占两拍且不与其他操作重叠。`]}),(0,k.jsx)(`div`,{className:`mb-4 grid grid-cols-3 gap-2 sm:grid-cols-6`,role:`group`,"aria-label":`选择时钟周期`,children:WA.map((e,t)=>(0,k.jsxs)(`button`,{type:`button`,"aria-pressed":u===t,onClick:()=>d(t),className:`rounded-md border px-2 py-2 text-center text-sm tabular-nums transition-colors `+(u===t?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:[`第 `,t+1,` 拍`]},e.title))}),(0,k.jsx)(qA,{frame:g}),(0,k.jsxs)(`div`,{"aria-live":`polite`,className:`mt-4 rounded-lg border border-border bg-card p-4`,children:[(0,k.jsx)(`h3`,{className:`font-semibold`,children:g.title}),(0,k.jsx)(`p`,{className:`mt-2 text-sm leading-7 text-muted-foreground`,children:g.detail})]}),(0,k.jsx)(`div`,{className:`mt-3 text-sm font-semibold`,children:`最少 6 个时钟周期：1（送 MAR）+ 2（访存）+ 1（送 Y）+ 1（ALU → Z）+ 1（写回）`}),(0,k.jsx)(JA,{index:u,count:WA.length,onChange:d,unit:`拍`})]})]})]})}var $A=[{name:`mutex`,role:`挂号机互斥`,init:`1`,who:`病人 P，病人 V`},{name:`idle`,role:`空闲医生名额`,init:`n`,who:`病人 P，医生 V`},{name:`patient`,role:`已挂号待诊疗的病人`,init:`0`,who:`医生 P，病人 V`}],ej=String.raw`Patient() {
   P(mutex);               // 互斥使用挂号机
   使用挂号机完成挂号;
   V(mutex);               // 先释放挂号机
   P(idle);                // 等空闲医生, 全忙则排队
   V(patient);             // 通知医生: 病人已就绪
   ReceiveTreatment();     // 接受诊疗
-}`,JA=String.raw`Doctor() {
+}`,tj=String.raw`Doctor() {
   while (true) {
     P(patient);           // 等待一名已挂号的病人
     ProvideTreatment();   // 诊疗, 返回即本次结束
     V(idle);              // 结束后才归还空闲名额
   }
-}`;function YA({mutex:e,idle:t,patient:n,queue:r}){return(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`mutex 挂号机`,value:e,hint:`初值 1`}),(0,k.jsx)($,{label:`idle 空闲医生`,value:t,hint:`初值 n`}),(0,k.jsx)($,{label:`patient 待诊疗`,value:n,hint:`初值 0`}),(0,k.jsx)($,{label:`idle 等待队列`,value:r,hint:`FIFO，等待最久者优先`})]})}function XA(){return(0,k.jsx)(ok,{topics:[{id:`sem`,label:`① 三个信号量`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`信号量`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`管什么`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`初值`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`谁 P / 谁 V`})]})}),(0,k.jsx)(`tbody`,{children:KA.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.name}),(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.role}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:e.init}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.who})]},e.name))})]})}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`三类条件各用一个信号量：`,(0,k.jsx)(`strong`,{children:`互斥`}),`（挂号机）、`,(0,k.jsx)(`strong`,{children:`资源名额`}),`（空闲医生）、`,(0,k.jsx)(`strong`,{children:`到达通知`}),`（病人已就绪）。idle 初值是 n 而不是 1。`]})]})},{id:`code`,label:`② 伪代码`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`,children:qA}),(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`,children:JA})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`① 先 V(mutex) 再 P(idle)：不能占着挂号机等医生。`}),(0,k.jsx)(`p`,{children:`② 医生在 ProvideTreatment() 返回后才 V(idle)：否则同一医生被重复计入空闲。`}),(0,k.jsx)(`p`,{children:`③ 病人 P(idle) 成功后才 V(patient)：每次唤醒恰有一名病人配对。`})]})]})},{id:`trace`,label:`③ 时序演示`,content:(0,k.jsx)(sk,{unit:`事件`,steps:[{title:`初始状态（以 n=2 演示）`,detail:`挂号机空闲，2 名医生都空闲，还没有病人挂号。`,visual:(0,k.jsx)(YA,{mutex:1,idle:2,patient:0,queue:`空`})},{title:`病人 P1 挂号`,detail:`P(mutex) 使 1→0，独占挂号机；挂完 V(mutex) 使 0→1，立刻放锁。`,visual:(0,k.jsx)(YA,{mutex:1,idle:2,patient:0,queue:`空`})},{title:`P1 等医生`,detail:`P(idle) 使 2→1，占用一个空闲医生名额，不阻塞。`,visual:(0,k.jsx)(YA,{mutex:1,idle:1,patient:0,queue:`空`})},{title:`P1 通知医生`,detail:`V(patient) 使 0→1，表示有一名已挂号病人就绪。`,visual:(0,k.jsx)(YA,{mutex:1,idle:1,patient:1,queue:`空`})},{title:`医生 D1 接诊 P1`,detail:`P(patient) 使 1→0，取出这名病人并配对诊疗。`,visual:(0,k.jsx)(YA,{mutex:1,idle:1,patient:0,queue:`空`})},{title:`P2 挂号后等医生`,detail:`先 mutex 1→0→1 挂完号，再 P(idle) 使 1→0，此刻医生全忙。`,visual:(0,k.jsx)(YA,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P2 通知医生`,detail:`V(patient) 使 0→1，D2 可以被唤醒。`,visual:(0,k.jsx)(YA,{mutex:1,idle:0,patient:1,queue:`空`})},{title:`医生 D2 接诊 P2`,detail:`P(patient) 使 1→0，两台诊疗同时进行。`,visual:(0,k.jsx)(YA,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P3 挂号后等医生：阻塞`,detail:`挂完号 P(idle) 使 0→−1，无空闲医生，P3 进入 idle 的 FIFO 队列。`,visual:(0,k.jsx)(YA,{mutex:1,idle:-1,patient:0,queue:`P3`})},{title:`D1 诊疗结束`,detail:`ProvideTreatment() 返回后 V(idle) 使 −1→0，唤醒等待最久的 P3。`,visual:(0,k.jsx)(YA,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P3 通知医生`,detail:`V(patient) 使 0→1，P3 已就绪，等医生配对。`,visual:(0,k.jsx)(YA,{mutex:1,idle:0,patient:1,queue:`空`})},{title:`D1 接诊 P3 后归还名额`,detail:`P(patient) 使 1→0；诊疗结束 V(idle) 使 0→1，D1 重新空闲。`,visual:(0,k.jsx)(YA,{mutex:1,idle:1,patient:0,queue:`空`})}]})}]})}var ZA=512;function QA({segments:e}){return(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex h-16 w-full overflow-hidden rounded-lg border border-border`,children:e.map(e=>(0,k.jsxs)(`div`,{className:`flex min-w-0 flex-col items-center justify-center border-r border-border px-1 text-center text-xs last:border-r-0 `+(e.kind===`used`?`bg-primary/15`:e.kind===`free`?`bg-card`:`bg-accent`),style:{width:`${e.size/ZA*100}%`},children:[(0,k.jsx)(`span`,{className:`truncate font-semibold`,children:e.label}),(0,k.jsxs)(`span`,{className:`font-mono tabular-nums text-muted-foreground`,children:[e.size,`K@`,e.start]})]},`${e.start}-${e.size}`))}),(0,k.jsxs)(`div`,{className:`mt-1 flex justify-between text-xs text-muted-foreground`,children:[(0,k.jsx)(`span`,{children:`0KB`}),(0,k.jsx)(`span`,{children:`512KB`})]})]})}var $A={start:0,size:128,label:`A`,kind:`used`},ej={start:128,size:32,label:`B`,kind:`used`},tj={start:256,size:128,label:`C`,kind:`used`},nj={start:192,size:64,label:`D`,kind:`used`},rj=[{title:`① A 申请 70KB → 128KB@0`,detail:`70KB 向上取整 128KB。512KB 二分到 128KB，取最低地址那块。`,segments:[$A,{start:128,size:128,label:`空闲`,kind:`free`},{start:256,size:256,label:`空闲`,kind:`free`}]},{title:`② B 申请 20KB → 32KB@128`,detail:`取整 32KB，128KB@128 连分两次，取低地址半块；32KB@160 成空闲伙伴。`,segments:[$A,ej,{start:160,size:32,label:`空闲`,kind:`free`},{start:192,size:64,label:`空闲`,kind:`free`},{start:256,size:256,label:`空闲`,kind:`free`}]},{title:`③ C 申请 100KB → 128KB@256`,detail:`取整 128KB，256KB@256 二分，取低地址半块 128KB@256。`,segments:[$A,ej,{start:160,size:32,label:`空闲`,kind:`free`},{start:192,size:64,label:`空闲`,kind:`free`},tj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`④ D 申请 60KB → 64KB@192`,detail:`取整 64KB，正好有 64KB@192，直接分配，不再分裂。`,segments:[$A,ej,{start:160,size:32,label:`空闲`,kind:`free`},nj,tj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑤ 释放 B：32K@128 + 32K@160 合并`,detail:`伙伴 32KB@160 空闲，合并成 64KB@128；其伙伴 64KB@192 被 D 占用，停止。`,segments:[$A,{start:128,size:64,label:`空闲`,kind:`new`},nj,tj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑥ 释放 A 后申请 E 200KB：失败`,detail:`A 的伙伴被 C 占用不合并；空闲共 320KB，但最大连续块仅 128KB，凑不出 256KB。`,segments:[{start:0,size:128,label:`空闲`,kind:`new`},{start:128,size:64,label:`空闲`,kind:`free`},nj,tj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑦ 释放 D：连做两次合并`,detail:`64K@192 与伙伴 64K@128 合成 128K@128，再与伙伴 128K@0 合成 256K@0。`,segments:[{start:0,size:256,label:`空闲`,kind:`new`},tj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑧ 再次申请 E 200KB：成功`,detail:`E 取整 256KB，正好用上 256KB@0；分配后只剩 128KB@384。`,segments:[{start:0,size:256,label:`E`,kind:`new`},tj,{start:384,size:128,label:`空闲`,kind:`free`}]}],ij=[{block:`A`,request:70,got:128,waste:58},{block:`B`,request:20,got:32,waste:12},{block:`C`,request:100,got:128,waste:28},{block:`D`,request:60,got:64,waste:4}];function aj(){return(0,k.jsx)(ok,{topics:[{id:`rule`,label:`① 三条规则`,content:(0,k.jsx)(sk,{steps:[{title:`请求大小向上取到 2 的幂`,detail:`70KB 要 128KB，20KB 要 32KB，60KB 要 64KB。这一步错，地址全错。`,visual:(0,k.jsx)($,{label:`70KB 实际占用`,value:`128 KB`,hint:`128 = 2⁷`})},{title:`不够大就二分，取低地址半块`,detail:`512→256→128 逐级二分，分配块总是落在低地址那一半。`,visual:(0,k.jsx)($,{label:`分裂方向`,value:`低地址半块`,hint:`剩余伙伴留在高地址`})},{title:`回收只与同阶真正伙伴合并`,detail:`地址相邻不等于伙伴。合并成功后还要继续向上检查一阶。`,visual:(0,k.jsx)($,{label:`合并条件`,value:`同阶 + 同源伙伴`,hint:`伙伴空闲才合并`})}]})},{id:`trace`,label:`② 分配与回收`,content:(0,k.jsx)(sk,{unit:`步`,steps:rj.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsx)(QA,{segments:e.segments})}))})},{id:`frag`,label:`③ 内部碎片`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`块`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`请求`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`实得`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`碎片`})]})}),(0,k.jsxs)(`tbody`,{children:[ij.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.block}),(0,k.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.request,` KB`]}),(0,k.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.got,` KB`]}),(0,k.jsxs)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:[e.waste,` KB`]})]},e.block)),(0,k.jsxs)(`tr`,{className:`border-t border-border bg-secondary/40`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-semibold`,colSpan:3,children:`A、B、C、D 合计`}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono font-semibold tabular-nums`,children:`102 KB`})]})]})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`A～D 均已分配`,value:`102 KB`,hint:`58 + 12 + 28 + 4`}),(0,k.jsx)($,{label:`E 第二次申请成功后`,value:`84 KB`,hint:`E 56 + C 28`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`内部碎片 = 实得块大小 − 请求大小，只算已分配块，空闲块不计。`})]})}]})}var oj=[{prefix:`10.0.0.0/24`,next:`直接交付`,port:`eth0`,hit:`否`},{prefix:`192.168.1.0/24`,next:`直接交付`,port:`eth1`,hit:`否`},{prefix:`172.16.0.0/30`,next:`直接交付`,port:`eth2`,hit:`否`},{prefix:`203.0.113.0/24`,next:`172.16.0.2`,port:`eth2`,hit:`命中·最长`},{prefix:`Default`,next:`172.16.0.2`,port:`eth2`,hit:`命中·最短`}],sj=[{field:`源 MAC`,before:`00-10-10-10-10-20`,after:`00-CC-CC-CC-CC-01`,changed:!0,why:`换成出接口 eth2 的 MAC`},{field:`目的 MAC`,before:`00-AA-AA-AA-AA-01`,after:`00-22-22-22-22-02`,changed:!0,why:`换成下一跳 172.16.0.2 的 MAC`},{field:`源 IP`,before:`10.0.0.20`,after:`10.0.0.20`,changed:!1,why:`端到端地址，路由器不改写`},{field:`目的 IP`,before:`203.0.113.8`,after:`203.0.113.8`,changed:!1,why:`端到端地址，逐跳转发不变`}];function cj(){return(0,k.jsx)(ok,{topics:[{id:`lookup`,label:`① 查表`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`目的 IP 203.0.113.8，逐条比对转发表`}),(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`目的网络`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`下一跳`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`接口`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`匹配`})]})}),(0,k.jsx)(`tbody`,{children:oj.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border `+(e.hit===`命中·最长`?`bg-accent`:``),children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.prefix}),(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.next}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.port}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.hit})]},e.prefix))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`命中表项`,value:`203.0.113.0/24`}),(0,k.jsx)($,{label:`下一跳 IP`,value:`172.16.0.2`}),(0,k.jsx)($,{label:`输出接口`,value:`eth2`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`Default 也能匹配，但 /24 前缀更长，最长前缀匹配优先。`})]})},{id:`frame`,label:`② 重新封装`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`字段`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`入帧`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`出帧`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`是否改变`})]})}),(0,k.jsx)(`tbody`,{children:sj.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.field}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs`,children:e.before}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs font-semibold`,children:e.after}),(0,k.jsx)(`td`,{className:`px-3 py-2 `+(e.changed?`text-primary`:`text-muted-foreground`),children:e.changed?`变`:`不变`})]},e.field))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`MAC 为什么变`}),`链路层地址只在一条链路上有效，每跨一跳都要重新封装。`]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`IP 为什么不变`}),`IP 标识端到端的两台主机，路由器只按目的 IP 转发。`]})]})]})},{id:`arp`,label:`③ ARP 解析`,content:(0,k.jsx)(sk,{steps:[{title:`发帧前要先知道下一跳的 MAC`,detail:`出接口 eth2，下一跳 172.16.0.2，目的 MAC 一栏还空着。`,visual:(0,k.jsx)($,{label:`待解析的 IP`,value:`172.16.0.2`,hint:`下一跳，不是最终主机`})},{title:`查 ARP 表：没有这一项`,detail:`表中只剩 10.0.0.20 一项，172.16.0.2 已删除，无法直接填目的 MAC。`,visual:(0,k.jsx)($,{label:`ARP 表`,value:`缺 172.16.0.2`,hint:`需要广播询问`})},{title:`广播 ARP 请求`,detail:`在 eth2 上广播“谁是 172.16.0.2”，收到者按目标 IP 决定是否应答。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`查询的目标 IP`,value:`172.16.0.2`}),(0,k.jsx)($,{label:`以太网目的 MAC`,value:`FF-FF-FF-FF-FF-FF`,hint:`广播地址`})]})},{title:`为什么不问 203.0.113.8`,detail:`它不在 R 的直连链路上，只能经下一跳到达；ARP 只在本链路工作，MAC 不能跨网寻址。`,visual:(0,k.jsx)($,{label:`203.0.113.8`,value:`非直连`,hint:`经 172.16.0.2 才能到达`})}]})}]})}var lj=Array.from({length:10},(e,t)=>{let n=2+t,r=n>>1;return{addr:n,label:`${n.toString(16).toUpperCase().padStart(2,`0`)}H`,block:r,group:r%2,miss:n%2==0}}),uj=lj.filter(e=>e.miss).length;function dj(){let[e,t]=(0,S.useState)(0),n=lj[e];return(0,k.jsx)(ok,{topics:[{id:`format`,label:`① 指令格式`,content:(0,k.jsx)(ck,{caption:`每条指令 2 字节：第 1 字节放操作码与寄存器，第 2 字节放立即数 / 地址 / 位移`,fields:[{name:`操作码 Op`,bits:`4 位`,detail:`第 1 字节高 4 位，决定这条指令做什么。`},{name:`源寻址方式`,bits:`2 位`,detail:`第 1 字节第 5～6 位，决定第 2 字节按哪种方式解释。`},{name:`目的寄存器`,bits:`2 位`,detail:`第 1 字节低 2 位，取值 0～3 依次对应 R0～R3。`},{name:`Imm / Addr / Disp`,bits:`8 位`,detail:`第 2 字节：立即数、绝对地址或 8 位补码位移，看寻址方式而定。`}]})},{id:`offset`,label:`② 偏移量`,content:(0,k.jsx)(sk,{steps:[{title:`每条指令占 2 字节`,detail:`程序从 00H 装入，地址按 2B 递增：LOOP 在 06H，JNZ 在 0CH，HALT 在 0EH。`,visual:(0,k.jsx)($,{label:`JNZ LOOP 所在地址`,value:`0CH`,hint:`00H/02H/04H 三条 MOV，06H 是 LOOP`})},{title:`基准是取指结束后的 PC`,detail:`相对寻址以转移指令取指完成时的 PC 为基准，JNZ 占 2B，所以基准是 0CH + 2 = 0EH。`,visual:(0,k.jsx)($,{label:`基准 PC`,value:`0EH`,hint:`不是取指前的 0CH`})},{title:`目标地址减基准`,detail:`目标 06H，基准 0EH，位移 = 06H − 0EH = −8，单位是字节。`,visual:(0,k.jsx)($,{label:`位移（十进制）`,value:`−8`,hint:`06H − 0EH`})},{title:`写成 8 位补码`,detail:`−8 的 8 位补码是 11111000B，即 F8H，这就是第二字节的内容。`,visual:(0,k.jsx)($,{label:`8 位偏移量`,value:`11111000B`,hint:`= F8H = −8`})}]})},{id:`addressing`,label:`③ 寻址方式`,content:(0,k.jsx)(sk,{steps:[{title:`看方括号里的形式`,detail:`[R2+2] 表示“寄存器内容加位移”，有效地址 EA = (R2) + 2。`,visual:(0,k.jsx)($,{label:`有效地址`,value:`EA = (R2) + 2`,hint:`R2 是变址寄存器，2 是位移量`})},{title:`被访问的是主存单元`,detail:`算出 EA 后还要读主存 M[EA]，不是取 R2 本身，所以源操作数在存储器里。`,visual:(0,k.jsx)($,{label:`源操作数`,value:`M[(R2) + 2]`})},{title:`结论：变址寻址`,detail:`以变址寄存器的内容为基准加位移形成地址，属于变址寻址；位移量由第 2 字节给出。`,visual:(0,k.jsx)($,{label:`寻址方式`,value:`变址寻址`,hint:`基准在寄存器里，随程序改变`})}]})},{id:`cache`,label:`④ Cache 访问`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q43-step`,children:[(0,k.jsx)(`span`,{children:`拖动查看第几次数据访问（共 10 次）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` 次`]})]}),(0,k.jsx)(`input`,{id:`q43-step`,type:`range`,min:0,max:9,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`访问地址`,value:n.label}),(0,k.jsx)($,{label:`块号`,value:n.block,hint:`地址 ÷ 2`}),(0,k.jsx)($,{label:`组号`,value:n.group,hint:`块号 mod 2`}),(0,k.jsx)($,{label:`结果`,value:n.miss?`缺失 M`:`命中 H`,hint:n.miss?`块首字节，块还不在 Cache`:`同块第 2 字节，刚调入`})]}),(0,k.jsx)(`div`,{className:`mt-3 overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-left text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`次`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`地址`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`块号`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`组号`}),(0,k.jsx)(`th`,{className:`py-1`,children:`结果`})]})}),(0,k.jsx)(`tbody`,{className:`font-mono tabular-nums`,children:lj.map((t,n)=>(0,k.jsxs)(`tr`,{className:n===e?`bg-accent`:``,children:[(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:n+1}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.label}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.block}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.group}),(0,k.jsx)(`td`,{className:`py-1`,children:t.miss?`缺失`:`命中`})]},t.addr))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`Cache 8B、块 2B → 4 块；2 路组相联 → 2 组，每组 2 块。`}),(0,k.jsx)(`p`,{children:`10 次地址 02H～0BH，同一块被连续访问 2 次：第 1 次缺、第 2 次命中。`}),(0,k.jsxs)(`p`,{children:[`缺失 `,uj,` 次、命中 `,10-uj,` 次，命中率 = `,(0,k.jsx)(`strong`,{children:`50%`}),`。`]})]})]})},{id:`time`,label:`⑤ 总时间`,content:(0,k.jsx)(sk,{steps:[{title:`命中一次 10ns`,detail:`命中直接读 Cache，只花 10ns，共 5 次。`,visual:(0,k.jsx)($,{label:`命中开销`,value:`5 × 10 = 50 ns`})},{title:`缺失先查后调`,detail:`缺失先花 10ns 查 Cache，再花 100ns 从主存调块，单次 110ns，共 5 次。`,visual:(0,k.jsx)($,{label:`缺失开销`,value:`5 × 110 = 550 ns`,hint:`10ns 查询 + 100ns 调块`})},{title:`两者相加`,detail:`550 + 50 = 600ns。查表那 10ns 已含在 110ns 内，不能重复加。`,visual:(0,k.jsx)($,{label:`总访存时间`,value:`600 ns`,hint:`5 × 110 + 5 × 10`})}]})}]})}var fj=128,pj=40,mj=50;function hj(){let[e,t]=(0,S.useState)(0),n=pj*e;return(0,k.jsx)(ok,{topics:[{id:`chips`,label:`① 芯片数`,content:(0,k.jsx)(sk,{steps:[{title:`先比字数，再比位数`,detail:`模块 256K×32 位，芯片 256K×4 位。字数都是 256K，相同，不需要字扩展。`,visual:(0,k.jsx)($,{label:`字数对比`,value:`256K = 256K`,hint:`单片字数已够，不用串联扩容`})},{title:`位数从 4 扩到 32`,detail:`32 ÷ 4 = 8，一个模块要 8 片并联，每片出 4 位，拼成 32 位。`,visual:(0,k.jsx)($,{label:`每模块芯片数`,value:`8 片`,hint:`32 位 ÷ 4 位/片`})},{title:`两个模块共 16 片`,detail:`8 × 2 = 16 片。单个模块内部只是位扩展：地址线共用，数据线分开。`,visual:(0,k.jsx)($,{label:`总芯片数`,value:`16 片`,hint:`扩展方式：位扩展`})}]})},{id:`bus`,label:`② 数据总线`,content:(0,k.jsx)(sk,{steps:[{title:`两个模块共用一条总线`,detail:`题面写明共用 32 位数据总线，总线宽度就是 32 位。`,visual:(0,k.jsx)($,{label:`数据总线宽度`,value:`32 位`,hint:`共用，不是各 32 位再拼成 64 位`})},{title:`一次访问传一个字`,detail:`每次只选中一个模块，把它的 32 位字送上总线，所以单次传输 32 位。`,visual:(0,k.jsx)($,{label:`每次传输`,value:`32 位`,hint:`= 1 个 32 位字`})}]})},{id:`timing`,label:`③ 总时间`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q44-word`,children:[(0,k.jsx)(`span`,{children:`拖动查看第 k 次访问（0～127）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`k = `,e]})]}),(0,k.jsx)(`input`,{id:`q44-word`,type:`range`,min:0,max:fj-1,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`访问模块`,value:`模块 ${e%2}`,hint:`字按 0、1、0、1 交替存放`}),(0,k.jsx)($,{label:`启动时刻`,value:`${n} ns`,hint:`每 40ns 启动一次`}),(0,k.jsx)($,{label:`数据就绪`,value:`${n+mj} ns`,hint:`启动后 50ns 出数据`})]}),(0,k.jsx)(`div`,{className:`mt-3 space-y-1 rounded-lg border border-border bg-card p-3`,children:[0,1,2,3,4,5].map(e=>(0,k.jsxs)(`div`,{className:`flex items-center gap-2 text-xs`,children:[(0,k.jsxs)(`span`,{className:`w-12 shrink-0 font-mono tabular-nums`,children:[`k=`,e]}),(0,k.jsxs)(`span`,{className:`w-12 shrink-0 text-muted-foreground`,children:[`M`,e%2]}),(0,k.jsx)(`span`,{className:`relative h-3 flex-1 rounded bg-secondary`,children:(0,k.jsx)(`span`,{className:`absolute inset-y-0 rounded bg-primary/70`,style:{left:`${e*pj/260*100}%`,width:`${mj/260*100}%`}})}),(0,k.jsxs)(`span`,{className:`w-16 shrink-0 text-right font-mono tabular-nums`,children:[e*pj,`ns`]})]},e))}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`流水启动：第 k 次在 40k 就绪，前一次的数据还没回来，下一次就已经发出。`}),(0,k.jsx)(`p`,{children:`最后一个字 k = 127 在 40 × 127 = 5080ns 启动，再等 50ns 就绪。`}),(0,k.jsx)(`p`,{children:(0,k.jsx)(`strong`,{children:`T = 40 × (128 − 1) + 50 = 5130ns。`})})]})]})},{id:`check`,label:`④ 为什么能流水`,content:(0,k.jsx)(sk,{steps:[{title:`同一模块的间隔是 80ns`,detail:`模块 0 在 0、80、160ns 被启动，间隔正好等于 80ns 访问周期，不会冲突。`,visual:(0,k.jsx)($,{label:`同模块启动间隔`,value:`2 × 40 = 80 ns`,hint:`= 访问周期，刚好够用`})},{title:`不同模块交替顶上`,detail:`0ns 启模块 0，40ns 启模块 1，两次启动错开，总线每 40ns 就有一个字。`,visual:(0,k.jsx)($,{label:`总线节拍`,value:`40 ns / 字`})},{title:`不要乘 128 次延迟`,detail:`128 × 50 或 128 × 40 + 50 都错，前者没流水，后者多算了最后一次的启动间隔。`,visual:(0,k.jsx)($,{label:`正确总时间`,value:`5130 ns`,hint:`常见错答：5170ns、6400ns`})}]})}]})}var gj=`rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`;function _j(){return(0,k.jsx)(ok,{topics:[{id:`monitor`,label:`① 管程填空`,content:(0,k.jsx)(sk,{steps:[{title:`① 满了就等“不满”`,detail:`count == N 表示缓冲池已满，put 不能写，必须 cwait(notFull) 释放管程去排队。`,visual:(0,k.jsxs)(`div`,{className:gj,children:[`if (count == N) `,(0,k.jsx)(`span`,{className:`text-primary`,children:`cwait(notFull);`})]})},{title:`② 放完通知“不空”`,detail:`写入并 count++ 后池里有了产品，csignal(notEmpty) 唤醒等产品的消费者。`,visual:(0,k.jsxs)(`div`,{className:gj,children:[`count++; `,(0,k.jsx)(`span`,{className:`text-primary`,children:`csignal(notEmpty);`})]})},{title:`③ 空了就等“不空”`,detail:`count == 0 表示没有产品可取，get 必须 cwait(notEmpty) 让出管程。`,visual:(0,k.jsxs)(`div`,{className:gj,children:[`if (count == 0) `,(0,k.jsx)(`span`,{className:`text-primary`,children:`cwait(notEmpty);`})]})},{title:`④ 取完通知“不满”`,detail:`取出并 count-- 后空出一个位置，csignal(notFull) 唤醒等空位的生产者。`,visual:(0,k.jsxs)(`div`,{className:gj,children:[`count--; `,(0,k.jsx)(`span`,{className:`text-primary`,children:`csignal(notFull);`})]})},{title:`为什么用 if 而不是 while`,detail:`题面是 Hoare 语义：csignal 立即把管程交给被唤醒者，条件必然成立，重检是多余的。`,visual:(0,k.jsx)($,{label:`管程语义`,value:`Hoare`,hint:`唤醒即移交，被唤醒者马上执行`})}]})},{id:`and`,label:`② AND 信号量`,content:(0,k.jsx)(sk,{steps:[{title:`生产者先一次申请两样`,detail:`Swait(empty, mutex)：要空位也要互斥，两个都大于 0 才一起减 1。`,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:gj,children:`Swait(empty, mutex);`}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`empty`,value:`N → N−1`}),(0,k.jsx)($,{label:`mutex`,value:`1 → 0`}),(0,k.jsx)($,{label:`full`,value:`不变`})]})]})},{title:`放完一次释放两样`,detail:`Ssignal(mutex, full)：退出临界区，同时把产品数加 1。`,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:gj,children:`Ssignal(mutex, full);`}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`mutex`,value:`0 → 1`}),(0,k.jsx)($,{label:`full`,value:`+1`}),(0,k.jsx)($,{label:`empty`,value:`不变`})]})]})},{title:`消费者对称地反过来`,detail:`Swait(full, mutex) 取产品并进临界区，Ssignal(mutex, empty) 退出并还回空位。`,visual:(0,k.jsx)(`div`,{className:gj,children:`Swait(full, mutex); … Ssignal(mutex, empty);`})},{title:`顺序：资源在前，互斥在后`,detail:`AND 语义下两者同时获得，不会出现“拿着 mutex 干等 empty”；这样写只是便于对照普通 P 操作。`,visual:(0,k.jsx)($,{label:`生产者 / 消费者`,value:`empty,mutex / full,mutex`,hint:`申请与释放成对出现`})}]})},{id:`why`,label:`③ 为何不能拆开`,content:(0,k.jsx)(sk,{steps:[{title:`两次普通 wait 之间有缝`,detail:`先 wait(a) 成功、再 wait(b) 阻塞时，进程已经占着 a 不放手，别的进程也拿不到 a。`,visual:(0,k.jsx)($,{label:`状态`,value:`部分占用`,hint:`持有一个资源，等另一个`})},{title:`AND 是全得或全不得`,detail:`两个都大于 0 才一起减 1；否则阻塞且不改任何信号量，等待时不持有资源。`,visual:(0,k.jsx)($,{label:`Swait 语义`,value:`原子地同时获取`,hint:`要么全拿到，要么一个都不拿`})},{title:`但别说过头`,detail:`统一申请顺序的普通 P 操作也能正确同步；差别只在原子性，不能说普通 wait 必然死锁。`,visual:(0,k.jsx)($,{label:`结论`,value:`语义不等价`,hint:`不是“必然死锁”`})}]})}]})}function vj(){let[e,t]=(0,S.useState)(`row`),[n,r]=(0,S.useState)(200),[i,a]=(0,S.useState)(2),[o,s]=(0,S.useState)(`rowMajor`),c=(0,S.useMemo)(()=>{let t=[],r=[],a=[],s=0;for(let c=0;c<100;c++)for(let l=0;l<100;l++){let u=e===`row`?c:l,d=e===`row`?l:c,f=o===`rowMajor`?100*u+d:100*d+u,p=Math.floor(f/n);if(t.push(p),a.includes(p)){r.push(!1);continue}s+=1,r.push(!0),a.length===i&&a.shift(),a.push(p)}return{pages:t,marks:r,misses:s}},[e,n,i,o]),l=(e,t,n)=>(0,k.jsx)(`button`,{type:`button`,onClick:n,"aria-pressed":t,className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(t?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e});return(0,k.jsx)(ok,{topics:[{id:`sim`,label:`① 数缺页`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`space-y-2 text-sm`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`扫描方式`}),l(`行扫描（程序1）`,e===`row`,()=>t(`row`)),l(`列扫描（程序2）`,e===`col`,()=>t(`col`))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`每页整数`}),l(`200 个`,n===200,()=>r(200)),l(`100 个`,n===100,()=>r(100))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`页框数`}),l(`2 个`,i===2,()=>a(2)),l(`4 个`,i===4,()=>a(4))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`存放方式`}),l(`行优先`,o===`rowMajor`,()=>s(`rowMajor`)),l(`列优先`,o===`colMajor`,()=>s(`colMajor`))]})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`缺页次数`,value:c.misses,hint:`FIFO 模拟`}),(0,k.jsx)($,{label:`总访问`,value:`10000`,hint:`100 × 100 个整数`}),(0,k.jsx)($,{label:`缺页率`,value:`${(c.misses/100).toFixed(2)}%`,hint:`缺页 ÷ 10000`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`前 16 次访问的页号与结果`}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-1 font-mono text-xs`,children:c.pages.slice(0,16).map((e,t)=>(0,k.jsxs)(`span`,{className:`rounded px-1.5 py-0.5 `+(c.marks[t]?`bg-primary text-primary-foreground`:`bg-secondary`),children:[e,c.marks[t]?` M`:` H`]},t))})]})]})},{id:`table`,label:`② 五种情形`,content:(0,k.jsxs)(`div`,{className:`overflow-x-auto`,children:[(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-left text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`py-1 pr-3`,children:`情形`}),(0,k.jsx)(`th`,{className:`py-1 pr-3`,children:`程序1（行）`}),(0,k.jsx)(`th`,{className:`py-1`,children:`程序2（列）`})]})}),(0,k.jsxs)(`tbody`,{className:`tabular-nums`,children:[(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 200 个整数，2 页框`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`50`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`5000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 100 个整数，2 页框`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`100`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`10000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 200 个整数，4 页框（程序2）`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`—`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`5000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`改为列优先存放，按行扫描`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`5000`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`—`})]})]})]}),(0,k.jsx)(`p`,{className:`mt-3 text-xs text-muted-foreground`,children:`用上面的开关复现任意一行，数字与答案表一致。`})]})},{id:`why`,label:`③ 为什么`,content:(0,k.jsx)(sk,{steps:[{title:`行扫描吃到了空间局部性`,detail:`按行访问的方向和行优先存放一致，相邻访问落在相邻地址，一页里的 200 个元素一次调入全用上。`,visual:(0,k.jsx)($,{label:`局部性`,value:`空间局部性`,hint:`地址相邻，不是时间上的重复`})},{title:`列扫描每进一页就缺一次`,detail:`固定列 j 时地址是 100i + j，i 每加 2 才跨一页，页序 0,0,1,1,…，每页只缺一次但列间不复用。`,visual:(0,k.jsx)($,{label:`每列缺页`,value:`50 次`,hint:`100 列 × 50 = 5000`})},{title:`页框加到 4 也不省`,detail:`列访问时活跃页只有相邻 2 页，且每页在本列用完不再回来，多出的页框装的是以后才用的页。`,visual:(0,k.jsx)($,{label:`4 页框结果`,value:`仍 5000 次`,hint:`工作集只有 2 页`})},{title:`换存放顺序就换角色`,detail:`列优先存放后地址是 100j + i，按行扫描的页序变成 0,0,1,1,…，缺页升到 5000 次。`,visual:(0,k.jsx)($,{label:`列优先 + 行扫描`,value:`5000 次`,hint:`与原来程序2 的情形相同`})}]})}]})}function yj(){return(0,k.jsx)(ok,{topics:[{id:`abr`,label:`① 谁是 ABR`,content:(0,k.jsx)(sk,{steps:[{title:`先把每条链路标上区域`,detail:`A–B 链路和 192.168.1.0/24 在 Area 0；B–C 链路和 10.0.0.0/24 在 Area 1。`,visual:(0,k.jsx)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-xs`,children:(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center justify-center gap-1`,children:[(0,k.jsx)(`span`,{className:`rounded border border-border px-2 py-1`,children:`192.168.1.0/24`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`—`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterA`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`— Area 0 —`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterB`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`— Area 1 —`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterC`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`—`}),(0,k.jsx)(`span`,{className:`rounded border border-border px-2 py-1`,children:`10.0.0.0/24`})]})})},{title:`ABR 要同时跨两个区域`,detail:`RouterB 左边接口在 Area 0、右边接口在 Area 1，是唯一跨区域的路由器。`,visual:(0,k.jsx)($,{label:`跨区域的路由器`,value:`RouterB`,hint:`两个接口分属不同区域`})},{title:`A 和 C 各只有一个区域`,detail:`它们都有两个接口，但一个连本地网络、一个连互联链路，都在同一个区域里，是区域内路由器。`,visual:(0,k.jsx)($,{label:`结论`,value:`RouterB 是 ABR`,hint:`还要求有一个接口在骨干区 Area 0`})}]})},{id:`cost`,label:`② 路径与开销`,content:(0,k.jsx)(sk,{steps:[{title:`A 到 B 一段`,detail:`RouterA 到 RouterB 的链路开销 10。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`10`,hint:`A → B`})},{title:`B 到 C 再加一段`,detail:`RouterB 到 RouterC 的链路开销 10，累计 20。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`20`,hint:`A → B → C`})},{title:`别忘了最后一段`,detail:`RouterC 到 10.0.0.0/24 的接口也算一段链路，再加 10。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`30`,hint:`最容易漏的就是这一段`})},{title:`路径写成完整链条`,detail:`RouterA → RouterB → RouterC → 10.0.0.0/24，开销 10 + 10 + 10 = 30。`,visual:(0,k.jsx)($,{label:`OSPF 开销`,value:`30`,hint:`三段链路逐段累加`})}]})},{id:`converge`,label:`③ 故障收敛`,content:(0,k.jsx)(sk,{steps:[{title:`C 发现接口故障`,detail:`RouterC 连 10.0.0.0/24 的接口 down，它要重写自己的链路状态描述。`,visual:(0,k.jsx)($,{label:`故障点`,value:`C 的接口`,hint:`B–C 链路仍然正常`})},{title:`C 在 Area 1 泛洪 Router-LSA`,detail:`描述自身链路的是 Type 1 Router-LSA，只在本区域内泛洪，新版本里不再有到该网络的链路。`,visual:(0,k.jsx)($,{label:`C 发出`,value:`Type 1 Router-LSA`,hint:`作用范围：Area 1`})},{title:`B 在 Area 1 重算 SPF`,detail:`ABR 收到新 LSA 后重跑区域内最短路径树，发现到 10.0.0.0/24 已无路径。`,visual:(0,k.jsx)($,{label:`B 的动作`,value:`重算 SPF → 判不可达`})},{title:`B 向 Area 0 撤销 Type 3`,detail:`跨区通告网络用的是 Network Summary LSA（Type 3），撤销就是把对应 LSA 置 MaxAge 再泛洪。`,visual:(0,k.jsx)($,{label:`B 发出`,value:`Type 3 置 MaxAge`,hint:`作用范围：Area 0`})},{title:`A 更新 LSDB 并删路由`,detail:`A 收到 Type 3 更新，重算区域间路由后删除该条目；Area 0 拓扑没变，不用重跑区域内 Dijkstra。`,visual:(0,k.jsx)($,{label:`A 的结果`,value:`删除 10.0.0.0/24`,hint:`无需重跑区域内 SPF`})}]})},{id:`algo`,label:`④ 算法与封装`,content:(0,k.jsx)(sk,{steps:[{title:`最短路径用 Dijkstra`,detail:`OSPF 是链路状态协议，每台路由器用 SPF（Dijkstra）以自己为根算最短路径树。`,visual:(0,k.jsx)($,{label:`路由算法`,value:`Dijkstra / SPF`})},{title:`报文直接封装在 IP 里`,detail:`OSPF 不经过 TCP/UDP，直接装进 IP 分组，IP 首部协议号字段填 89。`,visual:(0,k.jsx)($,{label:`封装`,value:`IP 分组`,hint:`协议号 89，没有传输层`})}]})}]})}var bj={"mock-exam-1-ds-q41":_k,"mock-exam-1-ds-q42":bk,"mock-exam-1-co-q43":rA,"mock-exam-1-co-q44":lA,"mock-exam-1-os-q45":yA,"mock-exam-1-os-q46":CA,"mock-exam-1-cn-q47":OA,"mock-exam-2-ds-q41":Dk,"mock-exam-2-ds-q42":Nk,"mock-exam-2-co-q43":PA,"mock-exam-2-co-q44":GA,"mock-exam-2-os-q45":XA,"mock-exam-2-os-q46":aj,"mock-exam-2-cn-q47":cj,"mock-exam-3-ds-q41":Vk,"mock-exam-3-ds-q42":Qk,"mock-exam-3-co-q43":dj,"mock-exam-3-co-q44":hj,"mock-exam-3-os-q45":_j,"mock-exam-3-os-q46":vj,"mock-exam-3-cn-q47":yj},xj=h();function Sj({src:e,alt:t}){let[n,r]=(0,S.useState)(!1),i=(0,S.useRef)(null),a=(0,S.useRef)(null);return(0,S.useEffect)(()=>{if(!n)return;let e=i.current,t=a.current,r=document.body.style.overflow;return document.body.style.overflow=`hidden`,e?.showModal(),()=>{e?.close(),document.body.style.overflow=r,t?.focus({preventScroll:!0})}},[n]),(0,k.jsxs)(`span`,{className:`inline-block min-w-0 max-w-full align-top`,children:[(0,k.jsx)(`button`,{ref:a,type:`button`,className:`block max-w-full cursor-zoom-in rounded-lg`,"aria-label":`放大图片：${t}`,onClick:()=>r(!0),children:(0,k.jsx)(`img`,{src:e,alt:t,loading:`lazy`,decoding:`async`,className:`block h-auto max-w-full rounded-lg border border-border bg-white`})}),n&&(0,xj.createPortal)((0,k.jsx)(`dialog`,{ref:i,"aria-label":`原图：${t}`,className:`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground backdrop:bg-black/80`,onCancel:e=>{e.preventDefault(),r(!1)},children:(0,k.jsxs)(`div`,{className:`flex h-full min-h-0 flex-col`,children:[(0,k.jsxs)(`div`,{className:`flex shrink-0 items-center justify-between gap-3 border-b border-border p-4`,children:[(0,k.jsxs)(`span`,{className:`min-w-0 text-sm`,children:[(0,k.jsx)(`strong`,{className:`block truncate`,children:t}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`原尺寸查看，可横向或纵向滚动`})]}),(0,k.jsxs)(`button`,{type:`button`,className:`action-button shrink-0`,"aria-label":`关闭图片`,onClick:()=>r(!1),children:[(0,k.jsx)(Se,{size:18}),`关闭`]})]}),(0,k.jsx)(`div`,{className:`min-h-0 flex-1 overflow-auto overscroll-contain p-4`,"aria-label":`原图滚动区域`,children:(0,k.jsx)(`img`,{src:e,alt:t,className:`mx-auto block h-auto max-w-none bg-white`})})]})}),document.body)]})}var Cj=`/courses/`,wj={题目:oe,知识点:pe},Tj=zw.flatMap(e=>e.materials.map(t=>({material:t,lesson:e}))),Ej=new Map(zw.map(e=>[e.id,e])),Dj=(e,t)=>t.date.localeCompare(e.date),Oj=[{id:`topic`,title:`专题讲义`},{id:`review`,title:`真题与复习`},{id:`class`,title:`日常备课`},{id:`rare`,title:`冷门考点`}].map(({id:e,title:t})=>({id:e,title:t,lessons:zw.filter(t=>(t.catalog??`class`)===e).sort(Dj)})).filter(e=>e.lessons.length),kj=[{id:`lion`,title:`里昂`},{id:`ace`,title:`Ace`},{id:`jingcheng`,title:`竟成`},{id:`wangdao`,title:`王道`},{id:`other`,title:`零壹、图领、令狐冲与新文道`}].map(({id:e,title:t})=>({title:t,lessons:zw.flatMap(t=>typeof t.catalog==`object`&&t.catalog.series===e?[{lesson:t,order:t.catalog.order}]:[]).sort((e,t)=>e.order-t.order).map(({lesson:e})=>e)})).filter(e=>e.lessons.length),Aj=kj.reduce((e,t)=>e+t.lessons.length,0);function jj(e,t){let n=new URLSearchParams;return e!==`all`&&n.set(`lesson`,e),t&&n.set(`material`,t),`#${n}`}function Mj(e){return e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented}function Nj(e,t){if(!t)return;let n=e?Ej.get(e):void 0;if(n){let e=n.materials.find(e=>e.id===t);if(e)return{lesson:n,material:e}}return Tj.find(({material:e})=>e.id===t)}function Pj(){return(0,k.jsxs)(`div`,{className:`grid gap-8`,children:[(0,k.jsx)(`nav`,{className:`flex flex-wrap gap-2`,"aria-label":`跳到目录分组`,children:(Aj?[...Oj,{id:`mock`,title:`模拟卷`}]:Oj).map(({id:e,title:t})=>(0,k.jsx)(`button`,{type:`button`,className:`filter-chip`,onClick:()=>{let t=document.getElementById(`catalog-${e}`);t?.focus({preventScroll:!0}),t?.scrollIntoView({block:`start`})},children:t},e))}),Oj.map(({id:e,title:t,lessons:n})=>(0,k.jsxs)(`section`,{"aria-label":t,children:[(0,k.jsxs)(`h2`,{id:`catalog-${e}`,tabIndex:-1,className:`mb-3 flex scroll-mt-36 items-baseline gap-3 font-display text-xl font-semibold sm:scroll-mt-24`,children:[t,(0,k.jsxs)(`span`,{className:`text-xs font-normal text-muted-foreground`,children:[n.length,` 组`]})]}),(0,k.jsx)(`ul`,{className:`grid gap-3 sm:grid-cols-2`,children:n.map(e=>(0,k.jsx)(`li`,{className:`min-w-0`,children:(0,k.jsxs)(`a`,{href:jj(e.id),className:`group block h-full rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-ring`,children:[(0,k.jsx)(`h3`,{className:`break-words font-semibold group-hover:text-primary`,children:e.title}),e.summary&&(0,k.jsx)(`p`,{className:`mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground`,children:e.summary}),(0,k.jsxs)(`p`,{className:`mt-2 flex flex-wrap gap-x-3 text-xs text-muted-foreground`,children:[(0,k.jsx)(`time`,{dateTime:e.date,children:e.date}),(0,k.jsxs)(`span`,{children:[e.materials.length,` 条内容`]})]})]})},e.id))})]},e)),Aj>0&&(0,k.jsxs)(`section`,{"aria-label":`模拟卷`,children:[(0,k.jsxs)(`h2`,{id:`catalog-mock`,tabIndex:-1,className:`mb-3 flex scroll-mt-36 items-baseline gap-3 font-display text-xl font-semibold sm:scroll-mt-24`,children:[`模拟卷`,(0,k.jsxs)(`span`,{className:`text-xs font-normal text-muted-foreground`,children:[Aj,` 份`]})]}),(0,k.jsx)(`div`,{className:`grid items-start gap-3 sm:grid-cols-2`,children:kj.map(e=>(0,k.jsxs)(`details`,{className:`group rounded-xl border border-border bg-card`,children:[(0,k.jsxs)(`summary`,{className:`flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 font-semibold transition-colors hover:bg-accent [&::-webkit-details-marker]:hidden`,children:[(0,k.jsx)(se,{size:16,className:`shrink-0 -rotate-90 group-open:rotate-0`,"aria-hidden":`true`}),e.title,(0,k.jsxs)(`span`,{className:`ml-auto text-xs font-normal text-muted-foreground`,children:[e.lessons.length,` 份`]})]}),(0,k.jsx)(`ul`,{className:`border-t border-border p-2`,children:e.lessons.map(e=>(0,k.jsx)(`li`,{children:(0,k.jsxs)(`a`,{href:jj(e.id),className:`flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent`,children:[(0,k.jsx)(`span`,{children:e.title}),(0,k.jsxs)(`span`,{className:`shrink-0 text-xs text-muted-foreground`,children:[e.materials.length,` 条`]})]})},e.id))})]},e.title))})]})]})}function Fj(e,t){return e===`rare-topics`?[{type:`知识点`,title:`知识点讲解`,items:t.filter(e=>e.type===`知识点`)},{type:`题目`,title:`配套题目`,items:t.filter(e=>e.type===`题目`)}].filter(e=>e.items.length>0):[{type:`全部`,title:null,items:t}]}var Ij=28,Lj=64,Rj=26,zj=16,Bj=/[\u2E80-\u9FFF\uFF00-\uFFEF]/g;function Vj(e){let t=(e.match(Bj)??[]).length;return(e.length-t)*7.4+t*13+18}function Hj(e,t){let n=[],r=[];for(let i of e.replace(/\t/g,`  `).split(`
-`)){let e=i.trim();if(!e)continue;let a=i.length-i.trimStart().length,o=/^(L|R)\s*[:：]\s*(.*)$/.exec(e);if(t===`binary`&&!o&&r.length)continue;let s={label:(t===`binary`?o?.[2]??e:e).trim(),children:[],column:0,depth:0};for(;r.length&&r[r.length-1].indent>=a;)r.pop();let c=r[r.length-1];c?t===`binary`?o?.[1].toUpperCase()===`R`?c.node.right=s:c.node.left=s:c.node.children.push(s):n.push(s),r.push({indent:a,node:s})}let i=e=>t===`binary`?[e.left,e.right].filter(e=>!!e):e.children,a=0,o=0;function s(e,n){e.depth=n,o=Math.max(o,n);let r=i(e);if(t===`binary`){e.left&&s(e.left,n+1),e.column=a++,e.right&&s(e.right,n+1);return}if(r.length===0)e.column=a++;else{for(let e of r)s(e,n+1);e.column=(r[0].column+r[r.length-1].column)/2}}for(let e of n)s(e,0);let c=[];return(function e(t){for(let n of t)c.push(n),e(i(n))})(n),{nodes:c,childrenOf:i,columns:Math.max(a,1),maxDepth:o}}function Uj({source:e,kind:t}){let{nodes:n,childrenOf:r,columns:i,maxDepth:a}=Hj(e,t);if(n.length===0)return null;let o=Math.max(...n.map(e=>Vj(e.label))),s=o+Rj,c=i*s-Rj+zj*2,l=(a+1)*Lj+zj*2-(Lj-Ij),u=e=>({x:zj+o/2+e.column*s,y:zj+e.depth*Lj+Ij/2}),d=n.flatMap(e=>r(e).map(t=>({from:u(e),to:u(t)})));return(0,k.jsxs)(`figure`,{className:`my-4`,children:[(0,k.jsx)(`section`,{className:`max-w-full overflow-x-auto`,"aria-label":`树形图横向滚动区域`,children:(0,k.jsxs)(`svg`,{viewBox:`0 0 ${c} ${l}`,"aria-label":`树形图：${e.trim().split(`
-`).map(e=>e.trim()).join(`，`)}`,style:{width:c,height:`auto`,maxWidth:`none`},className:`mx-auto block`,children:[(0,k.jsx)(`g`,{style:{stroke:`var(--muted-foreground)`,strokeWidth:1.4,fill:`none`,opacity:.8},children:d.map(({from:e,to:t},n)=>(0,k.jsx)(`path`,{d:`M ${e.x} ${e.y+Ij/2} C ${e.x} ${e.y+Ij/2+18}, ${t.x} ${t.y-Ij/2-18}, ${t.x} ${t.y-Ij/2}`},n))}),n.map((e,t)=>{let{x:n,y:r}=u(e);return(0,k.jsxs)(`g`,{children:[(0,k.jsx)(`rect`,{x:n-o/2,y:r-Ij/2,width:o,height:Ij,rx:6,style:{fill:`var(--card)`,stroke:`var(--ring)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:n,y:r,textAnchor:`middle`,dominantBaseline:`central`,fontSize:13,style:{fill:`var(--foreground)`},children:e.label})]},t)})]})}),(0,k.jsxs)(`figcaption`,{className:`mt-2 text-center text-xs text-muted-foreground`,children:[t===`binary`&&`左下为左孩子，右下为右孩子；`,`宽图可左右滑动`]})]})}function Wj({children:e,allowHtml:t=!1,compact:n=!1,solution:r=!1}){return(0,k.jsx)(`div`,{className:`reading-prose [overflow-wrap:anywhere] ${n?`reading-prose-compact`:``} ${r?`solution-prose`:``}`,children:(0,k.jsx)(ps,{remarkPlugins:[Vp,Wg],rehypePlugins:t?[VS,U_]:[U_],urlTransform:e=>{let t=_s(e);return t&&!/^(?:[a-z]+:|\/|#)/i.test(t)?`${Cj}${t}`:t},components:{img:({alt:e,src:t,...n})=>t?.startsWith(`${Cj}mindmaps/`)?(0,k.jsx)(Sj,{src:t,alt:e??``}):(0,k.jsx)(`img`,{...n,src:t,alt:e??``,loading:`lazy`,decoding:`async`,className:`h-auto max-w-full rounded-lg border border-border`}),pre:({children:e})=>{let t=Array.isArray(e)?e[0]:e;if((0,S.isValidElement)(t)){let{className:e,children:n}=t.props,r=e?.includes(`language-binary`)?`binary`:e?.includes(`language-tree`)?`tree`:null;if(r&&typeof n==`string`)return(0,k.jsx)(Uj,{source:n,kind:r})}return(0,k.jsx)(`pre`,{children:e})}},children:e})})}var Gj={"image/png":!0,"image/jpeg":!0,"image/webp":!0,"image/gif":!0,"image/avif":!0,"image/bmp":!0,"image/x-ms-bmp":!0};function Kj({image:e}){let t=(0,S.useRef)(null),n=(0,S.useRef)(null),[r,i]=(0,S.useState)(null);return(0,S.useEffect)(()=>{let n=t.current;if(!n)return;let r=URL.createObjectURL(e.blob),i=new Image;return i.alt=e.name,i.className=`block h-auto max-w-full rounded-lg border border-border`,i.src=r,n.appendChild(i),()=>{i.remove(),URL.revokeObjectURL(r)}},[e.blob,e.name]),(0,S.useEffect)(()=>{if(!r)return;let e=t.current,a=document.body.style.overflow;document.body.style.overflow=`hidden`,n.current?.focus();let o=e=>{e.key===`Escape`&&i(null)};return window.addEventListener(`keydown`,o),()=>{window.removeEventListener(`keydown`,o),document.body.style.overflow=a,e?.focus()}},[r]),(0,k.jsxs)(`figure`,{className:`min-w-0`,children:[(0,k.jsx)(`button`,{ref:t,type:`button`,className:`block max-w-full cursor-zoom-in`,title:`查看补充图片原图`,"aria-label":`查看原图：${e.name}`,onClick:e=>{let t=e.currentTarget.querySelector(`img`);t&&i(t.src)}}),(0,k.jsx)(`figcaption`,{className:`mt-2 break-words text-xs text-muted-foreground`,children:e.name}),r&&(0,k.jsx)(`dialog`,{open:!0,"aria-modal":`true`,"aria-label":`原图：${e.name}`,className:`fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-black/85 p-0 text-white`,children:(0,k.jsxs)(`button`,{ref:n,type:`button`,className:`absolute inset-0 flex h-full w-full select-none items-center justify-center p-4 sm:p-8`,"aria-label":`关闭原图：${e.name}`,onClick:()=>i(null),children:[(0,k.jsx)(`img`,{src:r,alt:e.name,className:`max-h-full max-w-full object-contain`}),(0,k.jsx)(`span`,{"aria-hidden":`true`,className:`pointer-events-none absolute right-4 top-4 rounded-full bg-black/60 p-2 text-white`,children:(0,k.jsx)(Se,{className:`h-5 w-5`})}),(0,k.jsx)(`span`,{"aria-hidden":`true`,className:`pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-white/80`,children:`点击任意处或按 Esc 关闭`})]})})]})}function qj({materialId:e}){let t=`course-notebook-supplement:${e}`,[n,r]=(0,S.useState)(()=>{let e={content:``,format:`markdown`};try{let n=localStorage.getItem(t);if(!n)return{...e,status:`输入后自动保存`};let r=JSON.parse(n);return typeof r!=`object`||!r||!(`content`in r)||typeof r.content!=`string`||!(`format`in r)||r.format!==`markdown`&&r.format!==`text`?{...e,status:`已存内容格式异常，暂未覆盖；重新输入会替换原内容。`}:{content:r.content,format:r.format,status:`已读取本地补充`}}catch{return{...e,status:`无法读取本地补充；离开前请复制内容备份。`}}}),[i,a]=(0,S.useState)(!1),[o,s]=(0,S.useState)([]),[c,l]=(0,S.useState)(!1),[u,d]=(0,S.useState)(`正在读取补充图片…`),f=(0,S.useRef)(null);(0,S.useEffect)(()=>{let t=!0;return jO(e).then(e=>{t&&(s(e.sort((e,t)=>e.createdAt-t.createdAt||e.id.localeCompare(t.id))),l(!0),d(e.length?`已读取本地图片`:`可粘贴截图或选择图片，支持多张。`))}).catch(()=>{t&&d(`无法读取图片存储；请刷新页面或检查浏览器存储权限，文字补充不受影响。`)}),()=>{t=!1}},[e]);async function p(t){if(!c){d(`图片存储尚未就绪，请稍后或刷新页面。`);return}if(!t.length)return;if(t.some(e=>Gj[e.type]!==!0)){d(`未添加图片；请选择 PNG、JPEG、WebP、GIF、AVIF 或 BMP 图片。`);return}let n=Date.now(),r=t.map((t,r)=>({id:crypto.randomUUID(),materialId:e,name:t.name||`粘贴的截图`,createdAt:n+r/1e3,blob:t}));d(`正在保存图片…`);try{await MO(r),s(e=>[...e,...r].sort((e,t)=>e.createdAt-t.createdAt||e.id.localeCompare(t.id))),d(`已保存 ${r.length} 张图片到当前浏览器`)}catch{d(`图片保存失败，未添加；请保留原图并检查浏览器存储空间或权限。`)}}async function m(e){try{await NO(e.id),s(t=>t.filter(t=>t.id!==e.id)),d(`已移除补充图片`)}catch{d(`移除失败，图片仍保留；请检查浏览器存储权限。`)}}function h(e){let n=`已保存到当前浏览器`;try{localStorage.setItem(t,JSON.stringify(e))}catch{n=`保存失败；离开前请复制内容备份。`}r({...e,status:n})}return(0,k.jsxs)(`aside`,{className:`min-w-0 rounded-xl border border-border bg-card p-5 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto`,"aria-label":`我的补充`,onPaste:e=>{let t=Array.from(e.clipboardData.items).filter(e=>e.kind===`file`&&e.type.startsWith(`image/`)).map(e=>e.getAsFile()).filter(e=>e!==null);t.length&&(e.preventDefault(),p(t))},children:[(0,k.jsx)(`h2`,{className:`text-base font-semibold text-primary`,children:`我的补充`}),(0,k.jsx)(`p`,{className:`mt-2 text-[13px] leading-6 text-muted-foreground`,children:`每道题 / 知识点单独保存，仅在当前浏览器可见，不公开、不同步。清除浏览器数据会丢失。`}),(0,k.jsxs)(`section`,{className:`mt-4 min-w-0 rounded-xl border border-border bg-muted p-3`,"aria-label":`补充图片`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsxs)(`h3`,{className:`text-sm font-semibold`,children:[`补充图片`,o.length>0?` · ${o.length} 张`:``]}),!i&&(0,k.jsx)(`input`,{ref:f,type:`file`,accept:Object.keys(Gj).join(`,`),multiple:!0,className:`hidden`,"aria-label":`选择补充图片`,onChange:e=>{let t=Array.from(e.target.files||[]);e.target.value=``,p(t)}})]}),!i&&(0,k.jsxs)(`button`,{type:`button`,className:`mt-3 flex w-full flex-col items-center gap-1 rounded-md border border-input bg-card px-3 py-4 text-center text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50`,disabled:!c,onClick:()=>f.current?.click(),onDragOver:e=>{c&&e.dataTransfer.types.includes(`Files`)&&e.preventDefault()},onDrop:e=>{e.preventDefault(),p(Array.from(e.dataTransfer.files))},children:[(0,k.jsx)(`span`,{className:`font-semibold text-primary`,children:`选择图片或拖放到这里`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`也可在补充区域粘贴截图 · 支持多张`})]}),o.length>0&&(0,k.jsx)(`div`,{className:`mt-3 space-y-3`,children:o.map(e=>(0,k.jsxs)(`div`,{className:`min-w-0 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(Kj,{image:e}),!i&&(0,k.jsx)(`button`,{type:`button`,className:`action-button mt-2`,"aria-label":`移除图片：${e.name}`,onClick:()=>{window.confirm(`确定移除图片「${e.name}」？此操作无法撤销。`)&&m(e)},children:`移除图片`})]},e.id))}),(0,k.jsxs)(`output`,{"aria-live":`polite`,className:`mt-2 block text-xs leading-5 text-muted-foreground`,children:[u,o.length>0?` · 点击图片查看原图`:``]})]}),(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`label`,{htmlFor:`course-supplement-format`,className:`text-sm`,children:`格式`}),(0,k.jsxs)(`select`,{id:`course-supplement-format`,className:`h-9 min-w-0 rounded-md border border-input bg-card px-2 text-sm`,value:n.format,onChange:e=>h({content:n.content,format:e.target.value}),children:[(0,k.jsx)(`option`,{value:`markdown`,children:`Markdown`}),(0,k.jsx)(`option`,{value:`text`,children:`普通文字`})]}),(0,k.jsx)(`button`,{className:`action-button ml-auto`,"aria-pressed":i,onClick:()=>a(!i),children:i?`继续编辑`:`预览补充`})]}),i?(0,k.jsx)(`section`,{className:`mt-4 min-h-64 min-w-0 overflow-hidden rounded-xl border border-border bg-muted p-4`,"aria-label":`补充预览`,children:n.content?n.format===`markdown`?(0,k.jsx)(Wj,{compact:!0,children:n.content}):(0,k.jsx)(`div`,{className:`whitespace-pre-wrap text-sm leading-[1.8] [overflow-wrap:anywhere]`,children:n.content}):(0,k.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:`还没有补充内容，点击「继续编辑」开始记录。`})}):(0,k.jsxs)(`div`,{className:`mt-4`,children:[(0,k.jsx)(`label`,{htmlFor:`course-supplement-content`,className:`mb-2 block text-sm font-medium`,children:`补充内容`}),(0,k.jsx)(`textarea`,{id:`course-supplement-content`,className:`block min-h-64 w-full resize-y rounded-md border border-input bg-card p-3 text-sm leading-7 transition-colors hover:border-ring focus-visible:border-ring`,value:n.content,placeholder:n.format===`markdown`?`支持标题、列表、加粗、表格和数学公式，例如：
+}`;function nj({mutex:e,idle:t,patient:n,queue:r}){return(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`mutex 挂号机`,value:e,hint:`初值 1`}),(0,k.jsx)($,{label:`idle 空闲医生`,value:t,hint:`初值 n`}),(0,k.jsx)($,{label:`patient 待诊疗`,value:n,hint:`初值 0`}),(0,k.jsx)($,{label:`idle 等待队列`,value:r,hint:`FIFO，等待最久者优先`})]})}function rj(){return(0,k.jsx)(pk,{topics:[{id:`sem`,label:`① 三个信号量`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`信号量`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`管什么`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`初值`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`谁 P / 谁 V`})]})}),(0,k.jsx)(`tbody`,{children:$A.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.name}),(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.role}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:e.init}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.who})]},e.name))})]})}),(0,k.jsxs)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:[`三类条件各用一个信号量：`,(0,k.jsx)(`strong`,{children:`互斥`}),`（挂号机）、`,(0,k.jsx)(`strong`,{children:`资源名额`}),`（空闲医生）、`,(0,k.jsx)(`strong`,{children:`到达通知`}),`（病人已就绪）。idle 初值是 n 而不是 1。`]})]})},{id:`code`,label:`② 伪代码`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`,children:ej}),(0,k.jsx)(`pre`,{className:`overflow-x-auto rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`,children:tj})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`① 先 V(mutex) 再 P(idle)：不能占着挂号机等医生。`}),(0,k.jsx)(`p`,{children:`② 医生在 ProvideTreatment() 返回后才 V(idle)：否则同一医生被重复计入空闲。`}),(0,k.jsx)(`p`,{children:`③ 病人 P(idle) 成功后才 V(patient)：每次唤醒恰有一名病人配对。`})]})]})},{id:`trace`,label:`③ 时序演示`,content:(0,k.jsx)(mk,{unit:`事件`,steps:[{title:`初始状态（以 n=2 演示）`,detail:`挂号机空闲，2 名医生都空闲，还没有病人挂号。`,visual:(0,k.jsx)(nj,{mutex:1,idle:2,patient:0,queue:`空`})},{title:`病人 P1 挂号`,detail:`P(mutex) 使 1→0，独占挂号机；挂完 V(mutex) 使 0→1，立刻放锁。`,visual:(0,k.jsx)(nj,{mutex:1,idle:2,patient:0,queue:`空`})},{title:`P1 等医生`,detail:`P(idle) 使 2→1，占用一个空闲医生名额，不阻塞。`,visual:(0,k.jsx)(nj,{mutex:1,idle:1,patient:0,queue:`空`})},{title:`P1 通知医生`,detail:`V(patient) 使 0→1，表示有一名已挂号病人就绪。`,visual:(0,k.jsx)(nj,{mutex:1,idle:1,patient:1,queue:`空`})},{title:`医生 D1 接诊 P1`,detail:`P(patient) 使 1→0，取出这名病人并配对诊疗。`,visual:(0,k.jsx)(nj,{mutex:1,idle:1,patient:0,queue:`空`})},{title:`P2 挂号后等医生`,detail:`先 mutex 1→0→1 挂完号，再 P(idle) 使 1→0，此刻医生全忙。`,visual:(0,k.jsx)(nj,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P2 通知医生`,detail:`V(patient) 使 0→1，D2 可以被唤醒。`,visual:(0,k.jsx)(nj,{mutex:1,idle:0,patient:1,queue:`空`})},{title:`医生 D2 接诊 P2`,detail:`P(patient) 使 1→0，两台诊疗同时进行。`,visual:(0,k.jsx)(nj,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P3 挂号后等医生：阻塞`,detail:`挂完号 P(idle) 使 0→−1，无空闲医生，P3 进入 idle 的 FIFO 队列。`,visual:(0,k.jsx)(nj,{mutex:1,idle:-1,patient:0,queue:`P3`})},{title:`D1 诊疗结束`,detail:`ProvideTreatment() 返回后 V(idle) 使 −1→0，唤醒等待最久的 P3。`,visual:(0,k.jsx)(nj,{mutex:1,idle:0,patient:0,queue:`空`})},{title:`P3 通知医生`,detail:`V(patient) 使 0→1，P3 已就绪，等医生配对。`,visual:(0,k.jsx)(nj,{mutex:1,idle:0,patient:1,queue:`空`})},{title:`D1 接诊 P3 后归还名额`,detail:`P(patient) 使 1→0；诊疗结束 V(idle) 使 0→1，D1 重新空闲。`,visual:(0,k.jsx)(nj,{mutex:1,idle:1,patient:0,queue:`空`})}]})}]})}var ij=512;function aj({segments:e}){return(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`flex h-16 w-full overflow-hidden rounded-lg border border-border`,children:e.map(e=>(0,k.jsxs)(`div`,{className:`flex min-w-0 flex-col items-center justify-center border-r border-border px-1 text-center text-xs last:border-r-0 `+(e.kind===`used`?`bg-primary/15`:e.kind===`free`?`bg-card`:`bg-accent`),style:{width:`${e.size/ij*100}%`},children:[(0,k.jsx)(`span`,{className:`truncate font-semibold`,children:e.label}),(0,k.jsxs)(`span`,{className:`font-mono tabular-nums text-muted-foreground`,children:[e.size,`K@`,e.start]})]},`${e.start}-${e.size}`))}),(0,k.jsxs)(`div`,{className:`mt-1 flex justify-between text-xs text-muted-foreground`,children:[(0,k.jsx)(`span`,{children:`0KB`}),(0,k.jsx)(`span`,{children:`512KB`})]})]})}var oj={start:0,size:128,label:`A`,kind:`used`},sj={start:128,size:32,label:`B`,kind:`used`},cj={start:256,size:128,label:`C`,kind:`used`},lj={start:192,size:64,label:`D`,kind:`used`},uj=[{title:`① A 申请 70KB → 128KB@0`,detail:`70KB 向上取整 128KB。512KB 二分到 128KB，取最低地址那块。`,segments:[oj,{start:128,size:128,label:`空闲`,kind:`free`},{start:256,size:256,label:`空闲`,kind:`free`}]},{title:`② B 申请 20KB → 32KB@128`,detail:`取整 32KB，128KB@128 连分两次，取低地址半块；32KB@160 成空闲伙伴。`,segments:[oj,sj,{start:160,size:32,label:`空闲`,kind:`free`},{start:192,size:64,label:`空闲`,kind:`free`},{start:256,size:256,label:`空闲`,kind:`free`}]},{title:`③ C 申请 100KB → 128KB@256`,detail:`取整 128KB，256KB@256 二分，取低地址半块 128KB@256。`,segments:[oj,sj,{start:160,size:32,label:`空闲`,kind:`free`},{start:192,size:64,label:`空闲`,kind:`free`},cj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`④ D 申请 60KB → 64KB@192`,detail:`取整 64KB，正好有 64KB@192，直接分配，不再分裂。`,segments:[oj,sj,{start:160,size:32,label:`空闲`,kind:`free`},lj,cj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑤ 释放 B：32K@128 + 32K@160 合并`,detail:`伙伴 32KB@160 空闲，合并成 64KB@128；其伙伴 64KB@192 被 D 占用，停止。`,segments:[oj,{start:128,size:64,label:`空闲`,kind:`new`},lj,cj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑥ 释放 A 后申请 E 200KB：失败`,detail:`A 的伙伴被 C 占用不合并；空闲共 320KB，但最大连续块仅 128KB，凑不出 256KB。`,segments:[{start:0,size:128,label:`空闲`,kind:`new`},{start:128,size:64,label:`空闲`,kind:`free`},lj,cj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑦ 释放 D：连做两次合并`,detail:`64K@192 与伙伴 64K@128 合成 128K@128，再与伙伴 128K@0 合成 256K@0。`,segments:[{start:0,size:256,label:`空闲`,kind:`new`},cj,{start:384,size:128,label:`空闲`,kind:`free`}]},{title:`⑧ 再次申请 E 200KB：成功`,detail:`E 取整 256KB，正好用上 256KB@0；分配后只剩 128KB@384。`,segments:[{start:0,size:256,label:`E`,kind:`new`},cj,{start:384,size:128,label:`空闲`,kind:`free`}]}],dj=[{block:`A`,request:70,got:128,waste:58},{block:`B`,request:20,got:32,waste:12},{block:`C`,request:100,got:128,waste:28},{block:`D`,request:60,got:64,waste:4}];function fj(){return(0,k.jsx)(pk,{topics:[{id:`rule`,label:`① 三条规则`,content:(0,k.jsx)(mk,{steps:[{title:`请求大小向上取到 2 的幂`,detail:`70KB 要 128KB，20KB 要 32KB，60KB 要 64KB。这一步错，地址全错。`,visual:(0,k.jsx)($,{label:`70KB 实际占用`,value:`128 KB`,hint:`128 = 2⁷`})},{title:`不够大就二分，取低地址半块`,detail:`512→256→128 逐级二分，分配块总是落在低地址那一半。`,visual:(0,k.jsx)($,{label:`分裂方向`,value:`低地址半块`,hint:`剩余伙伴留在高地址`})},{title:`回收只与同阶真正伙伴合并`,detail:`地址相邻不等于伙伴。合并成功后还要继续向上检查一阶。`,visual:(0,k.jsx)($,{label:`合并条件`,value:`同阶 + 同源伙伴`,hint:`伙伴空闲才合并`})}]})},{id:`trace`,label:`② 分配与回收`,content:(0,k.jsx)(mk,{unit:`步`,steps:uj.map(e=>({title:e.title,detail:e.detail,visual:(0,k.jsx)(aj,{segments:e.segments})}))})},{id:`frag`,label:`③ 内部碎片`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`块`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`请求`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`实得`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`碎片`})]})}),(0,k.jsxs)(`tbody`,{children:[dj.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.block}),(0,k.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.request,` KB`]}),(0,k.jsxs)(`td`,{className:`px-3 py-2 tabular-nums`,children:[e.got,` KB`]}),(0,k.jsxs)(`td`,{className:`px-3 py-2 font-mono tabular-nums`,children:[e.waste,` KB`]})]},e.block)),(0,k.jsxs)(`tr`,{className:`border-t border-border bg-secondary/40`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-semibold`,colSpan:3,children:`A、B、C、D 合计`}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono font-semibold tabular-nums`,children:`102 KB`})]})]})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`A～D 均已分配`,value:`102 KB`,hint:`58 + 12 + 28 + 4`}),(0,k.jsx)($,{label:`E 第二次申请成功后`,value:`84 KB`,hint:`E 56 + C 28`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`内部碎片 = 实得块大小 − 请求大小，只算已分配块，空闲块不计。`})]})}]})}var pj=[{prefix:`10.0.0.0/24`,next:`直接交付`,port:`eth0`,hit:`否`},{prefix:`192.168.1.0/24`,next:`直接交付`,port:`eth1`,hit:`否`},{prefix:`172.16.0.0/30`,next:`直接交付`,port:`eth2`,hit:`否`},{prefix:`203.0.113.0/24`,next:`172.16.0.2`,port:`eth2`,hit:`命中·最长`},{prefix:`Default`,next:`172.16.0.2`,port:`eth2`,hit:`命中·最短`}],mj=[{field:`源 MAC`,before:`00-10-10-10-10-20`,after:`00-CC-CC-CC-CC-01`,changed:!0,why:`换成出接口 eth2 的 MAC`},{field:`目的 MAC`,before:`00-AA-AA-AA-AA-01`,after:`00-22-22-22-22-02`,changed:!0,why:`换成下一跳 172.16.0.2 的 MAC`},{field:`源 IP`,before:`10.0.0.20`,after:`10.0.0.20`,changed:!1,why:`端到端地址，路由器不改写`},{field:`目的 IP`,before:`203.0.113.8`,after:`203.0.113.8`,changed:!1,why:`端到端地址，逐跳转发不变`}];function hj(){return(0,k.jsx)(pk,{topics:[{id:`lookup`,label:`① 查表`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`目的 IP 203.0.113.8，逐条比对转发表`}),(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`目的网络`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`下一跳`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`接口`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`匹配`})]})}),(0,k.jsx)(`tbody`,{children:pj.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border `+(e.hit===`命中·最长`?`bg-accent`:``),children:[(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.prefix}),(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.next}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono`,children:e.port}),(0,k.jsx)(`td`,{className:`px-3 py-2 text-muted-foreground`,children:e.hit})]},e.prefix))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`命中表项`,value:`203.0.113.0/24`}),(0,k.jsx)($,{label:`下一跳 IP`,value:`172.16.0.2`}),(0,k.jsx)($,{label:`输出接口`,value:`eth2`})]}),(0,k.jsx)(`p`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-6`,children:`Default 也能匹配，但 /24 前缀更长，最长前缀匹配优先。`})]})},{id:`frame`,label:`② 重新封装`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:`overflow-x-auto rounded-lg border border-border bg-card`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{className:`bg-secondary/60 text-left text-xs text-muted-foreground`,children:(0,k.jsxs)(`tr`,{children:[(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`字段`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`入帧`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`出帧`}),(0,k.jsx)(`th`,{className:`px-3 py-2 font-medium`,children:`是否改变`})]})}),(0,k.jsx)(`tbody`,{children:mj.map(e=>(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`px-3 py-2`,children:e.field}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs`,children:e.before}),(0,k.jsx)(`td`,{className:`px-3 py-2 font-mono text-xs font-semibold`,children:e.after}),(0,k.jsx)(`td`,{className:`px-3 py-2 `+(e.changed?`text-primary`:`text-muted-foreground`),children:e.changed?`变`:`不变`})]},e.field))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`MAC 为什么变`}),`链路层地址只在一条链路上有效，每跨一跳都要重新封装。`]}),(0,k.jsxs)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-sm leading-6`,children:[(0,k.jsx)(`strong`,{className:`block`,children:`IP 为什么不变`}),`IP 标识端到端的两台主机，路由器只按目的 IP 转发。`]})]})]})},{id:`arp`,label:`③ ARP 解析`,content:(0,k.jsx)(mk,{steps:[{title:`发帧前要先知道下一跳的 MAC`,detail:`出接口 eth2，下一跳 172.16.0.2，目的 MAC 一栏还空着。`,visual:(0,k.jsx)($,{label:`待解析的 IP`,value:`172.16.0.2`,hint:`下一跳，不是最终主机`})},{title:`查 ARP 表：没有这一项`,detail:`表中只剩 10.0.0.20 一项，172.16.0.2 已删除，无法直接填目的 MAC。`,visual:(0,k.jsx)($,{label:`ARP 表`,value:`缺 172.16.0.2`,hint:`需要广播询问`})},{title:`广播 ARP 请求`,detail:`在 eth2 上广播“谁是 172.16.0.2”，收到者按目标 IP 决定是否应答。`,visual:(0,k.jsxs)(`div`,{className:`grid grid-cols-1 gap-2 sm:grid-cols-2`,children:[(0,k.jsx)($,{label:`查询的目标 IP`,value:`172.16.0.2`}),(0,k.jsx)($,{label:`以太网目的 MAC`,value:`FF-FF-FF-FF-FF-FF`,hint:`广播地址`})]})},{title:`为什么不问 203.0.113.8`,detail:`它不在 R 的直连链路上，只能经下一跳到达；ARP 只在本链路工作，MAC 不能跨网寻址。`,visual:(0,k.jsx)($,{label:`203.0.113.8`,value:`非直连`,hint:`经 172.16.0.2 才能到达`})}]})}]})}var gj=Array.from({length:10},(e,t)=>{let n=2+t,r=n>>1;return{addr:n,label:`${n.toString(16).toUpperCase().padStart(2,`0`)}H`,block:r,group:r%2,miss:n%2==0}}),_j=gj.filter(e=>e.miss).length;function vj(){let[e,t]=(0,S.useState)(0),n=gj[e];return(0,k.jsx)(pk,{topics:[{id:`format`,label:`① 指令格式`,content:(0,k.jsx)(hk,{caption:`每条指令 2 字节：第 1 字节放操作码与寄存器，第 2 字节放立即数 / 地址 / 位移`,fields:[{name:`操作码 Op`,bits:`4 位`,detail:`第 1 字节高 4 位，决定这条指令做什么。`},{name:`源寻址方式`,bits:`2 位`,detail:`第 1 字节第 5～6 位，决定第 2 字节按哪种方式解释。`},{name:`目的寄存器`,bits:`2 位`,detail:`第 1 字节低 2 位，取值 0～3 依次对应 R0～R3。`},{name:`Imm / Addr / Disp`,bits:`8 位`,detail:`第 2 字节：立即数、绝对地址或 8 位补码位移，看寻址方式而定。`}]})},{id:`offset`,label:`② 偏移量`,content:(0,k.jsx)(mk,{steps:[{title:`每条指令占 2 字节`,detail:`程序从 00H 装入，地址按 2B 递增：LOOP 在 06H，JNZ 在 0CH，HALT 在 0EH。`,visual:(0,k.jsx)($,{label:`JNZ LOOP 所在地址`,value:`0CH`,hint:`00H/02H/04H 三条 MOV，06H 是 LOOP`})},{title:`基准是取指结束后的 PC`,detail:`相对寻址以转移指令取指完成时的 PC 为基准，JNZ 占 2B，所以基准是 0CH + 2 = 0EH。`,visual:(0,k.jsx)($,{label:`基准 PC`,value:`0EH`,hint:`不是取指前的 0CH`})},{title:`目标地址减基准`,detail:`目标 06H，基准 0EH，位移 = 06H − 0EH = −8，单位是字节。`,visual:(0,k.jsx)($,{label:`位移（十进制）`,value:`−8`,hint:`06H − 0EH`})},{title:`写成 8 位补码`,detail:`−8 的 8 位补码是 11111000B，即 F8H，这就是第二字节的内容。`,visual:(0,k.jsx)($,{label:`8 位偏移量`,value:`11111000B`,hint:`= F8H = −8`})}]})},{id:`addressing`,label:`③ 寻址方式`,content:(0,k.jsx)(mk,{steps:[{title:`看方括号里的形式`,detail:`[R2+2] 表示“寄存器内容加位移”，有效地址 EA = (R2) + 2。`,visual:(0,k.jsx)($,{label:`有效地址`,value:`EA = (R2) + 2`,hint:`R2 是变址寄存器，2 是位移量`})},{title:`被访问的是主存单元`,detail:`算出 EA 后还要读主存 M[EA]，不是取 R2 本身，所以源操作数在存储器里。`,visual:(0,k.jsx)($,{label:`源操作数`,value:`M[(R2) + 2]`})},{title:`结论：变址寻址`,detail:`以变址寄存器的内容为基准加位移形成地址，属于变址寻址；位移量由第 2 字节给出。`,visual:(0,k.jsx)($,{label:`寻址方式`,value:`变址寻址`,hint:`基准在寄存器里，随程序改变`})}]})},{id:`cache`,label:`④ Cache 访问`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q43-step`,children:[(0,k.jsx)(`span`,{children:`拖动查看第几次数据访问（共 10 次）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`第 `,e+1,` 次`]})]}),(0,k.jsx)(`input`,{id:`q43-step`,type:`range`,min:0,max:9,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-4`,children:[(0,k.jsx)($,{label:`访问地址`,value:n.label}),(0,k.jsx)($,{label:`块号`,value:n.block,hint:`地址 ÷ 2`}),(0,k.jsx)($,{label:`组号`,value:n.group,hint:`块号 mod 2`}),(0,k.jsx)($,{label:`结果`,value:n.miss?`缺失 M`:`命中 H`,hint:n.miss?`块首字节，块还不在 Cache`:`同块第 2 字节，刚调入`})]}),(0,k.jsx)(`div`,{className:`mt-3 overflow-x-auto`,children:(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-left text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`次`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`地址`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`块号`}),(0,k.jsx)(`th`,{className:`py-1 pr-2`,children:`组号`}),(0,k.jsx)(`th`,{className:`py-1`,children:`结果`})]})}),(0,k.jsx)(`tbody`,{className:`font-mono tabular-nums`,children:gj.map((t,n)=>(0,k.jsxs)(`tr`,{className:n===e?`bg-accent`:``,children:[(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:n+1}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.label}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.block}),(0,k.jsx)(`td`,{className:`py-1 pr-2`,children:t.group}),(0,k.jsx)(`td`,{className:`py-1`,children:t.miss?`缺失`:`命中`})]},t.addr))})]})}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`Cache 8B、块 2B → 4 块；2 路组相联 → 2 组，每组 2 块。`}),(0,k.jsx)(`p`,{children:`10 次地址 02H～0BH，同一块被连续访问 2 次：第 1 次缺、第 2 次命中。`}),(0,k.jsxs)(`p`,{children:[`缺失 `,_j,` 次、命中 `,10-_j,` 次，命中率 = `,(0,k.jsx)(`strong`,{children:`50%`}),`。`]})]})]})},{id:`time`,label:`⑤ 总时间`,content:(0,k.jsx)(mk,{steps:[{title:`命中一次 10ns`,detail:`命中直接读 Cache，只花 10ns，共 5 次。`,visual:(0,k.jsx)($,{label:`命中开销`,value:`5 × 10 = 50 ns`})},{title:`缺失先查后调`,detail:`缺失先花 10ns 查 Cache，再花 100ns 从主存调块，单次 110ns，共 5 次。`,visual:(0,k.jsx)($,{label:`缺失开销`,value:`5 × 110 = 550 ns`,hint:`10ns 查询 + 100ns 调块`})},{title:`两者相加`,detail:`550 + 50 = 600ns。查表那 10ns 已含在 110ns 内，不能重复加。`,visual:(0,k.jsx)($,{label:`总访存时间`,value:`600 ns`,hint:`5 × 110 + 5 × 10`})}]})}]})}var yj=128,bj=40,xj=50;function Sj(){let[e,t]=(0,S.useState)(0),n=bj*e;return(0,k.jsx)(pk,{topics:[{id:`chips`,label:`① 芯片数`,content:(0,k.jsx)(mk,{steps:[{title:`先比字数，再比位数`,detail:`模块 256K×32 位，芯片 256K×4 位。字数都是 256K，相同，不需要字扩展。`,visual:(0,k.jsx)($,{label:`字数对比`,value:`256K = 256K`,hint:`单片字数已够，不用串联扩容`})},{title:`位数从 4 扩到 32`,detail:`32 ÷ 4 = 8，一个模块要 8 片并联，每片出 4 位，拼成 32 位。`,visual:(0,k.jsx)($,{label:`每模块芯片数`,value:`8 片`,hint:`32 位 ÷ 4 位/片`})},{title:`两个模块共 16 片`,detail:`8 × 2 = 16 片。单个模块内部只是位扩展：地址线共用，数据线分开。`,visual:(0,k.jsx)($,{label:`总芯片数`,value:`16 片`,hint:`扩展方式：位扩展`})}]})},{id:`bus`,label:`② 数据总线`,content:(0,k.jsx)(mk,{steps:[{title:`两个模块共用一条总线`,detail:`题面写明共用 32 位数据总线，总线宽度就是 32 位。`,visual:(0,k.jsx)($,{label:`数据总线宽度`,value:`32 位`,hint:`共用，不是各 32 位再拼成 64 位`})},{title:`一次访问传一个字`,detail:`每次只选中一个模块，把它的 32 位字送上总线，所以单次传输 32 位。`,visual:(0,k.jsx)($,{label:`每次传输`,value:`32 位`,hint:`= 1 个 32 位字`})}]})},{id:`timing`,label:`③ 总时间`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`label`,{className:`flex flex-wrap items-center justify-between gap-2 text-sm font-medium`,htmlFor:`q44-word`,children:[(0,k.jsx)(`span`,{children:`拖动查看第 k 次访问（0～127）`}),(0,k.jsxs)(`span`,{className:`rounded-lg bg-card px-3 py-1 font-mono tabular-nums`,children:[`k = `,e]})]}),(0,k.jsx)(`input`,{id:`q44-word`,type:`range`,min:0,max:yj-1,step:1,value:e,onChange:e=>t(Number(e.currentTarget.value)),className:`my-3 w-full accent-primary`}),(0,k.jsxs)(`div`,{className:`grid grid-cols-2 gap-2 sm:grid-cols-3`,children:[(0,k.jsx)($,{label:`访问模块`,value:`模块 ${e%2}`,hint:`字按 0、1、0、1 交替存放`}),(0,k.jsx)($,{label:`启动时刻`,value:`${n} ns`,hint:`每 40ns 启动一次`}),(0,k.jsx)($,{label:`数据就绪`,value:`${n+xj} ns`,hint:`启动后 50ns 出数据`})]}),(0,k.jsx)(`div`,{className:`mt-3 space-y-1 rounded-lg border border-border bg-card p-3`,children:[0,1,2,3,4,5].map(e=>(0,k.jsxs)(`div`,{className:`flex items-center gap-2 text-xs`,children:[(0,k.jsxs)(`span`,{className:`w-12 shrink-0 font-mono tabular-nums`,children:[`k=`,e]}),(0,k.jsxs)(`span`,{className:`w-12 shrink-0 text-muted-foreground`,children:[`M`,e%2]}),(0,k.jsx)(`span`,{className:`relative h-3 flex-1 rounded bg-secondary`,children:(0,k.jsx)(`span`,{className:`absolute inset-y-0 rounded bg-primary/70`,style:{left:`${e*bj/260*100}%`,width:`${xj/260*100}%`}})}),(0,k.jsxs)(`span`,{className:`w-16 shrink-0 text-right font-mono tabular-nums`,children:[e*bj,`ns`]})]},e))}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg bg-accent/70 p-3 text-sm leading-7`,children:[(0,k.jsx)(`p`,{children:`流水启动：第 k 次在 40k 就绪，前一次的数据还没回来，下一次就已经发出。`}),(0,k.jsx)(`p`,{children:`最后一个字 k = 127 在 40 × 127 = 5080ns 启动，再等 50ns 就绪。`}),(0,k.jsx)(`p`,{children:(0,k.jsx)(`strong`,{children:`T = 40 × (128 − 1) + 50 = 5130ns。`})})]})]})},{id:`check`,label:`④ 为什么能流水`,content:(0,k.jsx)(mk,{steps:[{title:`同一模块的间隔是 80ns`,detail:`模块 0 在 0、80、160ns 被启动，间隔正好等于 80ns 访问周期，不会冲突。`,visual:(0,k.jsx)($,{label:`同模块启动间隔`,value:`2 × 40 = 80 ns`,hint:`= 访问周期，刚好够用`})},{title:`不同模块交替顶上`,detail:`0ns 启模块 0，40ns 启模块 1，两次启动错开，总线每 40ns 就有一个字。`,visual:(0,k.jsx)($,{label:`总线节拍`,value:`40 ns / 字`})},{title:`不要乘 128 次延迟`,detail:`128 × 50 或 128 × 40 + 50 都错，前者没流水，后者多算了最后一次的启动间隔。`,visual:(0,k.jsx)($,{label:`正确总时间`,value:`5130 ns`,hint:`常见错答：5170ns、6400ns`})}]})}]})}var Cj=`rounded-lg border border-border bg-card p-3 font-mono text-xs leading-6`;function wj(){return(0,k.jsx)(pk,{topics:[{id:`monitor`,label:`① 管程填空`,content:(0,k.jsx)(mk,{steps:[{title:`① 满了就等“不满”`,detail:`count == N 表示缓冲池已满，put 不能写，必须 cwait(notFull) 释放管程去排队。`,visual:(0,k.jsxs)(`div`,{className:Cj,children:[`if (count == N) `,(0,k.jsx)(`span`,{className:`text-primary`,children:`cwait(notFull);`})]})},{title:`② 放完通知“不空”`,detail:`写入并 count++ 后池里有了产品，csignal(notEmpty) 唤醒等产品的消费者。`,visual:(0,k.jsxs)(`div`,{className:Cj,children:[`count++; `,(0,k.jsx)(`span`,{className:`text-primary`,children:`csignal(notEmpty);`})]})},{title:`③ 空了就等“不空”`,detail:`count == 0 表示没有产品可取，get 必须 cwait(notEmpty) 让出管程。`,visual:(0,k.jsxs)(`div`,{className:Cj,children:[`if (count == 0) `,(0,k.jsx)(`span`,{className:`text-primary`,children:`cwait(notEmpty);`})]})},{title:`④ 取完通知“不满”`,detail:`取出并 count-- 后空出一个位置，csignal(notFull) 唤醒等空位的生产者。`,visual:(0,k.jsxs)(`div`,{className:Cj,children:[`count--; `,(0,k.jsx)(`span`,{className:`text-primary`,children:`csignal(notFull);`})]})},{title:`为什么用 if 而不是 while`,detail:`题面是 Hoare 语义：csignal 立即把管程交给被唤醒者，条件必然成立，重检是多余的。`,visual:(0,k.jsx)($,{label:`管程语义`,value:`Hoare`,hint:`唤醒即移交，被唤醒者马上执行`})}]})},{id:`and`,label:`② AND 信号量`,content:(0,k.jsx)(mk,{steps:[{title:`生产者先一次申请两样`,detail:`Swait(empty, mutex)：要空位也要互斥，两个都大于 0 才一起减 1。`,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:Cj,children:`Swait(empty, mutex);`}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`empty`,value:`N → N−1`}),(0,k.jsx)($,{label:`mutex`,value:`1 → 0`}),(0,k.jsx)($,{label:`full`,value:`不变`})]})]})},{title:`放完一次释放两样`,detail:`Ssignal(mutex, full)：退出临界区，同时把产品数加 1。`,visual:(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`div`,{className:Cj,children:`Ssignal(mutex, full);`}),(0,k.jsxs)(`div`,{className:`mt-2 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`mutex`,value:`0 → 1`}),(0,k.jsx)($,{label:`full`,value:`+1`}),(0,k.jsx)($,{label:`empty`,value:`不变`})]})]})},{title:`消费者对称地反过来`,detail:`Swait(full, mutex) 取产品并进临界区，Ssignal(mutex, empty) 退出并还回空位。`,visual:(0,k.jsx)(`div`,{className:Cj,children:`Swait(full, mutex); … Ssignal(mutex, empty);`})},{title:`顺序：资源在前，互斥在后`,detail:`AND 语义下两者同时获得，不会出现“拿着 mutex 干等 empty”；这样写只是便于对照普通 P 操作。`,visual:(0,k.jsx)($,{label:`生产者 / 消费者`,value:`empty,mutex / full,mutex`,hint:`申请与释放成对出现`})}]})},{id:`why`,label:`③ 为何不能拆开`,content:(0,k.jsx)(mk,{steps:[{title:`两次普通 wait 之间有缝`,detail:`先 wait(a) 成功、再 wait(b) 阻塞时，进程已经占着 a 不放手，别的进程也拿不到 a。`,visual:(0,k.jsx)($,{label:`状态`,value:`部分占用`,hint:`持有一个资源，等另一个`})},{title:`AND 是全得或全不得`,detail:`两个都大于 0 才一起减 1；否则阻塞且不改任何信号量，等待时不持有资源。`,visual:(0,k.jsx)($,{label:`Swait 语义`,value:`原子地同时获取`,hint:`要么全拿到，要么一个都不拿`})},{title:`但别说过头`,detail:`统一申请顺序的普通 P 操作也能正确同步；差别只在原子性，不能说普通 wait 必然死锁。`,visual:(0,k.jsx)($,{label:`结论`,value:`语义不等价`,hint:`不是“必然死锁”`})}]})}]})}function Tj(){let[e,t]=(0,S.useState)(`row`),[n,r]=(0,S.useState)(200),[i,a]=(0,S.useState)(2),[o,s]=(0,S.useState)(`rowMajor`),c=(0,S.useMemo)(()=>{let t=[],r=[],a=[],s=0;for(let c=0;c<100;c++)for(let l=0;l<100;l++){let u=e===`row`?c:l,d=e===`row`?l:c,f=o===`rowMajor`?100*u+d:100*d+u,p=Math.floor(f/n);if(t.push(p),a.includes(p)){r.push(!1);continue}s+=1,r.push(!0),a.length===i&&a.shift(),a.push(p)}return{pages:t,marks:r,misses:s}},[e,n,i,o]),l=(e,t,n)=>(0,k.jsx)(`button`,{type:`button`,onClick:n,"aria-pressed":t,className:`rounded-md border px-3 py-1.5 text-sm transition-colors `+(t?`border-ring bg-accent font-medium text-foreground`:`border-input bg-card hover:bg-accent`),children:e});return(0,k.jsx)(pk,{topics:[{id:`sim`,label:`① 数缺页`,content:(0,k.jsxs)(`div`,{children:[(0,k.jsxs)(`div`,{className:`space-y-2 text-sm`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`扫描方式`}),l(`行扫描（程序1）`,e===`row`,()=>t(`row`)),l(`列扫描（程序2）`,e===`col`,()=>t(`col`))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`每页整数`}),l(`200 个`,n===200,()=>r(200)),l(`100 个`,n===100,()=>r(100))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`页框数`}),l(`2 个`,i===2,()=>a(2)),l(`4 个`,i===4,()=>a(4))]}),(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`w-20 shrink-0 text-xs text-muted-foreground`,children:`存放方式`}),l(`行优先`,o===`rowMajor`,()=>s(`rowMajor`)),l(`列优先`,o===`colMajor`,()=>s(`colMajor`))]})]}),(0,k.jsxs)(`div`,{className:`mt-3 grid grid-cols-3 gap-2`,children:[(0,k.jsx)($,{label:`缺页次数`,value:c.misses,hint:`FIFO 模拟`}),(0,k.jsx)($,{label:`总访问`,value:`10000`,hint:`100 × 100 个整数`}),(0,k.jsx)($,{label:`缺页率`,value:`${(c.misses/100).toFixed(2)}%`,hint:`缺页 ÷ 10000`})]}),(0,k.jsxs)(`div`,{className:`mt-3 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)(`p`,{className:`mb-2 text-xs text-muted-foreground`,children:`前 16 次访问的页号与结果`}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-1 font-mono text-xs`,children:c.pages.slice(0,16).map((e,t)=>(0,k.jsxs)(`span`,{className:`rounded px-1.5 py-0.5 `+(c.marks[t]?`bg-primary text-primary-foreground`:`bg-secondary`),children:[e,c.marks[t]?` M`:` H`]},t))})]})]})},{id:`table`,label:`② 五种情形`,content:(0,k.jsxs)(`div`,{className:`overflow-x-auto`,children:[(0,k.jsxs)(`table`,{className:`w-full text-sm`,children:[(0,k.jsx)(`thead`,{children:(0,k.jsxs)(`tr`,{className:`text-left text-xs text-muted-foreground`,children:[(0,k.jsx)(`th`,{className:`py-1 pr-3`,children:`情形`}),(0,k.jsx)(`th`,{className:`py-1 pr-3`,children:`程序1（行）`}),(0,k.jsx)(`th`,{className:`py-1`,children:`程序2（列）`})]})}),(0,k.jsxs)(`tbody`,{className:`tabular-nums`,children:[(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 200 个整数，2 页框`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`50`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`5000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 100 个整数，2 页框`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`100`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`10000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`每页 200 个整数，4 页框（程序2）`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`—`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`5000`})]}),(0,k.jsxs)(`tr`,{className:`border-t border-border`,children:[(0,k.jsx)(`td`,{className:`py-2 pr-3`,children:`改为列优先存放，按行扫描`}),(0,k.jsx)(`td`,{className:`py-2 pr-3 font-mono`,children:`5000`}),(0,k.jsx)(`td`,{className:`py-2 font-mono`,children:`—`})]})]})]}),(0,k.jsx)(`p`,{className:`mt-3 text-xs text-muted-foreground`,children:`用上面的开关复现任意一行，数字与答案表一致。`})]})},{id:`why`,label:`③ 为什么`,content:(0,k.jsx)(mk,{steps:[{title:`行扫描吃到了空间局部性`,detail:`按行访问的方向和行优先存放一致，相邻访问落在相邻地址，一页里的 200 个元素一次调入全用上。`,visual:(0,k.jsx)($,{label:`局部性`,value:`空间局部性`,hint:`地址相邻，不是时间上的重复`})},{title:`列扫描每进一页就缺一次`,detail:`固定列 j 时地址是 100i + j，i 每加 2 才跨一页，页序 0,0,1,1,…，每页只缺一次但列间不复用。`,visual:(0,k.jsx)($,{label:`每列缺页`,value:`50 次`,hint:`100 列 × 50 = 5000`})},{title:`页框加到 4 也不省`,detail:`列访问时活跃页只有相邻 2 页，且每页在本列用完不再回来，多出的页框装的是以后才用的页。`,visual:(0,k.jsx)($,{label:`4 页框结果`,value:`仍 5000 次`,hint:`工作集只有 2 页`})},{title:`换存放顺序就换角色`,detail:`列优先存放后地址是 100j + i，按行扫描的页序变成 0,0,1,1,…，缺页升到 5000 次。`,visual:(0,k.jsx)($,{label:`列优先 + 行扫描`,value:`5000 次`,hint:`与原来程序2 的情形相同`})}]})}]})}function Ej(){return(0,k.jsx)(pk,{topics:[{id:`abr`,label:`① 谁是 ABR`,content:(0,k.jsx)(mk,{steps:[{title:`先把每条链路标上区域`,detail:`A–B 链路和 192.168.1.0/24 在 Area 0；B–C 链路和 10.0.0.0/24 在 Area 1。`,visual:(0,k.jsx)(`div`,{className:`rounded-lg border border-border bg-card p-3 text-xs`,children:(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center justify-center gap-1`,children:[(0,k.jsx)(`span`,{className:`rounded border border-border px-2 py-1`,children:`192.168.1.0/24`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`—`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterA`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`— Area 0 —`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterB`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`— Area 1 —`}),(0,k.jsx)(`span`,{className:`rounded bg-primary px-2 py-1 text-primary-foreground`,children:`RouterC`}),(0,k.jsx)(`span`,{className:`text-muted-foreground`,children:`—`}),(0,k.jsx)(`span`,{className:`rounded border border-border px-2 py-1`,children:`10.0.0.0/24`})]})})},{title:`ABR 要同时跨两个区域`,detail:`RouterB 左边接口在 Area 0、右边接口在 Area 1，是唯一跨区域的路由器。`,visual:(0,k.jsx)($,{label:`跨区域的路由器`,value:`RouterB`,hint:`两个接口分属不同区域`})},{title:`A 和 C 各只有一个区域`,detail:`它们都有两个接口，但一个连本地网络、一个连互联链路，都在同一个区域里，是区域内路由器。`,visual:(0,k.jsx)($,{label:`结论`,value:`RouterB 是 ABR`,hint:`还要求有一个接口在骨干区 Area 0`})}]})},{id:`cost`,label:`② 路径与开销`,content:(0,k.jsx)(mk,{steps:[{title:`A 到 B 一段`,detail:`RouterA 到 RouterB 的链路开销 10。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`10`,hint:`A → B`})},{title:`B 到 C 再加一段`,detail:`RouterB 到 RouterC 的链路开销 10，累计 20。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`20`,hint:`A → B → C`})},{title:`别忘了最后一段`,detail:`RouterC 到 10.0.0.0/24 的接口也算一段链路，再加 10。`,visual:(0,k.jsx)($,{label:`累计开销`,value:`30`,hint:`最容易漏的就是这一段`})},{title:`路径写成完整链条`,detail:`RouterA → RouterB → RouterC → 10.0.0.0/24，开销 10 + 10 + 10 = 30。`,visual:(0,k.jsx)($,{label:`OSPF 开销`,value:`30`,hint:`三段链路逐段累加`})}]})},{id:`converge`,label:`③ 故障收敛`,content:(0,k.jsx)(mk,{steps:[{title:`C 发现接口故障`,detail:`RouterC 连 10.0.0.0/24 的接口 down，它要重写自己的链路状态描述。`,visual:(0,k.jsx)($,{label:`故障点`,value:`C 的接口`,hint:`B–C 链路仍然正常`})},{title:`C 在 Area 1 泛洪 Router-LSA`,detail:`描述自身链路的是 Type 1 Router-LSA，只在本区域内泛洪，新版本里不再有到该网络的链路。`,visual:(0,k.jsx)($,{label:`C 发出`,value:`Type 1 Router-LSA`,hint:`作用范围：Area 1`})},{title:`B 在 Area 1 重算 SPF`,detail:`ABR 收到新 LSA 后重跑区域内最短路径树，发现到 10.0.0.0/24 已无路径。`,visual:(0,k.jsx)($,{label:`B 的动作`,value:`重算 SPF → 判不可达`})},{title:`B 向 Area 0 撤销 Type 3`,detail:`跨区通告网络用的是 Network Summary LSA（Type 3），撤销就是把对应 LSA 置 MaxAge 再泛洪。`,visual:(0,k.jsx)($,{label:`B 发出`,value:`Type 3 置 MaxAge`,hint:`作用范围：Area 0`})},{title:`A 更新 LSDB 并删路由`,detail:`A 收到 Type 3 更新，重算区域间路由后删除该条目；Area 0 拓扑没变，不用重跑区域内 Dijkstra。`,visual:(0,k.jsx)($,{label:`A 的结果`,value:`删除 10.0.0.0/24`,hint:`无需重跑区域内 SPF`})}]})},{id:`algo`,label:`④ 算法与封装`,content:(0,k.jsx)(mk,{steps:[{title:`最短路径用 Dijkstra`,detail:`OSPF 是链路状态协议，每台路由器用 SPF（Dijkstra）以自己为根算最短路径树。`,visual:(0,k.jsx)($,{label:`路由算法`,value:`Dijkstra / SPF`})},{title:`报文直接封装在 IP 里`,detail:`OSPF 不经过 TCP/UDP，直接装进 IP 分组，IP 首部协议号字段填 89。`,visual:(0,k.jsx)($,{label:`封装`,value:`IP 分组`,hint:`协议号 89，没有传输层`})}]})}]})}var Dj={"mock-exam-1-ds-q41":wk,"mock-exam-1-ds-q42":Dk,"mock-exam-1-co-q43":uA,"mock-exam-1-co-q44":gA,"mock-exam-1-os-q45":EA,"mock-exam-1-os-q46":AA,"mock-exam-1-cn-q47":FA,"mock-exam-2-ds-q41":Pk,"mock-exam-2-ds-q42":Bk,"mock-exam-2-co-q43":VA,"mock-exam-2-co-q44":QA,"mock-exam-2-os-q45":rj,"mock-exam-2-os-q46":fj,"mock-exam-2-cn-q47":hj,"mock-exam-3-ds-q41":Jk,"mock-exam-3-ds-q42":aA,"mock-exam-3-co-q43":vj,"mock-exam-3-co-q44":Sj,"mock-exam-3-os-q45":wj,"mock-exam-3-os-q46":Tj,"mock-exam-3-cn-q47":Ej},Oj=h();function kj({src:e,alt:t}){let[n,r]=(0,S.useState)(!1),i=(0,S.useRef)(null),a=(0,S.useRef)(null);return(0,S.useEffect)(()=>{if(!n)return;let e=i.current,t=a.current,r=document.body.style.overflow;return document.body.style.overflow=`hidden`,e?.showModal(),()=>{e?.close(),document.body.style.overflow=r,t?.focus({preventScroll:!0})}},[n]),(0,k.jsxs)(`span`,{className:`inline-block min-w-0 max-w-full align-top`,children:[(0,k.jsx)(`button`,{ref:a,type:`button`,className:`block max-w-full cursor-zoom-in rounded-lg`,"aria-label":`放大图片：${t}`,onClick:()=>r(!0),children:(0,k.jsx)(`img`,{src:e,alt:t,loading:`lazy`,decoding:`async`,className:`block h-auto max-w-full rounded-lg border border-border bg-white`})}),n&&(0,Oj.createPortal)((0,k.jsx)(`dialog`,{ref:i,"aria-label":`原图：${t}`,className:`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground backdrop:bg-black/80`,onCancel:e=>{e.preventDefault(),r(!1)},children:(0,k.jsxs)(`div`,{className:`flex h-full min-h-0 flex-col`,children:[(0,k.jsxs)(`div`,{className:`flex shrink-0 items-center justify-between gap-3 border-b border-border p-4`,children:[(0,k.jsxs)(`span`,{className:`min-w-0 text-sm`,children:[(0,k.jsx)(`strong`,{className:`block truncate`,children:t}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`原尺寸查看，可横向或纵向滚动`})]}),(0,k.jsxs)(`button`,{type:`button`,className:`action-button shrink-0`,"aria-label":`关闭图片`,onClick:()=>r(!1),children:[(0,k.jsx)(Se,{size:18}),`关闭`]})]}),(0,k.jsx)(`div`,{className:`min-h-0 flex-1 overflow-auto overscroll-contain p-4`,"aria-label":`原图滚动区域`,children:(0,k.jsx)(`img`,{src:e,alt:t,className:`mx-auto block h-auto max-w-none bg-white`})})]})}),document.body)]})}var Aj=`/courses/`,jj={题目:oe,知识点:pe},Mj=Kw.flatMap(e=>e.materials.map(t=>({material:t,lesson:e}))),Nj=new Map(Kw.map(e=>[e.id,e])),Pj=(e,t)=>t.date.localeCompare(e.date),Fj=[{id:`topic`,title:`专题讲义`},{id:`review`,title:`真题与复习`},{id:`class`,title:`日常备课`},{id:`rare`,title:`冷门考点`}].map(({id:e,title:t})=>({id:e,title:t,lessons:Kw.filter(t=>(t.catalog??`class`)===e).sort(Pj)})).filter(e=>e.lessons.length),Ij=[{id:`lion`,title:`里昂`},{id:`ace`,title:`Ace`},{id:`jingcheng`,title:`竟成`},{id:`wangdao`,title:`王道`},{id:`other`,title:`零壹、图领、令狐冲与新文道`}].map(({id:e,title:t})=>({title:t,lessons:Kw.flatMap(t=>typeof t.catalog==`object`&&t.catalog.series===e?[{lesson:t,order:t.catalog.order}]:[]).sort((e,t)=>e.order-t.order).map(({lesson:e})=>e)})).filter(e=>e.lessons.length),Lj=Ij.reduce((e,t)=>e+t.lessons.length,0);function Rj(e,t){let n=new URLSearchParams;return e!==`all`&&n.set(`lesson`,e),t&&n.set(`material`,t),`#${n}`}function zj(e){return e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented}function Bj(e,t){if(!t)return;let n=e?Nj.get(e):void 0;if(n){let e=n.materials.find(e=>e.id===t);if(e)return{lesson:n,material:e}}return Mj.find(({material:e})=>e.id===t)}function Vj(){return(0,k.jsxs)(`div`,{className:`grid gap-8`,children:[(0,k.jsx)(`nav`,{className:`flex flex-wrap gap-2`,"aria-label":`跳到目录分组`,children:(Lj?[...Fj,{id:`mock`,title:`模拟卷`}]:Fj).map(({id:e,title:t})=>(0,k.jsx)(`button`,{type:`button`,className:`filter-chip`,onClick:()=>{let t=document.getElementById(`catalog-${e}`);t?.focus({preventScroll:!0}),t?.scrollIntoView({block:`start`})},children:t},e))}),Fj.map(({id:e,title:t,lessons:n})=>(0,k.jsxs)(`section`,{"aria-label":t,children:[(0,k.jsxs)(`h2`,{id:`catalog-${e}`,tabIndex:-1,className:`mb-3 flex scroll-mt-36 items-baseline gap-3 font-display text-xl font-semibold sm:scroll-mt-24`,children:[t,(0,k.jsxs)(`span`,{className:`text-xs font-normal text-muted-foreground`,children:[n.length,` 组`]})]}),(0,k.jsx)(`ul`,{className:`grid gap-3 sm:grid-cols-2`,children:n.map(e=>(0,k.jsx)(`li`,{className:`min-w-0`,children:(0,k.jsxs)(`a`,{href:Rj(e.id),className:`group block h-full rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-ring`,children:[(0,k.jsx)(`h3`,{className:`break-words font-semibold group-hover:text-primary`,children:e.title}),e.summary&&(0,k.jsx)(`p`,{className:`mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground`,children:e.summary}),(0,k.jsxs)(`p`,{className:`mt-2 flex flex-wrap gap-x-3 text-xs text-muted-foreground`,children:[(0,k.jsx)(`time`,{dateTime:e.date,children:e.date}),(0,k.jsxs)(`span`,{children:[e.materials.length,` 条内容`]})]})]})},e.id))})]},e)),Lj>0&&(0,k.jsxs)(`section`,{"aria-label":`模拟卷`,children:[(0,k.jsxs)(`h2`,{id:`catalog-mock`,tabIndex:-1,className:`mb-3 flex scroll-mt-36 items-baseline gap-3 font-display text-xl font-semibold sm:scroll-mt-24`,children:[`模拟卷`,(0,k.jsxs)(`span`,{className:`text-xs font-normal text-muted-foreground`,children:[Lj,` 份`]})]}),(0,k.jsx)(`div`,{className:`grid items-start gap-3 sm:grid-cols-2`,children:Ij.map(e=>(0,k.jsxs)(`details`,{className:`group rounded-xl border border-border bg-card`,children:[(0,k.jsxs)(`summary`,{className:`flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 font-semibold transition-colors hover:bg-accent [&::-webkit-details-marker]:hidden`,children:[(0,k.jsx)(se,{size:16,className:`shrink-0 -rotate-90 group-open:rotate-0`,"aria-hidden":`true`}),e.title,(0,k.jsxs)(`span`,{className:`ml-auto text-xs font-normal text-muted-foreground`,children:[e.lessons.length,` 份`]})]}),(0,k.jsx)(`ul`,{className:`border-t border-border p-2`,children:e.lessons.map(e=>(0,k.jsx)(`li`,{children:(0,k.jsxs)(`a`,{href:Rj(e.id),className:`flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent`,children:[(0,k.jsx)(`span`,{children:e.title}),(0,k.jsxs)(`span`,{className:`shrink-0 text-xs text-muted-foreground`,children:[e.materials.length,` 条`]})]})},e.id))})]},e.title))})]})]})}function Hj(e,t){return e===`rare-topics`?[{type:`知识点`,title:`知识点讲解`,items:t.filter(e=>e.type===`知识点`)},{type:`题目`,title:`配套题目`,items:t.filter(e=>e.type===`题目`)}].filter(e=>e.items.length>0):[{type:`全部`,title:null,items:t}]}var Uj=28,Wj=64,Gj=26,Kj=16,qj=/[\u2E80-\u9FFF\uFF00-\uFFEF]/g;function Jj(e){let t=(e.match(qj)??[]).length;return(e.length-t)*7.4+t*13+18}function Yj(e,t){let n=[],r=[];for(let i of e.replace(/\t/g,`  `).split(`
+`)){let e=i.trim();if(!e)continue;let a=i.length-i.trimStart().length,o=/^(L|R)\s*[:：]\s*(.*)$/.exec(e);if(t===`binary`&&!o&&r.length)continue;let s={label:(t===`binary`?o?.[2]??e:e).trim(),children:[],column:0,depth:0};for(;r.length&&r[r.length-1].indent>=a;)r.pop();let c=r[r.length-1];c?t===`binary`?o?.[1].toUpperCase()===`R`?c.node.right=s:c.node.left=s:c.node.children.push(s):n.push(s),r.push({indent:a,node:s})}let i=e=>t===`binary`?[e.left,e.right].filter(e=>!!e):e.children,a=0,o=0;function s(e,n){e.depth=n,o=Math.max(o,n);let r=i(e);if(t===`binary`){e.left&&s(e.left,n+1),e.column=a++,e.right&&s(e.right,n+1);return}if(r.length===0)e.column=a++;else{for(let e of r)s(e,n+1);e.column=(r[0].column+r[r.length-1].column)/2}}for(let e of n)s(e,0);let c=[];return(function e(t){for(let n of t)c.push(n),e(i(n))})(n),{nodes:c,childrenOf:i,columns:Math.max(a,1),maxDepth:o}}function Xj({source:e,kind:t}){let{nodes:n,childrenOf:r,columns:i,maxDepth:a}=Yj(e,t);if(n.length===0)return null;let o=Math.max(...n.map(e=>Jj(e.label))),s=o+Gj,c=i*s-Gj+Kj*2,l=(a+1)*Wj+Kj*2-(Wj-Uj),u=e=>({x:Kj+o/2+e.column*s,y:Kj+e.depth*Wj+Uj/2}),d=n.flatMap(e=>r(e).map(t=>({from:u(e),to:u(t)})));return(0,k.jsxs)(`figure`,{className:`my-4`,children:[(0,k.jsx)(`section`,{className:`max-w-full overflow-x-auto`,"aria-label":`树形图横向滚动区域`,children:(0,k.jsxs)(`svg`,{viewBox:`0 0 ${c} ${l}`,"aria-label":`树形图：${e.trim().split(`
+`).map(e=>e.trim()).join(`，`)}`,style:{width:c,height:`auto`,maxWidth:`none`},className:`mx-auto block`,children:[(0,k.jsx)(`g`,{style:{stroke:`var(--muted-foreground)`,strokeWidth:1.4,fill:`none`,opacity:.8},children:d.map(({from:e,to:t},n)=>(0,k.jsx)(`path`,{d:`M ${e.x} ${e.y+Uj/2} C ${e.x} ${e.y+Uj/2+18}, ${t.x} ${t.y-Uj/2-18}, ${t.x} ${t.y-Uj/2}`},n))}),n.map((e,t)=>{let{x:n,y:r}=u(e);return(0,k.jsxs)(`g`,{children:[(0,k.jsx)(`rect`,{x:n-o/2,y:r-Uj/2,width:o,height:Uj,rx:6,style:{fill:`var(--card)`,stroke:`var(--ring)`,strokeWidth:1}}),(0,k.jsx)(`text`,{x:n,y:r,textAnchor:`middle`,dominantBaseline:`central`,fontSize:13,style:{fill:`var(--foreground)`},children:e.label})]},t)})]})}),(0,k.jsxs)(`figcaption`,{className:`mt-2 text-center text-xs text-muted-foreground`,children:[t===`binary`&&`左下为左孩子，右下为右孩子；`,`宽图可左右滑动`]})]})}function Zj({children:e,allowHtml:t=!1,compact:n=!1,solution:r=!1}){return(0,k.jsx)(`div`,{className:`reading-prose [overflow-wrap:anywhere] ${n?`reading-prose-compact`:``} ${r?`solution-prose`:``}`,children:(0,k.jsx)(ps,{remarkPlugins:[Vp,Wg],rehypePlugins:t?[VS,U_]:[U_],urlTransform:e=>{let t=_s(e);return t&&!/^(?:[a-z]+:|\/|#)/i.test(t)?`${Aj}${t}`:t},components:{img:({alt:e,src:t,...n})=>t?.startsWith(`${Aj}mindmaps/`)?(0,k.jsx)(kj,{src:t,alt:e??``}):(0,k.jsx)(`img`,{...n,src:t,alt:e??``,loading:`lazy`,decoding:`async`,className:`h-auto max-w-full rounded-lg border border-border`}),pre:({children:e})=>{let t=Array.isArray(e)?e[0]:e;if((0,S.isValidElement)(t)){let{className:e,children:n}=t.props,r=e?.includes(`language-binary`)?`binary`:e?.includes(`language-tree`)?`tree`:null;if(r&&typeof n==`string`)return(0,k.jsx)(Xj,{source:n,kind:r})}return(0,k.jsx)(`pre`,{children:e})}},children:e})})}var Qj={"image/png":!0,"image/jpeg":!0,"image/webp":!0,"image/gif":!0,"image/avif":!0,"image/bmp":!0,"image/x-ms-bmp":!0};function $j({image:e}){let t=(0,S.useRef)(null),n=(0,S.useRef)(null),[r,i]=(0,S.useState)(null);return(0,S.useEffect)(()=>{let n=t.current;if(!n)return;let r=URL.createObjectURL(e.blob),i=new Image;return i.alt=e.name,i.className=`block h-auto max-w-full rounded-lg border border-border`,i.src=r,n.appendChild(i),()=>{i.remove(),URL.revokeObjectURL(r)}},[e.blob,e.name]),(0,S.useEffect)(()=>{if(!r)return;let e=t.current,a=document.body.style.overflow;document.body.style.overflow=`hidden`,n.current?.focus();let o=e=>{e.key===`Escape`&&i(null)};return window.addEventListener(`keydown`,o),()=>{window.removeEventListener(`keydown`,o),document.body.style.overflow=a,e?.focus()}},[r]),(0,k.jsxs)(`figure`,{className:`min-w-0`,children:[(0,k.jsx)(`button`,{ref:t,type:`button`,className:`block max-w-full cursor-zoom-in`,title:`查看补充图片原图`,"aria-label":`查看原图：${e.name}`,onClick:e=>{let t=e.currentTarget.querySelector(`img`);t&&i(t.src)}}),(0,k.jsx)(`figcaption`,{className:`mt-2 break-words text-xs text-muted-foreground`,children:e.name}),r&&(0,k.jsx)(`dialog`,{open:!0,"aria-modal":`true`,"aria-label":`原图：${e.name}`,className:`fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-black/85 p-0 text-white`,children:(0,k.jsxs)(`button`,{ref:n,type:`button`,className:`absolute inset-0 flex h-full w-full select-none items-center justify-center p-4 sm:p-8`,"aria-label":`关闭原图：${e.name}`,onClick:()=>i(null),children:[(0,k.jsx)(`img`,{src:r,alt:e.name,className:`max-h-full max-w-full object-contain`}),(0,k.jsx)(`span`,{"aria-hidden":`true`,className:`pointer-events-none absolute right-4 top-4 rounded-full bg-black/60 p-2 text-white`,children:(0,k.jsx)(Se,{className:`h-5 w-5`})}),(0,k.jsx)(`span`,{"aria-hidden":`true`,className:`pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-white/80`,children:`点击任意处或按 Esc 关闭`})]})})]})}function eM({materialId:e}){let t=`course-notebook-supplement:${e}`,[n,r]=(0,S.useState)(()=>{let e={content:``,format:`markdown`};try{let n=localStorage.getItem(t);if(!n)return{...e,status:`输入后自动保存`};let r=JSON.parse(n);return typeof r!=`object`||!r||!(`content`in r)||typeof r.content!=`string`||!(`format`in r)||r.format!==`markdown`&&r.format!==`text`?{...e,status:`已存内容格式异常，暂未覆盖；重新输入会替换原内容。`}:{content:r.content,format:r.format,status:`已读取本地补充`}}catch{return{...e,status:`无法读取本地补充；离开前请复制内容备份。`}}}),[i,a]=(0,S.useState)(!1),[o,s]=(0,S.useState)([]),[c,l]=(0,S.useState)(!1),[u,d]=(0,S.useState)(`正在读取补充图片…`),f=(0,S.useRef)(null);(0,S.useEffect)(()=>{let t=!0;return RO(e).then(e=>{t&&(s(e.sort((e,t)=>e.createdAt-t.createdAt||e.id.localeCompare(t.id))),l(!0),d(e.length?`已读取本地图片`:`可粘贴截图或选择图片，支持多张。`))}).catch(()=>{t&&d(`无法读取图片存储；请刷新页面或检查浏览器存储权限，文字补充不受影响。`)}),()=>{t=!1}},[e]);async function p(t){if(!c){d(`图片存储尚未就绪，请稍后或刷新页面。`);return}if(!t.length)return;if(t.some(e=>Qj[e.type]!==!0)){d(`未添加图片；请选择 PNG、JPEG、WebP、GIF、AVIF 或 BMP 图片。`);return}let n=Date.now(),r=t.map((t,r)=>({id:crypto.randomUUID(),materialId:e,name:t.name||`粘贴的截图`,createdAt:n+r/1e3,blob:t}));d(`正在保存图片…`);try{await zO(r),s(e=>[...e,...r].sort((e,t)=>e.createdAt-t.createdAt||e.id.localeCompare(t.id))),d(`已保存 ${r.length} 张图片到当前浏览器`)}catch{d(`图片保存失败，未添加；请保留原图并检查浏览器存储空间或权限。`)}}async function m(e){try{await BO(e.id),s(t=>t.filter(t=>t.id!==e.id)),d(`已移除补充图片`)}catch{d(`移除失败，图片仍保留；请检查浏览器存储权限。`)}}function h(e){let n=`已保存到当前浏览器`;try{localStorage.setItem(t,JSON.stringify(e))}catch{n=`保存失败；离开前请复制内容备份。`}r({...e,status:n})}return(0,k.jsxs)(`aside`,{className:`min-w-0 rounded-xl border border-border bg-card p-5 xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:overflow-y-auto`,"aria-label":`我的补充`,onPaste:e=>{let t=Array.from(e.clipboardData.items).filter(e=>e.kind===`file`&&e.type.startsWith(`image/`)).map(e=>e.getAsFile()).filter(e=>e!==null);t.length&&(e.preventDefault(),p(t))},children:[(0,k.jsx)(`h2`,{className:`text-base font-semibold text-primary`,children:`我的补充`}),(0,k.jsx)(`p`,{className:`mt-2 text-[13px] leading-6 text-muted-foreground`,children:`每道题 / 知识点单独保存，仅在当前浏览器可见，不公开、不同步。清除浏览器数据会丢失。`}),(0,k.jsxs)(`section`,{className:`mt-4 min-w-0 rounded-xl border border-border bg-muted p-3`,"aria-label":`补充图片`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsxs)(`h3`,{className:`text-sm font-semibold`,children:[`补充图片`,o.length>0?` · ${o.length} 张`:``]}),!i&&(0,k.jsx)(`input`,{ref:f,type:`file`,accept:Object.keys(Qj).join(`,`),multiple:!0,className:`hidden`,"aria-label":`选择补充图片`,onChange:e=>{let t=Array.from(e.target.files||[]);e.target.value=``,p(t)}})]}),!i&&(0,k.jsxs)(`button`,{type:`button`,className:`mt-3 flex w-full flex-col items-center gap-1 rounded-md border border-input bg-card px-3 py-4 text-center text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50`,disabled:!c,onClick:()=>f.current?.click(),onDragOver:e=>{c&&e.dataTransfer.types.includes(`Files`)&&e.preventDefault()},onDrop:e=>{e.preventDefault(),p(Array.from(e.dataTransfer.files))},children:[(0,k.jsx)(`span`,{className:`font-semibold text-primary`,children:`选择图片或拖放到这里`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`也可在补充区域粘贴截图 · 支持多张`})]}),o.length>0&&(0,k.jsx)(`div`,{className:`mt-3 space-y-3`,children:o.map(e=>(0,k.jsxs)(`div`,{className:`min-w-0 rounded-lg border border-border bg-card p-3`,children:[(0,k.jsx)($j,{image:e}),!i&&(0,k.jsx)(`button`,{type:`button`,className:`action-button mt-2`,"aria-label":`移除图片：${e.name}`,onClick:()=>{window.confirm(`确定移除图片「${e.name}」？此操作无法撤销。`)&&m(e)},children:`移除图片`})]},e.id))}),(0,k.jsxs)(`output`,{"aria-live":`polite`,className:`mt-2 block text-xs leading-5 text-muted-foreground`,children:[u,o.length>0?` · 点击图片查看原图`:``]})]}),(0,k.jsxs)(`div`,{className:`mt-4 flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`label`,{htmlFor:`course-supplement-format`,className:`text-sm`,children:`格式`}),(0,k.jsxs)(`select`,{id:`course-supplement-format`,className:`h-9 min-w-0 rounded-md border border-input bg-card px-2 text-sm`,value:n.format,onChange:e=>h({content:n.content,format:e.target.value}),children:[(0,k.jsx)(`option`,{value:`markdown`,children:`Markdown`}),(0,k.jsx)(`option`,{value:`text`,children:`普通文字`})]}),(0,k.jsx)(`button`,{className:`action-button ml-auto`,"aria-pressed":i,onClick:()=>a(!i),children:i?`继续编辑`:`预览补充`})]}),i?(0,k.jsx)(`section`,{className:`mt-4 min-h-64 min-w-0 overflow-hidden rounded-xl border border-border bg-muted p-4`,"aria-label":`补充预览`,children:n.content?n.format===`markdown`?(0,k.jsx)(Zj,{compact:!0,children:n.content}):(0,k.jsx)(`div`,{className:`whitespace-pre-wrap text-sm leading-[1.8] [overflow-wrap:anywhere]`,children:n.content}):(0,k.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:`还没有补充内容，点击「继续编辑」开始记录。`})}):(0,k.jsxs)(`div`,{className:`mt-4`,children:[(0,k.jsx)(`label`,{htmlFor:`course-supplement-content`,className:`mb-2 block text-sm font-medium`,children:`补充内容`}),(0,k.jsx)(`textarea`,{id:`course-supplement-content`,className:`block min-h-64 w-full resize-y rounded-md border border-input bg-card p-3 text-sm leading-7 transition-colors hover:border-ring focus-visible:border-ring`,value:n.content,placeholder:n.format===`markdown`?`支持标题、列表、加粗、表格和数学公式，例如：
 ## 课堂提醒
-- **重点**：先判断适用条件`:`直接输入补充内容，保留换行；不会解析 Markdown 符号。`,onChange:e=>h({content:e.target.value,format:n.format})}),(0,k.jsx)(`p`,{className:`mt-2 text-[13px] leading-6 text-muted-foreground`,children:n.format===`markdown`?`点击预览查看排版；公式可用 $…$ 或独占一行的 $$。`:`普通文字按原样展示，包括 *、# 等符号。`})]}),(0,k.jsx)(`output`,{className:`mt-3 block text-[13px] leading-6 text-muted-foreground`,children:n.status})]})}function Jj(){let[e,t]=(0,S.useState)(`all`),[n,r]=(0,S.useState)(`全部`),[i,a]=(0,S.useState)(``),[o,s]=(0,S.useState)(``),[c,l]=(0,S.useState)(null),[u,d]=(0,S.useState)(()=>typeof window<`u`&&localStorage.getItem(`course-notebook-dark`)===`true`),f=(0,S.useRef)(null),p=(0,S.useRef)(null),m=(0,S.useRef)(null),[h,g]=(0,S.useState)(!1),[_,v]=(0,S.useState)(!1),[y,b]=(0,S.useState)(null),[x,ee]=(0,S.useState)(null),te=(0,S.useRef)(null),[ne,re]=(0,S.useState)(!1);(0,S.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.hash.slice(1)),n=e.get(`lesson`),r=e.get(`material`),i=Nj(n,r);t(i?.lesson.id??(n&&Ej.has(n)?n:`all`)),l(i?.material.id??null),v(!r&&e.get(`view`)===`graph`);let a=e.get(`from`),o=e.get(`fromMaterial`),s=Tj.find(({lesson:e,material:t})=>e.id===a&&t.id===o);b(s?{lesson:s.lesson.id,material:s.material.id,topic:e.get(`fromTopic`),label:s.lesson.id===`mindmap-20261115`?`返回导图`:`返回精选`}:null),ee(e.get(`topic`)),g(!1)}return e(),window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]);let C=Nj(e,c),w=Ej.get(e),ce=C?.material.title??w?.title;(0,S.useEffect)(()=>{document.title=ce?`${ce} · 408 备课讲义`:`408 备课讲义 · 凯鑫的个人博客`},[ce]),(0,S.useEffect)(()=>{document.documentElement.classList.toggle(`dark`,u)},[u]),(0,S.useEffect)(()=>{if(c){f.current?.focus({preventScroll:!0});let e=x?f.current?.querySelector(`details[id="${CSS.escape(x)}"]`):null;e&&(e.open=!0),(e??f.current)?.scrollIntoView({block:`start`})}},[e,c,x]),(0,S.useEffect)(()=>{let e=p.current,t=m.current;if(!e||!t||!e.clientHeight)return;let n=e.getBoundingClientRect(),r=t.getBoundingClientRect();r.top<n.top?e.scrollTop+=r.top-n.top:r.bottom>n.bottom&&(e.scrollTop+=r.bottom-n.bottom)},[e,c,h]);let le=w!==void 0,pe=o.trim().toLocaleLowerCase(),_e=!!(pe||i||n!==`全部`),Se=!le&&!_e,Ce=C||_||Se?[]:(w?[w]:zw).map(e=>({lesson:e,items:e.materials.filter(t=>(n===`全部`||t.type===n)&&(!pe||[e.title,e.id,t.title,t.chapter,t.summary,t.content,...t.tags].join(` `).toLocaleLowerCase().includes(pe)))})).filter(({items:e})=>e.length>0).sort((e,t)=>Dj(e.lesson,t.lesson)),we=Ce.map(({lesson:e,items:t})=>({lesson:e,tags:[...new Set(t.flatMap(e=>e.tags))].sort((e,t)=>e.localeCompare(t,`zh-CN`))})).filter(e=>e.tags.length>0),Te=Ce.map(({lesson:e,items:t})=>({lesson:e,items:i?t.filter(e=>e.tags.includes(i)):t})).filter(({items:e})=>e.length>0),Ee=Te.reduce((e,t)=>e+t.items.length,0),De=w?.materials.length===0,Oe=C?Fw(C.material.id):void 0,ke=C?.material.type===`题目`&&Oe?EO[Oe]:void 0,Ae=Oe?bj[Oe]:void 0,je=C?.lesson.id===`cache-vm-20261112`?DO[C.material.id]:void 0,Me=C?.lesson.id===`os-workbook-20261121`,Ne=C?Fj(C.lesson.id,C.lesson.materials):[],Pe=Ne.find(e=>e.type===`全部`||e.type===C?.material.type)?.items??[],Fe=C?Pe.findIndex(e=>e.id===C.material.id):-1,Ie=Pe[Fe-1],Le=Pe[Fe+1],E=C?.material.type===`题目`?`题`:`张`;function Re(){r(`全部`),a(``),s(``)}function ze(e,t){let n=wj[t.type];return(0,k.jsxs)(`a`,{href:jj(e.id,t.id),className:`group rounded-xl border border-border bg-card p-5 text-left transition-colors hover:border-ring`,children:[(0,k.jsxs)(`span`,{className:`flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground`,children:[(0,k.jsx)(n,{size:15}),(0,k.jsx)(`span`,{className:`text-primary`,children:t.type}),(0,k.jsxs)(`span`,{children:[`· `,t.chapter]})]}),t.type===`题目`&&t.questionNumber!==void 0&&(0,k.jsxs)(`span`,{className:`mt-3 inline-block rounded-md bg-accent px-2 py-1 text-sm font-semibold text-primary`,children:[`第 `,t.questionNumber,` 题`]}),(0,k.jsx)(`h3`,{className:`mt-3 break-words text-lg font-semibold group-hover:text-primary`,children:t.title}),(0,k.jsx)(`p`,{className:`mt-2 text-[15px] leading-7 text-muted-foreground`,children:t.summary}),t.tags.length>0&&(0,k.jsxs)(`span`,{className:`mt-3 flex flex-wrap gap-2`,children:[t.tags.slice(0,2).map(e=>(0,k.jsx)(`span`,{className:`rounded-md bg-secondary px-2 py-1 text-[13px] text-muted-foreground`,children:e},e)),t.tags.length>2&&(0,k.jsxs)(`span`,{className:`py-1 text-[13px] text-muted-foreground`,children:[`+`,t.tags.length-2]})]})]},t.id)}return(0,k.jsxs)(`div`,{className:`min-h-screen bg-background text-foreground`,children:[(0,k.jsx)(`header`,{className:`sticky top-0 z-40 border-b border-border bg-background`,children:(0,k.jsxs)(`div`,{className:`mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsxs)(`a`,{href:`https://cathy47.party/`,className:`inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary`,children:[(0,k.jsx)(ie,{size:16}),`返回博客`]}),le&&!_&&(0,k.jsxs)(`a`,{href:jj(`all`),onClick:e=>{Mj(e)&&Re()},className:`inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted-foreground hover:text-primary`,children:[(0,k.jsx)(oe,{size:16}),`讲义目录`]}),!C&&(0,k.jsxs)(`a`,{className:`action-button`,href:_?jj(e):`#view=graph`,"aria-current":_?`page`:void 0,children:[(0,k.jsx)(ge,{}),_?`返回讲义列表`:`知识点关联图`]}),C&&y&&(0,k.jsxs)(`a`,{className:`action-button`,href:`${jj(y.lesson,y.material)}${y.topic?`&topic=${encodeURIComponent(y.topic)}`:``}`,children:[(0,k.jsx)(ie,{}),y.label]}),C&&(0,k.jsxs)(`a`,{className:`action-button`,href:jj(e),children:[(0,k.jsx)(ie,{}),`返回讲义列表`]}),C&&(0,k.jsxs)(`nav`,{className:`flex items-center gap-2`,"aria-label":`讲义切换`,children:[Ie?(0,k.jsxs)(`a`,{className:`action-button`,href:jj(e,Ie.id),title:`上一${E}：${Ie.title}`,children:[(0,k.jsx)(ie,{}),`上一`,E]}):(0,k.jsxs)(`button`,{className:`action-button cursor-not-allowed opacity-50`,disabled:!0,title:`已是本课第一${E}`,children:[(0,k.jsx)(ie,{}),`上一`,E]}),Le?(0,k.jsxs)(`a`,{className:`action-button`,href:jj(e,Le.id),title:`下一${E}：${Le.title}`,children:[`下一`,E,(0,k.jsx)(ae,{})]}):(0,k.jsxs)(`button`,{className:`action-button cursor-not-allowed opacity-50`,disabled:!0,title:`已是本课最后一${E}`,children:[`下一`,E,(0,k.jsx)(ae,{})]})]})]}),(0,k.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,k.jsxs)(`span`,{className:`flex items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(fe,{size:19}),`408 备课讲义`]}),(0,k.jsx)(`button`,{className:`icon-button`,"aria-label":u?`切换浅色主题`:`切换深色主题`,onClick:()=>{let e=!u;d(e),localStorage.setItem(`course-notebook-dark`,String(e))},children:u?(0,k.jsx)(be,{}):(0,k.jsx)(he,{})})]})]})}),(0,k.jsxs)(`main`,{className:`mx-auto px-5 py-8 sm:px-8 sm:py-10 ${C||_?`max-w-[1600px]`:`max-w-5xl`}`,children:[!C&&!_&&(0,k.jsxs)(`section`,{className:`mb-6`,"aria-labelledby":`lesson-heading`,children:[(0,k.jsx)(`h1`,{id:`lesson-heading`,className:`font-display text-2xl font-semibold sm:text-[32px] sm:leading-tight`,children:w?.title??`讲义目录`}),w?(0,k.jsxs)(`p`,{className:`mt-2 text-sm text-muted-foreground`,children:[(0,k.jsx)(`time`,{dateTime:w.date,children:w.date}),` · `,w.materials.length,` 条内容`]}):(0,k.jsxs)(`p`,{className:`mt-2 text-sm leading-6 text-muted-foreground`,children:[`共 `,zw.length,` 组。按用途浏览讲义，或直接搜索题目与考点。`]}),w?.summary&&(0,k.jsx)(`p`,{className:`mt-2 max-w-[54em] text-sm leading-6 text-muted-foreground`,children:w.summary})]}),(0,k.jsxs)(`div`,{className:C?`grid items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)]`:``,children:[C&&(0,k.jsxs)(`aside`,{className:`min-w-0 rounded-xl border border-border bg-card p-4 lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col`,"aria-label":`当前课次目录`,children:[(0,k.jsx)(`h2`,{className:`px-2 text-sm font-semibold text-primary`,children:C.lesson.title}),(0,k.jsxs)(`p`,{className:`mt-2 px-2 text-[13px] leading-6 text-muted-foreground`,children:[C.lesson.id===`rare-topics`?`分区目录`:`本课题目目录`,` · `,C.lesson.materials.length,` 条内容`]}),(0,k.jsx)(`div`,{className:`lg:hidden`,children:(0,k.jsxs)(`button`,{className:`action-button mt-3 w-full justify-between`,"aria-expanded":h,"aria-controls":`current-lesson-materials`,onClick:()=>g(!h),children:[h?`收起`:`展开`,C.lesson.id===`rare-topics`?`分区目录`:`题目目录`,(0,k.jsx)(se,{size:16,className:h?`rotate-180`:``})]})}),(0,k.jsx)(`nav`,{id:`current-lesson-materials`,ref:p,className:`mt-3 max-h-64 overflow-y-auto overscroll-contain lg:max-h-none lg:min-h-0 lg:flex-1 ${h?``:`hidden lg:block`}`,"aria-label":C.lesson.id===`rare-topics`?`冷门专区分区目录`:`本课题目`,children:Ne.map(t=>(0,k.jsxs)(`div`,{className:t.title?`mt-4 first:mt-0`:void 0,children:[t.title&&(0,k.jsxs)(`h3`,{className:`mb-2 flex items-center justify-between px-3 text-xs font-semibold text-primary`,children:[t.title,(0,k.jsxs)(`span`,{className:`font-normal text-muted-foreground`,children:[t.items.length,` `,t.type===`题目`?`道`:`张`]})]}),t.items.map((t,n)=>(0,k.jsxs)(`a`,{href:jj(e,t.id),ref:t.id===c?m:void 0,"aria-current":t.id===c?`page`:void 0,onClick:e=>{Mj(e)&&g(!1)},className:`mb-1 block w-full rounded-md px-3 py-3 text-left transition-colors ${t.id===c?`bg-accent font-semibold text-foreground`:`hover:bg-accent`}`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:t.type===`题目`&&t.questionNumber!==void 0?`第 ${t.questionNumber} 题`:t.type===`知识点`?`知识点 · 第 ${n+1} 张`:`题目 · 第 ${n+1} 张`}),(0,k.jsx)(`span`,{className:`mt-1 block break-words text-sm leading-6`,children:t.title})]},t.id))]},t.type))})]}),(0,k.jsx)(`section`,{className:`min-w-0`,"aria-label":`讲义内容`,children:_?(0,k.jsx)(ak,{hrefFor:jj}):C?(0,k.jsxs)(`div`,{className:`grid items-start justify-center gap-6 xl:grid-cols-[minmax(0,760px)_320px]`,children:[(0,k.jsxs)(`article`,{ref:f,tabIndex:-1,className:`min-w-0 scroll-mt-44 rounded-2xl border border-border bg-card p-5 outline-none sm:scroll-mt-32 sm:p-8 lg:scroll-mt-24`,children:[(0,k.jsx)(`p`,{className:`mb-6 text-xs text-muted-foreground`,children:C.lesson.id===`rare-topics`?`${C.material.type}第 ${Fe+1} / ${Pe.length} ${E}`:`本课第 ${Fe+1} / ${Pe.length} 张`}),(0,k.jsxs)(`p`,{className:`text-xs text-primary`,children:[C.lesson.title,` · `,C.material.chapter,` · `,C.material.type]}),(0,k.jsxs)(`h1`,{className:`font-display mt-3 break-words text-2xl font-semibold sm:text-3xl`,children:[C.material.type===`题目`&&C.material.questionNumber!==void 0&&(0,k.jsxs)(`span`,{className:`mr-2 text-primary`,children:[`第 `,C.material.questionNumber,` 题 ·`]}),C.material.title]}),(0,k.jsx)(`div`,{className:`mt-3 flex flex-wrap gap-2`,children:C.material.tags.map(e=>(0,k.jsx)(`span`,{className:`rounded-md bg-secondary px-2 py-1 text-[13px] text-muted-foreground`,children:e},e))}),C.material.source&&(0,k.jsxs)(`details`,{className:`mt-3 text-[13px] leading-6 text-muted-foreground`,"aria-label":`题目来源`,children:[(0,k.jsx)(`summary`,{className:`cursor-pointer`,children:`来源与资料说明`}),(0,k.jsx)(`p`,{className:`mt-2`,children:C.material.source})]}),(0,k.jsxs)(`section`,{className:`mt-6 border-t border-border pt-6`,"aria-label":C.material.type===`题目`?`题目内容`:`知识点内容`,children:[(0,k.jsx)(`h2`,{className:`mb-4 text-sm font-semibold text-primary`,children:C.material.type===`题目`?`题目`:`知识点讲解`}),C.material.id.startsWith(`mindmap-`)&&(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center gap-3`,children:[(0,k.jsx)(`button`,{type:`button`,className:`action-button`,"aria-pressed":ne,onClick:()=>{let e=!ne;te.current?.querySelectorAll(`details.mindmap-topic, details.mindmap-solution`).forEach(t=>{t.open=e}),re(e)},children:ne?`收起全部解析`:`展开全部解析`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`展开后可直接在题下阅读答案与解析，不必跳转`})]}),(0,k.jsx)(`div`,{ref:te,children:(0,k.jsx)(Wj,{allowHtml:C.material.type===`知识点`||Me,children:C.material.content})})]}),C.material.attachments&&C.material.attachments.length>0&&(0,k.jsx)(`nav`,{className:`my-5 flex flex-wrap gap-2`,"aria-label":`原始资料`,children:C.material.attachments.map(e=>(0,k.jsxs)(`a`,{className:`action-button max-w-full`,href:`${Cj}${e.path}`,target:`_blank`,rel:`noreferrer`,children:[(0,k.jsx)(de,{}),(0,k.jsx)(`span`,{className:`truncate`,children:e.name})]},e.path))}),C.material.type===`题目`&&(C.material.solution?(0,k.jsxs)(`details`,{open:!0,className:`group mt-8 rounded-xl border border-border`,"aria-label":`答案与解析`,children:[(0,k.jsxs)(`summary`,{className:`flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl bg-muted px-5 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-accent group-open:rounded-b-none [&::-webkit-details-marker]:hidden`,children:[(0,k.jsxs)(`span`,{children:[`答案与解析`,(0,k.jsx)(`span`,{className:`ml-2 text-xs font-normal text-muted-foreground`,children:`点击展开 / 收起`})]}),(0,k.jsx)(se,{size:18,className:`shrink-0 transition-transform group-open:rotate-180`})]}),(0,k.jsxs)(`div`,{className:`space-y-5 p-4 sm:p-6`,children:[je&&(0,k.jsxs)(`section`,{className:`rounded-xl border border-border bg-muted p-4`,children:[(0,k.jsxs)(`h2`,{className:`mb-2 flex items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(T,{size:15}),`解题入口`]}),(0,k.jsx)(`p`,{className:`text-sm leading-7`,children:je})]}),Me?(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ue,{size:15}),`解题过程与答案`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.answer})]}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(me,{size:15}),`知识点与考点`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.explanation})]}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ye,{size:15}),`同类真题`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.extension??``})]})]}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`section`,{className:`solution-block solution-answer`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ue,{size:15}),`参考答案`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.answer})]}),Ae&&(0,k.jsx)(Ae,{}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(me,{size:15}),`解题步骤`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.explanation})]}),C.material.solution.pitfalls&&(0,k.jsxs)(`section`,{className:`solution-block solution-pitfalls`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading solution-heading-warm`,children:[(0,k.jsx)(xe,{size:15}),`易错提醒`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.pitfalls})]}),C.material.solution.teachingFramework&&(0,k.jsxs)(`section`,{className:`solution-block solution-secondary`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(T,{size:15}),`讲题框架`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.teachingFramework})]}),C.material.solution.extension&&(0,k.jsxs)(`section`,{className:`solution-block solution-secondary`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ye,{size:15}),`追问与变式`]}),(0,k.jsx)(Wj,{solution:!0,children:C.material.solution.extension})]})]})]})]}):(0,k.jsx)(`p`,{className:`mt-8 rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground`,children:`这道题的答案尚未整理，核对后补充解析。`})),ke&&(0,k.jsxs)(`section`,{className:`mt-8 min-w-0 rounded-xl border border-border bg-muted p-5 sm:p-6`,"aria-label":`基础知识`,children:[(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-lg font-semibold text-primary`,children:`基础知识`}),(0,k.jsxs)(`a`,{className:`action-button`,href:`#view=graph`,title:`在关联图里看这条知识块还挂在哪些题下`,children:[(0,k.jsx)(ge,{}),`看关联图`]})]}),(0,k.jsx)(Wj,{allowHtml:!0,children:ke})]})]},`${C.lesson.id}:${C.material.id}`),(0,k.jsx)(qj,{materialId:C.material.id},`supplement:${C.material.id}`)]}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`div`,{className:`mb-5 rounded-xl border border-border bg-card p-4`,children:[(0,k.jsxs)(`div`,{className:`relative`,children:[(0,k.jsx)(ve,{className:`absolute left-3 top-2.5 text-muted-foreground`,size:16}),(0,k.jsx)(`input`,{className:`search-input`,"aria-label":`搜索讲义`,placeholder:le?`搜索本课题目、知识点或标签…`:`搜索全部讲义：课次名、题目或考点…`,value:o,onChange:e=>{s(e.target.value),a(``)}})]}),!Se&&(0,k.jsx)(`div`,{className:`mt-4 flex flex-wrap gap-2`,"aria-label":`内容类型`,children:[`全部`,...cw].map(e=>(0,k.jsx)(`button`,{className:`filter-chip ${n===e?`active`:``}`,"aria-pressed":n===e,onClick:()=>{r(e),a(``)},children:e},e))}),we.length>0&&(0,k.jsxs)(`details`,{className:`mt-4 border-t border-border pt-4`,"aria-label":`知识点标签`,children:[(0,k.jsxs)(`summary`,{className:`cursor-pointer text-sm font-semibold text-muted-foreground`,children:[`按知识点筛选`,i?` · 当前：${i}`:` · 展开标签`]}),i&&(0,k.jsxs)(`button`,{className:`filter-chip mt-3`,onClick:()=>a(``),children:[`清除标签：`,i]}),(0,k.jsxs)(`div`,{className:`mt-3 space-y-3`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`mr-1 text-xs text-muted-foreground`,children:`标签`}),(0,k.jsx)(`button`,{className:`filter-chip ${i?``:`active`}`,"aria-pressed":!i,onClick:()=>a(``),children:`不限`}),le&&we.flatMap(e=>e.tags).map(e=>(0,k.jsx)(`button`,{className:`filter-chip ${i===e?`active`:``}`,"aria-pressed":i===e,onClick:()=>a(e),children:e},e))]}),!le&&we.map(e=>(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-1.5 text-xs text-muted-foreground`,children:e.lesson.title}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:e.tags.map(n=>(0,k.jsx)(`button`,{className:`filter-chip ${i===n?`active`:``}`,"aria-pressed":i===n,onClick:()=>{t(e.lesson.id),a(n),window.history.replaceState(null,``,jj(e.lesson.id))},children:n},n))})]},e.lesson.id))]})]})]}),Se?(0,k.jsx)(Pj,{}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`div`,{className:`mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground`,children:[(0,k.jsx)(`output`,{children:_e?`找到 ${Ee} 条内容`:`按备课顺序排列`}),_e&&(0,k.jsx)(`button`,{className:`filter-chip`,onClick:Re,children:`清除筛选`})]}),Te.length===0?(0,k.jsxs)(`div`,{className:`rounded-xl border border-border bg-card p-10 text-center`,children:[(0,k.jsx)(`h2`,{className:`text-lg font-semibold`,children:De?`本课暂无内容`:`没有找到匹配的内容`}),!De&&(0,k.jsx)(`p`,{className:`mt-3 text-sm text-muted-foreground`,children:`换个关键词，或清除筛选后再试。`})]}):(0,k.jsx)(`div`,{className:`grid gap-6`,children:Te.map(({lesson:e,items:t})=>{if(e.id===`os-workbook-20261121`||e.id===`os-mock-summary-20261129`||e.id===`cn-mock-summary-20261130`||e.id===`ds-concept-summary-20261201`||e.id===`pipeline-20261123`||e.id===`cn-major-20261123`){let n=[...new Set(t.map(e=>e.chapter))];return(0,k.jsxs)(`section`,{"aria-label":e.title,className:`grid gap-6`,children:[(0,k.jsx)(`h2`,{className:`font-display text-lg font-semibold`,children:(0,k.jsx)(`a`,{href:jj(e.id),children:e.title})}),n.map(n=>(0,k.jsxs)(`section`,{"aria-label":n,children:[(0,k.jsx)(`h3`,{className:`mb-3 border-b border-border pb-2 text-sm font-semibold text-primary`,children:n}),(0,k.jsx)(`div`,{className:`grid gap-3 md:grid-cols-2`,children:t.filter(e=>e.chapter===n).map(t=>ze(e,t))})]},n))]},e.id)}let n=Fj(e.id,t);return(0,k.jsxs)(`section`,{"aria-label":e.title,children:[!le&&(0,k.jsxs)(`div`,{className:`mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2`,children:[(0,k.jsx)(`h2`,{className:`font-display text-lg font-semibold`,children:(0,k.jsx)(`a`,{href:jj(e.id),className:`hover:text-primary`,children:e.title})}),(0,k.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[t.length,` 条`]})]}),(0,k.jsx)(`div`,{className:`grid items-start gap-5 ${n.length>1?`xl:grid-cols-2`:``}`,children:n.map(t=>{if(t.type===`全部`)return(0,k.jsx)(`div`,{className:`grid gap-3 md:grid-cols-2`,children:t.items.map(t=>ze(e,t))},t.type);let n=wj[t.type];return(0,k.jsxs)(`section`,{className:`min-w-0 rounded-xl border border-border bg-card p-4`,"aria-label":t.title,children:[(0,k.jsxs)(`h3`,{className:`mb-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(n,{size:17}),t.title,(0,k.jsxs)(`span`,{className:`ml-auto text-xs font-normal text-muted-foreground`,children:[t.items.length,` `,t.type===`题目`?`道`:`张`]})]}),(0,k.jsx)(`div`,{className:`grid gap-3`,children:t.items.map(t=>ze(e,t))})]},t.type)})})]},e.id)})})]})]})})]})]})]})}(0,HS.createRoot)(document.getElementById(`root`)).render((0,k.jsx)(S.StrictMode,{children:(0,k.jsx)(Jj,{})}));
+- **重点**：先判断适用条件`:`直接输入补充内容，保留换行；不会解析 Markdown 符号。`,onChange:e=>h({content:e.target.value,format:n.format})}),(0,k.jsx)(`p`,{className:`mt-2 text-[13px] leading-6 text-muted-foreground`,children:n.format===`markdown`?`点击预览查看排版；公式可用 $…$ 或独占一行的 $$。`:`普通文字按原样展示，包括 *、# 等符号。`})]}),(0,k.jsx)(`output`,{className:`mt-3 block text-[13px] leading-6 text-muted-foreground`,children:n.status})]})}function tM(){let[e,t]=(0,S.useState)(`all`),[n,r]=(0,S.useState)(`全部`),[i,a]=(0,S.useState)(``),[o,s]=(0,S.useState)(``),[c,l]=(0,S.useState)(null),[u,d]=(0,S.useState)(()=>typeof window<`u`&&localStorage.getItem(`course-notebook-dark`)===`true`),f=(0,S.useRef)(null),p=(0,S.useRef)(null),m=(0,S.useRef)(null),[h,g]=(0,S.useState)(!1),[_,v]=(0,S.useState)(!1),[y,b]=(0,S.useState)(null),[x,ee]=(0,S.useState)(null),te=(0,S.useRef)(null),[ne,re]=(0,S.useState)(!1);(0,S.useEffect)(()=>{function e(){let e=new URLSearchParams(window.location.hash.slice(1)),n=e.get(`lesson`),r=e.get(`material`),i=Bj(n,r);t(i?.lesson.id??(n&&Nj.has(n)?n:`all`)),l(i?.material.id??null),v(!r&&e.get(`view`)===`graph`);let a=e.get(`from`),o=e.get(`fromMaterial`),s=Mj.find(({lesson:e,material:t})=>e.id===a&&t.id===o);b(s?{lesson:s.lesson.id,material:s.material.id,topic:e.get(`fromTopic`),label:s.lesson.id===`mindmap-20261115`?`返回导图`:`返回精选`}:null),ee(e.get(`topic`)),g(!1)}return e(),window.addEventListener(`hashchange`,e),()=>window.removeEventListener(`hashchange`,e)},[]);let C=Bj(e,c),w=Nj.get(e),ce=C?.material.title??w?.title;(0,S.useEffect)(()=>{document.title=ce?`${ce} · 408 备课讲义`:`408 备课讲义 · 凯鑫的个人博客`},[ce]),(0,S.useEffect)(()=>{document.documentElement.classList.toggle(`dark`,u)},[u]),(0,S.useEffect)(()=>{if(c){f.current?.focus({preventScroll:!0});let e=x?f.current?.querySelector(`details[id="${CSS.escape(x)}"]`):null;e&&(e.open=!0),(e??f.current)?.scrollIntoView({block:`start`})}},[e,c,x]),(0,S.useEffect)(()=>{let e=p.current,t=m.current;if(!e||!t||!e.clientHeight)return;let n=e.getBoundingClientRect(),r=t.getBoundingClientRect();r.top<n.top?e.scrollTop+=r.top-n.top:r.bottom>n.bottom&&(e.scrollTop+=r.bottom-n.bottom)},[e,c,h]);let le=w!==void 0,pe=o.trim().toLocaleLowerCase(),_e=!!(pe||i||n!==`全部`),Se=!le&&!_e,Ce=C||_||Se?[]:(w?[w]:Kw).map(e=>({lesson:e,items:e.materials.filter(t=>(n===`全部`||t.type===n)&&(!pe||[e.title,e.id,t.title,t.chapter,t.summary,t.content,...t.tags].join(` `).toLocaleLowerCase().includes(pe)))})).filter(({items:e})=>e.length>0).sort((e,t)=>Pj(e.lesson,t.lesson)),we=Ce.map(({lesson:e,items:t})=>({lesson:e,tags:[...new Set(t.flatMap(e=>e.tags))].sort((e,t)=>e.localeCompare(t,`zh-CN`))})).filter(e=>e.tags.length>0),Te=Ce.map(({lesson:e,items:t})=>({lesson:e,items:i?t.filter(e=>e.tags.includes(i)):t})).filter(({items:e})=>e.length>0),Ee=Te.reduce((e,t)=>e+t.items.length,0),De=w?.materials.length===0,Oe=C?Hw(C.material.id):void 0,ke=C?.material.type===`题目`&&Oe?NO[Oe]:void 0,Ae=Oe?Dj[Oe]:void 0,je=C?.lesson.id===`cache-vm-20261112`?PO[C.material.id]:void 0,Me=C?.lesson.id===`os-workbook-20261121`,Ne=C?Hj(C.lesson.id,C.lesson.materials):[],Pe=Ne.find(e=>e.type===`全部`||e.type===C?.material.type)?.items??[],Fe=C?Pe.findIndex(e=>e.id===C.material.id):-1,Ie=Pe[Fe-1],Le=Pe[Fe+1],E=C?.material.type===`题目`?`题`:`张`;function Re(){r(`全部`),a(``),s(``)}function ze(e,t){let n=jj[t.type];return(0,k.jsxs)(`a`,{href:Rj(e.id,t.id),className:`group rounded-xl border border-border bg-card p-5 text-left transition-colors hover:border-ring`,children:[(0,k.jsxs)(`span`,{className:`flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground`,children:[(0,k.jsx)(n,{size:15}),(0,k.jsx)(`span`,{className:`text-primary`,children:t.type}),(0,k.jsxs)(`span`,{children:[`· `,t.chapter]})]}),t.type===`题目`&&t.questionNumber!==void 0&&(0,k.jsxs)(`span`,{className:`mt-3 inline-block rounded-md bg-accent px-2 py-1 text-sm font-semibold text-primary`,children:[`第 `,t.questionNumber,` 题`]}),(0,k.jsx)(`h3`,{className:`mt-3 break-words text-lg font-semibold group-hover:text-primary`,children:t.title}),(0,k.jsx)(`p`,{className:`mt-2 text-[15px] leading-7 text-muted-foreground`,children:t.summary}),t.tags.length>0&&(0,k.jsxs)(`span`,{className:`mt-3 flex flex-wrap gap-2`,children:[t.tags.slice(0,2).map(e=>(0,k.jsx)(`span`,{className:`rounded-md bg-secondary px-2 py-1 text-[13px] text-muted-foreground`,children:e},e)),t.tags.length>2&&(0,k.jsxs)(`span`,{className:`py-1 text-[13px] text-muted-foreground`,children:[`+`,t.tags.length-2]})]})]},t.id)}return(0,k.jsxs)(`div`,{className:`min-h-screen bg-background text-foreground`,children:[(0,k.jsx)(`header`,{className:`sticky top-0 z-40 border-b border-border bg-background`,children:(0,k.jsxs)(`div`,{className:`mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsxs)(`a`,{href:`https://cathy47.party/`,className:`inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary`,children:[(0,k.jsx)(ie,{size:16}),`返回博客`]}),le&&!_&&(0,k.jsxs)(`a`,{href:Rj(`all`),onClick:e=>{zj(e)&&Re()},className:`inline-flex items-center gap-1.5 px-2 py-2 text-sm text-muted-foreground hover:text-primary`,children:[(0,k.jsx)(oe,{size:16}),`讲义目录`]}),!C&&(0,k.jsxs)(`a`,{className:`action-button`,href:_?Rj(e):`#view=graph`,"aria-current":_?`page`:void 0,children:[(0,k.jsx)(ge,{}),_?`返回讲义列表`:`知识点关联图`]}),C&&y&&(0,k.jsxs)(`a`,{className:`action-button`,href:`${Rj(y.lesson,y.material)}${y.topic?`&topic=${encodeURIComponent(y.topic)}`:``}`,children:[(0,k.jsx)(ie,{}),y.label]}),C&&(0,k.jsxs)(`a`,{className:`action-button`,href:Rj(e),children:[(0,k.jsx)(ie,{}),`返回讲义列表`]}),C&&(0,k.jsxs)(`nav`,{className:`flex items-center gap-2`,"aria-label":`讲义切换`,children:[Ie?(0,k.jsxs)(`a`,{className:`action-button`,href:Rj(e,Ie.id),title:`上一${E}：${Ie.title}`,children:[(0,k.jsx)(ie,{}),`上一`,E]}):(0,k.jsxs)(`button`,{className:`action-button cursor-not-allowed opacity-50`,disabled:!0,title:`已是本课第一${E}`,children:[(0,k.jsx)(ie,{}),`上一`,E]}),Le?(0,k.jsxs)(`a`,{className:`action-button`,href:Rj(e,Le.id),title:`下一${E}：${Le.title}`,children:[`下一`,E,(0,k.jsx)(ae,{})]}):(0,k.jsxs)(`button`,{className:`action-button cursor-not-allowed opacity-50`,disabled:!0,title:`已是本课最后一${E}`,children:[`下一`,E,(0,k.jsx)(ae,{})]})]})]}),(0,k.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,k.jsxs)(`span`,{className:`flex items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(fe,{size:19}),`408 备课讲义`]}),(0,k.jsx)(`button`,{className:`icon-button`,"aria-label":u?`切换浅色主题`:`切换深色主题`,onClick:()=>{let e=!u;d(e),localStorage.setItem(`course-notebook-dark`,String(e))},children:u?(0,k.jsx)(be,{}):(0,k.jsx)(he,{})})]})]})}),(0,k.jsxs)(`main`,{className:`mx-auto px-5 py-8 sm:px-8 sm:py-10 ${C||_?`max-w-[1600px]`:`max-w-5xl`}`,children:[!C&&!_&&(0,k.jsxs)(`section`,{className:`mb-6`,"aria-labelledby":`lesson-heading`,children:[(0,k.jsx)(`h1`,{id:`lesson-heading`,className:`font-display text-2xl font-semibold sm:text-[32px] sm:leading-tight`,children:w?.title??`讲义目录`}),w?(0,k.jsxs)(`p`,{className:`mt-2 text-sm text-muted-foreground`,children:[(0,k.jsx)(`time`,{dateTime:w.date,children:w.date}),` · `,w.materials.length,` 条内容`]}):(0,k.jsxs)(`p`,{className:`mt-2 text-sm leading-6 text-muted-foreground`,children:[`共 `,Kw.length,` 组。按用途浏览讲义，或直接搜索题目与考点。`]}),w?.summary&&(0,k.jsx)(`p`,{className:`mt-2 max-w-[54em] text-sm leading-6 text-muted-foreground`,children:w.summary})]}),(0,k.jsxs)(`div`,{className:C?`grid items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)]`:``,children:[C&&(0,k.jsxs)(`aside`,{className:`min-w-0 rounded-xl border border-border bg-card p-4 lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100dvh-7rem)] lg:flex-col`,"aria-label":`当前课次目录`,children:[(0,k.jsx)(`h2`,{className:`px-2 text-sm font-semibold text-primary`,children:C.lesson.title}),(0,k.jsxs)(`p`,{className:`mt-2 px-2 text-[13px] leading-6 text-muted-foreground`,children:[C.lesson.id===`rare-topics`?`分区目录`:`本课题目目录`,` · `,C.lesson.materials.length,` 条内容`]}),(0,k.jsx)(`div`,{className:`lg:hidden`,children:(0,k.jsxs)(`button`,{className:`action-button mt-3 w-full justify-between`,"aria-expanded":h,"aria-controls":`current-lesson-materials`,onClick:()=>g(!h),children:[h?`收起`:`展开`,C.lesson.id===`rare-topics`?`分区目录`:`题目目录`,(0,k.jsx)(se,{size:16,className:h?`rotate-180`:``})]})}),(0,k.jsx)(`nav`,{id:`current-lesson-materials`,ref:p,className:`mt-3 max-h-64 overflow-y-auto overscroll-contain lg:max-h-none lg:min-h-0 lg:flex-1 ${h?``:`hidden lg:block`}`,"aria-label":C.lesson.id===`rare-topics`?`冷门专区分区目录`:`本课题目`,children:Ne.map(t=>(0,k.jsxs)(`div`,{className:t.title?`mt-4 first:mt-0`:void 0,children:[t.title&&(0,k.jsxs)(`h3`,{className:`mb-2 flex items-center justify-between px-3 text-xs font-semibold text-primary`,children:[t.title,(0,k.jsxs)(`span`,{className:`font-normal text-muted-foreground`,children:[t.items.length,` `,t.type===`题目`?`道`:`张`]})]}),t.items.map((t,n)=>(0,k.jsxs)(`a`,{href:Rj(e,t.id),ref:t.id===c?m:void 0,"aria-current":t.id===c?`page`:void 0,onClick:e=>{zj(e)&&g(!1)},className:`mb-1 block w-full rounded-md px-3 py-3 text-left transition-colors ${t.id===c?`bg-accent font-semibold text-foreground`:`hover:bg-accent`}`,children:[(0,k.jsx)(`span`,{className:`block text-xs text-muted-foreground`,children:t.type===`题目`&&t.questionNumber!==void 0?`第 ${t.questionNumber} 题`:t.type===`知识点`?`知识点 · 第 ${n+1} 张`:`题目 · 第 ${n+1} 张`}),(0,k.jsx)(`span`,{className:`mt-1 block break-words text-sm leading-6`,children:t.title})]},t.id))]},t.type))})]}),(0,k.jsx)(`section`,{className:`min-w-0`,"aria-label":`讲义内容`,children:_?(0,k.jsx)(fk,{hrefFor:Rj}):C?(0,k.jsxs)(`div`,{className:`grid items-start justify-center gap-6 xl:grid-cols-[minmax(0,760px)_320px]`,children:[(0,k.jsxs)(`article`,{ref:f,tabIndex:-1,className:`min-w-0 scroll-mt-44 rounded-2xl border border-border bg-card p-5 outline-none sm:scroll-mt-32 sm:p-8 lg:scroll-mt-24`,children:[(0,k.jsx)(`p`,{className:`mb-6 text-xs text-muted-foreground`,children:C.lesson.id===`rare-topics`?`${C.material.type}第 ${Fe+1} / ${Pe.length} ${E}`:`本课第 ${Fe+1} / ${Pe.length} 张`}),(0,k.jsxs)(`p`,{className:`text-xs text-primary`,children:[C.lesson.title,` · `,C.material.chapter,` · `,C.material.type]}),(0,k.jsxs)(`h1`,{className:`font-display mt-3 break-words text-2xl font-semibold sm:text-3xl`,children:[C.material.type===`题目`&&C.material.questionNumber!==void 0&&(0,k.jsxs)(`span`,{className:`mr-2 text-primary`,children:[`第 `,C.material.questionNumber,` 题 ·`]}),C.material.title]}),(0,k.jsx)(`div`,{className:`mt-3 flex flex-wrap gap-2`,children:C.material.tags.map(e=>(0,k.jsx)(`span`,{className:`rounded-md bg-secondary px-2 py-1 text-[13px] text-muted-foreground`,children:e},e))}),C.material.source&&(0,k.jsxs)(`details`,{className:`mt-3 text-[13px] leading-6 text-muted-foreground`,"aria-label":`题目来源`,children:[(0,k.jsx)(`summary`,{className:`cursor-pointer`,children:`来源与资料说明`}),(0,k.jsx)(`p`,{className:`mt-2`,children:C.material.source})]}),(0,k.jsxs)(`section`,{className:`mt-6 border-t border-border pt-6`,"aria-label":C.material.type===`题目`?`题目内容`:`知识点内容`,children:[(0,k.jsx)(`h2`,{className:`mb-4 text-sm font-semibold text-primary`,children:C.material.type===`题目`?`题目`:`知识点讲解`}),C.material.id.startsWith(`mindmap-`)&&(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center gap-3`,children:[(0,k.jsx)(`button`,{type:`button`,className:`action-button`,"aria-pressed":ne,onClick:()=>{let e=!ne;te.current?.querySelectorAll(`details.mindmap-topic, details.mindmap-solution`).forEach(t=>{t.open=e}),re(e)},children:ne?`收起全部解析`:`展开全部解析`}),(0,k.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:`展开后可直接在题下阅读答案与解析，不必跳转`})]}),(0,k.jsx)(`div`,{ref:te,children:(0,k.jsx)(Zj,{allowHtml:C.material.type===`知识点`||Me,children:C.material.content})})]}),C.material.attachments&&C.material.attachments.length>0&&(0,k.jsx)(`nav`,{className:`my-5 flex flex-wrap gap-2`,"aria-label":`原始资料`,children:C.material.attachments.map(e=>(0,k.jsxs)(`a`,{className:`action-button max-w-full`,href:`${Aj}${e.path}`,target:`_blank`,rel:`noreferrer`,children:[(0,k.jsx)(de,{}),(0,k.jsx)(`span`,{className:`truncate`,children:e.name})]},e.path))}),C.material.type===`题目`&&(C.material.solution?(0,k.jsxs)(`details`,{open:!0,className:`group mt-8 rounded-xl border border-border`,"aria-label":`答案与解析`,children:[(0,k.jsxs)(`summary`,{className:`flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl bg-muted px-5 py-4 text-sm font-semibold text-foreground transition-colors hover:bg-accent group-open:rounded-b-none [&::-webkit-details-marker]:hidden`,children:[(0,k.jsxs)(`span`,{children:[`答案与解析`,(0,k.jsx)(`span`,{className:`ml-2 text-xs font-normal text-muted-foreground`,children:`点击展开 / 收起`})]}),(0,k.jsx)(se,{size:18,className:`shrink-0 transition-transform group-open:rotate-180`})]}),(0,k.jsxs)(`div`,{className:`space-y-5 p-4 sm:p-6`,children:[je&&(0,k.jsxs)(`section`,{className:`rounded-xl border border-border bg-muted p-4`,children:[(0,k.jsxs)(`h2`,{className:`mb-2 flex items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(T,{size:15}),`解题入口`]}),(0,k.jsx)(`p`,{className:`text-sm leading-7`,children:je})]}),Me?(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ue,{size:15}),`解题过程与答案`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.answer})]}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(me,{size:15}),`知识点与考点`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.explanation})]}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ye,{size:15}),`同类真题`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.extension??``})]})]}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`section`,{className:`solution-block solution-answer`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ue,{size:15}),`参考答案`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.answer})]}),Ae&&(0,k.jsx)(Ae,{}),(0,k.jsxs)(`section`,{className:`solution-block`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(me,{size:15}),`解题步骤`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.explanation})]}),C.material.solution.pitfalls&&(0,k.jsxs)(`section`,{className:`solution-block solution-pitfalls`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading solution-heading-warm`,children:[(0,k.jsx)(xe,{size:15}),`易错提醒`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.pitfalls})]}),C.material.solution.teachingFramework&&(0,k.jsxs)(`section`,{className:`solution-block solution-secondary`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(T,{size:15}),`讲题框架`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.teachingFramework})]}),C.material.solution.extension&&(0,k.jsxs)(`section`,{className:`solution-block solution-secondary`,children:[(0,k.jsxs)(`h2`,{className:`solution-heading`,children:[(0,k.jsx)(ye,{size:15}),`追问与变式`]}),(0,k.jsx)(Zj,{solution:!0,children:C.material.solution.extension})]})]})]})]}):(0,k.jsx)(`p`,{className:`mt-8 rounded-xl border border-border bg-muted p-4 text-sm text-muted-foreground`,children:`这道题的答案尚未整理，核对后补充解析。`})),ke&&(0,k.jsxs)(`section`,{className:`mt-8 min-w-0 rounded-xl border border-border bg-muted p-5 sm:p-6`,"aria-label":`基础知识`,children:[(0,k.jsxs)(`div`,{className:`mb-4 flex flex-wrap items-center justify-between gap-2`,children:[(0,k.jsx)(`h2`,{className:`text-lg font-semibold text-primary`,children:`基础知识`}),(0,k.jsxs)(`a`,{className:`action-button`,href:`#view=graph`,title:`在关联图里看这条知识块还挂在哪些题下`,children:[(0,k.jsx)(ge,{}),`看关联图`]})]}),(0,k.jsx)(Zj,{allowHtml:!0,children:ke})]})]},`${C.lesson.id}:${C.material.id}`),(0,k.jsx)(eM,{materialId:C.material.id},`supplement:${C.material.id}`)]}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`div`,{className:`mb-5 rounded-xl border border-border bg-card p-4`,children:[(0,k.jsxs)(`div`,{className:`relative`,children:[(0,k.jsx)(ve,{className:`absolute left-3 top-2.5 text-muted-foreground`,size:16}),(0,k.jsx)(`input`,{className:`search-input`,"aria-label":`搜索讲义`,placeholder:le?`搜索本课题目、知识点或标签…`:`搜索全部讲义：课次名、题目或考点…`,value:o,onChange:e=>{s(e.target.value),a(``)}})]}),!Se&&(0,k.jsx)(`div`,{className:`mt-4 flex flex-wrap gap-2`,"aria-label":`内容类型`,children:[`全部`,...hw].map(e=>(0,k.jsx)(`button`,{className:`filter-chip ${n===e?`active`:``}`,"aria-pressed":n===e,onClick:()=>{r(e),a(``)},children:e},e))}),we.length>0&&(0,k.jsxs)(`details`,{className:`mt-4 border-t border-border pt-4`,"aria-label":`知识点标签`,children:[(0,k.jsxs)(`summary`,{className:`cursor-pointer text-sm font-semibold text-muted-foreground`,children:[`按知识点筛选`,i?` · 当前：${i}`:` · 展开标签`]}),i&&(0,k.jsxs)(`button`,{className:`filter-chip mt-3`,onClick:()=>a(``),children:[`清除标签：`,i]}),(0,k.jsxs)(`div`,{className:`mt-3 space-y-3`,children:[(0,k.jsxs)(`div`,{className:`flex flex-wrap items-center gap-2`,children:[(0,k.jsx)(`span`,{className:`mr-1 text-xs text-muted-foreground`,children:`标签`}),(0,k.jsx)(`button`,{className:`filter-chip ${i?``:`active`}`,"aria-pressed":!i,onClick:()=>a(``),children:`不限`}),le&&we.flatMap(e=>e.tags).map(e=>(0,k.jsx)(`button`,{className:`filter-chip ${i===e?`active`:``}`,"aria-pressed":i===e,onClick:()=>a(e),children:e},e))]}),!le&&we.map(e=>(0,k.jsxs)(`div`,{children:[(0,k.jsx)(`p`,{className:`mb-1.5 text-xs text-muted-foreground`,children:e.lesson.title}),(0,k.jsx)(`div`,{className:`flex flex-wrap gap-2`,children:e.tags.map(n=>(0,k.jsx)(`button`,{className:`filter-chip ${i===n?`active`:``}`,"aria-pressed":i===n,onClick:()=>{t(e.lesson.id),a(n),window.history.replaceState(null,``,Rj(e.lesson.id))},children:n},n))})]},e.lesson.id))]})]})]}),Se?(0,k.jsx)(Vj,{}):(0,k.jsxs)(k.Fragment,{children:[(0,k.jsxs)(`div`,{className:`mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground`,children:[(0,k.jsx)(`output`,{children:_e?`找到 ${Ee} 条内容`:`按备课顺序排列`}),_e&&(0,k.jsx)(`button`,{className:`filter-chip`,onClick:Re,children:`清除筛选`})]}),Te.length===0?(0,k.jsxs)(`div`,{className:`rounded-xl border border-border bg-card p-10 text-center`,children:[(0,k.jsx)(`h2`,{className:`text-lg font-semibold`,children:De?`本课暂无内容`:`没有找到匹配的内容`}),!De&&(0,k.jsx)(`p`,{className:`mt-3 text-sm text-muted-foreground`,children:`换个关键词，或清除筛选后再试。`})]}):(0,k.jsx)(`div`,{className:`grid gap-6`,children:Te.map(({lesson:e,items:t})=>{if(e.id===`os-workbook-20261121`||e.id===`os-mock-summary-20261129`||e.id===`cn-mock-summary-20261130`||e.id===`ds-concept-summary-20261201`||e.id===`pipeline-20261123`||e.id===`cn-major-20261123`){let n=[...new Set(t.map(e=>e.chapter))];return(0,k.jsxs)(`section`,{"aria-label":e.title,className:`grid gap-6`,children:[(0,k.jsx)(`h2`,{className:`font-display text-lg font-semibold`,children:(0,k.jsx)(`a`,{href:Rj(e.id),children:e.title})}),n.map(n=>(0,k.jsxs)(`section`,{"aria-label":n,children:[(0,k.jsx)(`h3`,{className:`mb-3 border-b border-border pb-2 text-sm font-semibold text-primary`,children:n}),(0,k.jsx)(`div`,{className:`grid gap-3 md:grid-cols-2`,children:t.filter(e=>e.chapter===n).map(t=>ze(e,t))})]},n))]},e.id)}let n=Hj(e.id,t);return(0,k.jsxs)(`section`,{"aria-label":e.title,children:[!le&&(0,k.jsxs)(`div`,{className:`mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-2`,children:[(0,k.jsx)(`h2`,{className:`font-display text-lg font-semibold`,children:(0,k.jsx)(`a`,{href:Rj(e.id),className:`hover:text-primary`,children:e.title})}),(0,k.jsxs)(`span`,{className:`text-xs text-muted-foreground`,children:[t.length,` 条`]})]}),(0,k.jsx)(`div`,{className:`grid items-start gap-5 ${n.length>1?`xl:grid-cols-2`:``}`,children:n.map(t=>{if(t.type===`全部`)return(0,k.jsx)(`div`,{className:`grid gap-3 md:grid-cols-2`,children:t.items.map(t=>ze(e,t))},t.type);let n=jj[t.type];return(0,k.jsxs)(`section`,{className:`min-w-0 rounded-xl border border-border bg-card p-4`,"aria-label":t.title,children:[(0,k.jsxs)(`h3`,{className:`mb-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-primary`,children:[(0,k.jsx)(n,{size:17}),t.title,(0,k.jsxs)(`span`,{className:`ml-auto text-xs font-normal text-muted-foreground`,children:[t.items.length,` `,t.type===`题目`?`道`:`张`]})]}),(0,k.jsx)(`div`,{className:`grid gap-3`,children:t.items.map(t=>ze(e,t))})]},t.type)})})]},e.id)})})]})]})})]})]})]})}(0,HS.createRoot)(document.getElementById(`root`)).render((0,k.jsx)(S.StrictMode,{children:(0,k.jsx)(tM,{})}));
