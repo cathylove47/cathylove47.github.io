@@ -1486,55 +1486,6 @@
       "titleZh": "DriftST：从 H&E 组织学一步生成式推断空间转录组"
     },
     {
-      "id": "2606.17989",
-      "domain": "mri",
-      "title": "Recover Semantics First, Generate Better: Improved Latent Modeling for 3D MRI Reconstruction and Cross-Contrast Synthesis",
-      "authors": [
-        "Yonghao Chen",
-        "Sicheng Yang",
-        "Rui Tang",
-        "Lei Zhu"
-      ],
-      "summary": "Multi-contrast magnetic resonance imaging (MRI) provides complementary information for clinical diagnosis. However, acquiring all MRI sequences is often time-consuming and costly. Recent generative models perform cross-contrast synthesis to address this issue by inferring absent contrasts from the available ones. Nevertheless, synthesizing 3D MRI presents significant challenges. Due to the massive volume sizes, operating directly in the pixel space is computationally prohibitive; therefore, a common approach is to first compress the 3D volumes into a latent space and subsequently train generative models in that space. We observe that existing compression architectures face several critical issues: they under-preserve long-range anatomical coherence, discard clinically meaningful semantics, and rely on optimization objectives that lead to over-smoothed reconstructions. Ultimately, these shortcomings compromise the performance of subsequent generative models. In this work, we propose a semantics-first latent modeling framework for 3D MRI reconstruction and cross-contrast synthesis. Specifically, we introduce a Latent Harmonization Encoder (LHE) to capture global anatomical dependencies, ensuring coherent volumetric representations. To mitigate semantic degradation during latent compression, we further design a Semantic Recovery Block (SRB) that injects high-level priors from a self-supervised semantic teacher, enhancing contrast-aware separability in the latent space. Additionally, we propose an Anatomy-aware Frequency Loss (AFL) to adaptively preserve diagnostically relevant high-frequency structures. Extensive experiments on two public multi-contrast MRI datasets demonstrate consistent improvements in reconstruction fidelity and cross-contrast synthesis quality. Our code is available at https://github.com/script-Yang/RSF.",
-      "published": "2026-06-16T14:41:15Z",
-      "updated": "2026-06-16T14:41:15Z",
-      "url": "https://arxiv.org/abs/2606.17989",
-      "pdfUrl": "https://arxiv.org/pdf/2606.17989",
-      "matchedKeywords": [
-        "mri",
-        "magnetic resonance",
-        "reconstruction"
-      ],
-      "screening": {
-        "status": "recommended",
-        "priority": 1,
-        "reason": "机制：语义优先潜空间建模——LHE 融合卷积与切片 ViT(通道对齐后残差融合)再 FSQ 量化；SRB 用冻结 DINO-pretrained ViT-B/16 教师对齐潜变量、恢复对比度可分性；AFL 以解剖梯度+教师自注意力构成联合权重调制高频 L1 损失抑制过平滑。复现入口：公开 BraTS/IXI 两大多对比脑 MRI；官方代码 github.com/script-Yang/RSF 已核实含 models/training/utils/datasets/requirements.txt。首个实验：3D 重建 BraTS/IXI 对比 VQVAE/VQGAN/FSQ(32.80 vs 32.39dB)，再做 T1→T1C、T2→FLAIR 潜空间交叉对比合成。限制：相对 FSQ 增益小(0.41dB)；两阶段训练需 8×RTX4090 偏重；属压缩式重建而非欠采样 k 空间重建。",
-        "checkedAt": "2026-10-13",
-        "paperType": "pure method",
-        "evidence": [
-          {
-            "url": "https://arxiv.org/abs/2606.17989",
-            "note": "abs 元数据：cs.CV；Comments 给出 Code: https://github.com/script-Yang/RSF (亦注明 MICCAI 2026 接收)"
-          },
-          {
-            "url": "https://arxiv.org/html/2606.17989v1",
-            "note": "2 方法：2.2 LHE(式1)、2.3 SRB(DINO 教师，式2-4)、2.4 AFL(式5-7)、2.5 总损失(式8)"
-          },
-          {
-            "url": "https://arxiv.org/html/2606.17989v1",
-            "note": "3.1 数据：公开 BraTS(T1/T1C/T2/FLAIR)与 IXI(T1/T2/PD)；3.2 8×RTX4090 两阶段训练；3.3 表1-2；3.4 消融表3-4"
-          },
-          {
-            "url": "https://github.com/script-Yang/RSF",
-            "note": "curl 200，实测文件树含 datasets/models/training/utils/requirements.txt —— 官方实现可用(注：README 个别数字与论文有出入，如 VQVAE BraTS，以论文为准)"
-          }
-        ],
-        "codeUrl": "https://github.com/script-Yang/RSF"
-      },
-      "firstSeen": "2026-10-13T07:46:18.765Z",
-      "lastSeen": "2026-11-18T02:15:40.205Z"
-    },
-    {
       "id": "2606.15110",
       "domain": "mri",
       "title": "Physics-Driven Zero-Shot MRI Reconstruction with Non-local Image Priors",
@@ -2112,55 +2063,6 @@
           }
         ],
         "codeUrl": "https://github.com/RaySheombarsing/nfrecon"
-      },
-      "firstSeen": "2026-10-13T07:46:18.765Z",
-      "lastSeen": "2026-11-18T02:15:40.205Z"
-    },
-    {
-      "id": "2605.01185",
-      "domain": "mri",
-      "title": "Phase-map synthesis from magnitude-only MR images using conditional score-based diffusion models with application in training of accelerated MRI reconstruction models",
-      "authors": [
-        "M. Berk Sahin",
-        "Dilek Yalcinkaya",
-        "Abolfazl Hashemi",
-        "Behzad Sharif"
-      ],
-      "summary": "Accelerated magnetic resonance imaging (MRI) enabled by the training of deep learning (DL)-based image recon. models requires large and diverse raw k-space datasets. In most clinical MRI applications, due to storage and patient privacy concerns, raw k-space data is discarded and magnitude-only images are the only component saved. Consequently, a large portion of the DL-based MRI recon. literature has either relied on small training datasets or has used one of the few available open-source k-space datasets. At the same time, the growing number of anonymized magnitude-only image registries/databases motivates the development of techniques that can use them as training datasets for generalizable DL-based recon. models. Here we propose to address this challenge by employing a generative approach based on conditional score-based diffusion models (SBDMs): given a magnitude-only MR image, it synthesizes a phase map (in the image domain) that realistically corresponds to the magnitude-only image. We evaluate its generative capabilities in a downstream DL-based recon. task whereby a large k-space dataset is generated by combining the SBDM-synthesized phase-maps and the corresponding magnitude-only images, and this k-space dataset is then used to train a DL model for accelerated MRI recon. We compare the performance of the resulting DL model versus those trained according to (a) a naive approach that uses smooth phase, (b) a k-space training dataset generated using synthesized phase maps derived from a generative adversarial network, and (c) the ground truth k-space data. Our results suggest that the DL model trained from SBDM-synthesized k-space data outperforms the other approaches in terms of quantitative metrics as well as qualitatively observed recon. fidelity, i.e., whether the reconstructed images include erroneous or hallucinated features that could adversely impact diagnostic accuracy.",
-      "published": "2026-05-02T01:25:43Z",
-      "updated": "2026-05-02T01:25:43Z",
-      "url": "https://arxiv.org/abs/2605.01185",
-      "pdfUrl": "https://arxiv.org/pdf/2605.01185",
-      "matchedKeywords": [
-        "mri",
-        "magnetic resonance",
-        "k-space",
-        "reconstruction"
-      ],
-      "screening": {
-        "status": "recommended",
-        "priority": 1,
-        "reason": "机制：条件 score-based 扩散模型(VE-SDE, NCSN++ U-Net)以幅值图为条件(拼接输入),从仅有幅值的 MRI 合成真实相位图,再据此合成 k-space 供下游 VarNet 训练,从而利用海量仅存幅值的临床库。复现入口：官方代码 github.com/BerkMSahin/phase-map-synthesis-with-SBDM 已 HTTP 核验(301→mberk-sahin/..., 200, 含 main.py/generate_phase_data.py/configs/data)；数据为公开 fastMRI 膝与脑。首个对比实验：以合成相位(smooth/GAN/SBDM/GT)分别训 VarNet,在 genTest/recTest 上按多加速因子比较重建质量与 NRMSE,并算 FID(SBDM 5.46/3.46 对 GAN 40.65/32.08)。真实限制：单线圈设定(VarNet 改为单通道),仅在 fastMRI 膝/脑验证,GAN 合成相位在高加速下出现幻觉。",
-        "checkedAt": "2026-10-13",
-        "paperType": "method + benchmark",
-        "evidence": [
-          {
-            "url": "https://arxiv.org/abs/2605.01185",
-            "note": "论文 abs；Section 2 方法(VE-SDE/条件 score/切片匹配损失)、Section 3 结果、Section 4 讨论结论已从抓取 txt 全文读毕",
-            "status": "read"
-          },
-          {
-            "url": "https://github.com/BerkMSahin/phase-map-synthesis-with-SBDM",
-            "note": "作者代码入口；HTTP 301 重定向至 mberk-sahin/phase-map-synthesis-with-SBDM(200)，含 main.py、generate_phase_data.py、configs/、data/、Lightning/ 等实际实现",
-            "status": "verified-http"
-          },
-          {
-            "url": "https://fastmri.med.nyu.edu/",
-            "note": "实验用公开 fastMRI 膝与脑 k-space 数据；HTTP GET 200",
-            "status": "verified-http"
-          }
-        ],
-        "codeUrl": "https://github.com/BerkMSahin/phase-map-synthesis-with-SBDM"
       },
       "firstSeen": "2026-10-13T07:46:18.765Z",
       "lastSeen": "2026-11-18T02:15:40.205Z"
@@ -30205,31 +30107,6 @@
       "lastSeen": "2026-11-18T02:15:40.205Z"
     },
     {
-      "id": "2607.16649",
-      "domain": "mri",
-      "title": "DRIFT: Difficulty-aware Rectified Flows for Through-plane MRI Super-Resolution",
-      "authors": [
-        "Yoonseok Choi",
-        "Eun-Gyu Ha",
-        "Daniel Kim",
-        "Mohammed A. Al-masni",
-        "Ming-Hsuan Yang",
-        "Dong-Hyun Kim"
-      ],
-      "summary": "Magnetic Resonance Imaging (MRI) is often acquired with anisotropic resolution to reduce scan time, producing stair-step artifacts along the through-plane direction. In through-plane MRI super-resolution, an efficiency-fidelity trade-off arises: feed-forward regressors are fast but oversmooth at large slice-thicknesses, while sampling-based methods improve fidelity at high inference cost. We propose DRIFT, a two-stage thickness-conditioned rectified flow framework for through-plane MRI super-resolution with continuous input slice-thickness. Stage 1 employs an Anatomical Projection Network (APN) to map low-resolution patches to a coarse high-resolution manifold, providing a deterministic anatomical initialization that shortens the residual transport of Stage 2 and stabilizes slice-wise refinement. Stage 2 refines details via rectified flow and introduces a Physics-Aware Difficulty (PAD) metric derived from slice-thickness induced through-plane bandwidth deficit to guide an Adaptive Integration Scheduler (AIS), allocating ODE steps by thickness. A Consistent Endpoint Trajectory Alignment (CETA) loss enforces thickness-consistent reconstructions. Experiments show that DRIFT outperforms super-resolution baselines while reducing inference cost. Code, models, and interactive demos are available at https://yoonseokchoi-ai.github.io/drift-eccv2026/.",
-      "published": "2026-07-18T05:47:12Z",
-      "updated": "2026-07-18T05:47:12Z",
-      "url": "https://arxiv.org/abs/2607.16649",
-      "pdfUrl": "https://arxiv.org/pdf/2607.16649",
-      "matchedKeywords": [
-        "rectified flow",
-        "mri",
-        "ct"
-      ],
-      "firstSeen": "2026-11-18T02:15:40.205Z",
-      "lastSeen": "2026-11-18T02:15:40.205Z"
-    },
-    {
       "id": "2607.22694",
       "domain": "pathology",
       "title": "Bayesian Repetition Penalty: A Principled Adjacent-Conditional Framework for Reversing Attention Collapse in Autoregressive Language Models",
@@ -43041,30 +42918,6 @@
       "pdfUrl": "https://arxiv.org/pdf/2602.04585",
       "matchedKeywords": [
         "virtual staining"
-      ],
-      "firstSeen": "2026-11-18T02:15:40.205Z",
-      "lastSeen": "2026-11-18T02:15:40.205Z"
-    },
-    {
-      "id": "2602.04162",
-      "domain": "mri",
-      "title": "Improving 2D Diffusion Models for 3D Medical Imaging with Inter-Slice Consistent Stochasticity",
-      "authors": [
-        "Chenhe Du",
-        "Qing Wu",
-        "Xuanyu Tian",
-        "Jingyi Yu",
-        "Hongjiang Wei",
-        "Yuyao Zhang"
-      ],
-      "summary": "3D medical imaging is in high demand and essential for clinical diagnosis and scientific research. Currently, diffusion models (DMs) have become an effective tool for medical imaging reconstruction thanks to their ability to learn rich, high-quality data priors. However, learning the 3D data distribution with DMs in medical imaging is challenging, not only due to the difficulties in data collection but also because of the significant computational burden during model training. A common compromise is to train the DMs on 2D data priors and reconstruct stacked 2D slices to address 3D medical inverse problems. However, the intrinsic randomness of diffusion sampling causes severe inter-slice discontinuities of reconstructed 3D volumes. Existing methods often enforce continuity regularizations along the z-axis, which introduces sensitive hyper-parameters and may lead to over-smoothing results. In this work, we revisit the origin of stochasticity in diffusion sampling and introduce Inter-Slice Consistent Stochasticity (ISCS), a simple yet effective strategy that encourages interslice consistency during diffusion sampling. Our key idea is to control the consistency of stochastic noise components during diffusion sampling, thereby aligning their sampling trajectories without adding any new loss terms or optimization steps. Importantly, the proposed ISCS is plug-and-play and can be dropped into any 2D trained diffusion based 3D reconstruction pipeline without additional computational cost. Experiments on several medical imaging problems show that our method can effectively improve the performance of medical 3D imaging problems based on 2D diffusion models. Our findings suggest that controlling inter-slice stochasticity is a principled and practically attractive route toward high-fidelity 3D medical imaging with 2D diffusion priors. The code is available at: https://github.com/duchenhe/ISCS",
-      "published": "2026-02-04T02:54:08Z",
-      "updated": "2026-02-09T14:41:08Z",
-      "url": "https://arxiv.org/abs/2602.04162",
-      "pdfUrl": "https://arxiv.org/pdf/2602.04162",
-      "matchedKeywords": [
-        "diffusion",
-        "ct"
       ],
       "firstSeen": "2026-11-18T02:15:40.205Z",
       "lastSeen": "2026-11-18T02:15:40.205Z"
