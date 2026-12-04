@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/* JiT 全文精读：沿用 dds-story.css 的纸感配色与排版变量，只补长文/图表/双语所需结构。 */
+/* 全文精读页（JiT、Flower 共用）：沿用 dds-story.css 的纸感配色与排版变量，只补长文/图表/双语所需结构。 */
 .jit-body { background: var(--paper); }
 .jit-body ::selection { background: var(--lime); color: var(--ink); }
 .jit-body a { text-decoration-color: color-mix(in srgb, var(--green) 45%, transparent); }

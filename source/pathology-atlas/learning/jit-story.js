@@ -1,4 +1,4 @@
-/* JiT 全文精读页：进度、目录高亮、英文总开关、图中/原图切换、原生放大对话框。 */
+/* 全文精读页（JiT、Flower 共用）：进度、目录高亮、英文总开关、图中/原图切换、原生放大对话框。 */
 (() => {
   const body = document.body;
   const progress = document.getElementById('reading-progress');
@@ -27,7 +27,7 @@
   // 目录高亮：只观察正文里的章节锚点，滚动时同步。
   const tocLinks = [...document.querySelectorAll('.jit-toc-group a[href^="#"]')];
   const targets = tocLinks
-    .map((link) => ({ link, target: document.querySelector(link.getAttribute('href')) }))
+    .map((link) => ({ link, target: document.getElementById(link.getAttribute('href').slice(1)) }))
     .filter((item) => item.target);
   if (targets.length && 'IntersectionObserver' in window) {
     const active = new Set();

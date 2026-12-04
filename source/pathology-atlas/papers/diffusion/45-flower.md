@@ -4,6 +4,14 @@
 **定位**：用预训练无条件流匹配模型做免训练线性逆问题求解；三步迭代：$\mathbb E[X_1\mid X_t]$ 去噪 → 按 $\nu_t$ 退火的精确近端（CG）→ 新噪声插值回下一时刻；理论包装为「近似后验的祖先采样」；直接前作是 PnP-Flow
 **精读核验**：2026-12-03 逐页通读 arXiv v2 全文（正文、全部附录、表 1–8，放大读取图 8/9/15/16/17/18 的图内标注），并对照 OpenReview 上 3 份审稿意见、作者回复与 meta-review；按表复算了正文中的定量说法。官方仓库 `mehrsapo/Flower` 只做只读检查；未运行代码，未下载权重。下文 〔论文〕= PDF 原文，〔官方页〕= OpenReview，〔代码〕= 仓库只读检查，[推断] = 本站推导、按表计算或读图。
 
+## 阅读入口
+
+上方「中英全文精读」可在阅读器内打开全文：逐段中英对照，公式 (1)–(59) 用 KaTeX 渲染，18 张图只把图内英文标签换成中文，8 张表、算法 1 与 42 条参考文献齐全，并在正文与图表对不上的地方加了本站讲解。原文 arXiv:2509.26287v2，CC BY 4.0。
+
+[独立打开中英全文精读](learning/flower-story.html)
+
+以下是本站的精读笔记；全文页里的讲解与这里的判断一致。
+
 ## 原文摘要
 
 > We introduce Flower, a solver for linear inverse problems. It leverages a pre-trained flow model to produce reconstructions that are consistent with the observed measurements. Flower operates through an iterative procedure over three steps: (i) a flow-consistent destination estimation, where the velocity network predicts a denoised target; (ii) a refinement step that projects the estimated destination onto a feasible set defined by the forward operator; and (iii) a time-progression step that re-projects the refined destination along the flow trajectory. We provide a theoretical analysis that demonstrates how Flower approximates Bayesian posterior sampling, thereby unifying perspectives from plug-and-play methods and generative inverse solvers. On the practical side, Flower achieves state-of-the-art reconstruction quality while using nearly identical hyperparameters across various linear inverse problems. Our code is available at https://github.com/mehrsapo/Flower.
@@ -229,6 +237,11 @@ $$
   - 缺点是每张图要做 $N$ 次网络前向加 $N$ 次多线圈 CG，比固定少量级联的展开网络慢一到两个数量级；
   - 零空间完全由先验填充，是幻觉的直接来源；
   - 最值得借用的是 $\lambda_t=\sigma_n^2/\nu_t^2$ 这一退火数据一致性日程。
+- **和我工作的关系（自跑）**：
+  - 设置（自跑）：fastMRI knee 多线圈，ESPIRiT（24 条 ACS 线）+ SENSE 合并，裁到 320²，按 99 分位归一化；先验是 JiT 式 ViT（384/12/6，patch 16，x 预测，v 损失，150k 步）；求解器是 Flower 式近端，CG 10 次，$\gamma=0$，$\sigma=0.002$（标定一次后冻结，正好落在网格边界）。
+  - 结果（自跑）：等距掩模名义 R=8–16 时（含中心 8% 列，实际加速只有 5.1–7.1 倍），x 预测只比 SENSE 高 +0.3 到 +1.3 dB（按表 +0.28 到 +1.33 dB；例如 R=8 时 SENSE 26.79 对 28.09，R=12 时 26.15 对 27.48，R=16 时 25.66 对 26.56）。耗时 noise100 调度 2.05 s/层，t0.4_20 调度 0.41 s/层，SENSE 0.024 s/层。
+  - 结论（自跑）：同条件下 v 预测崩到 18–23 dB，所以这次“通过”不能算 x 预测的方法学优势；提升幅度与论文对 PnP-Flow 约 0.5 dB 的增益是同一信号：求解器只给出“去噪器 + 近端 DC + 重新加噪”的骨架，质量上限由先验决定 [推断]。
+  - 状态：该支线已于 12-04 归档，不立项。
 
 ## 8. 链接
 
