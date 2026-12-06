@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扩散模型在 WSI 中的应用 · 论文集合</title>
+<link rel="stylesheet" href="dds-story.css">
+<link rel="stylesheet" href="diffusion-wsi-route.css">
+</head>
+<body class="collection-page">
+<a class="skip-link" href="#reader-content">跳到正文</a>
+<div class="topbar">
+<div class="topbar-inner">
+<a class="brand" target="_top" href="../?view=library"><span class="brand-symbol">P</span>论文精读地图 / 论文集合</a>
+<a target="_top" href="../?view=library">返回论文集合 →</a>
+</div>
+</div>
+
+<header class="collection-header">
+<p class="eyebrow">计算病理 / 专题阅读</p>
+<h1>扩散模型在 WSI 中的应用</h1>
+<p class="deck">按最近阅读、实际运行记录和本次 PPT 汇报组织研究；方法地图保留为参考，不再替代你的汇报顺序。</p>
+<p class="paper-meta">病理扩散精读 · 发表信息按官方来源逐篇核验 · 更新于 2026-10-28</p>
+<div class="hero-actions">
+<a class="button button-primary" target="_top" href="../?domain=pathology&amp;view=topic&amp;topic=pathology">进入近期研究与汇报工作台 ↗</a>
+<a class="button button-secondary" href="#publications">查看发表核验</a>
+</div>
+</header>
+
+<div class="collection-layout">
+<nav class="collection-nav" aria-label="本页目录">
+<p class="collection-nav-label">本页目录</p>
+<a href="#start">01 从这里开始</a>
+<a href="#scale">02 尺度边界</a>
+<a href="#tasks">03 五种用途</a>
+<a href="#core">04 核心 7 篇</a>
+<a href="#updates">05 录用入库与近期补充</a>
+<a href="#references">06 经典补充 10 篇</a>
+<a href="#timeline">07 时间线</a>
+<a href="#evaluation">08 评估口径</a>
+<a href="#reproduction">09 复现顺序</a>
+</nav>
+
+<main class="wsi-main" id="reader-content">
+
+<!-- DIFFUSION_PUBLICATIONS_START -->
+<section class="section" id="publications"><h2>30 篇发表信息核验</h2><p>已录用不等于已出版；Workshop 单独标注。点击论文进入新版精读。</p><div style="overflow-x:auto"><table><thead><tr><th>论文</th><th>发表状态</th><th>来源与核验日期</th></tr></thead><tbody><tr><td><a target="_top" href="../?domain=pathology&amp;paper=88-rad">RAD：给每个像素不同的噪声日程，把 inpainting 变成并行生成</a></td><td>已发表 · CVPR 2025</td><td><a href="https://doi.org/10.1109/CVPR52734.2025.00233">官方来源 ↗</a> · 2026-10-28<br>正式版 CVPR 2025 proceedings pp. 2439–2448；CVF Open Access 与 CVPR 2025 poster 33149 均可查。arXiv:2412.09191 首版 2024-12-12、最新 v5 2026-02-05，题录无 journal-ref，站内旧标 “arXiv 2026” 已过期。实验全在自然图像（FFHQ/LSUN Bedroom/ImageNet），无病理数据。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=55-artifusion">ArtiFusion：第一次把 DDPM 用在病理伪影修复，且只用无伪影图像训练</a></td><td>已发表 · MICCAI 2023</td><td><a href="https://doi.org/10.1007/978-3-031-43987-2_50">官方来源 ↗</a> · 2026-10-28<br>Springer LNCS pp. 518–527；arXiv:2307.14262 题录注明 “Accepted by MICCAI2023”。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=72-latentartifusion">LatentArtiFusion：把伪影修复搬进潜空间，只用掩码去噪坏区域</a></td><td>已发表 · MICCAI DGM4MICCAI Workshop 2024</td><td><a href="https://doi.org/10.1007/978-3-031-72744-3_20">官方来源 ↗</a> · 2026-10-28<br>Deep Generative Models（DGM4MICCAI 2024）LNCS pp. 202–211，出版日 2024-10-09；是 MICCAI 2024 的 workshop，不是主会。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=57-artidiffuser">ArtiDiffuser：用一个反事实扩散模型同时做伪影修复与伪影合成</a></td><td>已发表 · Medical Image Analysis 2025</td><td><a href="https://doi.org/10.1016/j.media.2025.103567">官方来源 ↗</a> · 2026-10-28<br>MedIA vol. 102, 103567（2025-05）。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=49-restorepath">RestorePath：用病理基础模型条件扩散做百万像素级伪影修复</a></td><td>已发表 · MICCAI 2026</td><td><a href="https://doi.org/10.1007/978-3-032-38224-5_34">官方来源 ↗</a> · 2026-10-28<br>Springer LNCS vol. 16891, pp. 353–363，出版日 2026-09-25；arXiv:2609.24116v1 为投稿排版。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=69-lpfm">LPFM：把病理超分、去模糊、去噪和虚拟染色放进统一修复框架</a></td><td>录用未确认 · arXiv 2025</td><td><a href="https://arxiv.org/abs/2509.01071">官方来源 ↗</a> · 2026-10-28<br>arXiv:2509.01071v1（2025-09-01，仅 v1）题录无 journal-ref、无会议注记；Crossref/OpenAlex 查不到正式题录，作者主页亦未列该篇会议接收。仍为预印本。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=78-histo-diffusion">SuperDiff（原 Histo-Diffusion）：两阶段扩散超分，把“病理专属评价”当成方法的一半</a></td><td>已发表 · Medical Image Analysis 2026</td><td><a href="https://doi.org/10.1016/j.media.2025.103808">官方来源 ↗</a> · 2026-10-28<br>MedIA vol. 107, 103808（2026-01，Epub 2025-09-20）；期刊版改名 SuperDiff，arXiv:2408.15218 仍题 Histo-Diffusion。条目名与卷期年份不一致属正常，勿按 arXiv 标题找正式版。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=59-residual-guided-diffusion">Two-Stage Residual-Guided Diffusion：先粗后细，用潜空间残差补回细胞细节</a></td><td>已发表 · ICEIC 2026</td><td><a href="https://doi.org/10.1109/ICEIC69189.2026.11386037">官方来源 ↗</a> · 2026-10-28<br>IEEE Xplore proceedings-article，pp. 1–4，出版日 2026-01-18。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=60-unsupervised-artifact-restoration">无监督伪影流水线：Normalizing Flow 检测 + 自精炼定位 + 扩散修复</a></td><td>已发表 · Medical Image Analysis 2026</td><td><a href="https://doi.org/10.1016/j.media.2026.104215">官方来源 ↗</a> · 2026-10-28<br>MedIA vol. 113, 104215（2026-09）。本站 60 与 92 是同一篇，DOI 相同，专题统一使用 60。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=74-diffusionqc">DiffusionQC：只学干净 patch 的噪声预测误差，把伪影当分布外样本</a></td><td>已发表 · IEEE ISBI 2026</td><td><a href="https://doi.org/10.1109/ISBI61048.2026.11515418">官方来源 ↗</a> · 2026-10-28<br>IEEE proceedings-article，pp. 1–5，出版日 2026-04-08。正式版标题为 “DiffusionQC: Artifact Detection and Quality Control in Histopathology Images via Diffusion Model”，比 arXiv:2601.12233 多了 “Quality Control”。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=67-conditioning-noise">Conditioning Noise：随机条件也能改善扩散伪影检测，但不代表语义条件无用</a></td><td>录用未确认 · arXiv 2026</td><td><a href="https://arxiv.org/abs/2609.16032">官方来源 ↗</a> · 2026-10-28<br>arXiv:2609.16032v1（2026-09-11，仅 v1）题录无 journal-ref；配套代码与数据只有 Zenodo DOI，不是论文题录。仍为预印本。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=89-pixcell">PixCell：第一个病理生成式基础模型——30M patch、渐进训练与 SSL 条件</a></td><td>录用未确认 · arXiv 2025</td><td><a href="https://arxiv.org/abs/2506.05127">官方来源 ↗</a> · 2026-10-28<br>arXiv:2506.05127（v1 2025-06-05，v2 2025-12-03）无 journal-ref、无 DOI；截至核验日未检索到正式会议或期刊题录，年份按首发 2025 记录。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=87-patch-diffusion">Patch Diffusion：把扩散训练切片化——坐标条件与尺寸调度</a></td><td>已发表 · NeurIPS 2023</td><td><a href="https://doi.org/10.52202/075280-3158">官方来源 ↗</a> · 2026-10-28<br>Advances in NeurIPS 36, pp. 72137–72154。是自然图像方法论文（非病理），在本专题里充当坐标条件的代价基准。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=56-lrdm">LRDM：用自监督嵌入当条件，把扩散模型从 patch 推向大图</a></td><td>已发表 · CVPR 2024</td><td><a href="https://doi.org/10.1109/CVPR52733.2024.00815">官方来源 ↗</a> · 2026-10-28<br>CVPR 2024 proceedings pp. 8532–8542；arXiv:2312.07330v2 题录未写会议，正式版以 CVF/IEEE 为准。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=70-diffinfinite">DiffInfinite：随机 patch 并行扩散，把“掩码—图像”成对合成推到 WSI 尺度</a></td><td>已发表 · NeurIPS 2023 Datasets &amp; Benchmarks Track</td><td><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/f64927f5de00c47899e6e58c731966b6-Abstract-Datasets_and_Benchmarks.html">官方来源 ↗</a> · 2026-10-28<br>NeurIPS 2023 官方摘要页与 PDF 均标 Datasets_and_Benchmarks；DOI 10.52202/075280-3413，pp. 78126–78141。是主会的 D&amp;B track，不是独立 workshop。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=58-zoomldm">ZoomLDM：把倍率变成条件，一个模型生成从 20× 到 0.15625× 的多尺度图</a></td><td>已发表 · CVPR 2025</td><td><a href="https://doi.org/10.1109/CVPR52734.2025.02184">官方来源 ↗</a> · 2026-10-28<br>CVPR 2025 proceedings pp. 23453–23463；arXiv:2411.16969v2 题录未写会议。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=64-bigcell">BigCell：用流匹配与共享滑窗，从 2048² 图块走向 32768² WSI 生成</a></td><td>已录用 · NeurIPS 2026</td><td><a href="https://neurips.cc/virtual/2026/poster/152972">官方来源 ↗</a> · 2026-10-28<br>官方 virtual 站 poster 页（Atlanta，2026-12-10）确认接收；proceedings.neurips.cc/paper_files/paper/2026 仍 404，论文集未上线故记 accepted。track 未定：官方只写 eventtype=Poster，主会与 Evaluations &amp; Datasets 在站点上不可区分。arXiv:2610.14261v1（2026-10-09）。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=65-stream">STREAM：不把 UNI 当条件，而是在 UNI 特征空间里直接生成</a></td><td>已录用 · NeurIPS 2026</td><td><a href="https://neurips.cc/virtual/2026/poster/149538">官方来源 ↗</a> · 2026-10-28<br>官方 virtual 站 poster 页确认接收，但页面只标 “NeurIPS Poster”，没有 Spotlight 字样；Spotlight 来自 arXiv:2606.07036 题录与作者项目页。论文集未上线。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=66-cytosyn">CytoSyn：联合训练病理 VAE 与生成器，并审计条件和预处理的影响</a></td><td>录用未确认 · arXiv 2026</td><td><a href="https://arxiv.org/abs/2603.18089">官方来源 ↗</a> · 2026-10-28<br>arXiv:2603.18089v1（2026-03-18）自标 tech report，题录无 journal-ref、无会议注记；OpenAlex 只收 arXiv 版本。模型卡在 Hugging Face，不等于论文发表。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=62-histdit">HistDiT：把组织结构与形态语义分开注入扩散 Transformer</a></td><td>已发表 · ICPR 2026</td><td><a href="https://doi.org/10.1007/978-3-032-31927-2_28">官方来源 ↗</a> · 2026-10-28<br>Springer LNCS vol. 16824（ICPR 2026, Lyon, 2026-08-17–22）pp. 416–431，First Online 2026-08-03；arXiv:2604.08305 题录亦写 “Accepted to ICPR 2026”。论文集已出，故不是 accepted。年份口径：会议年/上线年为 2026，Springer 该卷版权页标 © 2027（citation_publication_date 亦为 2027），引用时两说都存在。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=61-chis">CHIS：不改扩散模型权重，用频域初始化与小波调制控制细胞结构</a></td><td>已发表 · MICCAI 2026</td><td><a href="https://doi.org/10.1007/978-3-032-38224-5_9">官方来源 ↗</a> · 2026-10-28<br>MICCAI 2026 主会，Springer LNCS pp. 87–96，出版日 2026-09-25（与 RestorePath 同卷 978-3-032-38224-5）。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=71-pathldm">PathLDM：把病理报告压缩成 154 个 token，当作潜空间扩散的条件</a></td><td>已发表 · WACV 2024</td><td><a href="https://doi.org/10.1109/WACV57701.2024.00510">官方来源 ↗</a> · 2026-10-28<br>IEEE WACV 2024 proceedings pp. 5170–5179；CVF Open Access 页面注明与接收版一致。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=68-pathogen">PathoGen：在良性组织里合成病变，用 inpainting 生成带标注训练样本</a></td><td>录用未确认 · arXiv 2026</td><td><a href="https://arxiv.org/abs/2601.08127">官方来源 ↗</a> · 2026-10-28<br>arXiv:2601.08127（v1 2026-01-13，v2 2026-07-01）题录只有页数/图表数，无会议注记、无 journal-ref；OpenAlex 只收 arXiv 版本。仍为预印本。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=86-reliable-histological-staining">I2I-Stain-Zoo：六种无配对染色架构、54 组规模配置与集成不确定性</a></td><td>已录用 · BMVC 2026</td><td><a href="https://bmvc2026.bmva.org/programme/accepted_papers">官方来源 ↗</a> · 2026-10-28<br>BMVC 2026 官方 accepted-papers 列表收录该题名；会议 2026-11-23–26（Lancaster），BMVA 论文集尚未发布，故记 accepted。arXiv:2608.24626v1 题录写 “37th BMVC, November 2026, Lancaster”。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=83-cmd">CMD：把扩散模型当&quot;残缺图像的填空器&quot;，预训练出卷积病理表征</a></td><td>已录用 · NeurIPS 2026</td><td><a href="https://neurips.cc/virtual/2026/poster/148943">官方来源 ↗</a> · 2026-10-28<br>官方 virtual 站 poster 页（Sydney，2026-12-10；OpenReview forum u0riwBjIls）确认接收；arXiv:2605.08276v1 题录未写会议。论文集未上线。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=63-codir">CoDiR：用扩散修正低置信伪标签，而不是重画病理图像</a></td><td>已发表 · MICCAI COMPAYL Workshop 2026</td><td><a href="https://papers.miccai.org/miccai-2026-sat/COMPAYL_020.html">官方来源 ↗</a> · 2026-10-28<br>MICCAI 2026 Satellite Events Open Access 正式条目（发布 2026-09-21），BibTeX booktitle 为 “MICCAI 2026 Workshops and Challenges”（LNCS 17251）。Springer DOI 与页码仍标 “not yet available”，所以是 workshop 开放获取版已出、Springer 卷未出；若只认 Springer 卷，则应记 accepted。不是 MICCAI 主会。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=52-cpathogen">CPathOGen：把病理模型的“看”拆成三个可控旋钮</a></td><td>录用未确认 · arXiv 2026</td><td><a href="https://arxiv.org/abs/2610.00602">官方来源 ↗</a> · 2026-10-28<br>arXiv:2610.00602v1（2026-09-30，eess.IV/q-bio.QM）题录无 journal-ref、无会议注记；代码与 HF 模型卡不等于发表。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=91-sheafstain">SheafStain：把&quot;patch 拼接不一致&quot;写成层论问题，用 Schrödinger Bridge 修 H&amp;E→IHC 虚拟染色</a></td><td>已录用 · NeurIPS 2026</td><td><a href="https://neurips.cc/virtual/2026/poster/155872">官方来源 ↗</a> · 2026-10-28<br>官方 virtual 站 poster 页确认接收（arXiv:2606.11846 题录亦写 Accepted at NeurIPS 2026）；论文集未上线，故记 accepted。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=98-unipath">UniPath：把病理 MLLM 的诊断语义 token 接进 PixArt-α，用三流条件做可控 patch 生成</a></td><td>已发表 · CVPR 2026</td><td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Han_Beyond_Pixel_Simulation_Pathology_Image_Generation_via_Diagnostic_Semantic_Tokens_CVPR_2026_paper.html">官方来源 ↗</a> · 2026-11-18<br>CVF Open Access 正式条目，pp. 42744–42754；arXiv:2512.21058（v1 2025-12-24，v2 2026-02-26）。</td></tr>
+<tr><td><a target="_top" href="../?domain=pathology&amp;paper=99-caflow">CAFlow：像素反重组空间 + 单步流匹配 + 早期出口，把病理超分的推理成本压到毫秒级</a></td><td>录用未确认 · arXiv 2026</td><td><a href="https://arxiv.org/abs/2603.18513">官方来源 ↗</a> · 2026-11-18<br>arXiv:2603.18513 仅 v1（2026-03-19），comments 为空；MICCAI 2026 官方论文索引中未检到该标题或作者。未发现官方代码、权重或项目页。</td></tr></tbody></table></div></section>
+<!-- DIFFUSION_PUBLICATIONS_END -->
+
+<section class="start-here" id="start">
+<p class="eyebrow">START HERE / 建议第一步</p>
+<h2>以 RestorePath 为修复主线，<br>再比较生成与评价。</h2>
+<p>ArtiFusion 适合理解掩码约束采样；RestorePath 适合理解邻域条件与共享潜画布。两者的图像补全均不能证明找回了患者真实的被遮挡组织。</p>
+<p>下一层看 BigCell 的全局滑窗和 STREAM 的生成空间选择，再用 QC 与染色评价论文检查“图好看”是否对应任务正确。</p>
+<details class="section-fold">
+<summary>四个约束：为什么 WSI 上的扩散模型和自然图像不一样</summary>
+<div class="section-content">
+<p class="section-lead">四个约束决定了这条支线的全部方法选择。理解它们，比记住模型名字更有用。</p>
+<ul class="order">
+<li><strong>尺度：</strong>单张 WSI 可达千兆像素，无法整体训练或整体采样。所有方法最终都要回答“patch 之间怎么接”——LRDM/ZoomLDM 用嵌入网格 + MultiDiffusion 平均，RestorePath 用随机 patch 扩散 + 距离加权插值。<a href="#scale">下一节的尺度边界</a>把“图块 / 窗口 / 整片”三层拆开讲。</li>
+<li><strong>掩码未知：</strong>修复需要一个“哪里坏了”的掩码。ArtiFusion 用阈值法、RestorePath 用 GrandQC，都是外部输入；只有 MedIA 2026 那篇把掩码变成无监督产出。这一环常被当成已知条件，实际是复现里最容易失败的地方。</li>
+<li><strong>“修好”没有唯一答案：</strong>自然图像修复可以对像素，病理图上必须对<strong>诊断信息</strong>。所以这条支线的评估必须同时有感知/分布指标（FID、LPIPS）与病理特征或下游任务指标（CONCH/UNI 相似度、MIL AUC）。</li>
+<li><strong>生成即证据：</strong>修出来的细胞结构是模型造的，不是切片里原有的。任何把修复结果喂给下游或阅片的流程，都要保留伪影掩码与“此处为重建”的标注。</li>
+</ul>
+</div>
+</details>
+</section>
+
+<section class="section" id="scale">
+<div class="section-heading">
+<p class="eyebrow">SCALE / 先搞清尺度，再读方法</p>
+<h2>尺度边界：修复的基本单位是窗口，不是整片切片</h2>
+<p class="section-lead">论文里的“百万像素级大图”指的是从切片上裁下来的一块区域，尺寸 512–4608 像素。没有哪个扩散模型一次处理整张 WSI，RestorePath 也不例外。</p>
+</div>
+
+<div class="scale-table-wrap">
+<table class="scale-table">
+<caption>同一篇论文里出现的三个尺度，不要混用</caption>
+<thead>
+<tr><th>尺度</th><th>典型尺寸</th><th>代表</th><th>这一层在做什么</th></tr>
+</thead>
+<tbody>
+<tr><td>训练图块</td><td>256 × 256</td><td>RestorePath、LRDM</td><td>模型真正学习与推理的单位，潜空间 64 × 64</td></tr>
+<tr><td>推理窗口</td><td>512 – 4608</td><td>RestorePath 所说的“大图”</td><td>窗口内部由多个重叠图块协商；窗口之间不共享状态</td></tr>
+<tr><td>整张 WSI</td><td>约 100 000 × 80 000</td><td>不作为模型输入</td><td>只能由程序循环调用模型，再把结果贴回原图</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="lane">
+<h3>1 · 为什么整片进不去</h3>
+<p>一张 100 000 × 80 000 的 WSI 约 8 Gpx，仅 RGB 原图就 24 GB，单卡放不下。而 4608² 只有 21.2 Mpx、约 64 MB。两者差三个数量级，不是靠调 batch 能补上的。</p>
+</div>
+
+<div class="lane">
+<h3>2 · 显存不跟着图变大，时间才涨</h3>
+<p>模型每次只处理一个 64 × 64 的潜窗口，整张大图只是躺在显存里的一块数组。实测 2048²、50 步、单卡 4090D 峰值显存 4.6–5.0 GB；换到 4608² 显存几乎不变，但窗口数按面积增长，耗时大约翻 5 倍。</p>
+</div>
+
+<div class="lane">
+<h3>3 · “修整片”是流程，不是模型能力</h3>
+<p>真实用法是四步循环：GrandQC 找伪影 → 以伪影为中心裁窗口（要包含周围健康组织）→ 修复该窗口 → 用 pyvips 贴回 WSI。贴回属于工程代码，模型本身对“整片”一无所知。</p>
+</div>
+
+<div class="lane">
+<h3>4 · 而且通常不需要修整片</h3>
+<p>GrandQC 统计伪影只占切片面积的 2–10%。修整片等于把九成算力花在重画本来没坏的组织上，还会改动原始诊断像素，得不偿失。</p>
+</div>
+
+<div class="callout">
+<p><strong>要警惕的边界：</strong>DWI、重叠窗口这类机制只保证<strong>一个窗口内部</strong>的结构连贯。跨窗口的接缝没有任何模型在做全局优化——所以“整片修复”目前仍是拼接问题，不是生成问题。</p>
+</div>
+</section>
+
+<section class="section" id="tasks">
+<div class="section-heading">
+<p class="eyebrow">先分清用途，再比较模型</p>
+<h2>五种用途：你想让模型帮你做什么？</h2>
+<p class="section-lead">这不是五种扩散模型结构，而是五种不同的用途。先看“遇到了什么问题、给模型什么、希望得到什么”，再去读模型细节；同一种模型也可能用于不同任务。</p>
+</div>
+<div class="callout">
+<p><strong>你正在学的主线：</strong><a href="#task-detection">先找到受损区域</a> → <a href="#task-restoration">用 RestorePath 尝试修复</a> → <a href="#evaluation">检查修复后是否有利于病理分析</a>。对应下面的第 2 类 → 第 1 类 → 下游验证；其余三类先作为对照。</p>
+</div>
+<div class="task-grid">
+<article class="task-card" id="task-restoration">
+<p class="tag">1 · 图像修复 · RestorePath 所在的方向</p>
+<h3>这张切片有一块坏了，能不能补好？</h3>
+<p><strong>举个例子：</strong>扫描时产生气泡，遮住了部分组织。我们想修好这张图，而不是另造一张无关的新图。</p>
+<p><strong>给模型什么：</strong>一张受损图像，以及标出“哪里需要修”的区域图；这张区域图就叫<strong>掩码（mask）</strong>。</p>
+<p><strong>希望得到什么：</strong>尽量保留周围正常区域，把受损区域补成与周围协调的组织图像；是否逐像素保留正常区域，要检查具体实现。</p>
+<p><strong>读 RestorePath 时抓住：</strong>它怎样利用周围组织补全缺损，又怎样让大图里相邻小块的结果接得上？<a target="_top" href="../?domain=pathology&amp;paper=49-restorepath">进入 RestorePath 导读 →</a></p>
+<p><strong>“补得合理”不等于“找回真相”：</strong>被遮住的真实细胞并不可见，生成结果不能当作患者原本组织的证明。</p>
+<details class="evidence">
+<summary>对应论文与技术线索</summary>
+<div class="evidence-content"><p>ArtiFusion → ArtiDiffuser → RestorePath；Two-Stage Residual Diffusion 与 LPFM 扩展去模糊/低层增强。PathoGen 虽用 inpainting，但用于合成病变，应放在第 3 类。</p></div>
+</details>
+</article>
+<article class="task-card" id="task-detection">
+<p class="tag">2 · 质量检测与定位</p>
+<h3>先别修，告诉我这张切片哪里有问题</h3>
+<p><strong>举个例子：</strong>拿到一张很大的切片，我们还不知道哪里有气泡、模糊或折叠。修复之前，得先找到这些位置。</p>
+<p><strong>给模型什么：</strong>一张待检查的切片图像。</p>
+<p><strong>希望得到什么：</strong>指出哪些位置可能有问题。不同方法可能给出异常分数、用颜色表示可疑程度的热图，或直接标出受损区域的掩码；它们的精细程度并不相同。</p>
+<p><strong>与第 1 类的区别：</strong>这一类负责<strong>找出哪里坏了</strong>，不一定修改图像；第 1 类才负责<strong>尝试把那里修好</strong>。DiffusionQC 是检测方向的例子。</p>
+<details class="evidence">
+<summary>对应论文与技术线索</summary>
+<div class="evidence-content"><p>无监督检测—定位—修复流水线、DiffusionQC、Conditioning Noise；Tissue Detection 与本周的 Artifact Segmentation Benchmark 提供前处理和掩码可靠性的证据。</p></div>
+</details>
+</article>
+<article class="task-card" id="task-generation">
+<p class="tag">3 · 图像生成与数据增广</p>
+<h3>真实训练图不够，能不能再造一些？</h3>
+<p><strong>举个例子：</strong>想训练一个识别肿瘤的模型，但某类组织的样本很少。可以尝试生成一些新样本，补充训练数据；这就叫<strong>数据增广</strong>。</p>
+<p><strong>给模型什么：</strong>随机噪声，也可以加上组织类型、病变类型或细胞布局等要求；有些方法从已有图像出发，按要求修改局部。</p>
+<p><strong>希望得到什么：</strong>新的病理图像或可控修改的训练样本。BigCell 研究大幅病理图像生成；PathoGen 可以在良性组织里合成病变，用于增广。生成样本能否真正改善训练，还需要实验验证。</p>
+<p><strong>与修复的区别：</strong>修复要补好<strong>这位患者的这张图</strong>；生成与增广要制造<strong>可用的新样本</strong>，不要求对应患者原本的组织。所以，PathoGen 虽然也做局部补全，用途仍是合成病变，而不是去除伪影。</p>
+<details class="evidence">
+<summary>对应论文与技术线索</summary>
+<div class="evidence-content"><p>LRDM、ZoomLDM → PixCell/CytoSyn → BigCell；STREAM 改为生成 UNI tokens；CHIS、PathoGen、TopoCellGen、CPathOGen 与 Destroy Me 分别控制结构、病变、布局、干预和伪影。</p></div>
+</details>
+</article>
+<article class="task-card" id="task-staining">
+<p class="tag">4 · 染色转换与超分辨率</p>
+<h3>组织已经拍到了，能不能换种染色或看得更精细？</h3>
+<p>这里实际上包含<strong>两件不同的事</strong>，读论文时要分开看。它们都在改造已有图像，而不是专门寻找、填补一块被遮住的区域。</p>
+<h4>① 虚拟染色：预测另一种染色的样子</h4>
+<p><strong>给模型什么：</strong>例如一张 H&amp;E 图像。<strong>希望得到什么：</strong>预测同一组织在某种 IHC 染色下可能呈现的图像。HistDiT 属于这个方向。</p>
+<p><strong>要分清：</strong>这是图像预测，不等于真的对组织做了一次 IHC 实验，也不能仅凭图像逼真就认定染色结果正确。</p>
+<h4>② 超分辨率：生成更高分辨率的版本</h4>
+<p><strong>给模型什么：</strong>一张分辨率较低、细节不足的图。<strong>希望得到什么：</strong>分辨率更高的版本。</p>
+<p><strong>要检查：</strong>新增细节是否保留了可靠的组织形态与诊断信息，而不只是看起来更锐利；生成细节不等于重新扫描得到的真实细节。</p>
+<details class="evidence">
+<summary>对应论文与技术线索</summary>
+<div class="evidence-content"><p>HistDiT、StainDiffuser、LPFM、PixCell 的虚拟 IHC；Histo-Diffusion/SuperDiff、S³-Diff 与 flow matching 邻近路线 CAFlow 的超分。</p></div>
+</details>
+</article>
+<article class="task-card" id="task-analysis">
+<p class="tag">5 · 辅助分割与表征学习</p>
+<h3>不一定给人看一张新图，而是帮助分析模型认得更准</h3>
+<p><strong>举个例子：</strong>我们想让模型画出细胞或组织的边界，这叫<strong>分割</strong>。但人工标注不够，模型自动画出的标注又可能有错。</p>
+<p><strong>给模型什么：</strong>以修正分割标注为例，输入病理图像及粗糙的区域标注；其他方法也可能在图像特征上学习。</p>
+<p><strong>希望得到什么：</strong>更可靠的区域标注，或者更适合后续分类的图像特征。“表征”可以先理解为<strong>模型用来描述、区分一张图的内部信息</strong>，不是一张供人阅片的新图。</p>
+<p><strong>CoDiR 的做法：</strong>用扩散模型修正不可靠的分割伪标签，再拿这些标注训练分割模型；最终学生模型推理时不需要扩散模块。这里的“伪标签”就是模型自动产生、未经逐一人工确认的标注。</p>
+<p><strong>与第 2 类的区别：</strong>质量检测主要找<strong>哪里是伪影</strong>；这一类通常帮助识别<strong>哪里是细胞、组织或病变</strong>。目的不是把受损图像补好。</p>
+<details class="evidence">
+<summary>对应论文与技术线索</summary>
+<div class="evidence-content"><p>CoDiR 修正低置信伪标签；CMD 做 masked-diffusion 预训练；ZoomLDM 的中间特征用于 MIL。TMEvolve 的反应—扩散图演化只作为概念相邻参考。</p></div>
+</details>
+</article>
+</div>
+</section>
+
+<section class="section" id="core">
+<div class="section-heading">
+<p class="eyebrow">CORE / 7 篇</p>
+<h2>已入库 7 篇 · 逐篇卡片</h2>
+<p class="section-lead">所有数字均来自各篇论文正文或摘要，逐字核对；每张卡片可点进站内精读。</p>
+</div>
+<div class="paper-grid">
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · MICCAI 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">RestorePath</h3>
+<p class="paper-description">把修复从 patch 级推到百万像素级：以病理基础模型嵌入为条件，结合随机 patch 扩散、距离加权插值（DWI）与自适应引导尺度（AGS）改善跨 patch 一致性。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=49-restorepath">站内精读 →</a>
+<a href="https://arxiv.org/abs/2609.24116">arXiv ↗</a>
+<a href="https://github.com/PathfinderLab/RestorePath">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>动机数字：TCGA-BRCA 中 63.7% 的 WSI 含 megapixel 级伪影</li>
+<li>去 DWI 后 FID_C 29.66 → 110.48（该数据上退化最明显）</li>
+<li>下游 MIL：ABMIL 82.3（伪影）→ 90.3（修复），Origin 89.6</li>
+<li>LPIPS 在 Camelyon16/BACH 上不如 LaMa；不是患者真实组织恢复保证</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · CVPR 2024 · 核验 2026-10-28</p>
+<h3 class="paper-title">LRDM</h3>
+<p class="paper-description">用自监督嵌入替代逐 patch 人工标注：嵌入经 cross-attention 注入 LDM，再用 MultiDiffusion 平均拼出 1024×1024 大图。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=56-lrdm">站内精读 →</a>
+<a href="https://arxiv.org/abs/2312.07330">arXiv ↗</a>
+<a href="https://github.com/cvlab-stonybrook/Large-Image-Diffusion">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>条件：HIPT / iBOT / CTransPath（384·768→512 维）</li>
+<li>条件消融 FID：无条件 25.62 → HIPT 6.98</li>
+<li>增广使 NCT-CRC patch 准确率 93.8→96.27%；TCGA-BRCA 亚型 1% 数据 AUC 0.725→0.812</li>
+<li>直训 1024² 每 epoch 300 h vs patch 法 45 h</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · MICCAI 2023 · 核验 2026-10-28</p>
+<h3 class="paper-title">ArtiFusion</h3>
+<p class="paper-description">首个把 DDPM 用于病理伪影修复的工作：把修复表述为受掩码约束的渐进去噪重采样，只用 2445 张无伪影图像训练。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=55-artifusion">站内精读 →</a>
+<a href="https://arxiv.org/abs/2307.14262">arXiv ↗</a>
+<a href="https://github.com/zhenqi-he/ArtiFusion">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>Swin-Transformer 全 U 形骨干 + time token 拼接</li>
+<li>T=250，Adam lr 1e-4，2×RTX A4000</li>
+<li>L2/MSE 相对 CycleGAN 降 50%+；推理 30.71 s vs CycleGAN 1.065 s</li>
+<li>下游 NCT-CRC 分类：伪影 80.3→修复 92.4（ResNet18）</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · Medical Image Analysis 2025 · 核验 2026-10-28</p>
+<h3 class="paper-title">ArtiDiffuser</h3>
+<p class="paper-description">反事实扩散：只重建被伪影扭曲的区域，同时把“合成伪影”当作增广，用一个模型统一两条方向。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=57-artidiffuser">站内精读 →</a>
+<a href="https://doi.org/10.1016/j.media.2025.103567">DOI ↗</a>
+<a href="https://github.com/wagnchogn/ArtiDiffuser">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>Swin 骨干 + 类别引导 MoE + 类别特定 token</li>
+<li>掩码加权损失处理区域不平衡</li>
+<li>下游一致性正则：原图与增广图预测保持一致</li>
+<li>贡献 723 张跨类别标注 patch（首个）</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · CVPR 2025 · 核验 2026-10-28</p>
+<h3 class="paper-title">ZoomLDM</h3>
+<p class="paper-description">一个模型管 8 个倍率：条件从单个嵌入升级为“该 patch 覆盖的 20× 嵌入矩阵”，经 Summarizer 压成定长 token，并另训 CDM 让条件可凭空采样。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=58-zoomldm">站内精读 →</a>
+<a href="https://arxiv.org/abs/2411.16969">arXiv ↗</a>
+<a href="https://github.com/cvlab-stonybrook/ZoomLDM">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>倍率 20×→0.15625×；联合采样到 4096×4096、4× 超分</li>
+<li>低倍率 patch FID 13.42 vs 单倍率基线 106.14</li>
+<li>4096² 上质量落后（CLIP FID 6.75），但 8 min vs 4 h</li>
+<li>自陈弱点：均匀区域可见拼缝、低尺度不引导处细结构不连贯</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · ICEIC 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">Two-Stage Residual Diffusion</h3>
+<p class="paper-description">第一阶段用截断扩散调度快速出“结构对但糊”的粗修复；第二阶段以粗输出与真值的<strong>潜空间残差</strong>为条件合成细节。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=59-residual-guided-diffusion">站内精读 →</a>
+<a href="https://doi.org/10.1109/ICEIC69189.2026.11386037">DOI ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>只处理失焦模糊这一类退化</li>
+<li>报告指标为 LPIPS 与 CLIP-IQA（感知类，无保真度指标）</li>
+<li>两阶段方法的固有风险：粗修复的结构错误无法被第二阶段纠正</li>
+<li>正文在付费墙后，站内精读标注为摘要级核验</li>
+</ul>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · Medical Image Analysis 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">Unsupervised Artifact Pipeline</h3>
+<p class="paper-description">把三件事串成一条无监督流水线：HFM 特征上训归一化流得异常热图 → 异常热图 + 无监督语义分割得像素级掩码 → 掩码引导扩散修复。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=60-unsupervised-artifact-restoration">站内精读 →</a>
+<a href="https://doi.org/10.1016/j.media.2026.104215">DOI ↗</a>
+</div>
+<details class="evidence">
+<summary>方法细节与论文结果</summary>
+<div class="evidence-content">
+<ul>
+<li>只用正常训练数据，同时覆盖合成与真实伪影</li>
+<li>下游：BCSS 分割与 TCGA-BLCA 肿瘤分期均提升</li>
+<li>串联系统的风险：检测漏掉的真伪影永远修不回来</li>
+<li>无公开代码（2026-10 核查）</li>
+</ul>
+</div>
+</details>
+</article>
+
+</div>
+</section>
+
+<section class="section" id="updates">
+<div class="section-heading">
+<p class="eyebrow">UPDATES / 2026-10-22</p>
+<h2>补充论文与研究线索</h2>
+<p class="section-lead">以下保留研究脉络与复现入口。发表状态统一取自本页上方的逐篇核验表；阅读和汇报顺序在研究工作台中管理。</p>
+</div>
+<h3 id="accepted-additions">本次新增精读 · 点击进入论文库</h3>
+<p class="section-lead">已发表、已录用和录用未确认分开显示；Workshop 不作为主会。每篇均可查看来源与核验日期。</p>
+<div class="callout">
+<p><strong>贴近你的修复主线：</strong><a target="_top" href="../?domain=pathology&amp;paper=72-latentartifusion">72 · LatentArtiFusion：掩码内怎样修</a>；<a target="_top" href="../?domain=pathology&amp;paper=74-diffusionqc">74 · DiffusionQC：先找哪里坏了</a>；<a target="_top" href="../?domain=pathology&amp;paper=78-histo-diffusion">78 · SuperDiff：低分辨率怎样补细节</a>。</p>
+<p><strong>理解条件与大图生成：</strong><a target="_top" href="../?domain=pathology&amp;paper=70-diffinfinite">70 · DiffInfinite：小窗口怎样合成大图</a>；<a target="_top" href="../?domain=pathology&amp;paper=71-pathldm">71 · PathLDM：病理报告怎样控制生成</a>。</p>
+<p><strong>表征与评价对照：</strong><a target="_top" href="../?domain=pathology&amp;paper=83-cmd">83 · CMD：用重建目标学细胞级特征</a>；<a target="_top" href="../?domain=pathology&amp;paper=86-reliable-histological-staining">86 · Reliable Histological Staining：生成得像，任务上是否正确</a>（基准型辅助参考）。</p>
+<p class="aside-note">LatentArtiFusion 是 MICCAI 旗下 DGM4MICCAI Workshop，不是主会。录用、代码公开和已经复现是三件不同的事；各篇精读单独列出实际核验范围。</p>
+</div>
+<h3>此前已入库的 9 篇 · 录用状态分开看</h3>
+<p class="section-lead">CHIS、HistDiT、CoDiR、BigCell、STREAM 已核对正式录用来源。CytoSyn、Conditioning Noise、PathoGen、LPFM 暂未查到录用证据，保留既有导读并标为预印本，不计入本次按录用新增的精读。</p>
+<div class="paper-grid">
+
+<article class="paper-card">
+<p class="paper-meta">已录用 · NeurIPS 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">BigCell</h3>
+<p class="paper-description">流匹配 + UNI-2 条件网格；共享滑窗速度融合，生成到 32768²；文本条件另经 CGM 达 8192²。不是伪影修复。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=64-bigcell">64 · 中文导读 →</a>
+<a href="bigcell-repro.html">复现记录 ↗</a>
+<a href="https://arxiv.org/abs/2610.14261">arXiv ↗</a>
+<a href="https://neurips.cc/virtual/2026/poster/152972">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>训练/推理代码、模型与样本入口已核验；FLUX.2 VAE、UNI2-h、TITAN 有外部授权依赖。32k 自适应生成作者仍报告约 4.97 小时。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已录用 · NeurIPS 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">STREAM</h3>
+<p class="paper-description">在归一化 UNI token 空间直接做黎曼流匹配，再用各向异性 decoder 解码；不是用 UNI 作为额外条件。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=65-stream">65 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2606.07036">arXiv ↗</a>
+<a href="https://neurips.cc/virtual/2026/poster/149538">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>训练、谱基提取、解码与评测代码已公开；BRCA checkpoint 需联系作者获取。多卡训练成本不作为排除理由。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · MICCAI 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">CHIS</h3>
+<p class="paper-description">冻结 PixCell；mask 相位初始化 + 小波纹理调制，生成结构可控的图像-mask 对。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=61-chis">61 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2606.27935">arXiv ↗</a>
+<a href="https://papers.miccai.org/miccai-2026/0204-Paper1821.html">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>单图脚本与依赖已发布；training-free 指不微调骨干，不是没有预训练模型或访问权限要求。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · ICPR 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">HistDiT</h3>
+<p class="paper-description">H&amp;E→IHC；VAE 空间条件经 cross-attention，UNI2-h 语义经 adaLN，分开注入 DiT。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=62-histdit">62 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2604.08305">arXiv ↗</a>
+<a href="https://icpr2026.org/acceptedPapers.html">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>推理、评价和权重链接已公开；完整训练入口仍需核查。BCI SSIM 并非最优，不把低 FID 当作正确染色证明。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · MICCAI COMPAYL Workshop 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">CoDiR</h3>
+<p class="paper-description">扩散对象是分割 mask：仅修正低置信伪标签，学生推理不需要扩散模块。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=63-codir">63 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2608.11807">arXiv ↗</a>
+<a href="https://papers.miccai.org/miccai-2026-sat/COMPAYL_020.html">Workshop 正式收录 ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>训练/测试代码与 GlaS、CRAG 配置已公开；需 UNI 授权并核对 labeled split。不是 MICCAI 主会论文或 RGB 图像修复。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">录用未确认 · arXiv 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">CytoSyn</h3>
+<p class="paper-description">REPA-E/SiT；H0-mini 同时提供条件与表征对齐，联合训练病理 VAE；检查 JPEG 与跨切片评价。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=66-cytosyn">66 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2603.18089">arXiv ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>模型、数据及合成样本在官方 Hugging Face；gated 且 license=other。CytoSyn-v2 是模型名，不是论文 v2。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">录用未确认 · arXiv 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">Conditioning Noise</h3>
+<p class="paper-description">训练时给交叉注意力匹配统计的高斯条件，推理仍为 null 条件误差打分；这是 QC 正则化，不是语义修复。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=67-conditioning-noise">67 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2609.16032">arXiv ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>代码、数据 DOI 与协议已核验；从候选升级。外部 ΔF1 约 0.0073/0.0129，应保留种子与不确定性口径。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">录用未确认 · arXiv 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">PathoGen</h3>
+<p class="paper-description">在良性组织里合成病变，用局部 inpainting 生成带像素标注的增强数据；不能当作患者伪影修复。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=68-pathogen">68 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2601.08127">arXiv ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>训练/推理实现与 attention 权重已发布，还需要 SD inpainting 基座。专家真伪辨认不是临床诊断验证。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">录用未确认 · arXiv 2025 · 核验 2026-10-28</p>
+<h3 class="paper-title">LPFM</h3>
+<p class="paper-description">粗恢复 + 条件扩散细化，统一超分、去模糊、去噪与虚拟染色。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=69-lpfm">69 · 中文导读 →</a>
+<a href="https://arxiv.org/abs/2509.01071">arXiv ↗</a>
+</div>
+<details class="evidence">
+<summary>复现条件与阅读边界</summary>
+<div class="evidence-content">
+<p>公开任务权重与推理入口；完整预训练闭环未核验。已超出当前近一年窗口，不放进近一年候选。</p>
+</div>
+</details>
+</article>
+
+</div>
+
+<h3>本周新首发 · 辅助参考，不占方法主推荐</h3>
+<div class="paper-grid">
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">QC 基准</span> 辅助参考，不占方法主推荐</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2610.24037">Benchmarking and Improvement of Artifact Segmentation Methods in H&amp;E-Stained Whole Slide Imaging</a></h3>
+<p class="paper-description">（v1 2026-10-16）比较六种可用 QC 算法，评估 mask 来源、类型误差与时间。它没有提出新的扩散修复模型；DiffusionQC 出现在文献梳理中，未进入六方法实测对比。新 Dataset C 声明发表后公开，不能称为当前全套数据已可复现。HTML 的 “Journal: Medical Image Analysis” 不作为已接收依据。已加入近一年候选的<strong>辅助参考</strong>，取消“只看已核验优先阅读”可见。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2610.24037">arXiv ↗</a>
+</div>
+</article>
+</div>
+
+<h3>此前补充线索 7 条 · 2 篇已录用入库，5 条继续待核验</h3>
+<div class="paper-grid">
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">线索</span> 2026-03-19</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2603.18513">CAFlow</a></h3>
+<p class="paper-description">单步 flow matching 的病理超分；pixel-unshuffle + 自适应 early exit。</p>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>未核实公开作者代码；需自行重实现并验证协议，不能以模型小就声称复现容易或已完成。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">线索</span> 2026-04-04</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2604.03635">MuPD</a></h3>
+<p class="paper-description">病理图像、RNA 与文本的统一多模态生成基础模型。</p>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>摘要与方法入口已核验；代码/权重发布条件尚未完整打通，不因规模大排除其机制价值。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">线索</span> 2026-08-06</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2608.06240">PRISM</a></h3>
+<p class="paper-description">逐特征门控的无配对流匹配，含虚拟染色与冰冻→石蜡切片转换。</p>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>属于与扩散相邻的 flow matching，不写成 DDPM；此处仅摘要级核验。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已录用 · NeurIPS 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">CMD</h3>
+<p class="paper-description">先遮住图像小块，再训练卷积网络还原原图，获得细胞级分割特征；下游冻结骨干，只训练分割头。不是推理时修复患者图像。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=83-cmd">83 · 中文精读 →</a>
+<a href="https://arxiv.org/abs/2605.08276">arXiv ↗</a>
+<a href="https://neurips.cc/virtual/2026/poster/148943">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>已核对正文、附录和实验表。官方匿名项目入口本次返回 401，未核实公开代码可用；不把一个项目链接当作可直接复现的实现。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已录用 · NeurIPS 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">SheafStain</h3>
+<p class="paper-description">把 VFM 的 token 图当层论截面，用空间图 + 邻域 CLS 做条件，再以 sheaf/cocycle 损失惩罚相邻 patch 在重叠区的不一致；在拼好的 1024² 上评测拼接质量。不是又换一个生成骨干。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=91-sheafstain">91 · 中文精读 →</a>
+<a href="https://arxiv.org/abs/2606.11846">arXiv ↗</a>
+<a href="https://neurips.cc/virtual/2026/poster/155872">正式录用 ↗</a>
+<a href="https://github.com/deepnoid-ai/SheafStain">代码 ↗</a>
+</div>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>已核对全文与附录，官方代码仓库与项目页可访问。评测尺度是 1024²（16 块拼接），不是 WSI；弱配对下 PSNR/SSIM 会奖励平滑解，结论要看 FID/KID/DAB-r。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">线索</span> 2025-03-16</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2503.12399">MoP</a></h3>
+<p class="paper-description">Transformer 粗修复 + diffusion 细化的去失焦前作。</p>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>公开仓库部分阶段可用，P-diffusion 训练/权重缺口仍在；多焦面数据可得性未解决。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">线索</span> 2026-08-31</p>
+<h3 class="paper-title"><a href="https://arxiv.org/abs/2608.30835">Reliable Benchmarking</a></h3>
+<p class="paper-description">DiffusionQC 独立重建，检查测试采样、训练种子、切分组成与前处理。</p>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>评价协议辅助参考，独立实现不是原作者 reference implementation。</p>
+</div>
+</details>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已录用 · BMVC 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">Reliable Histological Staining</h3>
+<p class="paper-description">把 H&amp;E 转成虚拟 Sirius Red，用胶原含量误差检验“图像看起来像”是否真的有用；比较六种无配对架构、54 组配置与集成不确定性。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=86-reliable-histological-staining">86 · 中文精读 →</a>
+<a href="https://arxiv.org/abs/2608.24626">arXiv ↗</a>
+<a href="https://bmvc2026.bmva.org/programme/accepted_papers">正式录用 ↗</a>
+</div>
+<details class="evidence">
+<summary>阅读边界与复现风险</summary>
+<div class="evidence-content">
+<p>基准/资源型辅助参考，不占方法首选；已核对正文与补充实验，代码入口公开，数据下载未验证。感知指标、任务误差与不确定性不能互相替代。</p>
+</div>
+</details>
+</article>
+
+</div>
+
+<div class="callout">
+<p>概念排除：<a href="https://arxiv.org/abs/2609.34451">TMEvolve</a> 是反应—扩散启发的图表征演化，不是 DDPM/score/flow 图像生成；<a href="https://arxiv.org/abs/2610.29322">OpenMAP-HIE</a> 虽为本周 score-based diffusion 新文，但处理新生儿 ADC MRI，不计作病理图像修复论文。</p>
+</div>
+<p class="aside-note">检索来源：arXiv 官方 “diffusion histopathology”“diffusion histology”“diffusion pathology”“diffusion whole slide”“diffusion virtual staining”“flow matching histopathology”等简单查询、近期 cs.CV/eess.IV 列表与作者项目；关键词检索并非全年穷尽。API 限流时改查官方页面，再逐篇核对 abs 的 v1/修订日期。全部模型资源核验均为静态检查，未训练、未下载模型权重。</p>
+</section>
+
+<section class="section" id="references">
+<div class="section-heading">
+<p class="eyebrow">REFERENCES / 10 篇</p>
+<h2>经典补充 10 篇 · 5 篇已录用入库</h2>
+<p class="section-lead">DiffInfinite、PathLDM、LatentArtiFusion、DiffusionQC、SuperDiff 已核对录用或出版来源，并补上站内全文精读。其余 5 篇保留元数据与要点，暂不按本次“已录用”条件新增；每条继续显示实际状态与核验来源。</p>
+</div>
+<div class="paper-grid">
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · NeurIPS 2023 Datasets &amp; Benchmarks Track · 核验 2026-10-28</p>
+<h3 class="paper-title">DiffInfinite</h3>
+<p class="paper-description en">Large Mask-Image Synthesis via Parallel Random Patch Diffusion</p>
+<p class="paper-description">先生成组织分割掩码，再让随机重叠窗口逐轮写回同一画布，合成配对病理大图。重点是采样调度；主实验不是按患者真实邻域修复。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=70-diffinfinite">70 · 中文精读 →</a>
+<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/f64927f5de00c47899e6e58c731966b6-Abstract-Datasets_and_Benchmarks.html">正式收录 ↗</a>
+<a href="https://arxiv.org/abs/2306.13384">arXiv ↗</a>
+<a href="https://github.com/marcoaversa/diffinfinite">代码 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · WACV 2024 · 核验 2026-10-28</p>
+<h3 class="paper-title">PathLDM</h3>
+<p class="paper-description en">Text conditioned Latent Diffusion Model for Histopathology</p>
+<p class="paper-description">病理报告先由 GPT-3.5 压缩成摘要，再由文本编码器作为去噪条件；同时比较 VAE 下采样倍率与病理文本编码器。作者 TCGA-BRCA 评测 FID 为 7.64，不等于任意报告都能准确生成。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=71-pathldm">71 · 中文精读 →</a>
+<a href="https://openaccess.thecvf.com/content/WACV2024/papers/Yellapragada_PathLDM_Text_Conditioned_Latent_Diffusion_Model_for_Histopathology_WACV_2024_paper.pdf">正式论文 ↗</a>
+<a href="https://arxiv.org/abs/2309.00748">arXiv ↗</a>
+<a href="https://github.com/cvlab-stonybrook/PathLDM">代码 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · MICCAI DGM4MICCAI Workshop 2024 · 核验 2026-10-28</p>
+<h3 class="paper-title">LatentArtiFusion</h3>
+<p class="paper-description en">An Effective and Efficient Histological Artifacts Restoration Framework</p>
+<p class="paper-description">把伪影修复搬到潜空间并做区域化重建：作者称比像素级扩散框架快 <strong>30× 以上</strong>，多个指标上超过 GAN 类方法至少 5%。它是 ArtiFusion 的效率续作。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=72-latentartifusion">72 · 中文精读 →</a>
+<a href="https://doi.org/10.1007/978-3-031-72744-3_20">正式出版 ↗</a>
+<a href="https://arxiv.org/abs/2407.20172">arXiv ↗</a>
+<a href="https://github.com/bugs-creator/LatentArtiFusion">代码 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">C/D 生成 + 虚拟染色</span> 2025 · venue 未确认（预印本）</p>
+<h3 class="paper-title">PixCell</h3>
+<p class="paper-description en">A generative foundation model for digital histopathology images</p>
+<p class="paper-description">首个病理生成基础模型：在 <strong>PanCan-30M</strong>（来自 69,184 张 H&amp;E WSI）上渐进训练，支持隐私保护合成数据，并把条件从 H&amp;E 迁移到多种 IHC 染色（虚拟染色）。DiffusionQC 直接以 PixCell-1024 为骨干。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2506.05127">arXiv ↗</a>
+<a href="https://github.com/cvlab-stonybrook/PixCell">代码 ↗</a>
+<a href="https://huggingface.co/StonyBrook-CVLab/PixCell-1024">权重 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · IEEE ISBI 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">DiffusionQC</h3>
+<p class="paper-description en">Artifact Detection and Quality Control in Histopathology Images via Diffusion Model</p>
+<p class="paper-description">先让 PixCell-1024 + LoRA 学干净 patch 的噪声预测，推理时把预测误差铺成热图，定位可能的伪影；basic 只用干净图训练，enhanced 另用 400 张含伪影图块。它负责找坏区域，不负责生成修复后的图像。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=74-diffusionqc">74 · 中文精读 →</a>
+<a href="https://doi.org/10.1109/ISBI61048.2026.11515418">正式出版 ↗</a>
+<a href="https://arxiv.org/abs/2601.12233">arXiv ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">B 检测</span> 2026 · venue 未确认（预印本，v2 标题）</p>
+<h3 class="paper-title">The Effect of Tissue Detection on False Positives of Diffusion-Based Artifact Detection</h3>
+<p class="paper-description">拆穿一个被当作“中性”的前处理步骤：替换组织检测方法后，干净切片上的<strong>假阳性比例从 0.102 降到 0.016</strong>，灵敏度不损失，且增益来自干净池的组成而非规模。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2609.40083">arXiv ↗</a>
+<a href="https://doi.org/10.5281/zenodo.23016733">代码与数据 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">C 增广</span> 2026 · venue 未确认（预印本）</p>
+<h3 class="paper-title">Destroy Me</h3>
+<p class="paper-description en">Automatic Artifact Generation for Histopathology Images</p>
+<p class="paper-description">反向用法：用 SD 1.5 Inpainting（在专家标注的 TCGA-LUAD 上微调）加物理程序化建模合成 6 类伪影（折叠、沉淀、模糊、拼接错位、灰尘、记号笔），训练更鲁棒的分类模型。LUAD 模式分类上宏观 F1 相对提升 <strong>10.5%</strong>、Cohen's κ 相对提升 <strong>15%</strong>。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2608.27516">arXiv ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">D 虚拟染色</span> 2024 · venue 未确认（预印本，代码未发布）</p>
+<h3 class="paper-title">StainDiffuser</h3>
+<p class="paper-description en">MultiTask Dual Diffusion Model for Virtual Staining</p>
+<p class="paper-description">多任务双扩散：同时训「H&amp;E→IHC 虚拟染色」与「H&amp;E 细胞分割」（分割粗标签仅训练时用），使小数据集可收敛；覆盖 CK8/18 与 CD3 两个标记。注意是 patch 级转换，无 WSI 级实验。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2403.11340">arXiv ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta">已发表 · Medical Image Analysis 2026 · 核验 2026-10-28</p>
+<h3 class="paper-title">Histo-Diffusion / SuperDiff</h3>
+<p class="paper-description en">A Diffusion Super-Resolution Method for Digital Pathology</p>
+<p class="paper-description">面向数字病理的扩散超分：组织学先验修复模块 + 可控扩散生成模块，并配套一套生成式超分的质量评估流程。</p>
+<div class="paper-links">
+<a target="_top" href="../?domain=pathology&amp;paper=78-histo-diffusion">78 · 中文精读 →</a>
+<a href="https://doi.org/10.1016/j.media.2025.103808">正式出版 ↗</a>
+<a href="https://arxiv.org/abs/2408.15218">arXiv ↗</a>
+<a href="https://www.sciencedirect.com/science/article/abs/pii/S1361841525003548">期刊 ↗</a>
+</div>
+</article>
+
+<article class="paper-card">
+<p class="paper-meta"><span class="tag">D 超分</span> 2026 · venue 未确认（预印本）</p>
+<h3 class="paper-title">S³-Diff</h3>
+<p class="paper-description en">Structural Semantic Synergy Diffusion Model for High Fidelity Super Resolution of Pathological Images</p>
+<p class="paper-description">latent diffusion + ControlNet 做 4× 超分，用 SAM 组织支撑 + LR-HR 梯度差构造结构锚点以抑制随机伪影。TCGA 上 LPIPS / ST-LPIPS 相对最强基线提升 <strong>23.49% / 23.63%</strong>，并用下游生存分析验证临床语义保留。</p>
+<div class="paper-links">
+<a href="https://arxiv.org/abs/2608.03540">arXiv ↗</a>
+</div>
+</article>
+
+</div>
+<p class="section-lead">说明：「venue 未确认」指 arXiv/会议页面均无公开收录字段，不代表论文质量；这类条目不要按二手转载补写会议名。</p>
+</section>
+
+<section class="section" id="timeline">
+<div class="section-heading">
+<p class="eyebrow">TIMELINE / 2023—2026</p>
+<h2>时间线</h2>
+</div>
+<ul class="timeline">
+<li>
+<span class="when">2023</span>
+<strong>起点：修复与生成同时出现</strong>
+<span class="detail">ArtiFusion（MICCAI 2023）首次把 DDPM 用于病理伪影修复，只用无伪影图像训练；DiffInfinite（NeurIPS 2023 D&amp;B）用合成分割掩膜作条件 + 并行随机 patch 扩散生成任意大图；PathLDM 的文本条件路线同期出现（WACV 2024 发表，arXiv 2023-09）。</span>
+</li>
+<li>
+<span class="when">2024</span>
+<strong>条件化：用自监督嵌入替代人工标注</strong>
+<span class="detail">LRDM（CVPR 2024）证明 SSL 嵌入足以当条件，并把 patch 模型拼成大图；LatentArtiFusion 把修复搬进潜空间，把推理成本压下来。</span>
+</li>
+<li>
+<span class="when">2025</span>
+<strong>分化：修复统一化 vs 生成多尺度 vs 生成基础模型</strong>
+<span class="detail">ArtiDiffuser（MedIA 2025）统一修复与合成并加下游一致性正则；ZoomLDM（CVPR 2025）用倍率感知条件把生成推到 4096×4096；PixCell 把生成推到基础模型规模（PanCan-30M，69,184 张 WSI）。</span>
+</li>
+<li>
+<span class="when">2026</span>
+<strong>走向系统：掩码自动化、百万像素与检测可靠性</strong>
+<span class="detail">MedIA 2026 的无监督流水线补上“掩码从哪来”；RestorePath（MICCAI 2026）把修复推到百万像素并要求跨 patch 全局一致；ICEIC 2026 的两阶段残差扩散专治细节丢失；DiffusionQC 把检测也做成扩散模型，而 Tissue Detection 那篇指出检测器的假阳性主要来自前处理的组织检测步骤。</span>
+</li>
+</ul>
+</section>
+
+<section class="section" id="evaluation">
+<div class="section-heading">
+<p class="eyebrow">EVALUATION / 三处易错点</p>
+<h2>评估口径：最容易出错的三处</h2>
+</div>
+<div class="lane">
+<h3>1 · 指标与条件的独立性</h3>
+<p>RestorePath 条件用 UNI，FID_C 与 Emb Sim 用 CONCH：是不同编码器，不能仅因同属病理基础模型就断言分数必然被美化。共享训练分布或偏好仍需检查。使用条件编码器自身计算相似度时，尤其需要独立编码器、下游任务或人工判读交叉验证。</p>
+</div>
+<div class="lane">
+<h3>2 · 合成伪影 ≠ 真实伪影</h3>
+<p>ArtiFusion 的测试集伪影来自手工合成方法；RestorePath 的验证掩码来自 failure modes / 气泡合成。这两类实验衡量的是“去合成伪影”，真实扫描伪影需要另测。</p>
+</div>
+<div class="lane">
+<h3>3 · FID 口径不统一</h3>
+<p>同一句“FID”在不同论文里可能指 Vanilla / Crop / CLIP 三种（LRDM 的 BRCA 20× 分别是 6.98 / 15.51 / 7.43）。跨论文比数字前必须先对齐口径，否则结论会反向。</p>
+</div>
+<div class="metric-grid">
+<article class="metric-card">
+<h3>修复保真度</h3>
+<p><strong>可用指标：</strong>L2 / MSE / SSIM / PSNR / FSIM / SRE</p>
+<p><strong>已知陷阱：</strong>偏袒模糊结果；对细胞级错误不敏感</p>
+</article>
+<article class="metric-card">
+<h3>修复感知质量</h3>
+<p><strong>可用指标：</strong>LPIPS / CLIP-IQA</p>
+<p><strong>已知陷阱：</strong>伪影类型不同结论反转（透光气泡 vs 不透明墨迹）</p>
+</article>
+<article class="metric-card">
+<h3>病理语义一致性</h3>
+<p><strong>可用指标：</strong>CONCH / UNI / CTransPath 嵌入相似度</p>
+<p><strong>已知陷阱：</strong>与条件编码器同源时失去独立性</p>
+</article>
+<article class="metric-card">
+<h3>是否真的有临床价值</h3>
+<p><strong>可用指标：</strong>下游 MIL 分类/分割 AUC、注意力是否回到病灶</p>
+<p><strong>已知陷阱：</strong>需与 Detect-and-Discard 对照，否则分不清“修复”与“剔除”的贡献</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="reproduction">
+<div class="section-heading">
+<p class="eyebrow">REPRODUCTION / 读懂 → 复现 → 改进</p>
+<h2>复现优先级（面向“读懂机制 → 复现 → 改进”）</h2>
+</div>
+<ol class="order">
+<li><strong>第一档 · ArtiFusion：</strong>最小闭环。掩码约束重采样（Eq. 2）、Swin 骨干、T=250、两张 A4000；先跑通修复指标，再补下游分类，确认“掩码大小”这一旋钮对结论的影响。</li>
+<li><strong>第二档 · LRDM：</strong>条件化骨架。先复现“SSL 嵌入 → cross-attention → 256 patch”，再上 MultiDiffusion 拼 1024²；条件来源消融（无条件 / ImageNet ViT / CLIP / HIPT）是验证机制是否成立的关键实验，成本可控。</li>
+<li><strong>机制扩展 · ZoomLDM / BigCell / STREAM：</strong>分别研究倍率条件、全局速度融合、生成表征空间。作者的多卡与大 batch 是实验配置，不是未经测量的最低门槛；用户算力充足，不因训练规模降级这些方法。</li>
+<li><strong>核验实现再定优先级：</strong>ICEIC 2026 的正文存在付费墙；MedIA 2026 无监督流水线已有作者代码入口，但本次没有运行。两篇的模型入口和作者指标都不等于本站已完成复现。</li>
+<li><strong>复现切口：</strong>CHIS 检查结构初始化与小波调制；PathoGen 区分病变合成和伪影修复；CoDiR 检查 mask refinement 消融；LPFM 对比粗恢复与扩散细化。优先级取决于机制、协议和资源可达性，而非单纯选择最小模型。</li>
+</ol>
+</section>
+
+<p class="aside-note">2026-10-28：专题工作台按近期研究、复现进展、本次汇报和方法地图组织。精读先呈现「30 秒看懂」与「3 分钟讲清」，完整摘要与深读正文保留。作者报告的结果不等于本站已经复现；实际运行范围以保存的运行记录为准。</p>
+
+<footer class="page-footer">
+<span>任务版图 → 逐篇证据 → 评估口径 → 复现优先级</span>
+<a target="_top" href="../?domain=pathology">返回病理论文库 →</a>
+</footer>
+
+</main>
+</div>
+</body>
+</html>
