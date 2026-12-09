@@ -1,0 +1,2560 @@
+{
+ "meta": {
+  "title": "Towards Modality- and Sampling-Universal Learning Strategies for Accelerating Cardiovascular Imaging: Summary of the CMRxRecon2024 Challenge",
+  "titleZh": "面向模态与采样通用的心血管成像加速学习策略：CMRxRecon2024 挑战赛总结",
+  "subtitleZh": "Towards Modality- and Sampling-Universal Learning Strategies for Accelerating Cardiovascular Imaging: Summary of the CMRxRecon2024 Challenge",
+  "arxiv": "2503.03971v3",
+  "arxivDate": "2025-12-04",
+  "pages": 15,
+  "venue": "IEEE Transactions on Medical Imaging（DOI 10.1109/TMI.2025.3641610）",
+  "affiliation": "Fudan University / Imperial College London 等 60+ 机构",
+  "authors": [
+   {
+    "name": "Fanwen Wang",
+    "zh": "Fanwen Wang"
+   },
+   {
+    "name": "Zi Wang",
+    "zh": "Zi Wang"
+   },
+   {
+    "name": "Yan Li",
+    "zh": "Yan Li"
+   },
+   {
+    "name": "Jun Lyu",
+    "zh": "Jun Lyu"
+   },
+   {
+    "name": "Chen Qin",
+    "zh": "Chen Qin"
+   },
+   {
+    "name": "等 63 位作者",
+    "zh": "等 63 位作者"
+   }
+  ],
+  "license": "arXiv 非独占分发许可（nonexclusive-distrib）",
+  "links": [
+   {
+    "label": "arXiv 摘要",
+    "href": "https://arxiv.org/abs/2503.03971"
+   },
+   {
+    "label": "原文 PDF（v3）",
+    "href": "https://arxiv.org/pdf/2503.03971v3"
+   },
+   {
+    "label": "IEEE TMI（DOI）",
+    "href": "https://doi.org/10.1109/TMI.2025.3641610"
+   },
+   {
+    "label": "挑战赛官网",
+    "href": "https://cmrxrecon.github.io/2024/Home.html"
+   },
+   {
+    "label": "官方代码（MIT）",
+    "href": "https://github.com/CmrxRecon/CMRxRecon2024"
+   },
+   {
+    "label": "数据（Synapse）",
+    "href": "https://www.synapse.org/Synapse:syn54951257/wiki/627141"
+   }
+  ],
+  "provenance": "来源与版本：原文为 arXiv:2503.03971v3（2025-12-04，15 页，IEEE TMI 双栏排版），正式发表于 IEEE Transactions on Medical Imaging（DOI 10.1109/TMI.2025.3641610，2025 年在线，卷期标注 2026 年 5 月），Crossref 元数据已核对；arXiv 版本与 TMI 排版稿内容一致。本页对原文做了以下改动：逐段中文翻译（英文原文可逐段展开）；公式 (1)–(5) 用作者 LaTeX 源码里的写法，经 KaTeX 渲染，编号与原文一致；9 张图取自作者 arXiv 源码包的 PNG（TMIFig1–9_final.png），未改动内容，转存为 WebP（质量 90）并保留原图链接；8 张表逐格转写，表 V/VI 把原表的「✓」保留为勾号、把多级表头压成单行表头；参考文献 58 条按原文顺序，中文为标题翻译。未运行任何代码、未下载数据。"
+ },
+ "stats": {
+  "units": 111,
+  "prose": 64,
+  "headings": 25,
+  "paragraphs": 64,
+  "equations": 5,
+  "figures": 9,
+  "tables": 8,
+  "algorithms": 0,
+  "references": 58,
+  "footnotes": 0,
+  "notes": 6,
+  "figureLabels": 0,
+  "tableRows": 74
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "abstract",
+   "en": "Cardiovascular health is vital to human well-being, and cardiac magnetic resonance (CMR) imaging is considered the clinical reference standard for diagnosing cardiovascular disease. However, its adoption is hindered by long scan times, complex contrasts, and inconsistent quality. While deep learning methods perform well on specific CMR imaging sequences, they often fail to generalize across modalities and sampling schemes. The lack of benchmarks for high-quality, fast CMR image reconstruction further limits technology comparison and adoption. The CMRxRecon2024 challenge, attracting over 200 teams from 18 countries, addressed these issues with two tasks: generalization to unseen modalities and robustness to diverse undersampling patterns. We introduced the largest public multi-modality CMR raw dataset, an open benchmarking platform, and shared code. Analysis of the best-performing solutions revealed that prompt-based adaptation and enhanced physics-driven consistency enabled strong cross-scenario performance. These findings establish principles for generalizable reconstruction models and advance clinically translatable AI in cardiovascular imaging.",
+   "zh": "心血管健康对人类福祉至关重要，而心脏磁共振（CMR）成像被视为诊断心血管疾病的临床参考标准。然而，其推广受制于扫描时间长、对比度复杂以及图像质量不稳定。深度学习方法在特定的 CMR 成像序列上表现良好，却往往无法跨模态、跨采样方案泛化。高质量、快速 CMR 图像重建缺乏基准，进一步限制了技术比较与采用。CMRxRecon2024 挑战赛吸引了来自 18 个国家的 200 多支队伍，用两个任务回应上述问题：对未见模态的泛化，以及对多种欠采样模式的鲁棒性。我们公开了规模最大的多模态 CMR 原始数据集、一个开放的基准平台以及共享代码。对表现最佳方案的分析显示，基于提示的自适应与更强的物理驱动一致性带来了较强的跨场景性能。这些发现为可泛化的重建模型确立了原则，并推动了心血管成像中可临床转化的 AI。"
+  },
+  {
+   "id": "keywords.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "abstract",
+   "en": "Cardiovascular imaging, Universal models, Image reconstruction, Magnetic resonance imaging, Prompt learning",
+   "zh": "心血管成像，通用模型，图像重建，磁共振成像，提示学习"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "intro",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "s1.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "intro",
+   "en": "Deep learning has driven rapid progress, yielding more accurate and efficient performance in medical tasks such as abnormality detection, image segmentation [1](#bib.r1), image reconstruction [2](#bib.r2) and disease classification [3](#bib.r3). Within healthcare, cardiovascular health stands out as a field benefiting a lot from such AI-driven innovations [4](#bib.r4). The total number of annual deaths from cardiovascular diseases (CVD) rose to 19.8 million in 2022, an increase from 12.4 million in 1990, and continues to account for approximately one-third of global mortality [5](#bib.r5) [6](#bib.r6). Advanced and high-quality cardiac imaging is central to CVD diagnosis and management. While modalities like echocardiography and computed tomography provide valuable biomarkers, cardiovascular magnetic resonance (CMR) offers unique advantages as a non-invasive imaging tool with superior soft-tissue contrast and dynamic functional assessment capabilities [7](#bib.r7).",
+   "zh": "深度学习推动了医学任务的快速进展，在异常检测、图像分割[1](#bib.r1)、图像重建[2](#bib.r2)与疾病分类[3](#bib.r3)等任务上带来更准确、更高效的表现。在医疗领域，心血管健康尤其受益于这类 AI 驱动的创新[4](#bib.r4)。心血管疾病（CVD）的年死亡人数在 2022 年升至 1980 万，较 1990 年的 1240 万明显增加，仍占全球死亡约三分之一[5](#bib.r5) [6](#bib.r6)。先进且高质量的心脏成像是 CVD 诊断与管理的核心。超声心动图与计算机断层扫描能提供有价值的生物标志物，而心血管磁共振（CMR）作为无创成像工具，在软组织对比与动态功能评估上具有独特优势[7](#bib.r7)。"
+  },
+  {
+   "id": "s1.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "intro",
+   "en": "A standard CMR exam comprises multiple specialized imaging sequences with different contrasts, each tailored to evaluate specific aspects of cardiac structure, function, or tissue composition [8](#bib.r8). In this work, we use the term modality to refer to individual CMR acquisition types, such as cine and mapping, that differ in their underlying pulse sequence and contrast mechanism. The complementary CMR modalities provide a comprehensive evaluation of cardiac health, underscoring CMR’s critical role in both clinical cardiology and research [9](#bib.r9). Despite its diagnostic value, multi-sequence CMR is time-consuming to acquire. Each CMR sequence often requires a separate breath-hold and precise cardiac gating, and collecting many slices or modalities in succession prolongs the overall scan time. Lengthy exams not only reduce patient comfort and throughput, but also increase the likelihood of motion artifacts that can degrade image quality. To address these challenges, accelerated imaging strategies encode the raw data (k-space) using various undersampling patterns and then employ specialized reconstruction algorithms to recover high-fidelity images from fewer measurements. Inspired by traditional model-based approaches, unrolled networks [10](#bib.r10) [11](#bib.r11) integrate iterative optimization as a data consistency step while leveraging spatial and temporal convolutions for regularization. This architecture improves the efficiency of learning spatiotemporal priors, particularly in cine imaging. Additionally, deep priors capturing the smooth, low-dimensional manifold structure of cine images under radial undersampling have been explored [12](#bib.r12). Beyond unrolled networks, low-rank and sparse image models [13](#bib.r13) [14](#bib.r14) and complementary time-frequency networks [15](#bib.r15) were developed to tackle the challenges of dynamic cine acquisitions. In other CMR modalities, 3D U-Nets and complex-valued convolutional neural network (CNN) models were applied for 2D flow imaging reconstruction under real-time radial [16](#bib.r16), spiral [17](#bib.r17), and variable-density [18](#bib.r18) sampling patterns. Complex convolutional networks were employed to reconstruct LGE images from Cartesian sampling [19](#bib.r19) and recurrent CNNs with U-Net-refined maps demonstrated strong performance under Gaussian sampling patterns [20](#bib.r20).",
+   "zh": "一次标准 CMR 检查包含多个对比度各异的专用成像序列，每个序列针对心脏结构、功能或组织成分的特定方面[8](#bib.r8)。本文用「模态（modality）」指代不同的 CMR 采集类型，例如 cine 与 mapping，它们的区别在于底层脉冲序列与对比机制。这些互补的模态共同构成对心脏健康的全面评估，也使 CMR 在临床心脏病学与研究中处于关键地位[9](#bib.r9)。尽管诊断价值很高，多序列 CMR 的采集非常耗时。每个序列往往需要单独屏气与精确的心电门控，连续采集多个层面或模态会进一步拉长总扫描时间。检查时间过长不仅降低患者舒适度与检查通量，还会增加运动伪影的概率，损害图像质量。为应对这些挑战，加速成像策略用不同的欠采样模式对原始数据（k 空间）编码，再用专门的重建算法从更少的测量中恢复高保真图像。受传统模型驱动方法启发，展开网络[10](#bib.r10) [11](#bib.r11)把迭代优化作为数据一致性步骤，同时用空间与时间卷积做正则化。这种结构提升了对时空先验的学习效率，在 cine 成像中尤为明显。此外，也有工作探索了能刻画径向欠采样下 cine 图像低维光滑流形结构的深度先验[12](#bib.r12)。在展开网络之外，低秩与稀疏图像模型[13](#bib.r13) [14](#bib.r14)以及互补的时频网络[15](#bib.r15)被用于应对动态 cine 采集的困难。在其他 CMR 模态上，3D U-Net 与复值卷积神经网络（CNN）被用于实时径向[16](#bib.r16)、螺旋[17](#bib.r17)与变密度[18](#bib.r18)采样模式下的 2D flow 成像重建；复值卷积网络被用于从笛卡尔采样重建 LGE 图像[19](#bib.r19)，而带 U-Net 精修图的循环 CNN 在高斯采样模式下表现良好[20](#bib.r20)。"
+  },
+  {
+   "id": "s1.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "intro",
+   "en": "Despite this progress, most existing deep learning (DL)-based reconstruction models remain narrowly specialized to particular modalities, sampling patterns, or imaging protocols, which limits their utility across diverse clinical scenarios [21](#bib.r21). In practice, a full CMR study involves multiple different sequences, and deploying a separate tuned model for each modality imposes significant complexity, hindering real-time workflow integration [22](#bib.r22). A key obstacle to a “universal” CMR reconstruction model is the substantial distribution shift between different sequence types and undersampling patterns: networks trained on one modality or k-space pattern often generalize poorly to others [23](#bib.r23). Furthermore, the training data available for each modality is typically limited in diversity. Existing public CMR datasets for reconstruction tend to either focus on a single modality with raw k-space data [24](#bib.r24) [25](#bib.r25), or provide multi-modality collections of reconstructed images that lack corresponding raw multi-coil data [26](#bib.r26) [27](#bib.r27) [28](#bib.r28) (Table I). This scarcity of comprehensive multi-modality, multi-coil datasets hindered the development of models that can robustly handle a variety of CMR sequences and acquisition conditions.",
+   "zh": "尽管有这些进展，多数基于深度学习（DL）的重建模型仍局限于特定模态、采样模式或成像协议，限制了它们在多样临床场景中的可用性[21](#bib.r21)。实际工作中，一次完整 CMR 检查涉及多个不同序列，为每个模态单独部署一个调好的模型会带来显著的复杂度，阻碍实时工作流集成[22](#bib.r22)。「通用」CMR 重建模型的关键障碍在于不同序列类型与欠采样模式之间存在显著的分布偏移：在一个模态或一种 k 空间模式上训练的网络，往往难以泛化到其他情况[23](#bib.r23)。此外，每个模态可用的训练数据在多样性上通常有限。现有公开 CMR 重建数据集要么只包含单一模态的原始 k 空间[24](#bib.r24) [25](#bib.r25)，要么提供多模态的重建图像集合却缺少对应的原始多线圈数据[26](#bib.r26) [27](#bib.r27) [28](#bib.r28)（表 I）。这种全面的多模态、多线圈数据集的稀缺，阻碍了能稳健处理多种 CMR 序列与采集条件的模型的开发。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 1: Overview of existing CMR datasets related to our dataset.",
+   "zh": "与本文数据集相关的现有 CMR 数据集概览。"
+  },
+  {
+   "id": "s1.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "intro",
+   "en": "The CMRxRecon2024 challenge aimed to push forward the generalizable AI reconstruction for CMR by addressing these gaps (Fig. 1 a). Building on a previous challenge that provided 300 cases of cine and T1/T2 mapping data, CMRxRecon2024 expanded the scope to different CMR modalities (cine, 2D flow, T1 mapping, T2 mapping, tagging, and black-blood) across multiple views [30](#bib.r30) [33](#bib.r33). In total, it comprises over 200,000 k-space slices (roughly 2TB of raw data), all of which we have made publicly available via the Synapse platform. The challenge evaluates models on two fronts: reconstructing out-of-distribution CMR views/modalities, and maintaining robustness across unseen k-space sampling patterns and acceleration factors. This challenge framework aligns technical development with clinical needs: by improving scan efficiency and consistency across diverse conditions, such modality- and sampling- universal reconstruction approaches could streamline CMR workflows and make advanced imaging more accessible in practice.",
+   "zh": "CMRxRecon2024 挑战赛旨在通过填补这些空白，推动面向 CMR 的可泛化 AI 重建（图 1a）。在上一届提供 300 例 cine 与 T1/T2 mapping 数据的基础上，CMRxRecon2024 把范围扩展到不同 CMR 模态（cine、2D flow、T1 mapping、T2 mapping、tagging、black-blood）与多个视图[29](#bib.r29) [33](#bib.r33)。数据集总计超过 20 万层 k 空间（约 2 TB 原始数据），全部通过 Synapse 平台公开。挑战赛从两个方向评估模型：重建分布外的 CMR 视图/模态，以及在未见过的 k 空间采样模式与加速倍数下保持稳健。这一框架把技术发展与临床需求对齐：通过提升扫描效率与不同条件下的一致性，模态与采样通用的重建方法有望简化 CMR 工作流，让先进成像在临床中更易获得。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 1: Challenge tasks, contributions and timeline. a. This schematic illustrates the two challenge tasks with the data and modalities involved. Task 1 focuses on modality universality, training on seen modalities and testing on both seen (cine, tagging, T1 mapping, and T2 mapping) and unseen (black-blood and 2D flow) cases. Task 2 emphasizes sampling universality, and training on diverse 3D sampling schemes with a single model for inference. Evaluation includes objective metrics and radiologist ratings. Contributions include platform benchmarking, community evaluation criteria, and a toolbox with code resources. b. The timeline and summary of participation.",
+   "zh": "图 1：挑战任务、贡献与时间线。**a.** 该示意图展示两个挑战任务及其涉及的数据与模态。任务 1 聚焦模态通用性，在已见模态上训练，并在已见（cine、tagging、T1 mapping、T2 mapping）与未见（black-blood、2D flow）病例上测试。任务 2 强调采样通用性，在多种 3D 采样方案上训练，推理时使用单一模型。评估包括客观指标与放射科医生评分。贡献包括平台基准、社区评测标准，以及带代码资源的工具箱。**b.** 时间线与参与情况汇总。"
+  },
+  {
+   "id": "s1.p5",
+   "kind": "paragraph",
+   "level": null,
+   "section": "intro",
+   "en": "In this work, we present the CMRxRecon2024 challenge, conducted as part of the Medical Image Computing and Computer-Assisted Intervention (MICCAI) 2024 conference, with the goals of: (1) advancing research on modality- and sampling-universal reconstruction models across diverse CMR modalities, views, and acceleration settings; (2) providing a publicly available multi-modality, multi-view CMR raw k-space dataset and standardized benchmarking platform for algorithm comparison and reproducibility, and (3) offering empirical insights into prompt-based model adaptation, dynamic coil sensitivity refinement, and the impact of model scale on generalization performance.",
+   "zh": "本文介绍作为医学图像计算与计算机辅助干预（MICCAI）2024 会议组成部分举办的 CMRxRecon2024 挑战赛，其目标是：(1) 推进跨多种 CMR 模态、视图与加速设置的模态与采样通用重建模型研究；(2) 提供一个公开的多模态、多视图 CMR 原始 k 空间数据集与标准化基准平台，用于算法比较与可复现性；(3) 就基于提示的模型自适应、动态线圈敏感度精修以及模型规模对泛化性能的影响提供实证洞察。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "methods",
+   "en": "2 Methods",
+   "zh": "2 方法"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.1 Call for participation",
+   "zh": "2.1 征稿与任务设定"
+  },
+  {
+   "id": "s2.1.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "The mission of the CMRxRecon2024 challenge was to advance trustworthy, universal CMR image reconstruction – that is, to advance the development of reconstruction algorithms capable of handling a wide variety of imaging modalities and sampling schemes within a single model. To this end, the challenge defined two complementary tasks, each targeting a different aspect of generalizability (Fig. 1 a) :",
+   "zh": "CMRxRecon2024 挑战赛的使命是推进可信的通用 CMR 图像重建——即推动开发能在单一模型内处理多种成像模态与采样方案的重建算法。为此，挑战赛设置两个互补任务，各针对泛化性的一个侧面（图 1a）："
+  },
+  {
+   "id": "s2.1.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "(1) Task 1: Multi-modality CMR reconstruction. The goal of Task 1 was to develop a reconstruction model that could provide high-quality images for multiple CMR modalities types using one unified approach. Participants trained their models on k-space data from four common CMR modalities (cine, T1 mapping, T2 mapping, and tagging) and were required to reconstruct images from undersampled data of both these four seen modalities and two unseen modalities during testing (specifically, 2D phase-contrast flow and black-blood LGE, which were withheld from the training set). The challenge for Task 1 was thus to evaluate out-of-distribution generalization: a successful model would adapt to reconstructing new modality types with different image appearances and temporal dynamics that were not represented in its training data. Models in Task 1 focused on a modality-universal setting at fixed undersampling patterns – all input data used uniform Cartesian undersampling at acceleration rates of 4$\\times$, 8$\\times$, or 10$\\times$ (each model was allowed to specialize to one acceleration factor). Participants could train separate models for each acceleration factor if desired, but each model had to handle all modalities. Performance was primarily judged on the model’s ability to reconstruct both the familiar and the unseen modalities with high fidelity.",
+   "zh": "（1）任务 1：多模态 CMR 重建。任务 1 的目标是用一套统一方法为多种 CMR 模态提供高质量图像。参赛者在四种常见 CMR 模态（cine、T1 mapping、T2 mapping、tagging）的 k 空间数据上训练模型，并被要求在测试时同时重建这四种已见模态与两种未见模态（2D 相位对比 flow 与 black-blood LGE，二者从训练集中移除）的欠采样数据。因此任务 1 考查的是分布外泛化：成功的模型应能适应重建图像外观与时间动态都不在训练数据中的新模态类型。任务 1 的模型聚焦于固定欠采样模式下的模态通用设定——所有输入数据使用 4×、8× 或 10× 的笛卡尔 uniform 欠采样（每个模型允许专门针对一个加速倍数）。参赛者若愿意可以为每个加速倍数训练单独模型，但每个模型都必须处理所有模态。性能主要按模型以高保真重建熟悉与未见模态的能力评判。"
+  },
+  {
+   "id": "s2.1.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "(2) Task 2: Random sampling CMR reconstruction. Task 2 challenged participants to develop a single model robust to diverse k-space undersampling trajectories and acceleration factors. In this sampling-universal setting, the training data were the same four modalities as Task 1 with a variety of retrospectively applied undersampling patterns: Cartesian uniform masks, Cartesian Gaussian-variable density masks, and pseudo-radial masks, spanning acceleration factors from 4$\\times$ up to 24$\\times$. Participants were instructed to train one model that could handle all combinations of these trajectories and acceleration rates, reconstructing any of the three given modalities from any undersampled input. The final test cases for Task 2 covered the full range of sampling types and rates, including some that may have been especially scarce in training, to test generalization. This task evaluated a model’s ability to adapt to varying acquisition settings: e.g., maintaining performance when the undersampling pattern changes from one time frame to the next, or when acceleration is increased. Robust Task 2 models needed to implicitly recognize the sampling pattern and noise/artifact level in each input and adjust their reconstruction strategy accordingly to maintain image quality.",
+   "zh": "（2）任务 2：随机采样 CMR 重建。任务 2 要求参赛者开发对多种 k 空间欠采样轨迹与加速倍数都稳健的单一模型。在这一采样通用设定下，训练数据仍是任务 1 的四种模态，但施加了多种回顾性欠采样模式：笛卡尔 uniform 掩模、笛卡尔高斯变密度掩模与伪径向掩模，加速倍数覆盖 4× 到 24×。参赛者被要求训练一个能处理这些轨迹与加速倍率所有组合的模型，从任意欠采样输入重建给定的三种模态中的任意一种。任务 2 的最终测试用例覆盖了采样类型与倍率的完整范围，包括训练中可能特别稀疏的一些组合，以检验泛化。该任务评估模型适应变化采集设置的能力：例如当欠采样模式逐帧改变，或加速倍数提高时仍保持性能。稳健的任务 2 模型需要隐式识别每个输入的采样模式与噪声/伪影水平，并相应调整重建策略以维持图像质量。"
+  },
+  {
+   "id": "s2.1.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Each participating team could choose to tackle either or both tasks.",
+   "zh": "每支参赛队伍可以选择参加任一任务或两个任务都参加。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 2: The list and details of the teams who successfully participated in the test (docker-submission) phase. M# stands for the modality-universal Task 1. S# stands for the sampling-universal Task 2.",
+   "zh": "通过测试（docker 提交）阶段的参赛队伍名单与详情。M# 表示模态通用任务 1，S# 表示采样通用任务 2。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.2 Data acquisition and preparation",
+   "zh": "2.2 数据采集与准备"
+  },
+  {
+   "id": "s2.2.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "A new multi-modality CMR dataset, CMRxRecon2024, was collected and made publicly available for this challenge. Data were prospectively acquired with specifically designed multi-modality and multi-view protocols, using a 3T scanner (MAGNETOM Vida, Siemens Healthineers) equipped with dedicated multi-channel cardiac coils. Participants were positioned supine on the table before the scans. Electrodes were attached and electrocardiogram signals were recorded during the scanning process [41](#bib.r41) [30](#bib.r30). The dataset consists of raw k-space data from 330 healthy volunteer scans (156 males, 174 females, average aged 36 years) acquired under institutional review board approval (approval number: MS-R23). Our enrollment process and screening protocols can be found in [29](#bib.r29).",
+   "zh": "为本次挑战赛采集并公开了一个新的多模态 CMR 数据集 CMRxRecon2024。数据以前瞻方式、按专门设计的多模态多视图协议采集，使用配备专用多通道心脏线圈的 3T 扫描仪（MAGNETOM Vida，Siemens Healthineers）。志愿者在扫描前仰卧于检查床，扫描过程中贴电极并记录心电信号[41](#bib.r41) [30](#bib.r30)。数据集包含 330 例健康志愿者扫描的原始 k 空间数据（156 男、174 女，平均年龄 36 岁），在机构审查委员会批准下采集（批准号：MS-R23）。入组流程与筛查方案见[29](#bib.r29)。"
+  },
+  {
+   "id": "s2.2.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Data collection was conducted to cover six commonly used modalities with different anatomical views: (1) cine imaging with seven anatomical views, namely long-axis (LAX) (2-chamber, 3-chamber, and 4-chamber), short-axis (SAX), left ventricular outflow tract (LVOT), and aorta (transversal and sagittal views), (2) phase-contrast (i.e., 2D flow) with transversal view, (3) tagging with SAX view, (4) black-blood with SAX view, (5) T1 mapping with SAX view, and (6) T2 mapping with SAX view. Specifically, in our data acquisition, a 2$\\times$ parallel imaging acceleration was applied to shorten scan time, improve volunteer comfort, and mitigate motion artifacts. These low-acceleration undersampled k-space data were then reconstructed using GRAPPA [42](#bib.r42) to generate the reference images. This setting is also commonly used in clinical CMR practice [9](#bib.r9) [30](#bib.r30). These reference images were subsequently used as the benchmark for evaluating participating methods under different undersampling patterns and higher accelerations (4–24$\\times$). The detailed acquisition settings and parameters of imaging protocols are summarized in [29](#bib.r29).",
+   "zh": "数据采集覆盖六种常用模态与不同解剖视图：(1) cine 成像，含七个解剖视图，即长轴（LAX，2 腔、3 腔、4 腔）、短轴（SAX）、左室流出道（LVOT）与主动脉（横断与矢状位）；(2) 相位对比（即 2D flow），横断位；(3) tagging，SAX 位；(4) black-blood，SAX 位；(5) T1 mapping，SAX 位；(6) T2 mapping，SAX 位。具体而言，我们的采集施加了 2× 并行成像加速，以缩短扫描时间、提升志愿者舒适度并减轻运动伪影；这些低加速的欠采样 k 空间随后用 GRAPPA[42](#bib.r42) 重建，生成参考图像。这一设置也是临床 CMR 实践中的常用做法[9](#bib.r9) [30](#bib.r30)。这些参考图像随后作为基准，用于评估参赛方法在不同欠采样模式与更高加速倍数（4×–24×）下的表现。成像协议的详细采集设置与参数汇总于[29](#bib.r29)。"
+  },
+  {
+   "id": "s2.2.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "To generate different acceleration patterns in our challenge, various k-space undersampling trajectories (i.e., Cartesian uniform, Cartesian Gaussian, and pseudo radial) with different acceleration factors (AFs) (i.e., 4–24$\\times$) were provided for retrospective k-space undersampling [29](#bib.r29).",
+   "zh": "为在挑战赛中生成不同的加速模式，我们提供了多种 k 空间欠采样轨迹（即笛卡尔 uniform、笛卡尔高斯与伪径向）与不同加速倍数（AF，即 4×–24×），用于回顾性 k 空间欠采样[29](#bib.r29)。"
+  },
+  {
+   "id": "s2.2.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "The collected multi-coil k-space data of these volunteers were split into three subsets: (1) training dataset with 200 individuals, (2) validation dataset with 60 individuals, and (3) test dataset with 70 individuals. The resulting CMRxRecon2024 dataset is openly accessible to individuals after challenge registration.",
+   "zh": "这些志愿者的多线圈 k 空间数据被划分为三个子集：(1) 训练集 200 人，(2) 验证集 60 人，(3) 测试集 70 人。由此得到的 CMRxRecon2024 数据集在挑战赛注册后向个人开放。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.3 Challenge organization and infrastructure",
+   "zh": "2.3 挑战赛组织与基础设施"
+  },
+  {
+   "id": "s2.3.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "The challenge was organized as an official MICCAI 2024 competition and was conducted from April to October 2024. Training and validation data were released in April 2024, giving participants several months to develop and tune their models. A validation leaderboard was available to teams to get feedback on their performance. During the validation phase, participants receive detailed feedback automatically generated by the evaluation script. The feedback includes, for each case and modality: (1) the quantitative metrics (PSNR, SSIM, and NMSE), (2) the success rate summarizing the proportion of valid reconstructions, and (3) diagnostic messages indicating the reason for any failure, such as missing files, dimension mismatches, or invalid numerical values (NaN/Inf). In September 2024, participants submitted their final containerized algorithms which were run on a secure server to reconstruct the private test set. The entire evaluation was managed on the Synapse platform, which provided a standardized environment and ensured fair comparison. To foster collaboration and transparency, the organizers provided a code library with utilities for k-space manipulation and data loading. Participants were allowed to train their models on our provided CMRxRecon2024 dataset [29](#bib.r29) from scratch, or to use the model pretrained on two public datasets (fastMRI [43](#bib.r43) and CMRxRecon2023 [30](#bib.r30). Any private or unpublished datasets were strictly prohibited. To ensure auditability and compliance, each team was required to provide a detailed report of their training procedure, including whether pretraining was used and the corresponding data sources. We manually checked all submitted reports to verify adherence to the rules. Since all permitted datasets are public, their use is transparent and verifiable, and any suspicious or undeclared use of non-compliant data would have been flagged and disqualified. These measures collectively ensured fairness among all participating teams. Teams were also encouraged to publish their methods in short workshop papers. After the final phase, an in-person workshop session was held at MICCAI 2024 where the challenge results were presented, and the winning teams discussed their approaches. Prizes were awarded to the top five teams of each task.",
+   "zh": "挑战赛作为 MICCAI 2024 官方竞赛组织，于 2024 年 4 月至 10 月举行。训练与验证数据于 2024 年 4 月发布，给参赛者数月时间开发与调优模型。验证阶段提供排行榜，供队伍获取性能反馈。验证阶段中，参赛者会收到评测脚本自动生成的详细反馈，内容包括每个病例与模态的：(1) 定量指标（PSNR、SSIM、NMSE）；(2) 概括有效重建比例的成功率；(3) 说明失败原因的诊断信息，如文件缺失、维度不匹配或数值无效（NaN/Inf）。2024 年 9 月，参赛者提交最终容器化算法，在安全服务器上运行以重建私有测试集。整个评测在 Synapse 平台上管理，提供标准化环境并保证公平比较。为促进协作与透明，组织者提供了包含 k 空间操作与数据加载工具的代码库。参赛者可以用我们提供的 CMRxRecon2024 数据集[29](#bib.r29)从零训练，也可以使用在两个公开数据集（fastMRI[43](#bib.r43) 与 CMRxRecon2023[30](#bib.r30)）上预训练的模型。任何私有或未公开数据集被严格禁止。为保证可审计与合规，每支队伍须提交详细的训练流程报告，说明是否使用预训练及对应的数据来源。我们人工核查了所有提交报告以确认遵守规则。由于所有允许的数据集都是公开的，其使用透明可验证，任何可疑或未申报的违规数据使用都会被标记并取消资格。这些措施共同保证了所有参赛队伍之间的公平。我们也鼓励队伍在简短的 workshop 论文中发表方法。最终阶段结束后，在 MICCAI 2024 举办了现场 workshop，介绍挑战赛结果，获胜队伍讲解其方法。每个任务的前五名获得奖励。"
+  },
+  {
+   "id": "s2.3.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "All docker submissions were executed on the same Linux workstation equipped with an Intel(R) Xeon(R) E5-2698 v4 processor (2.20GHz base frequency, 40 cores), 256GB of memory, and one NVIDIA Tesla V100-DGXS-32GB graphics processor.",
+   "zh": "所有 docker 提交都在同一台 Linux 工作站上执行：Intel(R) Xeon(R) E5-2698 v4 处理器（2.20 GHz 基频，40 核）、256 GB 内存，以及一块 NVIDIA Tesla V100-DGXS-32GB 图形处理器。"
+  },
+  {
+   "id": "T3",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 3: Ranking Table for Task 1 (p-value: * < 0.05, ** < 0.01). \"NA\" in the row of reference indicates they work as the reference, while \"NA\" in the column of the Rad. Score means the teams beyond the top five are not ranked. The value in the parenthesis represents the standard deviation.",
+   "zh": "任务 1 排名表（p 值：* < 0.05，** < 0.01）。参考行中的「NA」表示其作为参考，Rad. Score 列的「NA」表示前五名之外的队伍不做排名。括号内为标准差。"
+  },
+  {
+   "id": "T4",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 4: Ranking Table for Task 2 (p-value: * < 0.05, ** < 0.01). \"NA\" in row of reference indicates they work as the reference, while \"NA\" in the column of the Rad. Score means the teams beyond the top five are not ranked. The value in the parenthesis represents the standard deviation.",
+   "zh": "任务 2 排名表（p 值：* < 0.05，** < 0.01）。参考行中的「NA」表示其作为参考，Rad. Score 列的「NA」表示前五名之外的队伍不做排名。括号内为标准差。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.4 Challenge evaluation metrics",
+   "zh": "2.4 挑战赛评价指标"
+  },
+  {
+   "id": "s2.4.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "We employed two evaluation criteria: objective metrics and radiologists' rankings. The objective quantitative metrics include Structural Similarity Index (SSIM), Peak Signal-to-Noise Ratio (PSNR), and Normalized Mean Squared Error (NMSE). For each modality and undersampling pattern, quantitative metrics were first computed on every reconstructed volume whose output dimensionality exactly matched that of the corresponding reference. A reconstruction was considered successful only if its array shape was identical to the reference and the data contained finite numerical values (no NaN/Inf). Outputs failing these checks were labeled as invalid and excluded from the metric computation of successful cases.",
+   "zh": "我们采用两类评价标准：客观指标与放射科医生排名。客观定量指标包括结构相似性指数（SSIM）、峰值信噪比（PSNR）与归一化均方误差（NMSE）。对每个模态与欠采样模式，定量指标先在输出维度与对应参考完全一致的每个重建体数据上计算。只有当数组形状与参考完全相同、且数据包含有限数值（无 NaN/Inf）时，重建才被视为成功；未通过检查的输出被标记为无效，并从成功病例的指标计算中排除。"
+  },
+  {
+   "id": "s2.4.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Let $n$ denote the number of successfully reconstructed cases and $N$ the total number of available cases within a modality. The success rate was then defined as:",
+   "zh": "设 $n$ 为成功重建的病例数，$N$ 为该模态内可用病例总数，则成功率定义为："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "level": null,
+   "section": "methods",
+   "en": "$w = \\frac{n}{N},$ (1)",
+   "num": 1,
+   "latex": "w = \\frac{n}{N},",
+   "zh": "成功率：合法重建例数 $n$ 除以该模态的总例数 $N$。本文用它惩罚缺输出或坏输出（形状不符、含 NaN/Inf）。",
+   "note": "成功率：合法重建例数 $n$ 除以该模态的总例数 $N$。本文用它惩罚缺输出或坏输出（形状不符、含 NaN/Inf）。",
+   "aliases": [
+    "E1"
+   ]
+  },
+  {
+   "id": "s2.4.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "To prevent models that reconstructed only a few easy samples from obtaining disproportionately high average metrics, each modality-specific mean metric was further weighted by its success rate.",
+   "zh": "为防止只重建了少量简单样本的模型获得不成比例的高平均指标，每个模态的均值指标进一步用其成功率加权。"
+  },
+  {
+   "id": "s2.4.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Specifically, for PSNR and SSIM, the adjusted values were computed as",
+   "zh": "具体而言，对 PSNR 与 SSIM，调整后的值为"
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "level": null,
+   "section": "methods",
+   "en": "$\\mathrm{PSNR}_{\\mathrm{adj}} = w \\times \\mathrm{PSNR}_{\\mathrm{mean}}, \\quad \\mathrm{SSIM}_{\\mathrm{adj}} = w \\times \\mathrm{SSIM}_{\\mathrm{mean}},$ (2)",
+   "num": 2,
+   "latex": "\\mathrm{PSNR}_{\\mathrm{adj}} = w \\times \\mathrm{PSNR}_{\\mathrm{mean}}, \\quad \\mathrm{SSIM}_{\\mathrm{adj}} = w \\times \\mathrm{SSIM}_{\\mathrm{mean}},",
+   "zh": "PSNR 与 SSIM 的调整值：乘上成功率 $w$，缺输出时按比例缩水。",
+   "note": "PSNR 与 SSIM 的调整值：乘上成功率 $w$，缺输出时按比例缩水。",
+   "aliases": [
+    "E2"
+   ]
+  },
+  {
+   "id": "s2.4.p5",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "and for NMSE, which is a lower-is-better metric,",
+   "zh": "而对越低越好的 NMSE，则为"
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "level": null,
+   "section": "methods",
+   "en": "$\\mathrm{NMSE}_{\\mathrm{adj}} = (2 - w) \\times \\mathrm{NMSE}_{\\mathrm{mean}},$ (3)",
+   "num": 3,
+   "latex": "\\mathrm{NMSE}_{\\mathrm{adj}} = (2 - w) \\times \\mathrm{NMSE}_{\\mathrm{mean}},",
+   "zh": "NMSE 的调整值：乘上 $2-w$，最坏情况（$w=0$）翻倍，全部合法（$w=1$）时保持原值。",
+   "note": "NMSE 的调整值：乘上 $2-w$，最坏情况（$w=0$）翻倍，全部合法（$w=1$）时保持原值。",
+   "aliases": [
+    "E3"
+   ]
+  },
+  {
+   "id": "s2.4.p6",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "where $w \\in [0,1]$ denotes the success rate. This formulation ensures that the adjusted NMSE remains within a bounded penalty range $[\\,\\mathrm{NMSE}_{\\mathrm{mean}},\\,2\\times\\mathrm{NMSE}_{\\mathrm{mean}}\\,]$, doubling the value in the worst case ($w=0$) and preserving the original score when all reconstructions are valid ($w=1$).",
+   "zh": "其中 $w \\in [0,1]$ 表示成功率。这一形式保证调整后的 NMSE 落在有界惩罚区间 $[\\,\\mathrm{NMSE}_{\\mathrm{mean}},\\,2\\times\\mathrm{NMSE}_{\\mathrm{mean}}\\,]$ 内：最坏情况（$w=0$）下翻倍，所有重建有效（$w=1$）时保持原分数。"
+  },
+  {
+   "id": "s2.4.p7",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Because $w$ is dimensionless, multiplying it by a statistical metric remains dimensionally valid. The weighting was applied within each modality before averaging across modalities and sampling patterns, ensuring equal contribution of all categories in the final ranking.",
+   "zh": "由于 $w$ 无量纲，乘以统计指标在量纲上仍然成立。加权在每个模态内部完成，再跨模态与采样模式求平均，保证所有类别在最终排名中贡献相同。"
+  },
+  {
+   "id": "s2.4.p8",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Three independent radiologists rated the central slice of each modality, sampling pattern, and reconstruction for ten random subjects per task, resulting in $>$ 1,000 individual image evaluations per reader (Task 1: 1,230; Task 2: 1,105). Each Task 1 subject contained 3 sampling patterns (Uniform $\\times$4, $\\times$8, $\\times$10) $\\times$ 10 modalities and views $\\times$ 6 reconstruction sources (5 teams + reference); each Task 2 case contained 3 sampling patterns (Gaussian, Uniform, Radial; AF = 4–24$\\times$) $\\times$ 8 modalities and views $\\times$ 6 sources.",
+   "zh": "三位独立放射科医生对每个模态、采样模式与重建的中心层面评分，每个任务随机取 10 名受试者，因此每位读者评了 1000 张以上单图（任务 1：1230 张；任务 2：1105 张）。任务 1 的每名受试者包含 3 种采样模式（Uniform ×4、×8、×10）× 10 个模态与视图 × 6 个重建来源（5 支队伍 + 参考）；任务 2 的每个病例包含 3 种采样模式（Gaussian、Uniform、Radial；AF = 4×–24×）× 8 个模态与视图 × 6 个来源。"
+  },
+  {
+   "id": "s2.4.p9",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Image quality was rated on a five-point scale: 5 (excellent), 4 (good), 3 (fair), 2 (poor), and 1 (non-diagnostic). Evaluations considered artifacts, signal-to-noise ratio, and texture inconsistencies. Scores from each radiologist are first averaged for each sampling pattern and acceleration factor. Subsequently, the results were averaged across the three radiologists. To balance the radiologists’ subjective scores and the objective reconstruction metrics, the final ranking for both tasks was determined by averaging the rankings derived from SSIM and the radiologists’ scores.",
+   "zh": "图像质量按 5 分制评分：5（优秀）、4（良好）、3（一般）、2（较差）、1（无法诊断）。评价考虑伪影、信噪比与纹理不一致。每位医生的分数先按采样模式与加速倍数求平均，再在三位医生间求平均。为平衡放射科主观评分与客观重建指标，两个任务的最终排名由 SSIM 排名与放射科评分排名的平均值决定。"
+  },
+  {
+   "id": "s2.4.p10",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "For statistical comparison, paired two-sided Wilcoxon signed-rank tests were conducted to assess whether the performance differences between each team and the top-ranked team were significant. The tests were performed per case and per metric, and the resulting p-values indicate the significance of these paired differences (p-value: * $<$ 0.05, ** $<$ 0.01).",
+   "zh": "统计比较采用配对双侧 Wilcoxon 符号秩检验，评估每支队伍与第一名之间的性能差异是否显著。检验按病例、按指标进行，所得 p 值表示这些配对差异的显著性（p 值：* < 0.05，** < 0.01）。"
+  },
+  {
+   "id": "s2.4.p11",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "Following [33](#bib.r33), we evaluated the computational efficiency based on RAM, GPU RAM, model parameters, runtime, per volume and per frame latencies with I/O overheads, throughput (slices/s) and energy estimates.",
+   "zh": "参照[33](#bib.r33)，我们基于 RAM、GPU 显存、模型参数、运行时间、含 I/O 开销的每体积与每帧延迟、吞吐（层/秒）与能耗估计来评估计算效率。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 2: CMRxRecon2024 Challenge Results. Representative reconstructed images follow the ranking results of the top five teams in Task 1 and Task 2 respectively. The mean radiologists' rating for each reconstruction is displayed in the bottom-right corner of each image. Yellow arrows highlight undesired artifacts.",
+   "zh": "图 2：CMRxRecon2024 挑战赛结果。代表性重建图像按任务 1 与任务 2 前五名的排名顺序排列。每张图右下角给出该重建的平均放射科评分。黄色箭头标出不良伪影。"
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.5 Data availability",
+   "zh": "2.5 数据可获取性"
+  },
+  {
+   "id": "s2.5.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "We provided the largest multi-modality and multi-view CMR raw k-space dataset, comprising 0.2 million sections of k-space data totaling over 2 TB available on Synapse (https://www.synapse.org/Synapse:syn54951257/wiki/627141). The dataset is accessible after registration at: https://www.synapse.org/Synapse:syn54951257/wiki/627141, with license as CC BY-NC-ND. The leaderboard and detailed performance metrics can be viewed at: https://www.synapse.org/Synapse:syn54951257/wiki/627936. The challenge proceedings can be accessed through: https://link.springer.com/book/10.1007/978-3-031-87756-8",
+   "zh": "我们提供了规模最大的多模态、多视图 CMR 原始 k 空间数据集，包含 20 万层 k 空间数据、总计超过 2 TB，托管于 Synapse（https://www.synapse.org/Synapse:syn54951257/wiki/627141）。数据集在注册后可访问：https://www.synapse.org/Synapse:syn54951257/wiki/627141，许可为 CC BY-NC-ND。排行榜与详细性能指标见：https://www.synapse.org/Synapse:syn54951257/wiki/627936。挑战赛论文集见：https://link.springer.com/book/10.1007/978-3-031-87756-8。"
+  },
+  {
+   "id": "S2.6-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "methods",
+   "en": "2.6 Code availability",
+   "zh": "2.6 代码可获取性"
+  },
+  {
+   "id": "s2.6.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "methods",
+   "en": "All codes, tutorials, data processing, and model pool are publicly available via GitHub, under an MIT license, at: https://github.com/CmrxRecon/CMRxRecon2024.",
+   "zh": "所有代码、教程、数据处理与模型池均通过 GitHub 在 MIT 许可下公开：https://github.com/CmrxRecon/CMRxRecon2024。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "results",
+   "en": "3 Results",
+   "zh": "3 结果"
+  },
+  {
+   "id": "s3.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "In the following section, we describe the challenge setting and participation, overall ranking and highlights of the two challenge tasks.",
+   "zh": "以下部分介绍挑战赛的设置与参赛情况、总体排名，以及两个任务的要点。"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.1 Challenge setting and participation",
+   "zh": "3.1 挑战赛设置与参赛情况"
+  },
+  {
+   "id": "s3.1.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "The challenge (https://cmrxrecon.github.io/2024/Home.html) spanned from April to October 2024 (Fig. 1 b). The CMRxRecon2024 challenge saw a world-wide level of participation. In total, 200 teams from 18 different countries registered for the challenge. After an initial validation phase, 46 teams proceeded to the final testing phase by successfully submitting dockerized reconstruction algorithms on the evaluation platform. Ultimately, 12 teams (spanning North America, Europe, and Asia) completed the final phase with valid results on both tasks. The reconstruction results of these teams were evaluated on a hidden test set and ranked according to objective image quality metrics. The details of all participating teams are summarized in the Table II.",
+   "zh": "挑战赛（https://cmrxrecon.github.io/2024/Home.html）从 2024 年 4 月持续到 10 月（图 1b）。CMRxRecon2024 获得了世界范围的参与：共有来自 18 个国家的 200 支队伍注册。经过初始验证阶段，46 支队伍成功在评测平台提交容器化重建算法，进入最终测试阶段。最终有 12 支队伍（来自北美、欧洲与亚洲）在两个任务上都提交了有效结果、完成最终阶段。这些队伍的重建结果在隐藏测试集上评测，并按客观图像质量指标排名。所有参赛队伍的详细信息汇总于表 II。"
+  },
+  {
+   "id": "T5",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 5: Characteristics of models of all ranked teams in Task 1. Abbreviations: flip (F), rotation (R), shift (S), data consistency (DC), gradient descent (GD), learning rate (LR), not applicable (NA).",
+   "zh": "任务 1 所有排名队伍的模型特性。缩写：翻转（F）、旋转（R）、平移（S）、数据一致性（DC）、梯度下降（GD）、学习率（LR）、不适用（NA）。"
+  },
+  {
+   "id": "T6",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 6: Characteristics of models for all ranked teams in Task 2. Abbreviations: flip (F), rotation (R), shift (S), data consistency (DC), gradient descent (GD), conjugate gradient (CG), learning rate (LR), not applicable (NA).",
+   "zh": "任务 2 所有排名队伍的模型特性。缩写：翻转（F）、旋转（R）、平移（S）、数据一致性（DC）、梯度下降（GD）、共轭梯度（CG）、学习率（LR）、不适用（NA）。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.2 Overall ranking of the challenge",
+   "zh": "3.2 挑战赛总体排名"
+  },
+  {
+   "id": "s3.2.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "The rankings for Task 1 and Task 2 are shown in Table. III and Table. IV respectively. The objective SSIM metrics showed a strong alignment with the radiologists’ ratings, with only minor deviations observed. In Task 1, the radiologists’ scores for teams M2 and M3 were nearly identical, consistent with their comparable SSIM values. In Task 2, team S3 received slightly higher radiologist ratings than team S2, despite similar objective metrics. The high correlation between the SSIM-based and radiologist-based rankings further confirms the consistency and reliability of the adopted evaluation procedure. Quantitative results show that team S1/M1 achieved statistically significant performance across all metrics in both tasks. A representative case of the top five teams for each task is shown in Fig. 2 for Task 1 and 2.",
+   "zh": "任务 1 与任务 2 的排名分别见表 III 与表 IV。客观 SSIM 指标与放射科评分高度一致，只有细微偏差。任务 1 中，M2 与 M3 的放射科分数几乎相同，与其相近的 SSIM 值一致；任务 2 中，S3 的放射科评分略高于 S2，尽管客观指标相近。基于 SSIM 与基于放射科评分的排名高度相关，进一步确认了所用评价流程的一致性与可靠性。定量结果显示，S1/M1 在两个任务的所有指标上都取得了统计显著的性能。每个任务前五名的代表性病例见图 2（任务 1 与任务 2）。"
+  },
+  {
+   "id": "s3.2.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "The introduction of a success-rate weight ($w$) penalizes the incomplete or partially missing reconstructions. This weighting ensures that a method’s overall score reflects not only reconstruction quality but also its robustness and completeness across all modalities, which is an essential criterion for universal reconstruction models. After applying this rule, all final submissions achieved full coverage ($w$=1.0) with no invalid outputs.",
+   "zh": "引入成功率权重（$w$）用于惩罚不完整或部分缺失的重建。该加权使方法的总体得分不仅反映重建质量，也反映其在所有模态上的稳健性与完整性——这是通用重建模型的关键标准。应用该规则后，所有最终提交都实现了完整覆盖（$w=1.0$），没有无效输出。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.3 Characteristics on effective strategies",
+   "zh": "3.3 有效策略的特征"
+  },
+  {
+   "id": "S3.3.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "results",
+   "en": "3.3.1 Data processing",
+   "zh": "3.3.1 数据处理"
+  },
+  {
+   "id": "s3.3.1.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "From Table V and Table VI, all the teams employed data standardization with min-max or z-score, insensitive to outliers, before input into the network training. Most teams enhanced model robustness through traditional image-domain augmentations, including flipping, rotation, and shifting. Several teams further improved generalizability by implementing domain-specific strategies such as k-space padding.",
+   "zh": "从表 V 与表 VI 可见，所有队伍在输入网络训练前都采用 min-max 或 z-score 数据标准化，对离群值不敏感。多数队伍通过传统图像域增强（翻转、旋转、平移）提升模型稳健性。若干队伍进一步用领域特定策略（如 k 空间补零）提升泛化性。"
+  },
+  {
+   "id": "S3.3.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "results",
+   "en": "3.3.2 Network architectures",
+   "zh": "3.3.2 网络架构"
+  },
+  {
+   "id": "s3.3.2.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "E2E-VarNet [46](#bib.r46), Prompt-UNet [44](#bib.r44) and vSharp [45](#bib.r45) emerged as the dominant architectures in Figure 3.",
+   "zh": "E2E-VarNet[46](#bib.r46)、Prompt-UNet[44](#bib.r44) 与 vSharp[45](#bib.r45) 成为图 3 中的主流架构。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 3: Overview of top-performing team backbones. a. Prompt-UNet: CNN-based architecture with prompt-driven feature modulation for MRI reconstruction. b. vSHARP: Unrolled ADMM reconstruction framework integrating learned denoisers and differentiable conjugate gradient descent (DCGD). c. E2E-VarNet: End-to-end variational network combining iterative learned refinement (R), sensitivity estimation (SME), and soft data consistency (DC) for multi-coil MRI reconstruction.",
+   "zh": "图 3：表现最佳队伍的主干网络概览。**a.** Prompt-UNet：带提示驱动特征调制的 CNN 架构，用于 MRI 重建。**b.** vSHARP：展开式 ADMM 重建框架，整合可学习去噪器与可微共轭梯度下降（DCGD）。**c.** E2E-VarNet：端到端变分网络，结合迭代式可学习精修（R）、敏感度估计（SME）与软数据一致性（DC），用于多线圈 MRI 重建。"
+  },
+  {
+   "id": "s3.3.2.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "E2E-VarNet, established as the benchmark in fastMRI [50](#bib.r50) [43](#bib.r43), features a coherent end-to-end learning pipeline that simultaneously optimizes three key stages: coil sensitivity map (CSM) estimation, image-domain refinement, and data consistency enforcement. The joint optimization of the spatial encoding information of CSM and the image domain in an unrolled framework creates a learnable, physics-informed reconstruction paradigm that seamlessly integrates data-driven learning with fundamental MRI physics.",
+   "zh": "E2E-VarNet 作为 fastMRI[50](#bib.r50) [43](#bib.r43) 的基准，具有连贯的端到端学习流程，同时优化三个关键阶段：线圈敏感度图（CSM）估计、图像域精修与数据一致性约束。CSM 的空间编码信息与图像域在展开框架中的联合优化，形成了一种可学习的、物理信息驱动的重建范式，把数据驱动学习与 MRI 基本物理无缝结合。"
+  },
+  {
+   "id": "s3.3.2.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Prompt-UNet [44](#bib.r44) was first applied for MRI reconstruction by Prompt-MR [51](#bib.r51), the winner of CMRxRecon2023 [33](#bib.r33), leveraging prompt-based learning in a U-shape framework. Inspired by the visual prompt learning [52](#bib.r52), it conditioned the model on different types of inputs by injecting additional learnable parameters, allowing a single model to adapt dynamically to various tasks.",
+   "zh": "Prompt-UNet[44](#bib.r44) 最早由 Prompt-MR[51](#bib.r51)（CMRxRecon2023[33](#bib.r33) 冠军）用于 MRI 重建，在 U 形框架中利用基于提示的学习。受视觉提示学习[52](#bib.r52)启发，它通过注入额外的可学习参数，使模型以不同类型的输入为条件，从而让单一模型动态适应多种任务。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 4: Loss function implemented by all participating teams in Task 1 (left) and Task 2 (right).",
+   "zh": "图 4：任务 1（左）与任务 2（右）所有参赛队伍实现的损失函数。"
+  },
+  {
+   "id": "s3.3.2.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Other network backbones were also observed across teams, including traditional U-shape architectures and their variants, which were favored for their simplicity and adaptability. Additionally, model-based approaches, such as vSHARP [45](#bib.r45), were applied by teams aiming to refine specific aspects of reconstruction. These choices showed a balance between modality-specific optimization and physical consistency for cross-scenario generalization.",
+   "zh": "各队伍还使用了其他网络骨架，包括传统 U 形结构及其变体，这类结构因简单、易适配而受青睐。此外，以 vSHARP[45](#bib.r45) 为代表的模型驱动方法被希望精修重建特定环节的队伍采用。这些选择体现了「模态特定优化」与「跨场景泛化的物理一致性」之间的权衡。"
+  },
+  {
+   "id": "S3.3.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "results",
+   "en": "3.3.3 Generalization ability",
+   "zh": "3.3.3 泛化能力"
+  },
+  {
+   "id": "s3.3.3.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "To adapt to the various modalities and sampling patterns, teams implemented some information fusion strategies as shown in Table V and Table VI. Data balancing incorporated randomly selected acceleration factors (AFs) and sampling patterns while maintaining balance across different modalities. Adaptive Training approaches included curriculum learning, which gradually introduced complexity during training to optimize weight updates. Additionally, mixed precision training allowed larger model sizes while maintaining computational efficiency. Adaptive Unrolling techniques varied across teams: team M2 implemented an unrolled discriminator, team S4 used independent network regularizers for different AFs, and team M1/S1 took additional learnable prompt embedding into the denoiser network to make it versatile. Multi-modality integration leveraged shared parameters and consistent loss functions to enable unified learning. Spatial and Temporal Attention, particularly channel-wise attention for adjacent contrast or temporal slices, was adopted. Group Normalization was employed to improve generalization and training stability. Loss function optimization included stepwise loss calculation and consistent loss functions for different modalities. Frequency-domain optimization optimized high-frequency details via high-pass filtering and low-frequency features for contrast.",
+   "zh": "为适应多样的模态与采样模式，各队伍采用了表 V 与表 VI 所示的若干信息融合策略。数据平衡方面，随机选择加速倍数（AF）与采样模式，同时保持不同模态之间的均衡。自适应训练方法包括课程学习（训练中逐步引入复杂度以优化权重更新），以及混合精度训练（在保持计算效率的同时支持更大模型）。自适应展开技术各队不同：M2 队使用展开判别器，S4 队为不同 AF 使用独立的网络正则器，M1/S1 队把额外的可学习提示嵌入加入去噪网络以增强通用性。多模态整合依靠共享参数与一致的损失函数实现统一学习。空间与时间注意力被采用，尤其是针对相邻对比度或时间层面的通道注意力。Group Normalization 被用于提升泛化性与训练稳定性。损失函数优化包括分步损失计算与不同模态的一致损失。频域优化通过高通滤波强化高频细节、用低频特征处理对比度。"
+  },
+  {
+   "id": "S3.3.4-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "results",
+   "en": "3.3.4 Physical measurements",
+   "zh": "3.3.4 物理测量"
+  },
+  {
+   "id": "s3.3.4.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "According to Table V and Table VI, nearly all methods incorporated data consistency modules into their networks, ensuring alignment with physical measurement constraints. The primary physical modeling approaches included gradient descent (GD) and alternating direction method of multipliers (ADMM), which enforced measurement consistency during reconstruction.",
+   "zh": "根据表 V 与表 VI，几乎所有方法都在网络中加入了数据一致性模块，确保与物理测量约束对齐。主要的物理建模方法是梯度下降（GD）与交替方向乘子法（ADMM），在重建过程中强制测量一致性。"
+  },
+  {
+   "id": "S3.3.5-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "results",
+   "en": "3.3.5 Loss functions",
+   "zh": "3.3.5 损失函数"
+  },
+  {
+   "id": "s3.3.5.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "SSIM was utilized by all teams in Task 1 and Task 2 (Fig. 4), except one team, likely due to its designation as the primary ranking metric for the challenge. Mean Absolute Error (MAE) emerged as the second most frequently used metric, as it is particularly relevant to quantitative CMR tasks, where the final mapping value is a critical biomarker. Additionally, other loss functions, such as VGG perceptual loss, cross-entropy loss, and edge loss, were employed by some teams to enhance contextual and structural information in the reconstructions.",
+   "zh": "任务 1 与任务 2 中除一支队伍外所有队伍都使用了 SSIM（图 4），这可能是因为它被指定为挑战赛的主要排名指标。平均绝对误差（MAE）是第二常用的指标，因为它与定量 CMR 任务尤其相关——在这类任务中最终的 mapping 数值是关键生物标志物。此外，部分队伍使用 VGG 感知损失、交叉熵损失与边缘损失，以增强重建结果的上下文与结构信息。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 5: Failure case analysis and metric evaluation of top teams under challenging scenarios. a. The worst 5% among the top five teams in Task 1. b. A representative case with poor image quality among the top five teams in Task 1. The undersampling patterns with the acceleration factors are labelled underneath. A fully-sampled reference image is put below the reconstructed image for comparison. Undesired artifacts are shown by the yellow arrow. c. The SSIM, PSNR, and NMSE for the top five teams, evaluated under high acceleration factors: AF10 for Task 1. d. The worst 5% among the top five teams in Task 2. e. One case with poor image quality among the top five teams in Task 2. The undersampling patterns with the acceleration factors are labeled underneath. A fully-sampled reference image is put below the reconstructed image for comparison. Undesired artifacts are shown by the yellow arrow. f. The SSIM, PSNR, and NMSE for the top five teams, evaluated under high acceleration factors: AF24 for Task 2.",
+   "zh": "图 5：困难场景下顶尖队伍的失败病例分析与指标评估。**a.** 任务 1 前五名中表现最差的 5%。**b.** 任务 1 前五名中图像质量较差的一个代表性病例，下方标注欠采样模式与加速倍数，重建图下方附全采样参考图以便比较，黄色箭头标出不良伪影。**c.** 前五名在高加速倍数（任务 1：AF10）下的 SSIM、PSNR 与 NMSE。**d.** 任务 2 前五名中表现最差的 5%。**e.** 任务 2 前五名中图像质量较差的一个病例，标注方式同上。**f.** 前五名在高加速倍数（任务 2：AF24）下的 SSIM、PSNR 与 NMSE。"
+  },
+  {
+   "id": "F6",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 6: Objective metric and radiologist evaluation of top submissions. a. One reconstructed case demonstrates superior performance compared to the reference image. The images showcase the outputs from the top five teams in Task 1. b. The SSIM, PSNR, and NMSE against the normalized radiologist score Z_n for Task 1. c. The normed radiologist score Z_n of different modalities for Task 1. d. One reconstructed case demonstrates superior performance compared to the reference image. The images showcase the outputs from the top five teams in Task 2. e. The SSIM, PSNR, and NMSE against the normalized radiologist score Z_n for Task 2. f. The normed radiologist score Z_n of different modalities for Task 2.",
+   "zh": "图 6：顶尖提交的客观指标与放射科评价。**a.** 一个重建病例的表现优于参考图像，展示任务 1 前五名的输出。**b.** 任务 1 中 SSIM、PSNR、NMSE 与归一化放射科评分 $Z_n$ 的关系。**c.** 任务 1 各模态的归一化放射科评分 $Z_n$。**d.** 一个重建病例的表现优于参考图像，展示任务 2 前五名的输出。**e.** 任务 2 中 SSIM、PSNR、NMSE 与 $Z_n$ 的关系。**f.** 任务 2 各模态的归一化放射科评分 $Z_n$。"
+  },
+  {
+   "id": "S3.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.4 Ranking stability",
+   "zh": "3.4 排名稳定性"
+  },
+  {
+   "id": "s3.4.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Besides using the mean scores to rank the models, we analyzed the cases with the lowest 5% performance on SSIM to assess model stability. Fig. 5 a,d show that rankings generally remained consistent with overall performance, with a few exceptions. All other teams maintain their relative positions, demonstrating consistent performance even in challenging cases.",
+   "zh": "除用平均分排名外，我们分析了 SSIM 表现最差 5% 的病例，以评估模型稳定性。图 5a、d 显示排名总体上与整体表现一致，只有少数例外；其他队伍维持了相对位置，表明即使在困难病例上表现也稳定。"
+  },
+  {
+   "id": "s3.4.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Additionally, we examined the worst-performing cases across different modalities for each team, as depicted in Fig. 5 b,e. Common issues observed in the reconstructed images include oversmoothing (e.g., Team M1, S1, S3), which results in a loss of fine details; aliasing artifacts (e.g., Team M2, M5), which manifest as high-frequency noise in the images; blurriness (e.g., Team M3, S2, S5), particularly in regions with motion or complex structures; hallucination artifacts (e.g., Team S4), where spurious features appear in the image; and undesired contrast (e.g., Team M4), where the contrast does not match the reference.",
+   "zh": "此外，我们检查了每支队伍在不同模态上表现最差的病例，见图 5b、e。重建图像中观察到的主要问题包括：过平滑（如 M1、S1、S3 队），导致细节丢失；混叠伪影（如 M2、M5 队），表现为图像中的高频噪声；模糊（如 M3、S2、S5 队），尤其出现在有运动或复杂结构的区域；幻觉伪影（如 S4 队），图像中出现虚假特征；以及对比度不符（如 M4 队），对比度与参考不一致。"
+  },
+  {
+   "id": "s3.4.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "To assess the limits of extreme undersampling, we focused on analyzing the impact of high AFs: AF10 for Task 1 and AF24 for Task 2. As shown in Fig. 5 c,f, Task 1 rankings at AF10 remained largely stable, with Teams M1 and M2 maintaining their leading positions in SSIM and PSNR, despite some variations in NMSE metrics. In Task 2 at AF24, Teams S1 and S2 preserved their performance advantages, though with more pronounced inter-team differences than in Task 1, particularly in NMSE measurements. Thus, while high acceleration factors introduced some changes in the metrics, the top teams generally maintained their rankings across both tasks. This indicates that the models are robust and capable of consistently performing under higher acceleration factors, even though small variations in the metrics are observed.",
+   "zh": "为评估极端欠采样的极限，我们重点分析高 AF 的影响：任务 1 的 AF10 与任务 2 的 AF24。如图 5c、f 所示，任务 1 在 AF10 下的排名大体稳定，M1 与 M2 队在 SSIM 与 PSNR 上保持领先，尽管 NMSE 指标有所波动。任务 2 在 AF24 下，S1 与 S2 队保持了性能优势，但队间差异比任务 1 更明显，尤其在 NMSE 上。因此，高加速倍数虽然带来指标上的一些变化，但顶尖队伍在两个任务中总体维持了排名。这说明模型具有稳健性，能在更高加速倍数下持续发挥，尽管指标有小的波动。"
+  },
+  {
+   "id": "S3.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.5 Conflict between radiologists' ratings and objective metrics",
+   "zh": "3.5 放射科评分与客观指标之间的冲突"
+  },
+  {
+   "id": "s3.5.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "From the rankings for the two tasks in Table. III and IV, we observed that the top five rankings from the radiologists sometimes conflict with the objective metrics (e.g., Team S2 and S3 in Table. III).",
+   "zh": "从表 III 与表 IV 的两个任务排名中，我们观察到放射科医生的前五名排名有时与客观指标冲突（例如表 III 中的 S2 与 S3 队）。"
+  },
+  {
+   "id": "s3.5.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "To investigate the underlying factors that might contribute to lower-bound performance, we defined the difference between the reconstructed image from each team and the reference for each radiologist as $D_{mn}$:",
+   "zh": "为探究可能导致性能下界的潜在因素，我们把每支队伍的重建图像与参考图在每个放射科医生上的差异定义为 $D_{mn}$："
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "level": null,
+   "section": "results",
+   "en": "$D_{mn} = R_{mn} - R_{m,\\text{Ref}},$ (4)",
+   "num": 4,
+   "latex": "D_{mn} = R_{mn} - R_{m,\\text{Ref}},",
+   "zh": "第 $m$ 位医生对第 $n$ 张重建输出的差异分数：重建评分减去参考评分。",
+   "note": "第 $m$ 位医生对第 $n$ 张重建输出的差异分数：重建评分减去参考评分。",
+   "aliases": [
+    "E4"
+   ]
+  },
+  {
+   "id": "s3.5.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "where $D_{mn}$ represents the difference score for the $m^{\\mathrm{th}}$ radiologist on the $n^{\\mathrm{th}}$ reconstructed output, $R_{m,\\mathrm{Ref}}$ is the radiologist's rating for the reference image, and $R_{mn}$ is the rating for the $n^{\\mathrm{th}}$ reconstructed output. To account for individual radiologists' variability in ratings, we applied z-score normalization, adjusting for the mean $\\mu_m$ and standard deviation $\\sigma_m$ of each radiologist's scores:",
+   "zh": "其中 $D_{mn}$ 表示第 $m$ 位放射科医生对第 $n$ 张重建输出的差异分数，$R_{m,\\mathrm{Ref}}$ 是该医生对参考图像的评分，$R_{mn}$ 是对第 $n$ 张重建输出的评分。为考虑各位医生评分尺度的差异，我们采用 z-score 归一化，用每位医生分数的均值 $\\mu_m$ 与标准差 $\\sigma_m$ 校正："
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "level": null,
+   "section": "results",
+   "en": "$Z_{mn} = \\frac{D_{mn} - \\mu_{m}}{\\sigma_{m}}.$ (5)",
+   "num": 5,
+   "latex": "Z_{mn} = \\frac{D_{mn} - \\mu_{m}}{\\sigma_{m}}.",
+   "zh": "按医生做 z-score：先减该医生的均值 $\\mu_m$、再除标准差 $\\sigma_m$，消除个人打分尺度差异。",
+   "note": "按医生做 z-score：先减该医生的均值 $\\mu_m$、再除标准差 $\\sigma_m$，消除个人打分尺度差异。",
+   "aliases": [
+    "E5"
+   ]
+  },
+  {
+   "id": "s3.5.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "This normalization transforms the scores to a zero-mean, unit-variance distribution, allowing for a more consistent comparison across radiologists. The radiologist's overall rating for the $m^{\\mathrm{th}}$ reconstructed image was then obtained by averaging the normalized scores",
+   "zh": "这一归一化把分数变换为零均值、单位方差的分布，使跨医生的比较更一致。第 $m$ 张重建图像的医生总体评分，随后由归一化分数 $Z_{mn}$ 跨所有医生平均得到，方法参照 Mason 等[53](#bib.r53)。"
+  },
+  {
+   "id": "s3.5.p5",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Fig. 6 b,e illustrate the relationship between the SSIM, PSNR, NMSE metrics, and the normalized radiologist ratings $Z_n$ for Task 1 and Task 2. A cubic polynomial regression was performed between the radiologist score $Z_{mn}$ and the objective metrics to analyze the correlation. Since radiologist ratings were discrete, we aggregated their normalized scores using the median to minimize the influence of outliers.",
+   "zh": "图 6b、e 展示了任务 1 与任务 2 中 SSIM、PSNR、NMSE 指标与归一化放射科评分 $Z_n$ 的关系。我们对医生评分 $Z_{mn}$ 与客观指标做了三次多项式回归以分析相关性。由于医生评分是离散的，我们用中位数聚合其归一化分数以减小离群值影响。"
+  },
+  {
+   "id": "s3.5.p6",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "As shown in Fig. 6 b,e, higher values on the x-axis correspond to reconstructed images that better match the reference image. Interestingly, the widely used SSIM metric, which measures image similarity to the reference, decreased as the reconstructed image performed better than the reference. This suggests that SSIM may not fully capture the perceptual quality of images that outperformed the reference in certain cases. Fig. 6 c,f present modality rankings based on normalized radiologist scores. In Task 1, black-blood imaging, an unseen modality, showed the worst performance likely due to its unique characteristics or the challenges posed by its data distribution, which may differ from the other modalities seen during training. In Task 2, the most challenging modality is tagging, as evidenced by its lower radiologist scores. This is because the spatial tagging gradients applied during acquisition introduce periodic modulation in the myocardium, resulting in characteristic stripe and grid patterns in k-space [54](#bib.r54). While these patterns can be accurately reconstructed under full sampling, they are particularly vulnerable to degradation under highly accelerated undersampling, posing great challenges for reconstruction methods. Nevertheless, when tagging cannot be reliably reconstructed, a feasible and efficient alternative for strain analysis is feature tracking on cine images, which is also widely used in clinical practice[54](#bib.r54). However, a notable trend observed in both tasks is the consistent out-performance of the aorta sagittal modality. In both Task 1 and Task 2, the reconstructed images for the aorta sagittal modality scored higher than the corresponding reference images, as shown by the positive radiologist scores. The aorta sagittal modality stands out as an example where the reconstructed images exceeded the original reference in terms of perceptual quality.",
+   "zh": "如图 6b、e 所示，x 轴数值越高对应重建图像与参考越接近。有趣的是，广泛使用的 SSIM（衡量与参考的图像相似度）在重建图像表现优于参考时反而下降。这说明 SSIM 可能无法完整刻画在某些情况下超越参考的图像的感知质量。图 6c、f 给出基于归一化医生评分的模态排名。任务 1 中，black-blood 这一未见模态表现最差，可能因其特性独特，或其数据分布与训练中见过的模态不同。任务 2 中最具挑战的模态是 tagging，其医生评分较低。这是因为采集时施加的空间标记梯度会在心肌中引入周期性调制，在 k 空间中形成特征性的条纹与网格图样[54](#bib.r54)。这些图样在全采样下可以准确重建，但在高度加速欠采样下尤其容易退化，对重建方法构成很大挑战。不过，当 tagging 无法可靠重建时，应变分析的一个可行且高效的替代方案是在 cine 图像上做特征追踪，这在临床实践中也被广泛使用[54](#bib.r54)。两个任务中都观察到的一个显著趋势是主动脉矢状位模态持续表现更好：在任务 1 与任务 2 中，主动脉矢状位的重建图像医生评分都高于对应参考图，表现为正评分。主动脉矢状位是一个典型例子，其重建图像在感知质量上超过了原始参考。"
+  },
+  {
+   "id": "F7",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 7: The SSIM, PSNR and NMSE for the unseen modalities black-blood and 2D flow evaluated across the top five teams in Task 1.",
+   "zh": "图 7：任务 1 前五名在未见模态 black-blood 与 2D flow 上的 SSIM、PSNR 与 NMSE。"
+  },
+  {
+   "id": "F8",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 8: The normed radiologist rating for different sampling patterns evaluated under different acceleration factors in Task 2.",
+   "zh": "图 8：任务 2 中不同采样模式在不同加速倍数下的归一化放射科评分。"
+  },
+  {
+   "id": "F9",
+   "kind": "figure",
+   "level": null,
+   "section": "inline",
+   "en": "Figure 9: Runtime and Performance Comparison Across Ranked Teams. Larger markers represent models with more parameters. a. PSNR vs. runtime for Task 1. b. SSIM vs. runtime for Task 1. c. PSNR vs. runtime for Task 2. d. SSIM vs. runtime for Task 2.",
+   "zh": "图 9：各排名队伍的运行时间与性能比较。较大的标记表示参数更多的模型。**a.** 任务 1 的 PSNR 与运行时间。**b.** 任务 1 的 SSIM 与运行时间。**c.** 任务 2 的 PSNR 与运行时间。**d.** 任务 2 的 SSIM 与运行时间。"
+  },
+  {
+   "id": "S3.6-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.6 Generalization to unseen modalities",
+   "zh": "3.6 对未见模态的泛化"
+  },
+  {
+   "id": "s3.6.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "One of the core questions in Task 1 was whether a model trained on a subset of modalities could generalize to reconstruct entirely new modality types. We evaluated the top five teams' performance on two unseen modalities: black-blood and 2D flow. Fig. 7 shows that performance rankings remained largely consistent between seen and unseen modalities, indicating strong generalization capabilities. While M4 slightly outperformed M3 on 2D flow imaging in terms of SSIM and PSNR, the relative rankings for the black-blood modality remained stable, showing only minor variations in NMSE metrics. Overall, the performance on the unseen modalities is comparable to that on the seen modalities, suggesting that the models are robust and generalize well across different types of data.",
+   "zh": "任务 1 的核心问题之一是：在部分模态子集上训练的模型能否泛化去重建全新的模态类型。我们评估了前五名在两个未见模态（black-blood 与 2D flow）上的表现。图 7 显示，已见与未见模态之间的性能排名大体一致，说明泛化能力较强。虽然 M4 在 2D flow 成像的 SSIM 与 PSNR 上略优于 M3，但 black-blood 模态的相对排名保持稳定，只有 NMSE 指标出现小幅变化。总体而言，未见模态上的表现与已见模态相当，说明模型稳健、能较好地跨不同类型数据泛化。"
+  },
+  {
+   "id": "S3.7-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.7 Robustness across sampling patterns",
+   "zh": "3.7 跨采样模式的稳健性"
+  },
+  {
+   "id": "s3.7.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Task 2 pushed participants to create a model that works under a spectrum of k-space undersampling patterns and acceleration rates, from regular Cartesian masks to highly irregular pseudo-radial masks, with acceleration factors ranging from 4$\\times$ up to 24$\\times$. Focusing on the generalization in the sampling domain, we compared different undersampling patterns under the same acceleration factors (AFs). With increasing AFs, the behavior of the undersampling patterns becomes more evident in the SSIM values. The k-t uniform Cartesian sampling pattern showed a noticeable decrease in SSIM at higher AFs, accompanied by wider interquartile ranges, indicating increased performance variability. This degradation likely stems from insufficient k-space coverage in uniform sampling at higher AFs. In contrast, the k-t radial pattern maintained the highest SSIM values across all AFs, with consistently narrow interquartile ranges indicating stable performance. This robustness likely results from the radial pattern's structured k-space coverage. The k-t Gaussian Cartesian pattern yielded intermediate SSIM values with lower variability than k-t uniform, but remained inferior to k-t radial in consistency and overall performance. This demonstrates that while all three sampling patterns perform reasonably well under lower AFs, the k-t radial pattern stands out for its superior and stable performance at higher AFs. The increase in AF amplifies the differences between the patterns, with radial sampling emerging as the most reliable choice for maintaining high-quality reconstructions in Task 2 (Fig. 8).",
+   "zh": "任务 2 促使参赛者构建能在多种 k 空间欠采样模式与加速倍率下工作的模型——从规则笛卡尔掩模到高度不规则的伪径向掩模，加速倍数从 4× 到 24×。为聚焦采样域的泛化，我们在相同加速倍数下比较不同欠采样模式。随着 AF 增大，欠采样模式的行为差异在 SSIM 上更明显。k-t uniform 笛卡尔采样在高 AF 下 SSIM 明显下降，四分位距变宽，表明性能波动增大；这一退化可能源于 uniform 采样在高 AF 下 k 空间覆盖不足。相比之下，k-t 径向模式在所有 AF 下保持最高 SSIM，四分位距持续较窄，表明性能稳定；这种稳健性可能来自径向模式结构化的 k 空间覆盖。k-t 高斯笛卡尔模式的 SSIM 居中，波动小于 k-t uniform，但在一致性与总体性能上仍不及 k-t 径向。这说明三种采样模式在较低 AF 下都表现尚可，而 k-t 径向在高 AF 下以更优且更稳定的性能脱颖而出。AF 增大放大了模式间的差异，径向采样成为任务 2 中维持高质量重建最可靠的选择（图 8）。"
+  },
+  {
+   "id": "T7",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 7: Computational consumptions of all participating teams in Task 1, including latency and throughput analyses.",
+   "zh": "任务 1 所有参赛队伍的计算开销，含延迟与吞吐分析。"
+  },
+  {
+   "id": "T8",
+   "kind": "table",
+   "level": null,
+   "section": "inline",
+   "en": "Table 8: Computational consumptions of all participating teams in Task 2, including latency and throughput analyses.",
+   "zh": "任务 2 所有参赛队伍的计算开销，含延迟与吞吐分析。"
+  },
+  {
+   "id": "S3.8-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "results",
+   "en": "3.8 Model complexity",
+   "zh": "3.8 模型复杂度"
+  },
+  {
+   "id": "s3.8.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "results",
+   "en": "Fig. 9 visualizes the relationship between model parameters, inference time, and performance metrics, with detailed computational requirements presented in Table VII and Table VIII. Unrolled optimization methods emerged as a popular baseline approach, which generally led to longer inference times. As shown in Fig. 9, Table V, and Table VI, it is clear that the inclusion of unrolling plays a key role in the increased inference time. Teams that implemented unrolled optimization showed longer inference times despite having varying model sizes. In contrast, teams without unrolled optimization achieved faster inference even with larger model parameters. This suggests that the iterative nature of unrolled optimization significantly influences computational efficiency, independent of model complexity.",
+   "zh": "图 9 可视化了模型参数、推理时间与性能指标之间的关系，详细计算需求见表 VII 与表 VIII。展开优化方法成为流行的基线方案，通常带来更长的推理时间。如图 9、表 V 与表 VI 所示，是否包含展开对推理时间的增加起关键作用：实现展开优化的队伍尽管模型大小不同，推理时间都更长；相反，未做展开优化的队伍即使参数量更大也能达到更快的推理。这说明展开优化的迭代特性显著影响计算效率，且与模型复杂度无关。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "discussion",
+   "en": "4 Discussion",
+   "zh": "4 讨论"
+  },
+  {
+   "id": "s4.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "The CMRxRecon2024 challenge was designed as a benchmark platform to evaluate and promote the development of modality- and sampling-universal learning-based reconstruction models that can be integrated into clinical applications. A key goal of the challenge was to enable these models to generalize effectively to out-of-distribution data, including unseen modalities and undersampling schemes, ensuring robust performance across diverse clinical acquisition settings. The main difference between CMRxRecon2024 and CMRxRecon2023 is that this year's challenge places a greater emphasis on the generalization ability of models. As a result, both tasks we designed aim for one-for-multiple and out-of-distribution evaluation, which are also the biggest challenges currently faced by learning-based models. By providing the code library and tutorials for various acquisition patterns, the challenge facilitated a better understanding of CMR reconstruction in clinical scenarios.",
+   "zh": "CMRxRecon2024 挑战赛被设计为一个基准平台，用于评估并推动可集成到临床应用中的模态与采样通用学习型重建模型的发展。挑战赛的一个关键目标是让这些模型能有效泛化到分布外数据，包括未见模态与欠采样方案，从而在多样临床采集设置下保持稳健性能。CMRxRecon2024 与 CMRxRecon2023 的主要区别在于，本届更强调模型的泛化能力。因此我们设计的两个任务都面向「一以当多」与分布外评估——这也是当前学习型模型面临的最大挑战。通过提供针对多种采集模式的代码库与教程，挑战赛促进了对临床场景下 CMR 重建的更好理解。"
+  },
+  {
+   "id": "s4.p2",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Through a detailed analysis of the results submitted to the challenge, several effective approaches emerged:",
+   "zh": "通过对提交结果的详细分析，浮现出若干有效方法："
+  },
+  {
+   "id": "s4.p3",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Improved Physical Consistency in Deep Unrolling Networks: Integrating traditional iterative reconstruction techniques into deep unrolling networks enhances adaptability, allowing a single model to generalize across various acquisition schemes. Traditional methods [55](#bib.r55) [56](#bib.r56) estimate or acquire coil sensitivity maps (CSMs) before reconstruction, typically using a fixed calibration region in k-space. However, their accuracy deteriorates when the number of auto-calibration signal lines is limited, leading to suboptimal reconstructions. The E2E-VarNet [46](#bib.r46) addresses this limitation by dynamically learning CSMs as part of the network, rather than relying on precomputed maps. This is achieved through a learnable sensitivity map estimation module, which refines the CSMs iteratively based on global structural patterns in the data. To ensure stability, the maps are normalized using the Diagonal Sum-to-One constraint, preventing inconsistencies across coils. Most state-of-the-art methods follow this structure, typically updating the CSMs within the data consistency step of an unrolled network [57](#bib.r57). This joint optimization of CSM estimation and image reconstruction strengthens physical consistency, ensuring that the model effectively balances data-driven learning with MRI physics.",
+   "zh": "**深度展开网络中更强的物理一致性**：把传统迭代重建技术融入深度展开网络可增强适应性，使单一模型能泛化到多种采集方案。传统方法[55](#bib.r55) [56](#bib.r56)在重建前估计或采集线圈敏感度图（CSM），通常使用 k 空间中固定的校准区域；当自校准信号线数量有限时，其精度会下降，导致重建次优。E2E-VarNet[46](#bib.r46)通过把 CSM 作为网络的一部分动态学习，而不是依赖预计算图，解决了这一局限。它借助可学习的敏感度图估计模块，基于数据的全局结构模式迭代精修 CSM；为保证稳定性，图用对角和为一（Diagonal Sum-to-One）约束归一化，避免线圈之间的不一致。多数最先进方法遵循这一结构，通常在展开网络的数据一致性步骤内更新 CSM[57](#bib.r57)。CSM 估计与图像重建的这种联合优化强化了物理一致性，确保模型有效平衡数据驱动学习与 MRI 物理。"
+  },
+  {
+   "id": "s4.p4",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Prompt-based Learning with Adaptive Representations: A universal MRI reconstruction model should be highly adaptive to diverse sampling patterns and imaging modalities, ensuring robust performance across different acquisition settings. To achieve this, many advanced methods incorporated domain-specific learnable parameters through prompt-based deep learning priors, enabling the model to dynamically adjust its feature extraction and reconstruction process based on the input characteristics. Prompt-based learning, initially popularized in natural language processing has been adapted for image restoration [44](#bib.r44) [58](#bib.r58). The idea is to condition the model on different types of inputs by injecting additional learnable parameters as prompts, allowing a single model to adapt dynamically to different tasks. In Prompt-MR [51](#bib.r51), this concept is used to condition the MRI reconstruction model based on different modalities, views, undersampling patterns, and acceleration factors. The prompts are injected at multiple levels of the encoder-decoder architecture to guide feature extraction and reconstruction. MRI reconstruction requires both global context (e.g., contrast variations across slices) and local details (e.g., preserving edge sharpness in images). By incorporating learnable parameters as prompts within the network, it can learn adaptive representations conditioned on different types of input data, making it versatile and eliminating the need for multiple separately trained models.",
+   "zh": "**基于提示的自适应表示学习**：通用的 MRI 重建模型应对多样采样模式与成像模态高度自适应，确保在不同采集设置下都稳健。为此，许多先进方法通过基于提示的深度学习先验引入领域特定的可学习参数，使模型能根据输入特性动态调整特征提取与重建过程。基于提示的学习最初在自然语言处理中兴起，后被移植到图像复原[44](#bib.r44) [58](#bib.r58)。其思想是通过注入额外可学习参数作为提示，让模型以不同类型的输入为条件，从而让单一模型动态适应不同任务。在 Prompt-MR[51](#bib.r51) 中，这一概念被用于让 MRI 重建模型以不同模态、视图、欠采样模式与加速倍数为条件；提示被注入编码器-解码器架构的多个层级以引导特征提取与重建。MRI 重建既需要全局上下文（如跨层面的对比度变化），也需要局部细节（如保持图像边缘锐度）。把可学习参数作为提示纳入网络，可以学到以不同类型输入数据为条件的自适应表示，使模型通用并免去分别训练多个模型的需要。"
+  },
+  {
+   "id": "s4.p5",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "\\text{bf}{Universal Models——Generalization Beyond the Reference:} An unexpected finding is that several methods demonstrated capabilities exceeding traditional reference-based reconstructions (Fig. 6 a,d). Although our tasks did not require participants to reconstruct images with quality exceeding the reference, nor did we ask them to address artifacts or noise in the acquired images, we did observe that in some results where the reference had flaws, the image quality achieved by the participating teams demonstrated performance surpassing that of the reference. While SSIM measures the similarity between the reference and reconstructed images, it is insufficient as the sole evaluation metric for assessing superior outcomes. A notable example is the aorta sagittal modality, where traditional reconstructed images exhibit inhomogeneity within the aorta. It should be noted that, despite their clinical quality, these GRAPPA-based reference reconstructions may still contain residual artifacts or minor bias arising from the extended acquisition window and intrinsic limitations of parallel-imaging reconstruction. In this context, acquisition-related factors may also contribute to the observed differences. More complete k-space acquisitions often require longer breath-hold durations, which can increase variability due to motion artifacts, and hemodynamic turbulence in the aorta may be smoothed in sagittal reconstructions, sometimes leading to perceived improvements in image quality. Since the input images are undersampled and the model is trained under the supervision of the reference, the universal model has the capability to enhance degraded images beyond the quality of the given reference. The multi-modality dataset includes high-quality cine images and comparatively lower-quality aorta sagittal images (Fig. 6a,d). Consequently, the universal model, trained across these diverse modalities, was able to leverage information from higher-quality data to reconstruct images that, in some cases, exceed the reference in perceptual quality—especially when the reference image is itself suboptimal. This suggests universal models' potential in addressing broader CMR reconstruction challenges.",
+   "zh": "**通用模型——超越参考的泛化**：一个意外的发现是，若干方法展现出超越传统「以参考为导向」重建的能力（图 6a、d）。虽然我们的任务并不要求参赛者重建出质量超过参考的图像，也没有要求他们处理采集图像中的伪影或噪声，但我们确实观察到，在一些参考图本身有缺陷的结果中，参赛队伍取得的图像质量超过了参考。SSIM 衡量参考与重建图像之间的相似度，因此不足以作为评估「更优结果」的唯一指标。主动脉矢状位是一个显著例子：传统重建图像在主动脉内呈现不均匀性。需要指出，尽管这些基于 GRAPPA 的参考重建具有临床质量，但仍可能因采集窗口延长与并行成像重建的固有局限而含有残余伪影或轻微偏差。在此背景下，采集相关因素也可能促成观察到的差异：更完整的 k 空间采集往往需要更长的屏气时间，可能因运动伪影增加变异性；主动脉中的血流湍流在矢状位重建中可能被平滑，有时反而让人觉得图像质量提升。由于输入图像是欠采样的，而模型是在参考监督下训练的，通用模型有能力把退化图像提升到超过给定参考的质量。多模态数据集包含高质量 cine 图像与相对低质量的主动脉矢状位图像（图 6a、d）。因此，在这些多样模态上训练的通用模型能够利用更高质量数据的信息，重建出在感知质量上有时超过参考的图像——尤其当参考图本身欠佳时。这提示通用模型在应对更广泛 CMR 重建挑战上的潜力。"
+  },
+  {
+   "id": "s4.p6",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Local RAM and Computational Resources: The multi-coil and multi-frame features of CMR data, accompanied by the huge number of model parameters, pose significant challenges for scaling universal models. Limitations in local RAM and GPU memory can hinder the development of universal models, which require substantial computational resources for training and inference. As outlined in Table V and Table VI, the participating teams employed a range of hardware configurations, from high-end GPUs like the A100 to more accessible options such as the RTX3090. While these setups achieved competitive performance, the substantial computational demands of foundation models highlight the need for innovative strategies to reduce resource requirements. Meanwhile, models with a larger number of parameters tend to exhibit better universal reconstruction capabilities, implying that the continuous acquisition of larger-scale datasets is likely to be pivotal in driving the ongoing enhancement of performance.",
+   "zh": "**本机内存与计算资源**：CMR 数据的多线圈、多帧特性，加上庞大的模型参数，为扩展通用模型带来显著挑战。本机 RAM 与 GPU 显存的限制会阻碍通用模型的开发，而这类模型需要大量计算资源用于训练与推理。如表 V 与表 VI 所示，参赛队伍使用了从 A100 这类高端 GPU 到 RTX3090 这类更易获得的硬件配置。这些配置虽然取得了有竞争力的性能，但基础模型的巨大计算需求凸显出降低资源需求的创新策略的必要性。同时，参数量更大的模型往往表现出更好的通用重建能力，这意味着持续获取更大规模的数据集很可能是推动性能持续提升的关键。"
+  },
+  {
+   "id": "s4.p7",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Evaluation Metrics——Inconsistency Between Radiologists' Rating and Objective Metrics: We examine a potential conflict between radiologists' rating and SSIM as evaluation metrics, as shown in Table III and IV. SSIM, widely used in reconstruction challenges [50](#bib.r50) [33](#bib.r33), emphasizes pixel-wise structural similarity. However, it does not always align with radiological interpretations that are crucial for clinical decision-making [53](#bib.r53). This disparity underscores the need for evaluation metrics that balance structural fidelity with clinical relevance. Regarding the reader study, we acknowledge that restricting evaluation to the top five teams may introduce selection bias by excluding lower-ranked outputs. This design choice, however, was primarily driven by the practical constraints of the radiologists’ workload. Each radiologist needs to evaluate more than 1,000 images per task, encompassing all modalities, sampling patterns, and anatomical views. This extensive reading already represented a substantial commitment of time and effort. Under these circumstances, limiting the reader study to the top-performing teams was a balanced compromise that ensured full modality coverage and statistical robustness while maintaining feasibility. Ideally, future editions could extend the evaluation to all teams if resources allow, but the current design provides a rigorous and representative analysis within practical constraints. Moreover, this setting was announced at the beginning of the challenge, and therefore we need to follow this predefined scheme for the final ranking. Additional inter-reader reliability was quantitatively assessed using ICC (two-way mixed). Based on reader-wise z-normalized scores, the agreement reached a moderate level (Task 1: ICC(3,k) = 0.353; Task 2: ICC(3,k) = 0.379), suggesting that the three radiologists exhibited similar ranking tendencies but differed in their individual scoring scales. An important factor that limit the scoring consistency is that all datasets have undergone strict quality control before release, and images with clearly poor reconstruction quality were excluded. As a result, most of the evaluated images were of high quality, and the remaining perceptual differences were subtle, which further limited the inter-reader variance. Another important factor is the intrinsic subjectivity of qualitative image assessment, as radiologists may focus on different perceptual attributes such as artifact suppression, texture naturalness, or edge sharpness when forming their overall judgments. To address these challenges, future reader studies will adopt a structured multi-dimensional scoring protocol that separates evaluations of artifacts, contrast, texture, and anatomical delineation, supported by standardized scoring guidelines and representative examples. This design is expected to improve inter-reader consistency, enhance interpretability, and strengthen the clinical relevance of the evaluation.",
+   "zh": "**评价指标——放射科评分与客观指标的不一致**：我们考察放射科评分与 SSIM 作为评价指标之间可能存在的冲突，如表 III 与表 IV 所示。SSIM 在重建挑战中被广泛使用[50](#bib.r50) [33](#bib.r33)，强调逐像素的结构相似性，但它并不总与放射学解读一致，而后者对临床决策至关重要[53](#bib.r53)。这一差距凸显出需要兼顾结构保真与临床相关性的评价指标。关于读者研究，我们承认把评价限制在前五名可能因排除排名较低的输出而引入选择偏差。不过，这一设计主要受放射科医生工作量的现实限制驱动：每位医生每个任务需要评估 1000 张以上图像，涵盖所有模态、采样模式与解剖视图，这样大规模的阅片已经是相当大的时间与精力投入。在此条件下，把读者研究限制在表现最好的队伍是一个平衡的折衷，既保证了完整的模态覆盖与统计稳健性，又保持了可行性。理想情况下，未来届次若资源允许可以把评价扩展到所有队伍，但当前设计在现实约束内提供了严谨且有代表性的分析。此外，该设置在挑战赛开始时即已公布，因此最终排名必须遵循这一预设方案。我们另用 ICC（双向混合）定量评估了读者间信度：基于按读者 z 归一化的分数，一致性达到中等水平（任务 1：ICC(3,k)=0.353；任务 2：ICC(3,k)=0.379），说明三位医生具有相似的排序倾向，但个人评分尺度不同。限制评分一致性的一个重要因素是，所有数据集在发布前都经过严格质量控制，重建质量明显很差的图像已被剔除；因此大多数被评价图像质量都很高，剩余的感知差异细微，进一步限制了读者间方差。另一个重要因素是定性图像评价固有的主观性：医生在形成总体判断时可能关注不同的感知属性，如伪影抑制、纹理自然度或边缘锐度。为应对这些挑战，未来的读者研究将采用结构化的多维评分协议，把伪影、对比度、纹理与解剖勾画的评价分开，并配以标准化评分指南与代表性示例。这一设计有望提升读者间一致性、增强可解释性并强化评价的临床相关性。"
+  },
+  {
+   "id": "s4.p8",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "As part of the CMRxRecon series, we have been building the dataset and challenge gradually and strategically. Following last year's single-modality reconstruction task on cine and mapping, the present CMRxRecon2024 phase focuses on developing and validating a modality- and sampling-universal reconstruction framework across multiple sequences, including tagging, 2D flow, black-blood, LVOT, aorta-tra and aorta-sag. In this phase, our key priorities are to establish a well-controlled benchmark using 3T data from healthy volunteers acquired on a single vendor and within a single centre, ensuring technical consistency and facilitating cross-modality evaluation. Building on this foundation, subsequent phases of the CMRxRecon series will progressively extend toward multi-centre, multi-vendor datasets that include both healthy participants and patients with diverse cardiovascular diseases such as hypertrophic and dilated cardiomyopathy, myocardial infarction, coronary artery disease and arrhythmias. Data acquisition across scanners from GE, Philips, Siemens and United Imaging, covering field strengths beyond 3T and sequences such as TrueFISP (cine and tagging), FLASH (mapping and dark-blood) and TSE (T2-weighted imaging), will enable vendor-independent benchmarking and field-strength robustness analyses. We also plan to include electrocardiogram (ECG) signals to enable more accurate synchronization of image acquisition with cardiac phases. This will allow more reliable quantification of dynamic cardiac function, blood flow parameters, and myocardial tissue characterization. In parallel, future work will extend the reconstruction framework from magnitude-focused to phase-resolved imaging, enabling the recovery of velocity-encoded and flow-sensitive information. This expansion will support phase-contrast MRI applications for quantitative assessment of hemodynamic parameters and velocity fields under different VENC settings, advancing universal reconstruction toward comprehensive, physiology-informed cardiac imaging. In addition, quantitative domain-shift analyses (e.g., cross-vendor or acceleration-factor–stratified error) are planned within the upcoming multi-centre extensions to evaluate model generalizability. Although the current reference images are reconstructed using clinically adopted 2$\\times$ GRAPPA to balance scan efficiency and image quality, such reconstructions may still contain residual artifacts or bias due to extended acquisition windows and the intrinsic limitations of parallel imaging, particularly in challenging regions such as the aorta where complex flow patterns can amplify inconsistencies. Systematic analyses will help distinguish genuine reconstruction improvements from GRAPPA-related differences, ensuring that benchmark performance reflects true methodological advances. Finally, while CMRxRecon2023 relied primarily on objective image-quality metrics, the current challenge introduces expert radiologists’ evaluations to complement quantitative measures. In this phase, we prioritize reproducibility and interpretability across modalities, while the challenge will continue to evolve with the inclusion of clinically meaningful metrics such as segmentation accuracy, functional indices, and physiologically relevant parameters (e.g., biventricular volumes, T1/T2-mapping accuracy, strain and aortic flow). Through this continuous and open evaluation design, we aim to progressively bridge quantitative assessment with clinical interpretation and foster the development of reconstruction methods aligned with diagnostic needs.",
+   "zh": "作为 CMRxRecon 系列的一部分，我们一直在逐步、有策略地建设数据集与挑战赛。继去年针对 cine 与 mapping 的单模态重建任务之后，本期 CMRxRecon2024 聚焦于开发并验证跨多个序列（包括 tagging、2D flow、black-blood、LVOT、主动脉横断与矢状位）的模态与采样通用重建框架。在本阶段，我们的关键优先事项是用单一厂商、单中心采集的健康志愿者 3T 数据建立良好控制的基准，保证技术一致性并便于跨模态评估。在这一基础上，CMRxRecon 系列的后续阶段将逐步扩展到多中心、多厂商数据集，纳入健康参与者与患有肥厚型/扩张型心肌病、心肌梗死、冠心病与心律失常等心血管疾病的患者。跨 GE、Philips、Siemens 与联影扫描仪的数据采集，覆盖 3T 以上场强以及 TrueFISP（cine 与 tagging）、FLASH（mapping 与黑血）与 TSE（T2 加权成像）等序列，将支持与厂商无关的基准测试与场强稳健性分析。我们还计划纳入心电（ECG）信号，以便更准确地把图像采集与心动周期同步，这将支持对动态心功能、血流参数与心肌组织特征的更可靠量化。与此同时，未来工作将把重建框架从以幅度为主扩展到相位分辨成像，从而恢复速度编码与血流敏感信息。这一扩展将支持相位对比 MRI 在不同 VENC 设置下对血流动力学参数与速度场的定量评估，推动通用重建走向全面的、融入生理信息的心脏成像。此外，计划在即将开展的多中心扩展中引入定量的域偏移分析（如跨厂商或按加速倍数分层的误差），以评估模型的泛化性。尽管当前参考图像使用临床采用的 2× GRAPPA 重建以平衡扫描效率与图像质量，这类重建仍可能因采集窗口延长与并行成像的固有局限而含有残余伪影或偏差，尤其在主动脉这类复杂血流模式会放大不一致的困难区域。系统分析将有助于区分真正的重建改进与 GRAPPA 相关的差异，确保基准性能反映真实的方法进步。最后，CMRxRecon2023 主要依赖客观图像质量指标，而本届挑战赛引入专家放射科医生的评价来补充定量测量。在本阶段，我们优先保证跨模态的可复现性与可解释性，同时挑战赛将继续演进，纳入具有临床意义的指标，如分割精度、功能指标与生理相关参数（例如双心室容积、T1/T2 mapping 精度、应变与主动脉血流）。通过这一持续、开放的评价设计，我们力求逐步把定量评估与临床解读衔接起来，促进与诊断需求对齐的重建方法发展。"
+  },
+  {
+   "id": "s4.p9",
+   "kind": "paragraph",
+   "level": null,
+   "section": "discussion",
+   "en": "Technical advances in MRI encoding and reconstruction demonstrated by this challenge offer potential clinical benefits. Improved reconstruction techniques reliably generate high-quality images from undersampled data, substantially enhancing visual image assessment through increased image contrast, reduced noise, and clearer anatomical definition. These improvements empower radiologists with greater diagnostic confidence, reduce interpretation variability, and significantly decrease cognitive workload. Shorter scan times directly enhance patient comfort, reduce motion artifacts and broaden access to comprehensive imaging protocols—facilitating earlier disease detection and precision treatment planning. Furthermore, the production of large, high-quality imaging datasets through these accelerated reconstruction methods strongly supports advanced downstream analyses such as automated segmentation, radiomics, and predictive modeling. Ultimately, the clinical value of the CMRxRecon2024 challenge lies in translating cutting-edge AI research into routine clinical practice, improving patient outcomes, and advancing personalized cardiovascular healthcare.",
+   "zh": "本挑战赛所展示的 MRI 编码与重建技术进步具有潜在的临床价值。改进的重建技术能可靠地从欠采样数据生成高质量图像，通过提升图像对比度、降低噪声与更清晰的解剖边界显著改善视觉图像评估。这些改进让放射科医生拥有更强的诊断信心、降低解读变异性，并显著减轻认知负担。更短的扫描时间直接提升患者舒适度、减少运动伪影，并拓宽对完整成像协议的获取——有助于更早发现疾病与精准治疗规划。此外，通过这些加速重建方法产生的大规模高质量影像数据集，有力支撑了自动分割、影像组学与预测建模等下游高级分析。最终，CMRxRecon2024 挑战赛的临床价值在于把前沿 AI 研究转化为常规临床实践，改善患者结局，并推动个性化心血管医疗。"
+  },
+  {
+   "id": "ack-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "ack",
+   "en": "Acknowledgments",
+   "zh": "致谢"
+  },
+  {
+   "id": "ack.p1",
+   "kind": "paragraph",
+   "level": null,
+   "section": "ack",
+   "en": "We also want to thank Meng Ye and Leon Axel from Team CBIM, Yajing Zhang from Team CMRxRecon2024-qiteam, Fumin Guo from Team GuoLab, Calder Sheagren from Team SunnySD, Lijun Zhang and Yi Chen from Team imr, and Chinmay Rao from Team LUMC for their efforts in the challenge.",
+   "zh": "我们还要感谢 CBIM 队的 Meng Ye 与 Leon Axel、CMRxRecon2024-qiteam 队的 Yajing Zhang、GuoLab 队的 Fumin Guo、SunnySD 队的 Calder Sheagren、imr 队的 Lijun Zhang 与 Yi Chen，以及 LUMC 队的 Chinmay Rao 在挑战赛中的付出。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "赛制、贡献与时间线：两个任务各考什么",
+   "caption": "图 1：挑战任务、贡献与时间线。**a.** 该示意图展示两个挑战任务及其涉及的数据与模态。任务 1 聚焦模态通用性，在已见模态上训练，并在已见（cine、tagging、T1 mapping、T2 mapping）与未见（black-blood、2D flow）病例上测试。任务 2 强调采样通用性，在多种 3D 采样方案上训练，推理时使用单一模型。评估包括客观指标与放射科医生评分。贡献包括平台基准、社区评测标准，以及带代码资源的工具箱。**b.** 时间线与参与情况汇总。",
+   "image": "cmrxrecon2024-assets/figure-01.webp",
+   "original": "cmrxrecon2024-assets/figure-01.webp",
+   "read": [
+    "上半部分左侧是任务 1 的数据流：训练只用四种已见模态（cine、tagging、T1 mapping、T2 mapping）的欠采样 k 空间，测试时额外加入 black-blood LGE 与 2D flow 两种从未出现过的模态；掩模固定为 2D 笛卡尔 uniform ×4/×8/×10。",
+    "上半部分右侧是任务 2：训练与测试的模态相同，但输入换成 3D k-t uniform / Gaussian / Radial 三类掩模、4×–24× 的加速倍数，且必须用**同一个模型**推理。",
+    "中部的 Evaluation 与 Contributions 两块说明了比赛的双轨评价（客观指标 + 放射科评分）与三项产出（平台基准、社区评测标准、工具箱）。",
+    "下半部分 b 是时间线与参与漏斗，标签用的是「作者数」：注册 200 人 / 18 国（中国 144、美国 22、加拿大 9、英国 5、荷兰 3、其他 17）；验证阶段 46 人 / 6 国（中国 29、美国 6、加拿大 5、荷兰 3、土耳其 2、伊朗 1）；提交 34 人 / 7 国（中国 17、美国 9、荷兰 3、英国 3、土耳其 2 等）。",
+    "时间线：4–10 月开放注册与训练/验证数据，验证提交系统同期开放，8–9 月 mock docker 提交，9–10 月正式 docker 提交，11 月公布最终奖励。"
+   ],
+   "takeaway": "两个任务把「通用」拆成模态维与采样维；任务 1 允许每个加速倍数单独训一个模型，任务 2 才强制单模型覆盖全部轨迹与倍数〔论文 §II-A〕。",
+   "boundary": "图的漏斗统计口径是「人数」（Authors），正文 §III-A 写的是「200 支队伍 / 46 支队伍 / 12 支队伍」，两者不是同一个计数，引用时不要互换。图只给流程，不含任何性能数字。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "前五名的代表性重建与放射科评分",
+   "caption": "图 2：CMRxRecon2024 挑战赛结果。代表性重建图像按任务 1 与任务 2 前五名的排名顺序排列。每张图右下角给出该重建的平均放射科评分。黄色箭头标出不良伪影。",
+   "image": "cmrxrecon2024-assets/figure-02.webp",
+   "original": "cmrxrecon2024-assets/figure-02.webp",
+   "read": [
+    "上半部分 a 是任务 1 的 cine、Uniform-4 病例，从左到右为 M1–M5；右下角评分依次为 5.0、4.5、4.5、4.5、4.0。",
+    "下半部分 b 是任务 2 的 T1 mapping、Uniform-8 病例，从左到右为 S1–S5；评分依次为 5.0、5.0、4.7、4.0、4.0。",
+    "黄色箭头标出评分时被认定为主要缺陷的位置：a 中多落在心外膜/右室附近的条带状结构，b 中多落在心肌内的不均匀处。",
+    "评分与 SSIM 的排序在这里基本同步（M1 最高、M5 最低），但幅度不同：SSIM 从 0.980 到 0.964，评分从 5.0 到 4.0。"
+   ],
+   "takeaway": "这是全篇唯一给出逐队重建图的对照：排名差距在图上看是「细节与伪影」的差距，而不是整体结构错误。",
+   "boundary": "只有两个代表性病例（一个任务一个），不能据此推断各队在其它模态上的相对强弱；图中评分是三名医生的平均值，未给标准差。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "三种主流骨架：Prompt-UNet、vSHARP、E2E-VarNet",
+   "caption": "图 3：表现最佳队伍的主干网络概览。**a.** Prompt-UNet：带提示驱动特征调制的 CNN 架构，用于 MRI 重建。**b.** vSHARP：展开式 ADMM 重建框架，整合可学习去噪器与可微共轭梯度下降（DCGD）。**c.** E2E-VarNet：端到端变分网络，结合迭代式可学习精修（R）、敏感度估计（SME）与软数据一致性（DC），用于多线圈 MRI 重建。",
+   "image": "cmrxrecon2024-assets/figure-03.webp",
+   "original": "cmrxrecon2024-assets/figure-03.webp",
+   "read": [
+    "a 的 Prompt-UNet 是 U 形编码-解码结构：每级 CNN Block 之间有跳连，额外插入 Prompt Block（由 PGM 生成、PIM 交互），提示分量来自正弦编码。它不改变主干，只给每级加一组可学习调制参数。",
+    "b 的 vSHARP 是 ADMM 展开：拉格朗日乘子初始化后，每轮「去噪器 $R_\\theta$ → DCGD（带步长 $w$、对偶变量 $u$）」，下方小框给出 DCGD 的更新式。",
+    "c 的 E2E-VarNet 是 VarNet Block 的级联：每个 Block 内含 SME（U-Net + softmax 得到敏感度图）与软 DC（右下角给出 $k_{t+1}=k_t+M\\odot(y_t-k_t)$、$\\alpha_t=k_t/(1+\\lambda)$ 的形式）。",
+    "三张图对应表 V/VI 里的三类骨架：Prompt-UNet（5 支队伍）、vSHARP（1 支）、E2E-VarNet（2 支）。"
+   ],
+   "takeaway": "冠军路线是「U 形主干 + 提示调制」，不是更深的展开；E2E-VarNet 提供的是最省参数的路线（M5：31 M）。",
+   "boundary": "示意图省略了级数、通道宽度等超参；具体配置只能从各队的 workshop 论文或代码里找，论文未给。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "各队损失函数的构成",
+   "caption": "图 4：任务 1（左）与任务 2（右）所有参赛队伍实现的损失函数。",
+   "image": "cmrxrecon2024-assets/figure-04.webp",
+   "original": "cmrxrecon2024-assets/figure-04.webp",
+   "read": [
+    "任务 1（左）7 支队伍：SSIM 单独用 3 支（M1、M4、M7），SSIM+MSE 1 支（M2），SSIM+MAE+SSIM3D 1 支（M3），SSIM+MAE 1 支（M5），SSIM+VGG+Edge 1 支（M6）。",
+    "任务 2（右）10 支队伍：SSIM 单独 3 支（S1、S3、S9），SSIM+MAE 3 支（S4、S7、S10），SSIM+MAE+SSIM3D 1 支（S2），MAE 单独 1 支（S8），SSIM+VGG+Edge 1 支（S5），SSIM+MAE+交叉熵 1 支（S6）。",
+    "唯一不用 SSIM 的是 S8（MoemilCapy），它同时也是唯一没有物理模型（DC）的队伍，SSIM 掉到 0.773。",
+    "SSIM 的高占比与「SSIM 是主排名指标」直接相关：这是指标驱动的选择，而不是独立的方法学结论。"
+   ],
+   "takeaway": "损失函数的分布高度同质（SSIM 几乎是必选项），所以这张图更像是「大家在追同一个指标」的证据，而不是「哪种损失更好」的消融。",
+   "boundary": "图只给构成，没有给各损失的权重，也没有给单独去掉某一项的对照；不能据此排序各损失项的贡献。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "失败病例与高加速下的指标",
+   "caption": "图 5：困难场景下顶尖队伍的失败病例分析与指标评估。**a.** 任务 1 前五名中表现最差的 5%。**b.** 任务 1 前五名中图像质量较差的一个代表性病例，下方标注欠采样模式与加速倍数，重建图下方附全采样参考图以便比较，黄色箭头标出不良伪影。**c.** 前五名在高加速倍数（任务 1：AF10）下的 SSIM、PSNR 与 NMSE。**d.** 任务 2 前五名中表现最差的 5%。**e.** 任务 2 前五名中图像质量较差的一个病例，标注方式同上。**f.** 前五名在高加速倍数（任务 2：AF24）下的 SSIM、PSNR 与 NMSE。",
+   "image": "cmrxrecon2024-assets/figure-05.webp",
+   "original": "cmrxrecon2024-assets/figure-05.webp",
+   "read": [
+    "a/d 是小提琴图：每个队伍一列，纵轴是 SSIM 的分布，取的是最差 5% 的子集。分布的中位数排序与总表基本一致。",
+    "b/e 是拼图：上行「Recon」是各队重建、下行「Reference」是全采样参考。b 的五列依次是 Tagging Uniform-4、Blackblood Uniform-4、Cine-LVOT Uniform-4、Blackblood Uniform-10、T1map Uniform-4；e 的五列依次是 T2map ktGaussian-12、T1map ktGaussian-20、T2map ktGaussian-20、T1map ktRadial-20、Aorta-Sagittal ktUniform-24。",
+    "c/f 是高加速档的指标柱状/散点：任务 1 看 AF10，任务 2 看 AF24；两者都显示前两名仍保持领先，但 NMSE 的队间差异变大。",
+    "注意 b/e 的标签直接写在图下方（如 \"Tagging Uniform-4\"），读图时先对上「模态 + 掩模 + 倍数」再看伪影类型。"
+   ],
+   "takeaway": "排名在「最差 5%」与「最高加速」两个极端下都基本稳定，说明榜单不是靠简单样本撑起来的。",
+   "boundary": "最差 5% 是事后挑选的子集，没有给重排后的完整名次表与置信区间；b/e 只展示各队一个病例，属于定性示例。"
+  },
+  {
+   "id": "F6",
+   "num": 6,
+   "title": "客观指标与放射科评分的关系，以及「超参考」现象",
+   "caption": "图 6：顶尖提交的客观指标与放射科评价。**a.** 一个重建病例的表现优于参考图像，展示任务 1 前五名的输出。**b.** 任务 1 中 SSIM、PSNR、NMSE 与归一化放射科评分 $Z_n$ 的关系。**c.** 任务 1 各模态的归一化放射科评分 $Z_n$。**d.** 一个重建病例的表现优于参考图像，展示任务 2 前五名的输出。**e.** 任务 2 中 SSIM、PSNR、NMSE 与 $Z_n$ 的关系。**f.** 任务 2 各模态的归一化放射科评分 $Z_n$。",
+   "image": "cmrxrecon2024-assets/figure-06.webp",
+   "original": "cmrxrecon2024-assets/figure-06.webp",
+   "read": [
+    "a/d 是「超参考」病例：最右一列是 2× GRAPPA 参考图，左侧五列是各队重建。a 是主动脉矢状位、Uniform-10，M1–M4 的评分都是 4.7、M5 为 4.3，参考只有 3.0；d 是主动脉矢状位、ktGaussian-12，S1–S4 都是 4.7、S5 为 4.0，参考 3.3。",
+    "b/e 是散点 + 三次多项式拟合：横轴越高表示越接近（甚至超过）参考；作者的结论是 SSIM 在「超过参考」区间反而下降。",
+    "c/f 是各模态的 $Z_n$ 箱线图：任务 1 中 black-blood 最低；任务 2 中 tagging 最低；主动脉矢状位在两个任务里都为正（高于参考）。",
+    "b/e 的横轴方向要看清：它不是「指标值」，而是「与参考的接近程度/医生评分」这一类排序量，所以「曲线下降」指的是 SSIM 与更好的感知质量反向。"
+   ],
+   "takeaway": "SSIM 的目标是「像参考」，而这里的参考本身是 2× GRAPPA 重建；当模型修好了参考的缺陷，SSIM 反而扣分。",
+   "boundary": "三次多项式拟合是为了展示趋势，不是统计模型；样本是前五名 × 有限病例，不能外推成「SSIM 与放射科评分普遍负相关」。"
+  },
+  {
+   "id": "F7",
+   "num": 7,
+   "title": "未见模态上的指标",
+   "caption": "图 7：任务 1 前五名在未见模态 black-blood 与 2D flow 上的 SSIM、PSNR 与 NMSE。",
+   "image": "cmrxrecon2024-assets/figure-07.webp",
+   "original": "cmrxrecon2024-assets/figure-07.webp",
+   "read": [
+    "三个面板分别是 SSIM、PSNR（dB）与 NMSE；每个面板里 M1–M5 各有一对小提琴（浅色 black-blood、深色 flow 2d）。",
+    "排序与总表一致：M1 在 SSIM 与 PSNR 上最高，M5 最低；NMSE 上 M1 与 M2 最小。",
+    "2D flow 的分布整体比 black-blood 更窄（方差更小），说明 flow 对这批模型更容易；black-blood 的长尾更明显。",
+    "M4 在 2D flow 的 SSIM/PSNR 上略优于 M3，对应正文那句「M4 slightly outperformed M3 on 2D flow」。"
+   ],
+   "takeaway": "未见模态上的名次与总排名基本一致，这是论文「泛化能力较强」这一结论的主要图表证据。",
+   "boundary": "只评了前五名；black-blood 与 2D flow 各只有一种视图，不能代表「所有未见模态」。"
+  },
+  {
+   "id": "F8",
+   "num": 8,
+   "title": "三种掩模在不同加速倍数下的放射科评分",
+   "caption": "图 8：任务 2 中不同采样模式在不同加速倍数下的归一化放射科评分。",
+   "image": "cmrxrecon2024-assets/figure-08.webp",
+   "original": "cmrxrecon2024-assets/figure-08.webp",
+   "read": [
+    "横轴是加速倍数 4–24，每个倍数下并排三条小提琴：浅色 Gaussian、白色 Radial、深绿 Uniform。",
+    "Uniform 在 16 倍以后分布明显变宽、下尾变长；Radial 在各倍数下都最窄且中位数最高；Gaussian 居中。",
+    "纵轴是归一化评分（约 −4 到 +3），不是 5 分制原始分，所以数值不能直接与表 III/IV 的 4.x 对比。",
+    "这张图与正文 §III-G 的结论一一对应：高 AF 下 radial 最稳，uniform 退化最快。"
+   ],
+   "takeaway": "掩模选择在高加速下比模型选择更能决定稳定性；radial 的结构化覆盖是它稳健的原因〔论文 §III-G〕。",
+   "boundary": "评分是三名医生的归一化分数，样本为前五名队伍的重建；不同掩模的 k 空间覆盖差异没有给出定量指标（如 PSF、g-factor）。"
+  },
+  {
+   "id": "F9",
+   "num": 9,
+   "title": "参数量、推理时间与精度的关系",
+   "caption": "图 9：各排名队伍的运行时间与性能比较。较大的标记表示参数更多的模型。**a.** 任务 1 的 PSNR 与运行时间。**b.** 任务 1 的 SSIM 与运行时间。**c.** 任务 2 的 PSNR 与运行时间。**d.** 任务 2 的 SSIM 与运行时间。",
+   "image": "cmrxrecon2024-assets/figure-09.webp",
+   "original": "cmrxrecon2024-assets/figure-09.webp",
+   "read": [
+    "按图上标签，四个面板是：a＝任务 1 的 SSIM、b＝任务 2 的 SSIM、c＝任务 1 的 PSNR、d＝任务 2 的 PSNR；横轴都是运行时间（分钟），方向从右到左递增（任务 1 为 1000→0，任务 2 为 2000→0）。",
+    "圆点面积表示参数量（图例 10¹、10²、10³ M）。任务 1：M1 最靠右（约 940 min，SSIM 0.980），M5 最靠左（约 330 min，0.964），M7 只有 2 M 参数却落在 720 min 附近。",
+    "任务 2：S6（LUMC）最慢（约 1700 min，SSIM 0.921），S8 最快（约 350 min，0.773），S10 在 900 min 附近但 SSIM 只有 0.687。",
+    "注意横轴单位是分钟（对应表 VII/VIII 的 runtime 小时 ×60），不是 t_frame；这张图讲的是整批测试的墙钟时间。"
+   ],
+   "takeaway": "展开迭代把时间推高，参数量反而不是主导因素：M7 只有 2 M 参数却要 12 h，M5 用 31 M 只要 5.3 h。",
+   "boundary": "图注给的面板顺序是 a=PSNR、b=SSIM（任务 1），c=PSNR、d=SSIM（任务 2），但图上实际标签是 a=SSIM、b=SSIM、c=PSNR、d=PSNR；本页按图上标签读。另：运行时间包含 I/O 与整批测试体积，队伍间测试量不同，这张图适合看量级，精确比较应回到表 VII/VIII 的 t_frame。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "与本文数据集相关的现有 CMR 数据集",
+   "caption": "与本文数据集相关的现有 CMR 数据集概览。",
+   "grids": [
+    {
+     "headers": [
+      "数据集",
+      "病例数",
+      "模态",
+      "数据类型",
+      "视图"
+     ],
+     "rows": [
+      [
+       "**CMRxRecon2024**",
+       "**330**",
+       "**Cine, Tagging, T1 mapping, T2 mapping, 2D-flow, Black-blood**",
+       "**k-space, Image**",
+       "**多视图**"
+      ],
+      [
+       "CMRxRecon2023",
+       "300",
+       "Cine, T1 mapping, T2 mapping",
+       "k-space, Image",
+       "多视图"
+      ],
+      [
+       "Harvard CMR Dataverse",
+       "108",
+       "Cine",
+       "k-space, Image",
+       "多视图"
+      ],
+      [
+       "OCMR",
+       "53",
+       "Cine",
+       "k-space, Image",
+       "多视图"
+      ],
+      [
+       "MS-CMR",
+       "45",
+       "Cine, LGE, T2",
+       "Image",
+       "多视图"
+      ],
+      [
+       "MyoPS",
+       "45",
+       "Cine, LGE, T2",
+       "Image",
+       "单视图"
+      ],
+      [
+       "EMIDEC",
+       "150",
+       "Cine, Delay Enhanced",
+       "Image",
+       "单视图"
+      ],
+      [
+       "M&Ms",
+       "375",
+       "Cine",
+       "Image",
+       "多视图"
+      ],
+      [
+       "ACDC",
+       "150",
+       "Cine",
+       "Image",
+       "单视图"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "前三行（CMRxRecon2024/2023、Harvard CMR Dataverse、OCMR）是「原始 k 空间 + 图像」；其余行只有重建后图像，不能做从 k 空间出发的重建训练。",
+    "MyoPS、EMIDEC、ACDC 是单视图；这意味着它们也无法支持跨视图泛化研究。",
+    "CMRxRecon2024 的 330 例覆盖 6 种模态，是表里唯一同时具备多模态与多视图的原始 k 空间数据集。"
+   ],
+   "takeaway": "这张表的作用是论证「为什么需要一个多模态、多视图的原始 k 空间数据集」，而不是比较各数据集的规模。",
+   "note": "表中病例数、模态与数据类型按原表逐格转写；「多视图/单视图」对应原文 Multiple/Single。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "通过测试（docker 提交）阶段的参赛队伍",
+   "caption": "通过测试（docker 提交）阶段的参赛队伍名单与详情。M# 表示模态通用任务 1，S# 表示采样通用任务 2。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "单位",
+      "地点"
+     ],
+     "rows": [
+      [
+       "M1/S1. CBIM",
+       "Department of Computer Science, Rutgers University-New Brunswick",
+       "美国新泽西"
+      ],
+      [
+       "M2. KNSynapse",
+       "Faculty of Computer Science and Engineering, Shahid Beheshti University",
+       "伊朗德黑兰"
+      ],
+      [
+       "M3/S2. direct",
+       "Netherlands Cancer Institute",
+       "荷兰阿姆斯特丹"
+      ],
+      [
+       "M4/S3. imr",
+       "Canon Medical Systems (China) Co., Ltd.",
+       "中国北京"
+      ],
+      [
+       "S4. CardiAxs",
+       "Department of Radiology, Stanford University",
+       "美国加州"
+      ],
+      [
+       "M5. SJTU_CMR_LAB",
+       "School of Biomedical Engineering, Shanghai Jiao Tong University",
+       "中国上海"
+      ],
+      [
+       "M6/S5. ITU PIMI Lab",
+       "Computer Engineering Department, Istanbul Technical University",
+       "土耳其伊斯坦布尔"
+      ],
+      [
+       "S6. LUMC",
+       "Department of Radiology, Leiden University Medical Center",
+       "荷兰莱顿"
+      ],
+      [
+       "M7/S9. CMRxRecon2024-qiteam",
+       "School of Information and Communication Engineering, University of Electronic Science and Technology of China",
+       "中国四川"
+      ],
+      [
+       "S7. GuoLab",
+       "Wuhan National Laboratory for Optoelectronics, Huazhong University of Science and Technology",
+       "中国武汉"
+      ],
+      [
+       "S8. MoemiCapy",
+       "School of Optoelectronic Science and Engineering, University of Electronic Science and Technology of China",
+       "中国四川"
+      ],
+      [
+       "S10. SunnySD",
+       "Department of Medical Biophysics and Physical Sciences, University of Toronto and Sunnybrook Research Institution",
+       "加拿大多伦多"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "同一支队伍可以同时参加两个任务：CBIM、direct、imr、ITU PIMI Lab、qiteam 出现在两列中。",
+    "12 支队伍里 12 个机构标签，实际来自 10 个机构（电子科技大学出现两次：qiteam 与 MoemiCapy）。",
+    "队伍名后缀（如 CBIM、direct、imr）是方法或实验室简称，对应表 V/VI 的骨架列。"
+   ],
+   "takeaway": "决赛圈的机构分布很集中：荷兰（NKI、LUMC）、中国（SJTU、UESTC、HUST）、美国（Rutgers、Stanford）、伊朗、土耳其、加拿大各占一席。",
+   "note": "表中单位与地点按原表逐行转写；地点栏为中文译名，单位名保留英文原文。"
+  },
+  {
+   "id": "T3",
+   "num": 3,
+   "title": "任务 1 排名",
+   "caption": "任务 1 排名表（p 值：* < 0.05，** < 0.01）。参考行中的「NA」表示其作为参考，Rad. Score 列的「NA」表示前五名之外的队伍不做排名。括号内为标准差。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "SSIM",
+      "PSNR (dB)",
+      "NMSE",
+      "放射科评分",
+      "名次"
+     ],
+     "rows": [
+      [
+       "M1. CBIM",
+       "0.980 (0.009)",
+       "44.80 (2.50)",
+       "0.007 (0.004)",
+       "4.82 (0.11)",
+       "1"
+      ],
+      [
+       "M2. KNSynapse",
+       "0.978 (0.010)**",
+       "44.02 (2.83)**",
+       "0.008 (0.005)**",
+       "4.80 (0.13)",
+       "2"
+      ],
+      [
+       "M3. direct",
+       "0.977 (0.009)**",
+       "43.94 (2.50)**",
+       "0.008 (0.004)**",
+       "4.80 (0.13)",
+       "3"
+      ],
+      [
+       "M4. imr",
+       "0.977 (0.011)**",
+       "43.71 (3.09)**",
+       "0.009 (0.005)*",
+       "4.79 (0.11)",
+       "3"
+      ],
+      [
+       "M5. SJTU_CMR_LAB",
+       "0.964 (0.015)**",
+       "41.30 (3.16)**",
+       "0.015 (0.008)**",
+       "4.74 (0.12)",
+       "5"
+      ],
+      [
+       "M6. ITU PIMI Lab",
+       "0.964 (0.017)**",
+       "41.76 (3.19)**",
+       "0.013 (0.008)**",
+       "NA (NA)",
+       "6"
+      ],
+      [
+       "M7. qi-team",
+       "0.963 (0.018)**",
+       "41.19 (3.46)**",
+       "0.016 (0.010)**",
+       "NA (NA)",
+       "7"
+      ],
+      [
+       "Reference",
+       "NA (NA)",
+       "NA (NA)",
+       "NA (NA)",
+       "4.53 (0.19)",
+       "NA"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "名次不是按 SSIM 或 PSNR 单排：M4 的 SSIM 0.977 与 M3 相同、PSNR 略低，但因放射科评分同档，两者并列第 3。",
+    "M5 的 SSIM 0.964 与 M6 相同，但 M5 的 PSNR 更低（41.30 vs 41.76）、NMSE 更高（0.015 vs 0.013），却排第 5 而 M6 第 6——因为 M5 进入了前五、获得放射科评分，而 M6 没有。",
+    "星号是对「与第一名配对」的 Wilcoxon 检验：M2–M5 在 SSIM/PSNR 上与 M1 的差异都显著（M4 的 NMSE 只到 *）。",
+    "参考行的 4.53 是放射科医生对 2× GRAPPA 参考图的评分，用于测「超参考」现象。"
+   ],
+   "takeaway": "SSIM 差距只有 0.017（0.980 → 0.963），但名次从 1 掉到 7；这条赛道的顶部非常拥挤。",
+   "note": "放射科评分只对前五名给出（NA 表示未评），因此第 6、7 名的名次实际由 SSIM/PSNR 与「是否进前五」共同决定。"
+  },
+  {
+   "id": "T4",
+   "num": 4,
+   "title": "任务 2 排名",
+   "caption": "任务 2 排名表（p 值：* < 0.05，** < 0.01）。参考行中的「NA」表示其作为参考，Rad. Score 列的「NA」表示前五名之外的队伍不做排名。括号内为标准差。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "SSIM",
+      "PSNR (dB)",
+      "NMSE",
+      "放射科评分",
+      "名次"
+     ],
+     "rows": [
+      [
+       "S1. CBIM",
+       "0.977 (0.005)",
+       "43.33 (1.22)",
+       "0.009 (0.002)",
+       "4.86 (0.13)",
+       "1"
+      ],
+      [
+       "S2. direct",
+       "0.974 (0.007)*",
+       "42.58 (1.65)**",
+       "0.011 (0.004)**",
+       "4.83 (0.12)",
+       "2"
+      ],
+      [
+       "S3. imr",
+       "0.970 (0.007)**",
+       "41.69 (1.44)**",
+       "0.013 (0.004)**",
+       "4.86 (0.12)",
+       "2"
+      ],
+      [
+       "S4. CardiAxs",
+       "0.954 (0.011)**",
+       "39.47 (1.70)**",
+       "0.019 (0.007)**",
+       "4.74 (0.20)",
+       "4"
+      ],
+      [
+       "S5. ITU PIMI Lab",
+       "0.947 (0.016)**",
+       "38.76 (2.21)**",
+       "0.025 (0.010)**",
+       "4.72 (0.20)",
+       "5"
+      ],
+      [
+       "S6. LUMC",
+       "0.921 (0.012)**",
+       "33.57 (0.71)**",
+       "0.065 (0.007)**",
+       "NA (NA)",
+       "6"
+      ],
+      [
+       "S7. GUO_LAB",
+       "0.903 (0.029)**",
+       "34.23 (2.15)**",
+       "0.059 (0.022)**",
+       "NA (NA)",
+       "7"
+      ],
+      [
+       "S8. MoemilCapy",
+       "0.773 (0.058)**",
+       "29.19 (1.60)**",
+       "0.135 (0.032)**",
+       "NA (NA)",
+       "8"
+      ],
+      [
+       "S9. qi-team",
+       "0.750 (0.058)**",
+       "28.60 (1.71)**",
+       "0.208 (0.056)**",
+       "NA (NA)",
+       "9"
+      ],
+      [
+       "S10. SunnySD",
+       "0.687 (0.013)**",
+       "30.60 (0.64)**",
+       "0.306 (0.028)**",
+       "NA (NA)",
+       "10"
+      ],
+      [
+       "Reference",
+       "NA (NA)",
+       "NA (NA)",
+       "NA (NA)",
+       "4.47 (0.26)",
+       "NA"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "S3 的放射科评分（4.86）与 S1 并列最高，但 SSIM 只有 0.970，因此名次与 S2 并列第 2；这是「评分与客观指标冲突」的另一个例子。",
+    "S7 的 PSNR（34.23）高于 S6（33.57），但 SSIM 低（0.903 vs 0.921）、NMSE 更低（0.059 vs 0.065），最终排第 7。",
+    "S9 与 S10 的 SSIM 只有 0.75/0.69，S10 的 PSNR 反而高于 S9——两者失败模式不同（S10 的 NMSE 0.306 极差）。",
+    "Task 2 的队内方差（括号）普遍比 Task 1 小，说明「同一模型吃多种掩模」的波动主要来自掩模而非模型本身。"
+   ],
+   "takeaway": "Task 2 的分差（SSIM 0.977 → 0.687）远大于 Task 1（0.980 → 0.963）：采样通用性比模态通用性更难。",
+   "note": "排名同样只对前五名做放射科评分；第 6–10 名的名次来自 SSIM/PSNR/NMSE 与客观指标。"
+  },
+  {
+   "id": "T5",
+   "num": 5,
+   "title": "任务 1 各队模型特性",
+   "caption": "任务 1 所有排名队伍的模型特性。缩写：翻转（F）、旋转（R）、平移（S）、数据一致性（DC）、梯度下降（GD）、学习率（LR）、不适用（NA）。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "标准化",
+      "F",
+      "R",
+      "S",
+      "其他增强",
+      "网络骨架",
+      "DC",
+      "物理模型",
+      "模态融合",
+      "展开",
+      "优化器/学习率",
+      "GPU",
+      "外部预训练"
+     ],
+     "rows": [
+      [
+       "M1. CBIM",
+       "Z-score",
+       "",
+       "",
+       "",
+       "N/A",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Channel attention",
+       "✓",
+       "AdamW / 2e-4",
+       "4×A100 (80 GB)",
+       "None"
+      ],
+      [
+       "M2. KNSynapse",
+       "Z-score",
+       "",
+       "",
+       "",
+       "Data balancing",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Modality prompt",
+       "✓",
+       "AdamW / 2e-3",
+       "2×H100 (80 GB)",
+       "CMRxRecon2023 的 80 例"
+      ],
+      [
+       "M3. direct",
+       "Max",
+       "✓",
+       "",
+       "✓",
+       "N/A",
+       "vSHARP",
+       "✓",
+       "ADMM",
+       "Network refining",
+       "✓",
+       "Adam / 1.6e-4",
+       "H100 (80 GB)",
+       "None"
+      ],
+      [
+       "M4. imr",
+       "Z-score",
+       "",
+       "",
+       "",
+       "N/A",
+       "E2E-VarNet",
+       "✓",
+       "GD",
+       "N/A",
+       "✓",
+       "AdamW / 1e-4",
+       "A800 (80 GB)",
+       "None"
+      ],
+      [
+       "M5. SJTU-CMR",
+       "Max",
+       "",
+       "",
+       "",
+       "N/A",
+       "E2E-VarNet",
+       "✓",
+       "GD",
+       "N/A",
+       "✓",
+       "Adam / 5e-4",
+       "RTX3090 (24 GB)",
+       "None"
+      ],
+      [
+       "M6. ITU-PIMI",
+       "Min-Max",
+       "✓",
+       "",
+       "✓",
+       "Image cropping",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Layer sharing",
+       "✓",
+       "AdamW / 1e-4",
+       "RTX3090 (24 GB)",
+       "None"
+      ],
+      [
+       "M7. qiteam",
+       "Min-Max",
+       "✓",
+       "✓",
+       "✓",
+       "Image cropping",
+       "Prompt-UNet",
+       "✓",
+       "ADMM",
+       "Feature fusion",
+       "",
+       "Adam / 2e-4",
+       "A100 (40 GB)",
+       "None"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "数据侧高度同质：全是 Z-score/Max/Min-Max 标准化；增强以翻转 + 平移最常见，M7 三种都用。",
+    "骨架分三类：Prompt-UNet 4 支、E2E-VarNet 2 支、vSHARP 1 支。",
+    "只有 M3（vSHARP）与 M7（qiteam）用 ADMM，其余用 GD 做物理模型。",
+    "M5 用 RTX3090（24 GB）拿到第 5，说明这条赛道不是算力竞赛；M1 用 4×A100。"
+   ],
+   "takeaway": "表 V 的「Unrolled」列几乎全为 ✓：任务 1 的参赛方案几乎都是展开网络，prompt 是最常见的模态融合手段。",
+   "note": "表中 ✓ 表示原文的 ✓；M7 的「Unrolled」在原文为空，正文却说它用 ADMM——表格与正文在这一点上不一致（可能排版遗漏）。"
+  },
+  {
+   "id": "T6",
+   "num": 6,
+   "title": "任务 2 各队模型特性",
+   "caption": "任务 2 所有排名队伍的模型特性。缩写：翻转（F）、旋转（R）、平移（S）、数据一致性（DC）、梯度下降（GD）、共轭梯度（CG）、学习率（LR）、不适用（NA）。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "标准化",
+      "F",
+      "R",
+      "S",
+      "其他增强",
+      "网络骨架",
+      "DC",
+      "物理模型",
+      "模态融合",
+      "展开",
+      "优化器/学习率",
+      "GPU",
+      "外部预训练"
+     ],
+     "rows": [
+      [
+       "S1. CBIM",
+       "Z-score",
+       "",
+       "",
+       "",
+       "N/A",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Channel attention",
+       "✓",
+       "AdamW / 2e-4",
+       "4×A100 (80 GB)",
+       "None"
+      ],
+      [
+       "S2. direct",
+       "Max",
+       "✓",
+       "",
+       "✓",
+       "N/A",
+       "vSHARP",
+       "✓",
+       "ADMM",
+       "Network refining",
+       "✓",
+       "Adam / 1.6e-4",
+       "H100 (80 GB)",
+       "None"
+      ],
+      [
+       "S3. imr",
+       "Z-score",
+       "",
+       "",
+       "",
+       "N/A",
+       "E2E-VarNet",
+       "✓",
+       "GD",
+       "N/A",
+       "✓",
+       "AdamW / 1e-4",
+       "A800 (80 GB)",
+       "None"
+      ],
+      [
+       "S4. CardiAxs",
+       "Max",
+       "",
+       "",
+       "",
+       "N/A",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Modality prompt",
+       "✓",
+       "Adam / 5e-5",
+       "P40 (24 GB)",
+       "CMRxRecon2023 的 80 例"
+      ],
+      [
+       "S5. ITU-PIMI",
+       "Min-Max",
+       "✓",
+       "",
+       "✓",
+       "Image cropping",
+       "Prompt-UNet",
+       "✓",
+       "GD",
+       "Layer sharing",
+       "✓",
+       "AdamW / 3e-4",
+       "4×A100 (80 GB)",
+       "None"
+      ],
+      [
+       "S6. LUMC",
+       "Max",
+       "",
+       "",
+       "",
+       "N/A",
+       "UNet",
+       "✓",
+       "ADMM",
+       "N/A",
+       "✓",
+       "AdamW / 2e-4",
+       "A100 (80 GB)",
+       "None"
+      ],
+      [
+       "S7. GuoLab",
+       "Min-Max",
+       "",
+       "",
+       "",
+       "N/A",
+       "ResNet",
+       "✓",
+       "GD",
+       "N/A",
+       "✓",
+       "Adam / 1e-3",
+       "RTX4090 (24 GB)",
+       "None"
+      ],
+      [
+       "S8. MoemilCapy",
+       "Min-Max",
+       "",
+       "",
+       "",
+       "k-space padding",
+       "GNA-UNet",
+       "",
+       "N/A",
+       "N/A",
+       "✓",
+       "AdamW / 1e-4",
+       "RTX3090 (24 GB)",
+       "None"
+      ],
+      [
+       "S9. qiteam",
+       "Min-Max",
+       "✓",
+       "✓",
+       "✓",
+       "Image cropping",
+       "Prompt-UNet",
+       "✓",
+       "ADMM",
+       "Feature fusion",
+       "",
+       "Adam / 2e-4",
+       "A100 (40 GB)",
+       "None"
+      ],
+      [
+       "S10. SunnySD",
+       "Max",
+       "",
+       "",
+       "",
+       "Random matching",
+       "UNet",
+       "✓",
+       "CG",
+       "Low-rank basis",
+       "",
+       "Adam / 1e-3",
+       "4×P100 (16 GB)",
+       "None"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "任务 2 的骨架更分散：Prompt-UNet 3 支、E2E-VarNet 1 支、vSHARP 1 支、UNet 2 支、ResNet 1 支、GNA-UNet 1 支。",
+    "S8 是唯一没有物理模型（DC 与「物理模型」两列都空）的队伍，也是唯一 SSIM 掉到 0.77 的。",
+    "S10 用共轭梯度（CG）做数据一致性，是表里唯一非 GD/ADMM 的物理模型；它同时用低秩基做模态融合。",
+    "S4（CardiAxs）用 P40（24 GB）与 Adam 5e-5，是硬件最弱的一档，仍排第 4。"
+   ],
+   "takeaway": "采样通用的关键在「训练时见过多种轨迹」而不是骨架：三支 Prompt-UNet 都进前五，但 S6/S7/S10 这类不展开的经典骨架也能进前 10。",
+   "note": "表中 ✓ 表示原文的 ✓；S8 的 DC 列在原文为空，对应它没有数据一致性模块。"
+  },
+  {
+   "id": "T7",
+   "num": 7,
+   "title": "任务 1 各队计算开销",
+   "caption": "任务 1 所有参赛队伍的计算开销，含延迟与吞吐分析。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "RAM (GB)",
+      "GPU RAM (GB)",
+      "参数 (M)",
+      "运行时间 (h)",
+      "$t_\\mathrm{vol}$ (s/vol)",
+      "$t_\\mathrm{frame}$ (s/slice)",
+      "能耗 (MJ)",
+      "吞吐 (slices/s)"
+     ],
+     "rows": [
+      [
+       "M1. CBIM",
+       "67.43",
+       "8.45",
+       "245",
+       "15.44",
+       "30.84",
+       "0.38",
+       "24.64",
+       "2.67"
+      ],
+      [
+       "M2. KNSynapse",
+       "216.65",
+       "29.51",
+       "80",
+       "10.12",
+       "20.21",
+       "0.25",
+       "15.71",
+       "4.07"
+      ],
+      [
+       "M3. direct",
+       "95.53",
+       "18.67",
+       "304",
+       "13.12",
+       "26.21",
+       "0.32",
+       "17.83",
+       "3.14"
+      ],
+      [
+       "M4. imr",
+       "49.90",
+       "25.40",
+       "162",
+       "9.81",
+       "19.60",
+       "0.24",
+       "14.54",
+       "4.20"
+      ],
+      [
+       "M5. SJTU-CMR",
+       "30.05",
+       "1.47",
+       "31",
+       "5.31",
+       "10.62",
+       "0.13",
+       "5.47",
+       "7.75"
+      ],
+      [
+       "M6. ITU-PIMI",
+       "52.72",
+       "21.40",
+       "82",
+       "11.09",
+       "22.15",
+       "0.27",
+       "19.22",
+       "3.72"
+      ],
+      [
+       "M7. qiteam",
+       "43.00",
+       "30.03",
+       "2",
+       "12.03",
+       "24.03",
+       "0.29",
+       "18.67",
+       "3.43"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "按 $t_\\mathrm{frame}$ 排序：M5（0.13 s）< M4（0.24）< M2（0.25）< M6（0.27）< M7（0.29）< M3（0.32）< M1（0.38）。",
+    "参数量与时间几乎无关：M7 只有 2 M 参数却要 0.29 s、30 GB 显存；M3 304 M 参数是 0.32 s。",
+    "M5 的 GPU 显存只有 1.47 GB，是全场最低；M7 的 30.03 GB 最高。",
+    "能耗与时间基本同序（M5 5.47 MJ 最低，M1 24.64 MJ 最高），说明这批测量内部一致。"
+   ],
+   "takeaway": "「每毫秒精度」最佳点是 M5：31 M 参数、0.13 s/slice、SSIM 0.964，只比冠军低 0.016。",
+   "note": "所有提交在同一台 V100-DGXS-32GB 机器上评测；$t_\\mathrm{frame}$ 含 I/O。表中数值逐格转写。"
+  },
+  {
+   "id": "T8",
+   "num": 8,
+   "title": "任务 2 各队计算开销",
+   "caption": "任务 2 所有参赛队伍的计算开销，含延迟与吞吐分析。",
+   "grids": [
+    {
+     "headers": [
+      "队伍",
+      "RAM (GB)",
+      "GPU RAM (GB)",
+      "参数 (M)",
+      "运行时间 (h)",
+      "$t_\\mathrm{vol}$ (s/vol)",
+      "$t_\\mathrm{frame}$ (s/slice)",
+      "能耗 (MJ)",
+      "吞吐 (slices/s)"
+     ],
+     "rows": [
+      [
+       "S1. CBIM",
+       "98.91",
+       "21.20",
+       "245",
+       "17.61",
+       "46.18",
+       "0.48",
+       "29.07",
+       "2.07"
+      ],
+      [
+       "S2. direct",
+       "148.04",
+       "31.26",
+       "304",
+       "8.77",
+       "22.99",
+       "0.24",
+       "13.56",
+       "4.17"
+      ],
+      [
+       "S3. imr",
+       "34.17",
+       "31.35",
+       "162",
+       "10.90",
+       "28.57",
+       "0.30",
+       "17.16",
+       "3.35"
+      ],
+      [
+       "S4. CardiAxs",
+       "32.33",
+       "24.07",
+       "267",
+       "11.31",
+       "29.66",
+       "0.31",
+       "19.24",
+       "3.23"
+      ],
+      [
+       "S5. ITU-PIMI",
+       "45.46",
+       "32.00",
+       "82",
+       "9.51",
+       "24.92",
+       "0.26",
+       "16.48",
+       "3.84"
+      ],
+      [
+       "S6. LUMC",
+       "37.59",
+       "24.63",
+       "14",
+       "27.44",
+       "71.96",
+       "0.75",
+       "31.01",
+       "1.33"
+      ],
+      [
+       "S7. GuoLab",
+       "248.21",
+       "9.79",
+       "3",
+       "3.94",
+       "10.32",
+       "0.11",
+       "3.81",
+       "9.28"
+      ],
+      [
+       "S8. MoemilCapy",
+       "134.32",
+       "25.89",
+       "124",
+       "2.60",
+       "6.82",
+       "0.07",
+       "3.03",
+       "14.04"
+      ],
+      [
+       "S9. qiteam",
+       "73.68",
+       "27.97",
+       "2",
+       "16.21",
+       "42.50",
+       "0.44",
+       "26.75",
+       "2.25"
+      ],
+      [
+       "S10. SunnySD",
+       "124.94",
+       "31.35",
+       "12",
+       "5.47",
+       "14.34",
+       "0.15",
+       "7.47",
+       "6.68"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "最快的是 S8（0.07 s/slice、14.04 slices/s），但它没有 DC，SSIM 只有 0.773——快是靠在物理约束上让步换来的。",
+    "S7（GuoLab，3 M 参数、0.11 s）是「又快又不算太差」的点：SSIM 0.903、PSNR 34.23，排第 7。",
+    "S6（LUMC）是最慢的：0.75 s/slice、27.44 h、能耗 31.01 MJ，SSIM 只有 0.921。",
+    "任务 2 的 $t_\\mathrm{frame}$ 普遍高于任务 1（S1 从 0.38 升到 0.48），因为同一模型要处理三种轨迹。"
+   ],
+   "takeaway": "在采样通用的设定下，「不展开 + 不做 DC」可以最快，「展开 + 强 DC」最准；中间的取舍由队伍选。",
+   "note": "数值逐格转写；运行时间（h）是整批测试的墙钟时间，$t_\\mathrm{frame}$ 含 I/O，二者不可互相换算。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "en": "S. Gatidis, M. Früh, M. P. Fabritius, S. Gu, K. Nikolaou, C. L. Fougère, J. Ye, J. He, Y. Peng, L. Bi et al., “Results from the autopet challenge on fully automated lesion segmentation in oncologic pet/ct imaging,” Nature Machine Intelligence, vol. 6, no. 11, pp. 1396–1405, 2024.",
+   "zhTitle": "AutoPET 挑战：肿瘤 PET/CT 成像中全自动病灶分割的结果"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "en": "C. Dehner, G. Zahnd, V. Ntziachristos, and D. Juestel, “A deep neural network for real-time optoacoustic image reconstruction with adjustable speed of sound,” Nature Machine Intelligence, vol. 5, no. 10, pp. 1130–1141, 2023.",
+   "zhTitle": "用于实时光声图像重建、声速可调的深度神经网络"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "en": "E. Korot, Z. Guan, D. Ferraz, S. K. Wagner, G. Zhang, X. Liu, L. Faes, N. Pontikos, S. G. Finlayson, H. Khalid et al., “Code-free deep learning for multi-modality medical image classification,” Nature Machine Intelligence, vol. 3, no. 4, pp. 288–298, 2021.",
+   "zhTitle": "无需代码的深度学习用于多模态医学图像分类"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "en": "Y. Zhu, Y. Wang, C. Di, H. Liu, F. Liao, and S. Ma, “Sparse and transferable three-dimensional dynamic vascular reconstruction for instantaneous diagnosis,” Nature Machine Intelligence, pp. 1–13, 2025.",
+   "zhTitle": "稀疏且可迁移的三维动态血管重建用于即时诊断"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "en": "G. A. Mensah, V. Fuster, C. J. Murray, G. A. Roth, G. B. of Cardiovascular Diseases, and R. Collaborators, “Global burden of cardiovascular diseases and risks, 1990-2022,” Journal of the American College of Cardiology, vol. 82, no. 25, pp. 2350– 2473, 2023.",
+   "zhTitle": "1990–2022 年全球心血管疾病与危险因素负担"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "en": "G. C. R. Consortium, “Global effect of modifiable risk factors on cardiovascular disease and mortality,” New England Journal of Medicine, vol. 389, no. 14, pp. 1273–1285, 2023.",
+   "zhTitle": "可改变危险因素对心血管疾病与死亡率的全球影响"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "en": "A. La Gerche, G. Claessen, A. Van de Bruaene, N. Pattyn, J. Van Cleemput, M. Gewillig, J. Bogaert, S. Dymarkowski, P. Claus, and H. Heidbuchel, “Cardiac mri: a new gold standard for ventricular volume quantification during high-intensity exercise.” Circulation. Cardiovascular Imaging, vol. 6, no. 2, pp. 329–338, 2012.",
+   "zhTitle": "心脏 MRI：高强度运动时心室容积量化的新金标准"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "en": "C. M. Kramer, J. Barkhausen, C. Bucciarelli-Ducci, S. D. Flamm, R. J. Kim, and E. Nagel, “Standardized cardiovascular magnetic resonance imaging (cmr) protocols: 2020 update,” Journal of Cardiovascular Magnetic Resonance, vol. 22, no. 1, p. 17, 2020.",
+   "zhTitle": "标准化心血管磁共振成像（CMR）协议：2020 更新"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "en": "S. E. Petersen, P. M. Matthews, J. M. Francis, M. D. Robson, F. Zemrak, R. Boubertakh, A. A. Young, S. Hudson, P. Weale, S. Garratt et al., “Uk biobank’s cardiovascular magnetic resonance protocol,” Journal of cardiovascular magnetic resonance, vol. 18, no. 1, p. 8, 2016.",
+   "zhTitle": "英国生物样本库的心血管磁共振协议"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "en": "C. M. Sandino, P. Lai, S. S. Vasanawala, and J. Y. Cheng, “Accelerating cardiac cine mri using a deep learning-based espirit reconstruction,” Magnetic Resonance in Medicine, vol. 85, no. 1, pp. 152–167, 2021.",
+   "zhTitle": "用基于深度学习的 ESPIRiT 重建加速心脏 cine MRI"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "en": "T. Küstner, N. Fuin, K. Hammernik, A. Bustin, H. Qi, R. Hajhosseiny, P. G. Masci, R. Neji, D. Rueckert, R. M. Botnar et al., “Cinenet: deep learning-based 3d cardiac cine mri reconstruction with multi-coil complex-valued 4d spatio-temporal convolutions,” Scientific reports, vol. 10, no. 1, p. 13710, 2020.",
+   "zhTitle": "CineNet：多线圈复值 4D 时空卷积的深度学习三维心脏 cine MRI 重建"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "en": "S. Biswas, H. K. Aggarwal, and M. Jacob, “Dynamic mri using model-based deep learning and storm priors: Modl-storm,” Magnetic resonance in medicine, vol. 82, no. 1, pp. 485–494, 2019.",
+   "zhTitle": "结合模型驱动深度学习与 STORM 先验的动态 MRI：MoDL-STORM"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "en": "W. Huang, Z. Ke, Z.-X. Cui, J. Cheng, Z. Qiu, S. Jia, L. Ying, Y. Zhu, and D. Liang, “Deep low-rank plus sparse network for dynamic mr imaging,” Medical Image Analysis, vol. 73, p. 102190, 2021.",
+   "zhTitle": "用于动态 MR 成像的深度低秩加稀疏网络"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "en": "Z. Wang, M. Xiao, Y. Zhou, C. Wang, N. Wu, Y. Li, Y. Gong, S. Chang, Y. Chen, L. Zhu et al., “Deep separable spatiotemporal learning for fast dynamic cardiac mri,” IEEE Transactions on Biomedical Engineering, vol. 72, no. 12, pp. 3642–3654, 2025.",
+   "zhTitle": "用于快速动态心脏 MRI 的深度可分离时空学习"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "en": "C. Qin, J. Duan, K. Hammernik, J. Schlemper, T. Küstner, R. Botnar, C. Prieto, A. N. Price, J. V. Hajnal, and D. Rueckert, “Complementary time-frequency domain networks for dynamic parallel mr image reconstruction,” Magnetic Resonance in Medicine, vol. 86, no. 6, pp. 3274–3291, 2021.",
+   "zhTitle": "动态并行 MR 图像重建的互补时频域网络"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "en": "H. Haji-Valizadeh, R. Guo, S. Kucukseymen, A. Paskavitz, X. Cai, J. Rodriguez, P. Pierce, B. Goddu, D. Kim, W. Manning et al., “Highly accelerated free-breathing real-time phase contrast cardiovascular mri via complex-difference deep learning,” Magnetic resonance in medicine, vol. 86, no. 2, pp. 804–819, 2021.",
+   "zhTitle": "通过复差深度学习实现高度加速的自由呼吸实时相位对比心血管 MRI"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "en": "O. Jaubert, J. Steeden, J. Montalt-Tordera, S. Arridge, G. T. Kowalik, and V. Muthurangu, “Deep artifact suppression for spiral real-time phase contrast cardiac magnetic resonance imaging in congenital heart disease,” Magnetic Resonance Imaging, vol. 83, pp. 125–132, 2021.",
+   "zhTitle": "先天性心脏病螺旋实时相位对比心脏磁共振成像的深度伪影抑制"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "en": "E. Cole, J. Cheng, J. Pauly, and S. Vasanawala, “Analysis of deep complex-valued convolutional neural networks for mri reconstruction and phase-focused applications,” Magnetic resonance in medicine, vol. 86, no. 2, pp. 1093–1109, 2021.",
+   "zhTitle": "深度复值卷积神经网络在 MRI 重建与相位相关应用中的分析"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "en": "H. El-Rewaidy, U. Neisius, J. Mancio, S. Kucukseymen, J. Rodriguez, A. Paskavitz, B. Menze, and R. Nezafat, “Deep complex convolutional network for fast reconstruction of 3d late gadolinium enhancement cardiac mri,” NMR in Biomedicine, vol. 33, no. 7, p. e4312, 2020.",
+   "zhTitle": "用于快速重建三维延迟钆增强心脏 MRI 的深度复卷积网络"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "en": "H. Jeelani, Y. Yang, R. Zhou, C. M. Kramer, M. Salerno, and D. S. Weller, “A myocardial t1-mapping framework with recurrent and u-net convolutional neural networks,” in 2020 IEEE 17th international symposium on biomedical imaging (ISBI). IEEE, 2020, pp. 1941–1944.",
+   "zhTitle": "结合循环网络与 U-Net 卷积网络的心肌 T1 mapping 框架"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "en": "V. Antun, F. Renna, C. Poon, B. Adcock, and A. C. Hansen, “On instabilities of deep learning in image reconstruction and the potential costs of ai,” Proceedings of the National Academy of Sciences, vol. 117, no. 48, pp. 30 088–30 095, 2020.",
+   "zhTitle": "深度学习图像重建的不稳定性与 AI 的潜在代价"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "en": "Z. Wang, X. Yu, C. Wang, W. Chen, J. Wang, Y.-H. Chu, H. Sun, R. Li, P. Li, F. Yang et al., “One for multiple: Physicsinformed synthetic data boosts generalizable deep learning for fast mri reconstruction,” Medical Image Analysis, p. 103616, 2025.",
+   "zhTitle": "一以当多：物理信息合成数据提升快速 MRI 重建的可泛化深度学习"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "en": "C. Ouyang, J. Schlemper, C. Biffi, G. Seegoolam, J. Caballero, A. N. Price, J. V. Hajnal, and D. Rueckert, “Generalizing deep learning mri reconstruction across different domains,” arXiv preprint arXiv:1902.10815, 2019.",
+   "zhTitle": "跨域泛化深度学习 MRI 重建"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "en": "C. Chen, Y. Liu, P. Schniter, M. Tong, K. Zareba, O. Simonetti, L. Potter, and R. Ahmad, “Ocmr (v1.0)–open-access multi-coil k-space dataset for cardiovascular magnetic resonance imaging,” arXiv:2008.03410, 2020.",
+   "zhTitle": "OCMR（v1.0）：开放获取的心血管磁共振多线圈 k 空间数据集"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "en": "H. El-Rewaidy, A. S. Fahmy, F. Pashakhanloo, X. Cai, S. Kucukseymen, I. Csecs, U. Neisius, H. Haji-Valizadeh, B. Menze, and R. Nezafat, “Multi-domain convolutional neural network (md-cnn) for radial reconstruction of dynamic cardiac mri,” Magnetic Resonance in Medicine, vol. 85, no. 3, pp. 1195–1208, 2020.",
+   "zhTitle": "用于动态心脏 MRI 径向重建的多域卷积神经网络（MD-CNN）"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "en": "X. Zhuang, J. Xu, X. Luo, C. Chen, C. Ouyang, D. Rueckert, V. M. Campello, K. Lekadir, S. Vesal, N. RaviKumar et al., “Cardiac segmentation on late gadolinium enhancement mri: a benchmark study from multi-sequence cardiac mr segmentation challenge,” Medical Image Analysis, vol. 81, p. 102528, 2022.",
+   "zhTitle": "延迟钆增强 MRI 的心脏分割：多序列心脏 MR 分割挑战的基准研究"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "en": "L. Li, F. Wu, S. Wang, X. Luo, C. Martín-Isla, S. Zhai, J. Zhang, Y. Liu, Z. Zhang, M. J. Ankenbrand et al., “Myops: A benchmark of myocardial pathology segmentation combining three-sequence cardiac magnetic resonance images,” Medical Image Analysis, vol. 87, p. 102808, 2023.",
+   "zhTitle": "MyoPS：融合三序列心脏磁共振图像的心肌病理分割基准"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "en": "A. Lalande, Z. Chen, T. Decourselle, A. Qayyum, T. Pommier, L. Lorgis, E. de la Rosa, A. Cochet, Y. Cottin, D. Ginhac et al., “Emidec: a database usable for the automatic evaluation of myocardial infarction from delayed-enhancement cardiac mri,” Data, vol. 5, no. 4, p. 89, 2020.",
+   "zhTitle": "EMIDEC：用于从延迟增强心脏 MRI 自动评估心肌梗死的数据库"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "en": "Z. Wang, F. Wang, C. Qin, J. Lyu, C. Ouyang, S. Wang, Y. Li, M. Yu, H. Zhang, K. Guo et al., “Cmrxrecon2024: A multimodality, multiview k-space dataset boosting universal machine learning for accelerated cardiac mri,” Radiology: Artificial Intelligence, vol. 7, no. 2, p. e240443, 2025.",
+   "zhTitle": "CMRxRecon2024：推动加速心脏 MRI 通用机器学习的多模态多视图 k 空间数据集"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "en": "C. Wang, J. Lyu, S. Wang, C. Qin, K. Guo, X. Zhang, X. Yu, Y. Li, F. Wang, J. Jin et al., “Cmrxrecon: A publicly available k-space dataset and benchmark to advance deep learning for cardiac mri,” Scientific Data, vol. 11, no. 1, p. 687, 2024.",
+   "zhTitle": "CMRxRecon：推动心脏 MRI 深度学习发展的公开 k 空间数据集与基准"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "en": "V. M. Campello, P. Gkontra, C. Izquierdo, C. Martin-Isla, A. Sojoudi, P. M. Full, K. Maier-Hein, Y. Zhang, Z. He, J. Ma et al., “Multi-centre, multi-vendor and multi-disease cardiac segmentation: the m&ms challenge,” IEEE Transactions on Medical Imaging, vol. 40, no. 12, pp. 3543–3554, 2021.",
+   "zhTitle": "多中心、多厂商、多疾病心脏分割：M&Ms 挑战"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "en": "O. Bernard, A. Lalande, C. Zotti, F. Cervenansky, X. Yang, P.- A. Heng, I. Cetin, K. Lekadir, O. Camara, M. A. G. Ballester et al., “Deep learning techniques for automatic mri cardiac multi-structures segmentation and diagnosis: is the problem solved?” IEEE transactions on medical imaging, vol. 37, no. 11, pp. 2514–2525, 2018.",
+   "zhTitle": "自动 MRI 心脏多结构分割与诊断的深度学习技术：问题解决了吗？"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "en": "J. Lyu, C. Qin, S. Wang, F. Wang, Y. Li, Z. Wang, K. Guo, C. Ouyang, M. Tänzer, M. Liu et al., “The state-of-the-art in cardiac mri reconstruction: Results of the cmrxrecon challenge in miccai 2023,” Medical Image Analysis, p. 103485, 2025.",
+   "zhTitle": "心脏 MRI 重建的最先进水平：MICCAI 2023 CMRxRecon 挑战赛结果"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "en": "B. Xin, M. Ye, L. Axel, and D. N. Metaxas, “Rethinking deep unrolled model for accelerated mri reconstruction,” in European Conference on Computer Vision. Springer, 2024, pp. 164–181.",
+   "zhTitle": "重新思考用于加速 MRI 重建的深度展开模型"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "en": "K. Anvari Hamedani, N. Razizadeh, S. Nabavi, and M. Ebrahimi Moghaddam, “An all-in-one approach for accelerated cardiac mri reconstruction,” in International Workshop on Statistical Atlases and Computational Models of the Heart. Springer, 2024, pp. 464–475.",
+   "zhTitle": "加速心脏 MRI 重建的一体化方法"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "en": "G. Yiasemis, N. Moriakov, D. Karkalousos, M. Caan, and J. Teuwen, “Direct: Deep image reconstruction toolkit,” Journal of Open Source Software, vol. 7, no. 73, p. 4278, 2022.",
+   "zhTitle": "DIRECT：深度图像重建工具箱"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "en": "G. Yiasemis, N. Moriakov, J.-J. Sonke, and J. Teuwen, “Deep multi-contrast cardiac mri reconstruction via vsharp with auxiliary refinement network,” arXiv preprint arXiv:2411.01291, 2024.",
+   "zhTitle": "结合辅助精修网络的 vSHARP 深度多对比度心脏 MRI 重建"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "en": "R. Xu, C. Özer, and I. Oksuz, “Hypercmr: Enhanced multicontrast cmr reconstruction with eagle loss,” in International Workshop on Statistical Atlases and Computational Models of the Heart. Springer, 2024, pp. 152–163.",
+   "zhTitle": "HyperCMR：带 EAGLE 损失的增强多对比度 CMR 重建"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "en": "D. Lyu, C. Rao, M. Staring, M. J. van Osch, M. Doneva, H. J. Lamb, and N. Pezzotti, “Upcmr: A universal prompt-guided model for random sampling cardiac mri reconstruction,” in International Workshop on Statistical Atlases and Computational Models of the Heart. Springer, 2024, pp. 453–463.",
+   "zhTitle": "UPCMR：用于随机采样心脏 MRI 重建的通用提示引导模型"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "en": "J. H. Patel, B. T. Kadota, C. D. Sheagren, M. Chiew, and G. A. Wright, “Low-rank conjugate gradient-net for accelerated cardiac mr imaging,” arXiv preprint arXiv:2411.11175, 2024.",
+   "zhTitle": "用于加速心脏 MR 成像的低秩共轭梯度网络"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "en": "C. Wang, Y. Li, J. Lv, J. Jin, X. Hu, X. Kuang, W. Chen, and H. Wang, “Recommendation for cardiac magnetic resonance imaging-based phenotypic study: imaging part,” Phenomics, vol. 1, pp. 151–170, 2021.",
+   "zhTitle": "基于心脏磁共振成像的表型研究建议：成像部分"
+  },
+  {
+   "id": "bib.r42",
+   "num": 42,
+   "en": "M. A. Griswold, P. M. Jakob, R. M. Heidemann, M. Nittka, V. Jellus, J. Wang, B. Kiefer, and A. Haase, “Generalized autocalibrating partially parallel acquisitions (grappa),” Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine, vol. 47, no. 6, pp. 1202–1210, 2002.",
+   "zhTitle": "广义自动校准部分并行采集（GRAPPA）"
+  },
+  {
+   "id": "bib.r43",
+   "num": 43,
+   "en": "F. Knoll, J. Zbontar, A. Sriram, M. J. Muckley, M. Bruno, A. Defazio, M. Parente, K. J. Geras, J. Katsnelson, H. Chandarana et al., “fastmri: A publicly available raw k-space and dicom dataset of knee images for accelerated mr image reconstruction using machine learning,” Radiology: Artificial Intelligence, vol. 2, no. 1, 2020.",
+   "zhTitle": "fastMRI：用于机器学习加速 MR 图像重建的公开原始 k 空间与 DICOM 膝关节数据集"
+  },
+  {
+   "id": "bib.r44",
+   "num": 44,
+   "en": "V. Potlapalli, S. W. Zamir, S. H. Khan, and F. Shahbaz Khan, “Promptir: Prompting for all-in-one image restoration,” in Advances in Neural Information Processing Systems, A. Oh, T. Naumann, A. Globerson, K. Saenko, M. Hardt, and S. Levine, Eds., vol. 36. Curran Associates, Inc., 2023, pp. 71 275–71 293.",
+   "zhTitle": "PromptIR：面向一体化图像复原的提示方法"
+  },
+  {
+   "id": "bib.r45",
+   "num": 45,
+   "en": "G. Yiasemis, N. Moriakov, J.-J. Sonke, and J. Teuwen, “vsharp: variable splitting half-quadratic admm algorithm for reconstruction of inverse-problems,” Magnetic Resonance Imaging, vol. 115, p. 110266, 2025.",
+   "zhTitle": "vSHARP：用于逆问题重建的变量分裂半二次 ADMM 算法"
+  },
+  {
+   "id": "bib.r46",
+   "num": 46,
+   "en": "A. Sriram, J. Zbontar, T. Murrell, A. Defazio, C. L. Zitnick, N. Yakubova, F. Knoll, and P. Johnson, “End-to-end variational networks for accelerated mri reconstruction,” in Medical Image Computing and Computer Assisted Intervention–MICCAI 2020: 23rd International Conference, Lima, Peru, October 4–8, 2020, Proceedings, Part II 23. Springer, 2020, pp. 64–73.",
+   "zhTitle": "加速 MRI 重建的端到端变分网络"
+  },
+  {
+   "id": "bib.r47",
+   "num": 47,
+   "en": "T. Falk, D. Mai, R. Bensch, Ö. Çiçek, A. Abdulkadir, Y. Marrakchi, A. Böhm, J. Deubner, Z. Jäckel, K. Seiwald et al., “U-Net: deep learning for cell counting, detection, and morphometry,” Nature methods, vol. 16, no. 1, pp. 67–70, 2019.",
+   "zhTitle": "U-Net：用于细胞计数、检测与形态学的深度学习"
+  },
+  {
+   "id": "bib.r48",
+   "num": 48,
+   "en": "K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), June 2016.",
+   "zhTitle": "用于图像识别的深度残差学习"
+  },
+  {
+   "id": "bib.r49",
+   "num": 49,
+   "en": "J. Dietlmeier, C. Garcia-Cabrera, A. Hashmi, K. M. Curran, and N. E. O’Connor, “Cardiac mri reconstruction from undersampled k-space using double-stream ifft and a denoising GNA-UNet pipeline,” in International Workshop on Statistical Atlases and Computational Models of the Heart. Springer, 2023, pp. 326–338.",
+   "zhTitle": "用双流 IFFT 与去噪 GNA-UNet 流水线从欠采样 k 空间重建心脏 MRI"
+  },
+  {
+   "id": "bib.r50",
+   "num": 50,
+   "en": "J. Zbontar, F. Knoll, A. Sriram, T. Murrell, Z. Huang, M. J. Muckley, A. Defazio, R. Stern, P. Johnson, M. Bruno et al., “fastmri: An open dataset and benchmarks for accelerated mri,” arXiv preprint arXiv:1811.08839, 2018.",
+   "zhTitle": "fastMRI：加速 MRI 的开放数据集与基准"
+  },
+  {
+   "id": "bib.r51",
+   "num": 51,
+   "en": "B. Xin, M. Ye, L. Axel, and D. N. Metaxas, “Fill the k-space and refine the image: Prompting for dynamic and multi-contrast mri reconstruction,” in International Workshop on Statistical Atlases and Computational Models of the Heart. Springer, 2023, pp. 261–273.",
+   "zhTitle": "填满 k 空间并精修图像：面向动态与多对比度 MRI 重建的提示方法"
+  },
+  {
+   "id": "bib.r52",
+   "num": 52,
+   "en": "M. Jia, L. Tang, B.-C. Chen, C. Cardie, S. Belongie, B. Hariharan, and S.-N. Lim, “Visual prompt tuning,” in European conference on computer vision. Springer, 2022, pp. 709–727.",
+   "zhTitle": "视觉提示微调"
+  },
+  {
+   "id": "bib.r53",
+   "num": 53,
+   "en": "A. Mason, J. Rioux, S. E. Clarke, A. Costa, M. Schmidt, V. Keough, T. Huynh, and S. Beyea, “Comparison of objective image quality metrics to expert radiologists’ scoring of diagnostic quality of mr images,” IEEE transactions on medical imaging, vol. 39, no. 4, pp. 1064–1072, 2019.",
+   "zhTitle": "客观图像质量指标与专家放射科医生对 MR 图像诊断质量评分的比较"
+  },
+  {
+   "id": "bib.r54",
+   "num": 54,
+   "en": "M. A. Morales, W. J. Manning, and R. Nezafat, “Present and future innovations in ai and cardiac mri,” Radiology, vol. 310, no. 1, p. e231269, 2024.",
+   "zhTitle": "AI 与心脏 MRI 的现状与未来创新"
+  },
+  {
+   "id": "bib.r55",
+   "num": 55,
+   "en": "M. Uecker, P. Lai, M. J. Murphy, P. Virtue, M. Elad, J. M. Pauly, S. S. Vasanawala, and M. Lustig, “Espirit—an eigenvalue approach to autocalibrating parallel mri: where sense meets grappa,” Magnetic resonance in medicine, vol. 71, no. 3, pp. 990–1001, 2014.",
+   "zhTitle": "ESPIRiT：自校准并行 MRI 的特征值方法——SENSE 与 GRAPPA 的交汇"
+  },
+  {
+   "id": "bib.r56",
+   "num": 56,
+   "en": "K. P. Pruessmann, M. Weiger, M. B. Scheidegger, and P. Boesiger, “Sense: sensitivity encoding for fast mri,” Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine, vol. 42, no. 5, pp. 952–962, 1999.",
+   "zhTitle": "SENSE：快速 MRI 的敏感度编码"
+  },
+  {
+   "id": "bib.r57",
+   "num": 57,
+   "en": "Z. Wang, H. Fang, C. Qian, B. Shi, L. Bao, L. Zhu, J. Zhou, W. Wei, J. Lin, D. Guo et al., “A faithful deep sensitivity estimation for accelerated magnetic resonance imaging,” IEEE Journal of Biomedical and Health Informatics, vol. 28, no. 4, pp. 2126–2137, 2024.",
+   "zhTitle": "面向加速磁共振成像的可靠深度敏感度估计"
+  },
+  {
+   "id": "bib.r58",
+   "num": 58,
+   "en": "M. U. Khattak, H. Rasheed, M. Maaz, S. Khan, and F. S. Khan, “Maple: Multi-modal prompt learning,” in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2023, pp. 19 113–19 122.",
+   "zhTitle": "MAPLE：多模态提示学习"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话结论与证据强度",
+   "kind": "section-note",
+   "text": "这是 CMRxRecon2024（MICCAI 2024）的赛后总结，不是方法论文：它给出 330 例、6 模态、约 2 TB 原始 k 空间的数据集，两个任务（未见模态 / 随机采样）的 12 支决赛队伍完整排名，以及同一台 V100 上的算力开销。证据强度偏高的是排名与算力表（同一评测环境、同一隐藏测试集）；偏弱的是「哪种策略有效」这一层——它来自 12 支队伍的横向归纳，没有受控消融。"
+  },
+  {
+   "after": "s2.2.p2",
+   "title": "为什么参考图是 2× GRAPPA 而不是全采样",
+   "kind": "section-note",
+   "text": "论文的做法是：先做 2× 并行加速采集，再用 GRAPPA 重建出参考图，然后从这份参考里回顾性地抽取全采样 k 空间、施加 4×–24× 的掩模。这样参考图既可用，又保留了临床可行的采集时间；代价是所有指标的上限都被 GRAPPA 重建的残余伪影限制，这正是 §III-E「超参考」现象的来源。"
+  },
+  {
+   "after": "s2.4.p7",
+   "title": "$w$ 加权在决赛里没有起作用",
+   "kind": "section-note",
+   "text": "公式 (1)–(3) 的设计意图是惩罚「只重建简单样本」的行为，但论文在 §III-B 末尾明确写道：所有最终提交的覆盖率都是 $w=1.0$，没有无效输出。也就是说，表 III/IV 里的 PSNR/SSIM/NMSE 就是未加权的模态均值，加权规则的现实作用是「防止未来出现不完整提交」。"
+  },
+  {
+   "after": "T3",
+   "title": "名次是怎么算出来的",
+   "kind": "section-note",
+   "text": "最终名次 = SSIM 排名与放射科评分排名的平均，**不是**分数加权。所以会出现「SSIM 相同但名次不同」：M3 与 M4 的 SSIM 都是 0.977、放射科评分 4.80 vs 4.79，两者并列第 3；M5 与 M6 的 SSIM 都是 0.964，但只有 M5 进了前五、拿到放射科评分，于是 M5 第 5、M6 第 6。"
+  },
+  {
+   "after": "T7",
+   "title": "「每毫秒精度」最佳点",
+   "kind": "section-note",
+   "text": "把表 VII 的 $t_\\mathrm{frame}$ 与表 III 的 SSIM 放一起看：M5（31 M、0.13 s、0.964）对 M1（245 M、0.38 s、0.980）。用约 1/3 的延迟换 0.016 SSIM。这是本站关心的「薄级联 + 强 DC」路线在外部数据上的一个参照点，但注意两者的骨架不同（M5 是 E2E-VarNet，M1 是深展开 + prompt）。"
+  },
+  {
+   "after": "F6",
+   "title": "SSIM 与感知质量反向的证据边界",
+   "kind": "section-note",
+   "text": "这张图的结论只在一个模态（主动脉矢状位）上成立，而且是因为该模态的参考图本身质量偏低。把它读成「SSIM 普遍不可靠」是过度外推；读成「以 GRAPPA 参考为金标准时，修好参考缺陷会被扣分」才是本文的意思。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "模态（modality，本文定义）",
+    "指不同的 CMR 采集类型（cine、mapping、tagging、2D flow、black-blood），区别在脉冲序列与对比机制，不是 MRI 物理意义上的成像模态。"
+   ],
+   [
+    "AF（acceleration factor）",
+    "加速倍数，本文范围 4×–24×；数值越大、采样的 k 空间线越少。"
+   ],
+   [
+    "k-t uniform / Gaussian / Radial",
+    "任务 2 的三种 3D 欠采样轨迹：笛卡尔均匀、笛卡尔高斯变密度、伪径向。"
+   ],
+   [
+    "成功率的权重 $w$",
+    "$w=n/N$，$n$ 为形状与数值都合法的重建例数。决赛所有提交都是 $w=1$。"
+   ],
+   [
+    "放射科评分 $Z_{mn}$",
+    "医生对重建图与参考图之差的 z-score；消除医生个人打分尺度差异后再跨医生平均。"
+   ],
+   [
+    "ICC(3,k)",
+    "双向混合、一致性、平均测量的组内相关系数；本文报告 0.353 / 0.379，属中等偏低。"
+   ],
+   [
+    "DC / GD / ADMM / CG",
+    "数据一致性；梯度下降、交替方向乘子法、共轭梯度是三种实现方式。"
+   ],
+   [
+    "Prompt-UNet",
+    "PromptIR 的 U 形提示调制主干，Prompt-MR 首次用于 MRI 重建，是 2023/2024 两届冠军的骨架。"
+   ]
+  ],
+  "derivation": {
+   "latex": "\\mathrm{NMSE}_{\\mathrm{adj}}(w) = (2-w)\\,\\mathrm{NMSE}_{\\mathrm{mean}},\\quad w\\in[0,1]\\;\\Rightarrow\\;\\mathrm{NMSE}_{\\mathrm{adj}}\\in[\\mathrm{NMSE}_{\\mathrm{mean}},2\\,\\mathrm{NMSE}_{\\mathrm{mean}}]",
+   "steps": [
+    "成功率 $w=n/N$ 是「合法输出占比」，$w=1$ 表示全部输出形状与数值都合法。",
+    "对 PSNR/SSIM，$w$ 作为乘子只会让分数变小，所以缺输出＝扣分。",
+    "对 NMSE（越低越好），乘子取 $2-w$：$w=1$ 时系数为 1，$w=0$ 时系数为 2，因此最多翻倍。",
+    "三类指标都保证「合法输出越多、分数越有利」，且不会因为分母不同而失真。"
+   ],
+   "caution": "这一小节是本站对公式 (2)(3) 的解读，论文只给结论；注意 $w$ 的加权是在「每个模态内部」完成后再跨模态平均，而不是在最终总分上。"
+  }
+ }
+}

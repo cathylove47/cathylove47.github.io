@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brain MRI Agents（arXiv 2604.16729v2）全文中英对照精读：免训练的 LLM 编排 24 个现成神经影像工具，比较单 Agent、agents-as-tools 与 handoffs 三种架构，逐段翻译、2 张图、3 张表与 34 条参考文献。">
+<meta name="theme-color" content="#f6f4ee">
+<title>Brain MRI Agents 全文精读｜免训练 LLM 编排三维脑 MRI 工具链</title>
+<link rel="stylesheet" href="dds-story.css">
+<link rel="stylesheet" href="jit-story.css">
+<link rel="stylesheet" href="math/katex.min.css">
+</head>
+<body class="jit-body">
+<a class="jit-skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../"><span class="brand-symbol">P</span>论文精读地图 <span class="jit-brand-note">/ 心脏 MRI 与影像 Agent</span></a>
+    <div class="toplinks"><a href="#figures-index">图表索引</a><a href="#references">参考文献</a><a href="https://arxiv.org/pdf/2604.16729v2" target="_blank" rel="noreferrer">原文 PDF ↗</a></div>
+  </div>
+  <div class="progress-line" id="reading-progress"></div>
+</header>
+
+<div class="jit-shell">
+<aside class="jit-toc" aria-label="阅读地图">
+  <p class="side-eyebrow">ARXIV 2604.16729V2 · NEURO-RADIOLOGY AGENTS</p>
+  <p class="jit-toc-title">全文精读</p>
+  <nav class="jit-toc-group" aria-label="开始阅读"><strong>开始阅读</strong><a href="#abstract">摘要</a><a href="#S1">1 引言</a><a href="#prereq">读前概念</a></nav><nav class="jit-toc-group" aria-label="方法与数据"><strong>方法与数据</strong><a href="#S2">2 相关工作</a><a href="#S3">3 材料与方法</a><a href="#S3.SS1">3.1 可用工具</a><a href="#S3.SS2">3.2 Agent 架构</a><a href="#S3.SS3">3.3 数据集</a><a href="#S3.SS4">3.4 评估</a></nav><nav class="jit-toc-group" aria-label="结果与讨论"><strong>结果与讨论</strong><a href="#S4">4 结果与讨论</a><a href="#S5">5 结论</a></nav><nav class="jit-toc-group" aria-label="附录与查证"><strong>附录与查证</strong><a href="#S5.SS0.SSSx1">致谢</a><a href="#S5.SS0.SSSx2">利益冲突</a><a href="#figures-index">图表索引</a><a href="#references">参考文献</a><a href="#provenance">来源与版本</a></nav>
+  <div class="jit-toc-actions">
+    <button type="button" class="jit-chip" id="toggle-en" aria-pressed="false">显示全部英文</button>
+    <button type="button" class="jit-chip" onclick="window.print()">打印 / 存 PDF</button>
+  </div>
+</aside>
+
+<main class="jit-main" id="main">
+  <section class="jit-hero" id="top">
+    <p class="eyebrow">ARXIV 2604.16729V2 · BRAIN MRI · TRAINING-FREE AGENTS</p>
+    <h1>面向神经放射影像分析的免训练 Agentic 大语言模型</h1>
+    <p class="jit-hero__en" lang="en">Agentic Large Language Models for Training-Free Neuro-Radiological Image Analysis</p>
+    <p class="jit-hero__authors">Ayhan Can Erdur · Daniel Scholz · Jiazhen Pan · Benedikt Wiestler · Daniel Rueckert · Jan C. Peeken · 慕尼黑工业大学（TUM）医学院放射肿瘤学系、医疗与医学 AI 教席、影像引导诊断与治疗 AI 教席、慕尼黑机器学习中心（MCML）；帝国理工学院计算系</p>
+    <p class="jit-hero__deck">这篇不做模型，做接口：让通用 LLM（GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6）在完全不训练的前提下，按自然语言把 24 个现成的脑 MRI 工具串成工作流——剥颅骨、配准到图谱、调用 BraTS 分割器、遍历病灶、算体积、查 RANO 标准——最后给出带数值的临床回答。它真正比较的是三种编排架构：单 Agent、agents-as-tools、handoffs。结论是 handoffs 最划算，as-tools 最差；而对质检 Agent 最有用的一句是：<strong>64 个工作流工具调用全对，其中 17 个仍然答错</strong>。本页逐段对照原文的 2 张图、3 张表与 34 条参考文献，并把仓库里能点到的工具数、被注释掉的配准校验、以及 ±10 % 的判分容差都标出来。</p>
+    <div class="jit-actions">
+      <a class="jit-cta" href="#abstract">开始读摘要 →</a>
+      <a class="jit-cta jit-cta--ghost" href="#prereq">先补 5 分钟口径</a>
+      <a class="jit-cta jit-cta--ghost" href="#figures-index">图表索引</a>
+    </div>
+    <dl class="jit-facts">
+      <div><dt>原文</dt><dd>arXiv:2604.16729v2（v2 2026-09-01（v2；v1 为 2026-04-17），11 页，Springer LNCS 单栏模板，无附录）</dd></div>
+      <div><dt>状态</dt><dd>arXiv 预印本 v2；Springer LNCS 单栏模板（ECCV/MICCAI 风格），录用与正式出版信息未核实</dd></div>
+      <div><dt>许可</dt><dd>CC BY 4.0（arXiv 页面标注）；代码仓库为 Apache-2.0，论文与图为 CC BY 4.0</dd></div>
+      <div><dt>规模</dt><dd>38 段 · 2 图 · 3 表 · 34 文献 · 原文 0 个编号公式</dd></div>
+    </dl>
+    <p class="jit-provenance" id="provenance">来源与版本：本页读的是 arXiv:2604.16729v2（2026-09-01 修订，11 页；v1 为 2026-04-17），正文、图表与 34 条参考文献全部取自该版本的 arXiv HTML 与 PDF。原文没有编号公式，也没有附录与补充材料；本页的公式卡是本站按原文 §3.4 的评估口径整理，已单独标注。图 1 取自作者仓库 assets/main-figure.png（9564×4081 原始位图），图 2 由 v2 PDF 第 5 页 300 dpi 渲染后裁切；两张图均转 WebP、未重绘、图内文字未译。代码仓库的目录、脚本与许可信息于 2026-12-09 只读核对，本站未安装依赖、未拉取 Docker 分割器、未调用任何 LLM API、未复现任何数字。</p>
+    <p class="jit-provenance">原文与资源：<a href="https://arxiv.org/abs/2604.16729" target="_blank" rel="noreferrer">arXiv 摘要页（v2） ↗</a> · <a href="https://arxiv.org/html/2604.16729v2" target="_blank" rel="noreferrer">arXiv HTML 全文（v2） ↗</a> · <a href="https://arxiv.org/pdf/2604.16729v2" target="_blank" rel="noreferrer">原文 PDF（v2） ↗</a> · <a href="https://github.com/RadOnc-AI-group/brain-mri-agents" target="_blank" rel="noreferrer">作者代码与基准仓库（Apache-2.0） ↗</a> · <a href="https://github.com/RadOnc-AI-group/brain-mri-agents/blob/main/dataset/README.md" target="_blank" rel="noreferrer">数据集说明（仓库内 dataset/README.md） ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0 许可 ↗</a></p>
+  </section>
+
+  <section class="jit-prereq" id="prereq">
+    <div class="chapter-heading"><span class="chapter-number">00</span><h2>读之前，先把这几个口径分清</h2></div>
+    <p class="jit-lead">这一段是本站讲解，不是原文。它只做一件事：读到 §3.4 与表 1–3 时，知道每个数字的分母是什么、哪一列是 Agent 的功劳、哪一列只是工具的上限，以及为什么这篇没有编号公式却仍然需要一张公式卡。</p>
+    <ol class="jit-derivation">
+      <li><strong>三个任务不是一个体量的实验：</strong>任务 1 是 50 位患者 / 150 个病例 / 769 条查询，任务 2.1 是 25 位 / 75 个 / 809 条，任务 2.2 只有 30 个病例、30 条查询。RANO 那一列每格只有 3.3 个百分点，不能和另外两张表等权阅读。</li>
+      <li><strong>三个评测维度各管一段：</strong>工具调用保真度（精确率 / 召回率 / 错误数）衡量「流程对不对」；token 成本衡量「花多少」；回答质量（纳入率 / 准确率）衡量「答得对不对」。前两者之和不能推出第三者——§4 第 4 段就是反例。</li>
+      <li><strong>纳入率与准确率是两件事：</strong>纳入率只统计「题目问到的要点有没有被提到」，所以几乎所有格子都在 0.98–1.0；准确率才核对数值。读表时先看人工准确率那一列，纳入率基本可以略过。</li>
+      <li><strong>「错误数」只数预处理与分割：</strong>分析类工具（体积、定位、放射组学）的错误不进这个计数。所以「0 错误」意味着「前置步骤没走错」，不意味着最终答案对。</li>
+      <li><strong>影像不出本地：</strong>这是全篇的合规前提，也是它对我们有借鉴价值的地方：LLM 只看到文本与文件指针，三维运算全部在本地工具里完成。代价是 Agent 无法「看」图，只能读工具返回的数值与描述。</li>
+    </ol>
+
+    <details class="jit-box" open>
+      <summary>口径卡：纳入率与准确率是怎么算的（本站整理）</summary>
+      <p>原文 §3.4 只用文字描述了评估方式：LLM 评委按真值键把自由文本解析成键值对、统计纳入率，数值再由确定性脚本核验。原文没有编号公式，这里把它写成两个分式，便于对照表 1–3 的每一列。</p>
+      <div class="formula-card"><div class="formula-card__label">本站整理（非原文编号；据 §3.4 文字与仓库判分逻辑重排）</div><div class="formula-card__equation formula-card__equation-rendered" data-katex="\mathrm{Incl.}=\frac{|K_{\mathrm{ans}}\cap K_{\mathrm{gt}}|}{|K_{\mathrm{gt}}|},\qquad \mathrm{Acc}=\frac{|\{(k,v)\in K_{\mathrm{ans}}: v\approx v_{\mathrm{gt}}(k)\}|}{|K_{\mathrm{gt}}|}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">.</mi></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>K</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>∩</mo><msub><mi>K</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">t</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>K</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">t</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">c</mi></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mo stretchy="false">{</mo><mo stretchy="false">(</mo><mi>k</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>∈</mo><msub><mi>K</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>:</mo><mi>v</mi><mo>≈</mo><msub><mi>v</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>K</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">t</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{Incl.}=\frac{|K_{\mathrm{ans}}\cap K_{\mathrm{gt}}|}{|K_{\mathrm{gt}}|},\qquad \mathrm{Acc}=\frac{|\{(k,v)\in K_{\mathrm{ans}}: v\approx v_{\mathrm{gt}}(k)\}|}{|K_{\mathrm{gt}}|}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord"><span class="mord mathrm">Incl.</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">gt</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">ans</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">gt</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">Acc</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">gt</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mopen">{(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">ans</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">gt</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)}</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div></div>
+      <ol><li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">K_{\mathrm{gt}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">gt</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> 是这条查询的真值要点集合（一个要点 = 一个测量，例如「时间点 0 的病灶 1 肿瘤核心体积」）。</li><li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">K_{\mathrm{ans}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">ans</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是 LLM 评委从自由文本回答里解析出的要点集合；纳入率只看两个集合的交集大小，不检查数值。</li><li>准确率在纳入的基础上再要求数值匹配：三个图表里的 Acc 就是这样算的，数值容差由脚本判定（±10%，计数类除外）。</li><li>所以「纳入率 0.99、准确率 0.86」不是矛盾，而是两件事：题目都答到了，但六分之一的数字不对。</li></ol>
+      <p class="jit-caution">这张公式卡是本站按原文 §3.4 的文字与仓库 `util/weave_utils.py` 的判分逻辑重排的，原文没有编号公式。原文只说「依据真值键解析成键值对、统计纳入率，再由确定性脚本核验数值」，没有写出这个分式；容差 10% 与坐标 5 mm 来自代码里的评委提示词与比对函数，不是论文正文。</p>
+    </details>
+
+    <details class="jit-box">
+      <summary>术语速查（本站整理）</summary>
+      <dl class="jit-glossary"><dt>agentic 工作流</dt><dd>让语言模型只做规划与调度、把真正的三维运算交给本地确定性工具的流水线。本文的关键承诺是「影像不出本地」，跨网络的只有文本与文件指针。</dd><dt>工具调用保真度（tool-call fidelity）</dt><dd>把 Agent 实际执行的工具序列与真值序列按集合比较得到的精确率与召回率，顺序无关；另外单独统计预处理与分割的「错误数」。</dd><dt>agents-as-tools</dt><dd>把每个专家 Agent 包装成一个可调用工具，由编排器显式发 Request、收 Response。层级明确但消息要在 Agent 之间往返。</dd><dt>handoffs</dt><dd>把完整执行上下文与历史整体交给下一个 Agent 的控制权转移方式。没有显式消息，成本更低，但下游必须自己知道前置条件。</dd><dt>查询纳入率（inclusion rate）</dt><dd>回答里覆盖到的「题目要点」占全部要点的比例，只算有没有提到，不算数值对不对——所以它常接近 1.0。</dd><dt>RANO</dt><dd>神经肿瘤疗效评估标准，按影像把疗效分为完全缓解（CR）、部分缓解（PR）、疾病稳定（SD）、进展（PD）四档。本文用一位放射科医师改写过的影像版规则做 RAG。</dd><dt>BraTS Orchestrator</dt><dd>把 BraTS 各年度优胜分割模型打包成统一接口的库（`brats` Python 包）。本文的六个分割工具都由它调用，前置条件（是否剥离颅骨、配准到 SRI24 还是 MNI152）由各模型固定。</dd><dt>确定性核验</dt><dd>不经过 LLM、用代码做单位换算与数值比对的环节。本文的脚本允许 ±10% 的数值误差，坐标容差 5 mm。</dd><dt>Task 1 / Task 2.1 / Task 2.2</dt><dd>三级任务：单时间点体积测量（769 条查询）、纵向体积与病灶变化（809 条）、RANO 分级（30 条）。</dd></dl>
+    </details>
+  </section>
+
+  <div class="jit-paper">
+    <div class="jit-unit jit-heading jit-heading--2" id="abstract-heading">
+  <span class="jit-anchor" id="abstract" aria-hidden="true"></span>
+  <h2>摘要</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Abstract</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="abstract.p1">
+  <p class="jit-zh">最先进的大语言模型（LLM）在通用视觉问答上表现很好。但仍存在一个根本限制：当前架构缺乏直接分析 CT 或 MRI 这类三维体积医学影像所需的三维空间推理能力。新兴的 agentic AI 提供了新的解法——让 LLM 编排并利用专门的外部工具，从而不再需要内建的三维处理能力。然而，此类 agentic 框架在复杂、多步的放射工作流中的可行性仍未被充分探索。本文提出一条免训练的 agentic 流水线，用于自动化脑 MRI 分析。我们在多个 LLM（GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6）上搭配现成的领域专用工具验证了该方法；系统可自主执行复杂的端到端工作流，包括预处理（颅骨剥离、配准）、病理分割（胶质瘤、脑膜瘤、转移瘤）与体积推理。我们在复杂度递增的放射任务上评估该框架，从单次扫描的肿瘤与解剖分析，到需要多时间点比较的纵向疗效评估。我们通过比较单 Agent 模型与多 Agent「领域专家」协作，分析架构设计的影响。为支持未来 agentic 系统的严格评测，我们发布一个由公开数据派生的「影像—提示—答案」三元组基准数据集。结果表明，agentic AI 可以仅靠工具使用完成高难度的神经放射影像分析任务，无需训练或微调。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">State-of-the-art large language models (LLMs) show high performance in general visual question answering. However, a fundamental limitation remains: current architectures lack the native 3D spatial reasoning required to directly analyze volumetric medical imaging, such as CT or MRI. Emerging agentic AI offers a new solution, eliminating the need for intrinsic 3D processing by enabling LLMs to orchestrate and leverage specialized external tools. Yet, the feasibility of such agentic frameworks in complex, multi-step radiological workflows remains underexplored. In this work, we present a training-free agentic pipeline for automated brain MRI analysis. Validating our methodology on several LLMs (GPT-5.4, Gemini 3.1 Pro, Claude Sonnet 4.6) with off-the-shelf domain-specific tools, our system autonomously executes complex end-to-end workflows, including preprocessing (skull stripping, registration), pathology segmentation (glioma, meningioma, metastases), and volumetric reasoning. We evaluate our framework across increasingly complex radiological tasks, from single-scan tumor and anatomy analysis to longitudinal response assessment requiring multi-timepoint comparisons. We analyze the impact of architectural design by comparing single-agent models against multi-agent &quot;domain-expert&quot; collaborations. To support rigorous evaluation of future agentic systems, we release a benchmark dataset of image-prompt-answer tuples derived from public data. Our results demonstrate that agentic AI can solve highly neuro-radiological image analysis tasks through tool use without the need for training or fine-tuning.</div></details>
+  <details class="jit-note"><summary>本站讲解：一句话：把「会不会用工具」和「工具准不准」分开量</summary><div class="jit-note__body">摘要里最实的半句是「无需训练或微调就能完成高难度神经放射任务」。它成立的前提是工具本身够好：全文三个评测维度（工具调用保真度、成本、回答质量）里，只有第一维是 Agent 的功劳，第三维的上限由现成分割器决定。§4 第 4 段那个数字（64 个工作流工具调用完美，17 个仍答错）就是这条边界的量化。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="keywords-heading">
+  <span class="jit-anchor" id="keywords" aria-hidden="true"></span>
+  <h3>关键词</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Keywords</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="keywords.p1">
+  <p class="jit-zh">大语言模型；Agentic 系统；脑 MRI（原文关键词写作 “Large Language Models Agentic Sytems Brain MRI”，其中 “Sytems” 为原文拼写，本站照录不改）</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Keywords: Large Language Models Agentic Sytems Brain MRI</div></details>
+  <details class="jit-note"><summary>本站讲解：原文关键词有个拼写错误</summary><div class="jit-note__body">arXiv v2 的关键词写作 “Agentic Sytems”，应为 “Systems”。本页照录并在译文中标出，避免读者以为是自己看错；这也说明这篇是会议模板投稿、未经语言润色。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--2" id="S1-heading">
+  <span class="jit-anchor" id="S1" aria-hidden="true"></span>
+  <h2>1 引言</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">1 Introduction</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.p1">
+  <p class="jit-zh">成像是神经科诊断、手术规划与治疗监测的核心，但从中提取定量结论仍然极为耗费人力。关键的下游任务要求跨数百层精确勾画解剖结构与病灶，标注因此成为一项繁琐工作，每次扫描可能消耗数小时专家工时。尽管深度学习已通过自动分割实现了快速勾画 [9]，在实践中部署与编排这些 AI 模型往往仍需要熟悉编程与基础设施配置。此外，真实的临床影像判读很少止步于一个分割输出，而是需要复杂、多步的工作流，例如依据神经肿瘤疗效评估（RANO）标准判断治疗反应。由于编排这些流水线与管理中间产物的负担落在用户身上，这些工具在临床上的广泛采用仍然受限 [15]。试图用规则脚本自动化这套编排很快就会难以为继：任务域、输入条件与用户需求的扩张不可避免地带来越来越多条件分支，最终无法维护。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Imaging is central to neurological diagnosis, surgical planning, and treatment monitoring, yet extracting quantitative insights remains highly labor-intensive. Critical downstream tasks require precise delineation of anatomy and lesions across hundreds of slices, making annotation a tedious process that can consume hours of expert labor per scan. While deep learning has enabled rapid delineation through automated segmentation [9], deploying and orchestrating AI models in practice often requires familiarity with coding and infrastructure setup. Furthermore, real-world clinical imaging interpretation rarely ends with a single segmentation output, but demands complex, multi-step workflows, e.g., for assessing therapy response using Response Assessment in Neuro-Oncology (RANO) criteria. Since the burden of orchestrating these pipelines and managing intermediate artifacts falls on the user, the broader clinical adoption of these tools remains limited [15]. Attempting to automate this orchestration via rule-based scripts quickly becomes infeasible to extend, as expanding task domains, input conditions, and user needs inevitably trigger an unmaintainable amount of conditional clauses.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.p2">
+  <p class="jit-zh">近来，大语言模型（LLM）在包括医学在内的多种任务上展现出广泛能力 [29]，并通过自然语言接口降低了使用门槛，改变了计算工作流。这一范式已扩展到视觉领域 [10]，新兴的医学变体在二维视觉问答（VQA）与诊断总结任务上取得了稳健表现 [19, 23]。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Recently, large language models (LLMs) have demonstrated broad capabilities across diverse tasks, including medicine [29], and have transformed computational workflows by offering a natural-language interface that lowers the barrier to use. This paradigm has been extended to vision [10], and emerging medical variants have achieved robust performance on 2D visual question-answering (VQA) tasks and diagnostic summarization [19, 23].</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.p3">
+  <p class="jit-zh">尽管有这些进展，当前 LLM 仍缺乏直接推理三维体积影像的原生能力，关键影像工作流因此得不到支持。AI 领域正转向以外部算法作为功能工具的 agentic 系统 [27]。这种自主编排为跨越三维鸿沟提供了有力机制：把专门的医学图像处理整合进连贯的临床流水线。然而，此类 agentic 工作流在神经放射学中的应用仍基本未被探索。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Despite these successes, current LLMs lack native reasoning capabilities for 3D volumetric imaging, leaving critical imaging workflows unsupported. The AI field is shifting toward agentic systems that leverage external algorithms as functional tools [27]. This autonomous orchestration offers a powerful mechanism to bridge the 3D gap by integrating specialized medical image processing into coherent clinical pipelines. Yet, application of such agentic workflows to neuro-radiology remains largely unexplored.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.p4">
+  <p class="jit-zh">为弥合 LLM 与临床实践中影像分析之间的差距，我们做出以下贡献：</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">To bridge the gap between LLMs and imaging analysis in clinical practice, we make the following contributions:</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.I1.i1.p1">
+  <p class="jit-zh">我们提出一条端到端的脑 MRI 分析流水线，在完全不训练、不微调的前提下编排预处理、分割、体积测量与有工具依据的临床结论。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We introduce an end-to-end brain MRI analysis pipeline that orchestrates preprocessing, segmentation, volumetry, and tool-grounded clinical conclusions without any training/fine-tuning.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.I1.i2.p1">
+  <p class="jit-zh">我们设计并基准评测多种 agentic 架构，在单时间点与多时间点体积分析以及 RANO 评估上比较单 Agent 与多 Agent 变体。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We design and benchmark multiple agentic architectures, comparing single-agent and multi-agent variants for single- and multi-timepoint volumetric analysis and RANO assessment.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.I1.i3.p1">
+  <p class="jit-zh">我们的结果表明该框架在多个通用 LLM（GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6）上稳健，说明高性能并不依赖专门的医学专家模型。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Our results demonstrate the robustness of our framework across multiple all-purpose LLMs (GPT-5.4, Gemini 3.1 Pro, Claude Sonnet 4.6), proving that high performance does not require specialized medical experts.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S1.I1.i4.p1">
+  <p class="jit-zh">我们发布一个脑 MRI VQA 基准数据集，以支持可复现的评测与后续扩展。代码与数据：https://github.com/RadOnc-AI-group/brain-mri-agents</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We release a brain MRI VQA benchmark dataset to enable reproducible evaluation and future extensions. https://github.com/RadOnc-AI-group/brain-mri-agents</div></details>
+  
+</div>
+<div class="jit-unit jit-heading jit-heading--2" id="S2-heading">
+  <span class="jit-anchor" id="S2" aria-hidden="true"></span>
+  <h2>2 相关工作</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">2 Related Work</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S2.p1">
+  <p class="jit-zh">医学影像中的 agentic AI　近期的 LLM 已能处理三维医学体积 [3, 33]，但原生三维建模代价高，且空间定位常常不精确 [21]。因此领域正转向 agentic AI，让语言模型使用外部工具。MedRAX [11] 把这一思路用于二维胸片 VQA，TissueLab [20] 把基于工具的定量分析扩展到病理与放射，MedAgentSim [1] 建模多 Agent 诊断对话。这些系统展示了二维影像中的编排、泛化的定量分析与对话能力；本文关注的则是面向实际神经放射学、在多步三维脑 MRI 工作流中免训练的 LLM 编排。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Agentic AI in Medical Imaging Recent LLMs can process 3D medical volumes [3, 33], but native 3D modeling is costly and often imprecise in spatial localization [21]. As a result, the field is moving toward agentic AI, where language models utilize external tools. MedRAX [11] applies this to 2D chest X-ray VQA, TissueLab [20] extends tool-based quantification across pathology and radiology, and MedAgentSim [1] models multi-agent diagnostic dialogue. These systems demonstrate orchestration in 2D imaging, generalized quantification, and dialogue, whereas we focus on training-free LLM orchestration for operational neuro-radiology in multi-step 3D brain MRI workflows.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S2.p2">
+  <p class="jit-zh">神经肿瘤工作流中的基准评测　agentic AI 的应用需要能够评测任务编排的基准。近期该领域的语言模型基准，如 OmniBrainBench [24] 与基于 BraTS 的问答 [26]，衡量的都是二维表示上的静态、单步 VQA。它们测试视觉理解，却不评估 Agent 规划与迭代调用工具的能力，也不针对三维。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Benchmarking in Neuro-Oncology Workflows The application of agentic AI necessitates benchmarks that evaluate task orchestration. Recent benchmarks evaluating language models in this domain, such as OmniBrainBench [24] and BraTS-derived QA [26], measure static, single-step VQA on 2D representations. While they test visual comprehension, they do not assess an agent’s ability to plan or to iteratively invoke tools, nor do they focus on 3D.</div></details>
+  
+</div>
+<div class="jit-unit jit-heading jit-heading--2" id="S3-heading">
+  <span class="jit-anchor" id="S3" aria-hidden="true"></span>
+  <h2>3 材料与方法</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">3 Materials and Methods</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.p1">
+  <p class="jit-zh">我们提出一个针对自然语言查询、作用于三维 MRI 体积的 agentic 框架。给定临床提示与相应影像数据，LLM Agent 规划并自主执行所需工具，返回中间产物（如分割与测量文件）以及文本回答，供继续交互（图 1）。所有工具都在本地运行，LLM 只能通过文本输入输出与对象指针交互，从而保证敏感影像数据不会被传到商业服务器。框架基于 OpenAI Agents SDK 构建，LLM 的 temperature 设为 0。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We present an agentic framework that operates on 3D MRI volumes in response to natural language queries. Given a clinical prompt and the corresponding imaging data, the LLM agent plans and autonomously executes the required tools, returning intermediate outputs (e.g., segmentation and measurement files) along with the text response for continued interaction (Fig. 1). All tools run locally such that the LLM can interact only via text-based inputs/outputs and object pointers, ensuring sensitive imaging data is never transmitted to commercial servers. The framework is built using the OpenAI Agents SDK. The temperature parameter for the LLM is set to 0.</div></details>
+  
+</div>
+<div class="jit-unit"><figure class="jit-figure" id="F1">
+  <div class="jit-figure__head"><span class="jit-float-no">图 1</span><h3>Agentic 脑 MRI 分析流水线总览：只有文本上云，影像留在本地</h3></div>
+  <div class="jit-figure__media">
+    <img src="brain-mri-agents-assets/figure-01.webp" data-original="brain-mri-agents-assets/figure-01.webp" data-zh="brain-mri-agents-assets/figure-01.webp" alt="图 1 中文版：Agentic 脑 MRI 分析流水线总览：只有文本上云，影像留在本地" loading="lazy">
+  </div>
+  <div class="jit-figure__tools">
+    <button type="button" class="jit-chip" data-image-toggle>看原图</button>
+    <button type="button" class="jit-chip" data-zoom>放大</button>
+    <a class="jit-chip jit-chip--link" href="brain-mri-agents-assets/figure-01.webp" target="_blank" rel="noreferrer">原图 ↗</a>
+  </div>
+  <figcaption>图 1：Agentic 脑 MRI 分析流水线总览。只有文本对象上传到 LLM 服务器，图像保留在本地。分割操作（病灶匹配、体积提取）的输出以信息性文本的形式交给 Agent。</figcaption>
+  <div class="jit-comment"><p class="jit-comment__label">本站讲解（非原文）</p>
+    <h4>标签对照</h4><ul class="jit-labels"><li><span class="jit-label-en">User Input · Text Prompt</span><span>用户输入：自然语言提示，例如「这位胶质瘤患者的治疗反应如何？」</span></li><li><span class="jit-label-en">LLM Server · AGENT</span><span>LLM 服务器：只收到提示、工具调用计划与文本结果</span></li><li><span class="jit-label-en">Abstraction Boundary (no images transferred)</span><span>抽象边界：图像不跨越这条线；跨线的只有文本与对象指针</span></li><li><span class="jit-label-en">Tool Call Plan / Tool Output (Text, Pointers)</span><span>工具调用计划（文本）/ 工具输出（文本 + 指针）</span></li><li><span class="jit-label-en">Local Execution Environment</span><span>本地执行环境：预处理（剥离、共配准、图谱配准、重采样）/ 分割 / 分析（病灶匹配、肿瘤体积、定位、PyRadiomics）/ RAG</span></li><li><span class="jit-label-en">Output · Agent Answer + Tool Outputs (Saved)</span><span>输出：Agent 回答（如「肿瘤增大且有新病灶，Response: PD」）+ 保存下来的工具产物</span></li><li><span class="jit-label-en">Brain MRI · Multiple timepoints</span><span>输入影像：多个时间点的脑 MRI</span></li></ul>
+    <h4>怎么读</h4><ol><li>先看那条虚线：它是全文的合规前提，也是这套框架唯一无法被工具质量掩盖的设计承诺——影像不出本地，跨线的只有文字和文件指针。</li><li>再看中间四个方框：预处理、分割、分析、RAG 就是 24 个工具的四个任务域，后面的三种 Agent 架构只是在决定「谁在什么时候按哪个方框的按钮」。</li><li>最后看右上角的输出示例：Agent 的回答里既有自然语言判断（肿瘤增大、有新病灶），也有结构化结论（Response: PD）。这两部分在 §3.4 里是分开算分的。</li></ol>
+    <p><b>要点</b>这张图定义了全篇的接口：输入是「提示 + 本地影像」，输出是「文本回答 + 本地保存的中间产物」。Agent 的能力上限由四个方框里的现成工具决定，它自己不做任何三维图像运算。</p>
+    <p><b>边界</b>图里没有画工具调用的失败路径，也没有画 token 成本；这两件事恰恰是表 1–3 里差异最大的部分。</p>
+  </div>
+</figure><details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Figure 1: Overview of the agentic brain MRI analysis pipeline. Only text objects are uploaded to the LLM server; images are kept local. Outputs from segmentation operations (lesion matching, volume extraction) are provided to the agent in an informative text.</div></details></div>
+<div class="jit-unit jit-heading jit-heading--3" id="S3.SS1-heading">
+  <span class="jit-anchor" id="S3.SS1" aria-hidden="true"></span>
+  <h3>3.1 可用工具</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">3.1 Available Tools</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS1.p1">
+  <p class="jit-zh">我们的工具集包含 24 个供 Agent 使用的工具，覆盖专用神经网络、Python 库与自定义辅助函数：预处理——SynthStrip [13] 颅骨剥离；ANTsPy [2] 配准（T1 共配准；配准到 SRI24/MNI152 图谱）；重采样。分割——通过 BraTS Orchestrator [17] 调用 BraTS 优胜模型（胶质瘤、转移瘤、脑膜瘤、儿童肿瘤）；SynthSeg [6] 分割 32 个解剖区域。分析——病灶枚举（连通域）；基于 IoU 的纵向病灶匹配（Panoptica [16]）；逐病灶子体积与几何（包围盒/质心）提取；形态学与纹理特征提取（PyRadiomics [31]）；病灶定位（USCLobes 图谱 [14]）。实用工具——通过比较多次扫描与图谱模板的图像头与元数据做配准校验；图像加载；面向脑区类别与标签、以及 RANO 标准的检索增强生成（RAG，按需取用以减少默认输入 token）；以及可视化。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Our toolset consists of 24 tools for the agent’s usage, spanning from specialized neural networks to Python libraries and custom helper functions: Preprocessing: SynthStrip [13] skull stripping; ANTsPy [2] registration (T1 co-registration; atlas registration to SRI24/MNI152); resampling. Segmentation: BraTS winner models (glioma, metastases, meningioma, pediatric) via BraTS Orchestrator [17]; SynthSeg [6] for 32 anatomical regions. Analysis: lesion enumeration (connected components); IoU-based longitudinal lesion matching (Panoptica [16]); lesion-wise sub-volume and geometry (bounding boxes/ centroids) extraction; morphological and textural feature extraction (PyRadiomics [31]); lesion localization (USCLobes atlas [14]). Utilities: registration verification by comparing image headers/metadata across scans and atlas templates; image loading; Retrieval Augmented Generation (RAG) for brain-region classes and labels, and RANO criteria (to reduce default input tokens by on-demand access); and visualization.</div></details>
+  <details class="jit-note"><summary>本站讲解：「24 个工具」是论文的说法，仓库里能点到的更多</summary><div class="jit-note__body">只读核对 2026-09-29 的 `main` 分支：`tools/` 与 `util/data_types.py` 里带 `@function_tool` 的函数共 30 个（分割 6、体积与病灶 9、配准 4、匹配 2、放射组学 2、规划 2、缺失模态 1、颅骨剥离 1、可视化 1、图像加载与词表 2）。但 `agent_zoo/single_agent.py` 实际注册给单 Agent 的是 22 个，`planning.py` 的两个（`find_ctv_mets_postop`、`is_tumor_touching_dura`）和可视化、缺失模态都没有进工具列表。论文说 24，仓库点得出 30 但只挂 22——三处口径都不是同一个数。</div></details>
+</div>
+<div class="jit-unit jit-p" id="S3.SS1.p2">
+  <p class="jit-zh">工具设计有两种根本「哲学」：把多个操作打包进一次工具调用，以最大化可靠性、降低编排开销；或暴露独立的原子工具（如 load-image），让 Agent 自己决定何时运行什么。我们选择后者：它避免冗余动作与不必要的中间产物，为 agentic 规划提供更贴近真实的压力测试，也便于将来接入新工具。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">There are two fundamental ’philosophies’ in tool design: bundling multiple operations into a single tool call to maximize reliability and reduce orchestration overhead, or exposing individual, atomic tools (e.g.,load-image) to let the agent decide what to run and when. We follow the latter, as it avoids redundant actions and unnecessary intermediate products, provides a more faithful stress test for agentic planning, and enables easier future integration of new tools.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS1.p3">
+  <p class="jit-zh">一位具有执照的放射科医师为 RAG 改造了 RANO 标准 [32]：把标准提炼成聚焦影像学规则的 Markdown 文档，略去皮质类固醇剂量与临床状态。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">A board-certified radiologist adapted the RANO criteria [32] for RAG by distilling them into a Markdown document focused on image-based rules, omitting corticosteroid dosages and clinical status.</div></details>
+  
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="S3.SS2-heading">
+  <span class="jit-anchor" id="S3.SS2" aria-hidden="true"></span>
+  <h3>3.2 Agent 架构</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">3.2 Agent Architectures</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS2.p1">
+  <p class="jit-zh">我们研究三种 Agent 架构变体。在单 Agent 设置中，一个 Agent 同时负责工作流规划与执行，这要求把所有工具的访问权交给它，也就意味着每次调用都把全部工具描述作为输入 token 暴露给 LLM。为减轻单体 Agent 的负担、每次调用只注入与任务相关的知识，我们还考虑由预处理、分割、分析专家组成的多 Agent 设置。Agent 之间的协调有两种实现方式：(i) agents-as-tools，(ii) handoffs。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We investigate three variants of agent architectures. In the single-agent setting, one agent is responsible for both workflow planning and execution. This requires providing the agent with access to all tools, exposing every tool description to the LLM as input tokens. To reduce the burden on a monolithic agent and inject only task-relevant knowledge at each call, we also consider multi-agent setups with specialized experts for preprocessing, segmentation, and analysis. Coordination between these agents is implemented in two ways: (i) agents-as-tools and (ii) handoffs.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS2.p2">
+  <p class="jit-zh">在 agents-as-tools 中，Agent 被包装成可调用工具，彼此以显式方式下达任务，形成轻度的层级关系。这种设置的通信依赖格式良好的 Request 与 Response 方案，而非自由文本消息。handoffs 走隐式路线：通过把完整执行上下文与历史传给另一个 Agent 来转移控制权，给每个 Agent 更大自主权。图 2 展示了 Agent 动态。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">In agents-as-tools, agents are introduced as callable tools and explicitly dictate tasks to one another, introducing a slight hierarchy. Communication in this setup relies on well-formatted Request and Response schemes rather than free-text messaging. handoffs follows an implicit approach in which control is transferred by passing the full execution context and history to another agent, granting more autonomy to each agent. Figure 2 visualizes the agent dynamics.</div></details>
+  
+</div>
+<div class="jit-unit"><figure class="jit-figure" id="F2">
+  <div class="jit-figure__head"><span class="jit-float-no">图 2</span><h3>三种 Agent 架构：agents-as-tools、handoffs 与 single agent</h3></div>
+  <div class="jit-figure__media">
+    <img src="brain-mri-agents-assets/figure-02.webp" data-original="brain-mri-agents-assets/figure-02.webp" data-zh="brain-mri-agents-assets/figure-02.webp" alt="图 2 中文版：三种 Agent 架构：agents-as-tools、handoffs 与 single agent" loading="lazy">
+  </div>
+  <div class="jit-figure__tools">
+    <button type="button" class="jit-chip" data-image-toggle>看原图</button>
+    <button type="button" class="jit-chip" data-zoom>放大</button>
+    <a class="jit-chip jit-chip--link" href="brain-mri-agents-assets/figure-02.webp" target="_blank" rel="noreferrer">原图 ↗</a>
+  </div>
+  <figcaption>图 2：多 Agent 设置的不同设计。</figcaption>
+  <div class="jit-comment"><p class="jit-comment__label">本站讲解（非原文）</p>
+    <h4>标签对照</h4><ul class="jit-labels"><li><span class="jit-label-en">Multi-agents (as tools) · send request / report back</span><span>多 Agent（作为工具）：分析 Agent 向下游发请求、下游回报，通信是结构化的 Request/Response</span></li><li><span class="jit-label-en">Multi-agents (handoffs) · hand off everything</span><span>多 Agent（handoff）：把完整上下文与历史整体交出去，下游可直接与彼此交接</span></li><li><span class="jit-label-en">Single agent</span><span>单 Agent：一个大脑接住所有工具，没有交接</span></li><li><span class="jit-label-en">Analysis / Preprocessing / Segmentation</span><span>分析（入口）/ 预处理 / 分割三个专家</span></li></ul>
+    <h4>怎么读</h4><ol><li>左图的关键是箭头方向：所有请求都经过分析 Agent 中转，下游之间只在「汇报」这一侧相连——这就是 as-tools 的层级。</li><li>中图的绿色双向箭头表示任何一方都能把控制权连同上下文一起交出去，包括预处理与分割之间直接交接；这是 handoffs 便宜的原因，也是它更容易在长任务里走偏的原因。</li><li>右图把前两种的复杂度对照出来：单 Agent 没有交接成本，但每次调用都要背着全部工具描述。</li></ol>
+    <p><b>要点</b>三种架构的差别不在模型能力，而在「上下文怎么流、工具描述重复几次」。表 1–2 里 handoffs 的成本优势与 as-tools 的精度劣势都源于这张图。</p>
+    <p><b>边界</b>图只画了控制流，没有画失败回退；实际仓库里 handoffs 版把 check_if_registered 放在分割 Agent 上，这一点图上看不出来。</p>
+  </div>
+</figure><details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Figure 2: Different designs of multi-agent setup.</div></details></div>
+<div class="jit-unit jit-p" id="S3.SS2.p3">
+  <p class="jit-zh">工具按其主要任务域自然分配（如分割工具交给分割 Agent），但另一些分配更微妙。具体来说，我们把 registration-verification（配准校验）交给分割 Agent，以便就地评估各网络特有的前置条件。若把它放在别处，就需要在多个 Agent 之间共享前置知识，并因额外的 Agent 间路由增加成本。其余实用工具分配给分析 Agent。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">While tools are naturally assigned based on their primary task space (e.g., segmentation tools to the segmentation agent), other allocations are more nuanced. Specifically, we assign registration-verification to the segmentation agent to enable the local evaluation of network-specific prerequisites. Placing this tool elsewhere would require sharing prerequisite knowledge across agents and increase costs due to extra inter-agent routing. The remaining utility tools are assigned to the analysis agent.</div></details>
+  <details class="jit-note"><summary>本站讲解：registration-verification 归谁：论文与代码的差异</summary><div class="jit-note__body">论文说把配准校验交给分割 Agent。代码里 `agent_zoo/single_agent.py` 用 `check_if_registered`，`multi_agent_handoffs.py` 的分割 Agent 也带这个工具，但预处理 Agent 的 `tools` 列表里它被注释掉了（`# check_if_registered`），而预处理 Agent 的系统提示里仍写着「使用 check_if_registered 工具控制……」。这是提示词与工具集不一致的直接证据，也是 handoffs 版预处理环节报错的可能来源。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="S3.SS3-heading">
+  <span class="jit-anchor" id="S3.SS3" aria-hidden="true"></span>
+  <h3>3.3 数据集</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">3.3 Dataset</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS3.p1">
+  <p class="jit-zh">我们构建一个脑 MRI VQA 数据集，用于基准评测 Agent 架构与 LLM。每条记录包含一个自由文本问题、一个期望的工具调用计划，以及一个期望的关键词—值答案。对三种架构，我们分别定义对应的真值工具序列，其中包含 Agent 的 handoff 与 request。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We construct a brain MRI VQA dataset to benchmark our agent architectures and LLMs. Each entry comprises a free-text question, an expected tool-call plan, and an expected keyword-value answer. For each of the three architectures, we define a corresponding ground-truth tool sequence that includes agent handoffs and requests.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS3.p2">
+  <p class="jit-zh">我们为每位患者生成多组问答对，并把数据集划分为两个工作流复杂度递增的子任务。查询范围从单一字段输出，到需要报告多达 40 个字段的逐病灶详细分析。（任务 1）单时间点评估：分割后的测量（如体积、位置）；50 位患者 / 150 个病例（其中 51 个需要预处理）/ 769 条查询。平均动作数：单 Agent 5.10；agents-as-tools / handoffs 7.63。（任务 2.1）纵向反应分析：单时间点分析的多时间点扩展（如体积变化、新病灶）；25 位患者 / 75 个病例（21 个需要预处理）/ 809 条查询。平均动作数：单 Agent 11.67；agents-as-tools / handoffs 13.11。（任务 2.2）RANO 评估：30 位患者 / 30 个病例 / 30 条查询。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We generate multiple QA pairs per patient and partition the dataset into two subtasks of increasing workflow complexity. Queries range from single-field outputs to detailed per-lesion analyses that require reporting up to 40 fields. (Task 1) Single-timepoint assessment: post-segmentation measurements (e.g., volumes, locations); 50 patients / 150 cases (51 preprocessing) / 769 queries. Avg. #actions: single 5.10; agents-as-tools/handoffs 7.63 (Task 2.1) Longitudinal response analysis: multi-timepoint extension of single-timepoint analysis (e.g., volume change, new lesions); 25 patients / 75 cases (21 preprocessing) / 809 queries. Avg. #actions: single 11.67; agents-as-tools/handoffs 13.11 (Task 2.2) RANO assessment: 30 patients / 30 cases / 30 queries.</div></details>
+  <details class="jit-note"><summary>本站讲解：三个数字不能被并读：患者、病例、查询</summary><div class="jit-note__body">任务 1 是 50 位患者 / 150 个病例 / 769 条查询；任务 2.1 是 25 位 / 75 个 / 809 条。病例数大于患者数，是因为同一患者的不同时间点或不同模态组合各算一个 case；查询数又远大于病例数，因为每位患者被生成了多组问答。所以「769 条查询」不等于「769 次独立实验」，同一次运行会回答同一患者的多条查询。</div></details>
+</div>
+<div class="jit-unit jit-p" id="S3.SS3.p3">
+  <p class="jit-zh">我们的影像数据是一个多中心队列，包括术前胶质瘤（n=20）[4, 30, 5, 7]、术后胶质瘤（n=42）[8, 28]、转移瘤（n=24）[22, 25, 12] 与脑膜瘤（n=7）[18]。全部包含 T1、T2、T1ce 与 FLAIR。其中一个子集（分别为 10、35、10、0 例）包含 2–3 个时间点用于纵向分析，其中 30 位来自 LUMIERE [28] 数据集的患者带有专家 RANO 评级。我们随机抽取 2 套术后影像用于测试随访 RANO 评估。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Our imaging data is a multi-centric cohort comprising patients with pre-operative glioma (n=20) [4, 30, 5, 7], post-operative glioma (n=42) [8, 28], metastasis (n=24) [22, 25, 12], and meningioma (n=7) [18]. All include T1, T2, T1ce, and FLAIR scans. A subset (10, 35, 10, and 0, respectively) includes 2–3 timepoints for longitudinal analysis, comprising 30 patients from the LUMIERE [28] dataset with expert RANO ratings. We randomly sample 2 post-operative image sets to test the follow-up RANO assessment.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS3.p4">
+  <p class="jit-zh">多数影像已完成颅骨剥离与预处理，另有 11 例需要配准到 SRI24 图谱。为满负荷测试预处理流水线，我们加入来自 TUM 大学医院未经处理的院内术前胶质瘤（n=8）与转移瘤（n=4）病例（已获研究豁免）。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">While most images are skull-stripped and preprocessed, 11 require registration to the SRI24 atlas. To test our preprocessing pipeline at full capacity, we add unprocessed in-house pre-operative glioma (n=8) and metastasis (n=4) cases from TUM University Hospital (research waiver obtained).</div></details>
+  
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="S3.SS4-heading">
+  <span class="jit-anchor" id="S3.SS4" aria-hidden="true"></span>
+  <h3>3.4 评估</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">3.4 Evaluation</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS4.p1">
+  <p class="jit-zh">评测 agentic 工作流仍是开放难题 [34]。我们从三个维度评判性能：工具调用保真度（精确率、召回率、错误工具调用数）、计算成本（输入/输出 token）、回答质量（查询纳入率、准确率）。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Evaluating agentic workflows remains an open challenge [34]. We judge performance along three dimensions: tool-call fidelity (precision, recall, number of erroneous tool calls), computational cost (input/output tokens), and response quality (query inclusion rate, accuracy).</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS4.p2">
+  <p class="jit-zh">工具调用保真度的精确率与召回率按顺序无关的口径计算，因为合法的工作流可以有不同的步骤顺序（例如在分割前或分割后取用 RANO 标准几乎无差别）。错误数则捕捉漏掉或做错的预处理与分割步骤，这些会直接影响最终回答。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Precision and recall for tool-call fidelity are measured as order-invariant metrics because valid workflows can differ in step order (e.g., retrieving the RANO criteria before or after segmentation is negligible). Number of errors captures missing/wrong preprocessing and segmentation steps that can affect the final response.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S3.SS4.p3">
+  <p class="jit-zh">我们用混合方式评估 Agent 的非结构化自由文本回答：LLM 评委（OpenAI GPT-5.5）+ 确定性核验 + 人工监督。首先，LLM 评委依据真值键把自由文本输出解析为离散的键值对，并统计成功抽取的键数以得到纳入率。随后，对应数值的准确性由确定性脚本核验。为抵消 LLM 评估的模糊性，一位人类专家对每次运行的固定 30% 病例做人工复核，同时评估查询纳入与数值正确性。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We evaluate the agents’ unstructured free-text responses using a hybrid approach that combines an LLM judge (OpenAI GPT-5.5) with deterministic verification and human oversight. First, the LLM judge parses the free-text output into discrete key-value pairs based on ground-truth keys and computes an inclusion rate by counting the successfully extracted keys. The accuracy of the corresponding values is then verified via deterministic scripts. To account for the ambiguity of LLM-based evaluation, a human expert conducts a manual review of a fixed 30% of cases per run, assessing both query inclusion and value correctness.</div></details>
+  <details class="jit-note"><summary>本站讲解：「确定性核验」到底确定在哪</summary><div class="jit-note__body">代码 `util/weave_utils.py` 里确实有一套不走 LLM 的数值比对：单位换算表（cm³ ↔ mm³）、坐标容差 5 mm、类别正确性判定，以及模糊匹配题目要点。但 LLM 评委的系统提示明确允许数值有 ±10% 的误差（计数类除外），并把「题目未问但答了」的要点记作幻觉。换句话说：<strong>抽取题目要点靠 LLM，比对数值靠脚本，而脚本的容差是提示词里写定的</strong>。人工只复核每次运行固定 30% 的病例。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--2" id="S4-heading">
+  <span class="jit-anchor" id="S4" aria-hidden="true"></span>
+  <h2>4 结果与讨论</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">4 Results and Discussion</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S4.p1">
+  <p class="jit-zh">在全部任务上，意图识别保持在很高水平，查询纳入率接近 1.0（表 1 与表 2）。这说明模型能稳定理解用户请求、准确规划工作流并给出完整报告。人工评估与 LLM 评委的分数一致，进一步验证了我们的方法。任务 2 的性能略有下降，因为纵向依赖使输出更容易受误差传播影响。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Across all tasks, intent recognition remains high, with query inclusion rates approaching 1.0 (Tables 1 and 2). This shows that the models consistently understand user requests, plan workflows accurately, and deliver comprehensive reports. Human evaluation aligns with the LLM judge’s scores, further validating our methods. Performance drops slightly in Task 2, where longitudinal dependencies make outputs vulnerable to error propagation.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S4.p2">
+  <p class="jit-zh">single 框架表现稳健，能够处理覆盖整套工具的大量上下文。但它也是最贵的架构，因为每次 API 调用都必须摄入完整的工具描述。handoffs 成为实用的折中：它的准确率与 single 基线相当或更高，同时输入与输出 token 成本更低。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">The single framework demonstrates robust performance by handling the extensive context across the entire toolset. However, it is the most expensive architecture because it must ingest the full tool description for every API call. handoffs emerges as the practical compromise: it matches or exceeds the single baseline’s accuracy while maintaining lower input and output token costs.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S4.p3">
+  <p class="jit-zh">as-tools 架构在几乎所有模型上都表现更差，暴露出显式 Agent 通信的瓶颈。Agent 会执行不必要的预处理步骤（如重复的颅骨剥离），从而改变图像并降低下游分割精度。采用该架构的 Gemini 3.1 Pro 还会选错分割工具，尤其是术后胶质瘤病例，在任务 2 中造成 21 个分割错误。人工评分准确率的大幅下降，归因于这些错误病例在被评估子集中的占比。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">as-tools architecture underperforms across nearly all models, revealing a bottleneck in explicit agent communication. Agents apply unnecessary preprocessing steps (such as redundant skull-stripping), thereby altering the images and degrading downstream segmentation accuracy. Gemini 3.1 Pro, with this architecture, also suffers from incorrect segmentation tool choice, particularly for post-operative glioma cases, resulting in 21 segmentation errors in Task 2. The large drop in human-judged accuracy is attributed to the prominence of these faulty cases in the evaluated subset.</div></details>
+  
+</div>
+<div class="jit-unit"><figure class="jit-table" id="T1">
+  <figcaption><span class="jit-float-no">表 1</span><span class="jit-caption-text">不同 Agent 架构与 LLM 在单时间点体积测量任务上的表现（任务 1，150 个病例，769 条查询）。绿色单元标出该任务的最佳总体结果，粗体标出每个 LLM 的最佳本地表现。</span></figcaption>
+  <div class="jit-table__grid"><div class="jit-table__scroll" tabindex="0" role="region" aria-label="表 1 可横向滚动"><table><thead><tr><th scope="col">LLM</th><th scope="col">Agent 类型</th><th scope="col">预处理错误</th><th scope="col">分割错误</th><th scope="col">调用精确率</th><th scope="col">调用召回率</th><th scope="col">输入 token</th><th scope="col">输出 token</th><th scope="col">纳入率（LLM 评委）</th><th scope="col">准确率（LLM 评委）</th><th scope="col">纳入率（人工）</th><th scope="col">准确率（人工）</th></tr></thead><tbody><tr><td>Claude Sonnet 4.6</td><td>as-tools</td><td>17</td><td>2</td><td>0.923</td><td>0.989</td><td>30.0K</td><td>1.4K</td><td>0.993</td><td>0.932</td><td>1.0</td><td>0.891</td></tr><tr><td>Claude Sonnet 4.6</td><td>handoffs</td><td>0</td><td>1</td><td>0.960</td><td>0.998</td><td>33.2K</td><td>1.2K</td><td>1.0</td><td>0.984</td><td>0.992</td><td>0.952</td></tr><tr><td>Claude Sonnet 4.6</td><td>single</td><td>0</td><td>0</td><td>0.953</td><td>0.996</td><td>36.6K</td><td>975</td><td>1.0</td><td>0.977</td><td>0.967</td><td>0.943</td></tr><tr><td>GPT 5.4</td><td>as-tools</td><td>0</td><td>0</td><td>0.990</td><td>0.999</td><td>17.7K</td><td>597</td><td>0.995</td><td>0.922</td><td>0.978</td><td>0.875</td></tr><tr><td>GPT 5.4</td><td>handoffs</td><td>1</td><td>0</td><td>0.993</td><td>0.993</td><td>16.6K</td><td>435</td><td>0.991</td><td>0.956</td><td>1.0</td><td>0.958</td></tr><tr><td>GPT 5.4</td><td>single</td><td>2</td><td>0</td><td>0.983</td><td>0.999</td><td>21.5K</td><td>391</td><td>0.997</td><td>0.943</td><td>1.0</td><td>0.958</td></tr><tr><td>Gemini 3.1 Pro</td><td>as-tools</td><td>26</td><td>6</td><td>0.829</td><td>0.982</td><td>31.5K</td><td>1.1K</td><td>0.993</td><td>0.858</td><td>0.975</td><td>0.819</td></tr><tr><td>Gemini 3.1 Pro</td><td>handoffs</td><td>1</td><td>0</td><td>0.963</td><td>0.998</td><td>30.1K</td><td>653</td><td>0.999</td><td>0.965</td><td>0.967</td><td>0.919</td></tr><tr><td>Gemini 3.1 Pro</td><td>single</td><td>0</td><td>1</td><td>0.981</td><td>0.998</td><td>32.3K</td><td>540</td><td>1.0</td><td>0.956</td><td>0.967</td><td>0.920</td></tr></tbody></table></div></div>
+  <div class="jit-comment"><p class="jit-comment__label">本站讲解（非原文）</p>
+    <h4>怎么读</h4><ol><li>先看人工准确率那一列：最好的一格是 GPT 5.4 handoffs / single 的 0.958，最差是 Gemini as-tools 的 0.819。同一模型换架构的落差（0.819 → 0.919）比换模型的落差还大。</li><li>再看错误数：as-tools 一栏的预处理错误高达 17 与 26，而 handoffs / single 多为 0–2。这不是模型不会选工具，而是显式通信把「要不要再剥一次颅骨」这类判断反复传递。</li><li>最后看 token：GPT 5.4 as-tools 的输入 token 反而最低（17.7K），因为编排器只看到三个「Agent 工具」而不是 22 个原子工具；但它省下的 token 没有换来准确率。</li></ol>
+    <p><b>要点</b>在同一任务上，架构带来的差异不小于模型选择带来的差异；工具调用保真度高（0.98 以上）也不等于回答正确（人工准确率 0.82–0.96）。</p>
+    <p><b>说明</b>表中「错误」只统计预处理与分割两类，分析类工具的错误不计入；「纳入率」是查询里被回答到的要点比例，与正确性无关，因此 0.99 以上的纳入率并不说明读对了数。</p>
+  </div>
+</figure><details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Table 1: Performance of different agent architectures and LLMs on single-timepoint volumetry (Task 1, 150 cases, 769 queries). Green cells highlight the best overall result in the task, and the bold text shows the best local performance for each LLM.</div></details></div>
+<div class="jit-unit"><figure class="jit-table" id="T2">
+  <figcaption><span class="jit-float-no">表 2</span><span class="jit-caption-text">不同 Agent 架构与 LLM 在纵向反应分析（不含 RANO）上的表现（任务 2，75 个病例，809 条查询）。绿色单元标出该任务的最佳总体结果，粗体标出每个 LLM 的最佳本地表现。</span></figcaption>
+  <div class="jit-table__grid"><div class="jit-table__scroll" tabindex="0" role="region" aria-label="表 2 可横向滚动"><table><thead><tr><th scope="col">LLM</th><th scope="col">Agent 类型</th><th scope="col">预处理错误</th><th scope="col">分割错误</th><th scope="col">调用精确率</th><th scope="col">调用召回率</th><th scope="col">输入 token</th><th scope="col">输出 token</th><th scope="col">纳入率（LLM 评委）</th><th scope="col">准确率（LLM 评委）</th><th scope="col">纳入率（人工）</th><th scope="col">准确率（人工）</th></tr></thead><tbody><tr><td>Claude Sonnet 4.6</td><td>as-tools</td><td>3</td><td>14</td><td>0.837</td><td>0.980</td><td>58.0K</td><td>3.5K</td><td>1.0</td><td>0.859</td><td>0.943</td><td>0.776</td></tr><tr><td>Claude Sonnet 4.6</td><td>handoffs</td><td>0</td><td>0</td><td>0.966</td><td>0.987</td><td>49.7K</td><td>2.5K</td><td>0.986</td><td>0.907</td><td>0.961</td><td>0.891</td></tr><tr><td>Claude Sonnet 4.6</td><td>single</td><td>2</td><td>0</td><td>0.990</td><td>0.998</td><td>56.9K</td><td>2.3K</td><td>0.990</td><td>0.886</td><td>0.955</td><td>0.878</td></tr><tr><td>GPT 5.4</td><td>as-tools</td><td>3</td><td>5</td><td>0.993</td><td>0.985</td><td>27.0K</td><td>1.6K</td><td>1.0</td><td>0.889</td><td>0.963</td><td>0.896</td></tr><tr><td>GPT 5.4</td><td>handoffs</td><td>0</td><td>0</td><td>0.993</td><td>0.985</td><td>26.0K</td><td>1.2K</td><td>0.986</td><td>0.925</td><td>0.970</td><td>0.913</td></tr><tr><td>GPT 5.4</td><td>single</td><td>0</td><td>0</td><td>0.998</td><td>0.979</td><td>30.9K</td><td>1.1K</td><td>0.970</td><td>0.909</td><td>0.963</td><td>0.874</td></tr><tr><td>Gemini 3.1 Pro</td><td>as-tools</td><td>34</td><td>21</td><td>0.814</td><td>0.969</td><td>45.9K</td><td>2.2K</td><td>0.998</td><td>0.812</td><td>0.935</td><td>0.737</td></tr><tr><td>Gemini 3.1 Pro</td><td>handoffs</td><td>8</td><td>0</td><td>0.953</td><td>0.983</td><td>44.7K</td><td>1.5K</td><td>0.986</td><td>0.914</td><td>0.977</td><td>0.887</td></tr><tr><td>Gemini 3.1 Pro</td><td>single</td><td>2</td><td>0</td><td>0.988</td><td>0.996</td><td>45.1K</td><td>1.4K</td><td>0.999</td><td>0.924</td><td>0.976</td><td>0.908</td></tr></tbody></table></div></div>
+  <div class="jit-comment"><p class="jit-comment__label">本站讲解（非原文）</p>
+    <h4>怎么读</h4><ol><li>把表 2 与表 1 对齐看：所有数字都往下掉了一点，但 as-tools 掉得最多（人工准确率 0.819 → 0.737、0.875 → 0.896 这种不一致说明它本来就在抖）。</li><li>错误结构变了：任务 1 里 as-tools 主要错在预处理，任务 2 里 Gemini as-tools 的分割错误升到 21、Claude as-tools 升到 14。作者的解释是术后胶质瘤病例需要选对分割器，而显式通信把「用哪个分割器」的知识在 Agent 之间传丢了。</li><li>token 一栏翻倍（GPT 5.4 handoffs 从 16.6K 到 26.0K 输入），这符合任务本身要做多时间点比较；但 handoffs 仍然是三个架构里最省的。</li></ol>
+    <p><b>要点</b>长任务放大了架构缺陷：as-tools 的误差不是均匀增加，而是集中到最容易传染的分割环节。</p>
+    <p><b>说明</b>本表标题写「不含 RANO」，即这 75 个病例只做体积与病灶变化分析，不含疗效分级；RANO 单独见表 3。</p>
+  </div>
+</figure><details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Table 2: Performance of different agent architectures and LLMs on longitudinal response analysis without RANO (Task 2, 75 cases, 809 queries). Green cells highlight the best overall result in the task, and the bold text shows the best local performance for each LLM.</div></details></div>
+<div class="jit-unit jit-p" id="S4.p4">
+  <p class="jit-zh">输出正确性最终受限于底层工具。例如，表现最好的 GPT-5.4 handoffs 设置在 64 个工作流中实现了完美的工具调用保真度（精确率与召回率均为 1.0），但其中 17 个仍未达到 1.0 的最终回答准确率。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Output correctness is ultimately bounded by the underlying tools. For example, the top-performing GPT-5.4 handoffs setup achieves perfect tool-call fidelity (1.0 precision and recall) in 64 workflows, yet 17 of them fail to reach a 1.0 final response accuracy.</div></details>
+  <details class="jit-note"><summary>本站讲解：工具保真度与答案正确性被明确解耦</summary><div class="jit-note__body">「64 个工作流工具调用完美，其中 17 个仍答错」是全文最重要的一句话，也是把它接到质检 Agent 上时最该借的度量方式：分开报告「流程对不对」与「数值对不对」。我们关心的 k 空间留出残差恰好落在第二类——工具调用全对、数值全错，正是重建质检最危险的失效模式。</div></details>
+</div>
+<div class="jit-unit jit-p" id="S4.p5">
+  <p class="jit-zh">在 RANO 评估（表 3）中，采用 handoffs 或 single 架构的 GPT 5.4 与 Claude Sonnet 4.6 取得最高准确率（0.867）。这些框架保持了较低的假阴性率，18 例进展（PD）中只错判 2 例。所有配置共有的一个陷阱出现在「连续两个时间点肿瘤体积均为零」的患者上：Agent 把空的随访读成完全缓解（CR），而 LUMIERE 的真值标注为疾病稳定（SD）。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">For the RANO assessment (Table 3), GPT 5.4 and Claude Sonnet 4.6 with a handoffs or single architecture achieve peak accuracy (0.867). These frameworks maintain a low false-negative rate, misclassifying only 2 out of 18 Progressive Disease (PD) cases. A common pitfall for all configurations occurs with a patient with zero tumor volume at two successive timepoints. The agents misinterpret the empty follow-up as a CR, whereas the LUMIERE ground truth denotes SD.</div></details>
+  
+</div>
+<div class="jit-unit"><figure class="jit-table" id="T3">
+  <figcaption><span class="jit-float-no">表 3</span><span class="jit-caption-text">Agent 架构与 LLM 的 RANO 评估准确率（30 个病例）。全部病例均经人工评估。</span></figcaption>
+  <div class="jit-table__grid"><h4>准确率</h4><div class="jit-table__scroll" tabindex="0" role="region" aria-label="表 3 可横向滚动"><table><thead><tr><th scope="col">指标</th><th scope="col">Claude · as-tools</th><th scope="col">Claude · handoffs</th><th scope="col">Claude · single</th><th scope="col">GPT 5.4 · as-tools</th><th scope="col">GPT 5.4 · handoffs</th><th scope="col">GPT 5.4 · single</th><th scope="col">Gemini · as-tools</th><th scope="col">Gemini · handoffs</th><th scope="col">Gemini · single</th></tr></thead><tbody><tr><td>准确率</td><td>0.733</td><td>0.867</td><td>0.833</td><td>0.767</td><td>0.867</td><td>0.867</td><td>0.7</td><td>0.767</td><td>0.8</td></tr></tbody></table></div></div>
+  <div class="jit-comment"><p class="jit-comment__label">本站讲解（非原文）</p>
+    <h4>怎么读</h4><ol><li>先做除法：30 例里一格是 0.0333。0.867 与 0.833 的差别就是 1 个病例，0.867 与 0.767 的差别是 3 个病例。这张表不能用来说明模型之间的稳定优劣。</li><li>看两端：最高 0.867（Claude handoffs、GPT handoffs、GPT single），最低 0.7（Gemini as-tools）——正好 5 例。RANO 的类别只有 CR/PR/SD/PD 四档，5 例错分就足以改变结论方向。</li><li>表里没有给混淆矩阵，只有一句正文：18 例 PD 中错判 2 例，且所有配置都把「连续两个时间点体积为零」误读成 CR（真值为 SD）。这是唯一可核验的失败模式。</li></ol>
+    <p><b>要点</b>RANO 是全文唯一直接对应临床决策的指标，但样本只有 30 例、且真值来自单一数据集（LUMIERE）的专家评级，因此它更适合当作「能不能跑通」的证据，而不是「判得准不准」的证据。</p>
+    <p><b>说明</b>原文未报告 RANO 的置信区间、也未做逐类混淆矩阵；「全部人工评定」意味着这一列没有 LLM 评委参与。</p>
+  </div>
+</figure><details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Table 3: RANO assessment accuracy of agent architectures and LLMs (30 cases). All cases are human-evaluated.</div></details></div>
+<div class="jit-unit jit-p" id="S4.p6">
+  <p class="jit-zh">模型之间出现了明显的行为差异。Claude Sonnet 4.6 在全部任务上都更贵，原因在于其独特的分词器与天生冗长、「爱说话」的输出风格。Claude 在单时间点体积测量上出色，但在纵向分析中被其他 LLM 超越；不过它对复杂 RANO 指南的遵循比 Gemini 更严格。尽管有这些趋势，没有任何一个 LLM 在所有架构与任务上都是确定的最佳。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Key behavioral discrepancies emerge between the models. Claude Sonnet 4.6 is more expensive across all tasks due to its distinct tokenizer and inherently verbose, &quot;chattier&quot; output style. While Claude excels at single-timepoint volumetry, it is outperformed by other LLMs in longitudinal analysis. However, it demonstrates stricter adherence to complex RANO guidelines than Gemini. Despite these trends, no LLM emerges as the definitive best across all architectures and tasks.</div></details>
+  <details class="jit-note"><summary>本站讲解：模型名是时点服务名，复现要打折扣</summary><div class="jit-note__body">GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6、评委 GPT-5.5 都是 2026 年中的服务名，通过 OpenAI 兼容接口调用；temperature 设为 0，但仓库里没有固定 seed，也没有记录服务端的模型快照。换时间复现时，同一串数字无法保证重现——这是所有闭源 LLM 评测的共同问题，不是本文独有的缺陷。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--2" id="S5-heading">
+  <span class="jit-anchor" id="S5" aria-hidden="true"></span>
+  <h2>5 结论</h2>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">5 Conclusion</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S5.p1">
+  <p class="jit-zh">随着 LLM 在临床环境中的采用变得不可避免，我们提出一个免训练的 agentic 框架，安全地弥合三维医学影像与通用基础模型之间的差距。它为放射科医师提供稳健的工作流辅助，且不把敏感患者数据暴露给商业服务器，成本按 API 定价为每次运行 5–20 美分。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">As the adoption of LLMs in clinical settings becomes inevitable, we propose a training-free agentic framework that safely bridges the gap between 3D medical imaging and general-purpose foundation models. It offers robust workflow assistance to radiologists without exposing sensitive patient data to commercial servers, at a scalable cost of 5–20 cents per run, depending on API pricing.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S5.p2">
+  <p class="jit-zh">系统性的基准评测显示：基于 handoff 的多 Agent 配置取得最高的总体性能与效率，单 Agent 基线紧随其后，而 agents-as-tools 方案表现较差。这些架构趋势在所有被评测模型上都成立，凸显了与 LLM 无关的稳健性。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Systematic benchmarking shows that our handoff-based multi-agent configuration achieves the highest overall performance and efficiency, with the single-agent baseline closely tailing it, while the agents-as-tools approach is subpar. These architectural trends hold true across all evaluated models, underscoring the LLM-agnostic robustness.</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S5.p3">
+  <p class="jit-zh">我们的框架存在几点局限。第一，总体性能与延迟、以及所支持工作流的范围，本质上受限于底层工具。第二，本研究只覆盖脑 MRI，但系统的模块化设计使其将来可扩展到其他领域与模态。第三，我们的流水线尚不支持多层级、级联的决策系统，例如先分类病理、再选择疾病专属下游工具——这仍是活跃的研究方向。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Our framework presents a few limitations. First, overall performance and latency, as well as the scope of supported workflows, are inherently constrained by the underlying tools. Second, this study focuses only on brain MRI, but the system’s modular design enables future extension into other domains and modalities. Finally, our pipeline does not yet support multi-tiered, cascaded decision systems, such as classifying pathologies before selecting disease-specific downstream tools, which remains an active area of research.</div></details>
+  <details class="jit-note"><summary>本站讲解：论文自认的三条局限，加上我们关心的第四条</summary><div class="jit-note__body">作者自认：① 性能与延迟受限于底层工具；② 只做脑 MRI；③ 不支持「先分类病理、再选疾病工具」的级联决策。对我们的线路还要补一条：<strong>它完全不碰重建</strong>。输入是已经重建好的 NIfTI，k 空间从未出现，因此它无法判断「这个体积是在什么重建质量下算出来的」——这正是物理可验证质检要补的位置。</div></details>
+</div>
+<div class="jit-unit jit-p" id="S5.p4">
+  <p class="jit-zh">我们展示了 agentic AI 系统在真实临床工作流中的能力，为在医学影像中部署自主 Agent 建立了实践蓝图，并引入一个新的 VQA 数据集以支持后续研究。完整代码仓库与数据集已在上文链接中发布。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">We demonstrate the capabilities of agentic AI systems in real-world clinical workflows, establish a practical blueprint for deploying autonomous agents in medical imaging, and introduce a new VQA dataset to enable future research. The complete code repository and dataset are released in the provided link.</div></details>
+  
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="S5.SS0.SSSx1-heading">
+  <span class="jit-anchor" id="S5.SS0.SSSx1" aria-hidden="true"></span>
+  <h3>致谢</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Acknowledgements</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S5.SS0.SSSx1.p1">
+  <p class="jit-zh">本研究由德意志研究联合会（DFG）资助，项目号 #504320104。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">This study was supported by the DFG, grant #504320104.</div></details>
+  <details class="jit-note"><summary>本站讲解：数据可得性：基准在仓库，影像要自己下</summary><div class="jit-note__body">仓库 `dataset/` 里有 `task2_cases.json`（311 KB）与 `task3_cases.json`（490 KB），即查询、期望工具计划与期望答案；影像不在仓库里。`dataset/README.md` 明确写 TUM 院内患者因隐私被剔除，其余影像需从 BraTS、LUMIERE、UCSF、Proteas 等原始来源自行下载，并按给定目录结构放置。所以「发布基准数据集」发布的是问答标注与目录约定，不是影像本身。</div></details>
+</div>
+<div class="jit-unit jit-heading jit-heading--3" id="S5.SS0.SSSx2-heading">
+  <span class="jit-anchor" id="S5.SS0.SSSx2" aria-hidden="true"></span>
+  <h3>利益冲突声明</h3>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">Disclosure of Interests</div></details>
+  
+</div>
+<div class="jit-unit jit-p" id="S5.SS0.SSSx2.p1">
+  <p class="jit-zh">作者声明不存在与本文内容相关的利益冲突。</p>
+  <details class="jit-en"><summary>English original</summary><div class="jit-en__body" lang="en">The authors declare no competing interests relevant to the content in this article.</div></details>
+  
+</div>
+  </div>
+
+  <section class="jit-index" id="figures-index" aria-label="图表索引">
+    <div class="chapter-heading"><span class="chapter-number">↗</span><h2>图表索引</h2></div>
+    <div class="jit-index-grid">
+      <div><h3>图</h3><ol class="jit-index-list"><li><a href="#F1">图 1</a><span>Agentic 脑 MRI 分析流水线总览：只有文本上云，影像留在本地</span></li><li><a href="#F2">图 2</a><span>三种 Agent 架构：agents-as-tools、handoffs 与 single agent</span></li></ol></div>
+      <div><h3>表</h3><ol class="jit-index-list"><li><a href="#T1">表 1</a><span>任务 1（单时间点体积测量）：三种架构 × 三个 LLM</span></li><li><a href="#T2">表 2</a><span>任务 2（不含 RANO 的纵向反应分析）：错误向分割集中</span></li><li><a href="#T3">表 3</a><span>任务 2.2：RANO 疗效评估的准确率（30 例，全部人工评定）</span></li></ol></div>
+      <div><h3>算法</h3><ol class="jit-index-list"></ol></div>
+    </div>
+  </section>
+
+  <section class="jit-index" id="bib-heading" aria-label="参考文献">
+    <span class="jit-anchor" id="bib" aria-hidden="true"></span><span class="jit-anchor" id="references" aria-hidden="true"></span>
+    <div class="chapter-heading"><span class="chapter-number">34</span><h2 id="references-heading">参考文献</h2></div>
+    <p class="jit-lead">按原文参考文献顺序编号 [1]–[34]；英文条目保留原文书目信息（LNCS 数字引用格式），中文为标题翻译。正文中的引用以上标编号标出，编号与原文一致。</p>
+    <ol class="jit-references"><li id="ref-bib.r1" value="1"><span class="jit-ref-num">[1]</span><div><p lang="en">M. Almansoori, K. Kumar, and H. Cholakkal (2025) MedAgentSim: self-evolving multi-agent simulations for realistic clinical interactions. In MICCAI, pp. 362–372.</p><p class="jit-ref-zh">MedAgentSim：用于真实临床交互的自演化多智能体仿真</p></div></li><li id="ref-bib.r2" value="2"><span class="jit-ref-num">[2]</span><div><p lang="en">B. B. Avants, N. J. Tustison, G. Song, P. A. Cook, A. Klein, and J. C. Gee (2011) A reproducible evaluation of ants similarity metric performance in brain image registration. NeuroImage 54 (3), pp. 2033–2044.</p><p class="jit-ref-zh">ANTs 相似性度量性能的可复现评测</p></div></li><li id="ref-bib.r3" value="3"><span class="jit-ref-num">[3]</span><div><p lang="en">F. Bai, Y. Du, T. Huang, M. Q. Meng, and B. Zhao (2024) M3d: advancing 3d medical image analysis with multi-modal large language models. arXiv:2404.00578.</p><p class="jit-ref-zh">M3D：用多模态大语言模型推进三维医学图像分析</p></div></li><li id="ref-bib.r4" value="4"><span class="jit-ref-num">[4]</span><div><p lang="en">U. Baid, S. Ghodasara, S. Mohan, M. Bilello, E. Calabrese, E. Colak, et al. (2021) The rsna-asnr-miccai brats 2021 benchmark on brain tumor segmentation and radiogenomic classification. arXiv:2107.02314.</p><p class="jit-ref-zh">RSNA-ASNR-MICCAI BraTS 2021 脑肿瘤分割与影像基因组学分类基准</p></div></li><li id="ref-bib.r5" value="5"><span class="jit-ref-num">[5]</span><div><p lang="en">S. Bakas, C. Sako, H. Akbari, M. Bilello, A. Sotiras, G. Shukla, et al. (2022) The university of pennsylvania glioblastoma (upenn-gbm) cohort: advanced mri, clinical, genomics, &amp; radiomics. Scientific data 9 (1), pp. 453.</p><p class="jit-ref-zh">宾夕法尼亚大学胶质母细胞瘤（UPenn-GBM）队列：高级 MRI、临床、基因组学与影像组学</p></div></li><li id="ref-bib.r6" value="6"><span class="jit-ref-num">[6]</span><div><p lang="en">B. Billot, D. N. Greve, O. Puonti, A. Thielscher, K. Van Leemput, B. Fischl, et al. (2023) SynthSeg: segmentation of brain mri scans of any contrast and resolution without retraining. Medical image analysis 86, pp. 102789.</p><p class="jit-ref-zh">SynthSeg：无需再训练即可分割任意对比度与分辨率的脑 MRI</p></div></li><li id="ref-bib.r7" value="7"><span class="jit-ref-num">[7]</span><div><p lang="en">E. Calabrese, J. E. Villanueva-Meyer, J. D. Rudie, A. M. Rauschecker, U. Baid, S. Bakas, et al. (2022) The university of california san francisco preoperative diffuse glioma mri dataset. Radiology: Artificial Intelligence 4 (6), pp. e220058.</p><p class="jit-ref-zh">加州大学旧金山分校术前弥漫性胶质瘤 MRI 数据集</p></div></li><li id="ref-bib.r8" value="8"><span class="jit-ref-num">[8]</span><div><p lang="en">M. C. de Verdier, R. Saluja, L. Gagnon, D. LaBella, U. Baid, N. H. Tahon, et al. (2024) The 2024 brain tumor segmentation (brats) challenge: glioma segmentation on post-treatment mri. arXiv:2405.18368.</p><p class="jit-ref-zh">2024 年脑肿瘤分割（BraTS）挑战赛：治疗后 MRI 上的胶质瘤分割</p></div></li><li id="ref-bib.r9" value="9"><span class="jit-ref-num">[9]</span><div><p lang="en">A. C. Erdur, D. Rusche, D. Scholz, J. Kiechle, S. Fischer, O. Llorian-Salvador, et al. (2025) Deep learning for autosegmentation for radiotherapy treatment planning: state-of-the-art and novel perspectives. Strahlentherapie und Onkologie 201 (3), pp. 236–254.</p><p class="jit-ref-zh">深度学习在放疗计划自动分割中的应用：现状与新颖视角</p></div></li><li id="ref-bib.r10" value="10"><span class="jit-ref-num">[10]</span><div><p lang="en">A. V. Eriksen, S. Möller, and J. Ryg (2024) Use of gpt-4 to diagnose complex clinical cases. Vol. 1, Massachusetts Medical Society.</p><p class="jit-ref-zh">使用 GPT-4 诊断复杂临床病例</p></div></li><li id="ref-bib.r11" value="11"><span class="jit-ref-num">[11]</span><div><p lang="en">A. Fallahpour, J. Ma, A. Munim, H. Lyu, and B. Wang (2025) Medrax: medical reasoning agent for chest x-ray. arXiv:2502.02673.</p><p class="jit-ref-zh">MedRAX：面向胸片的医学推理 Agent</p></div></li><li id="ref-bib.r12" value="12"><span class="jit-ref-num">[12]</span><div><p lang="en">D. Flouri, C. Papanikas, G. C. Manikis, E. Ioannou, G. Karaoli, E. Papageorgiou, et al. (2025) A longitudinal mri dataset of brain metastases with tumor segmentations, clinical &amp; radiomic data. Scientific Data 12 (1), pp. 1828.</p><p class="jit-ref-zh">一个带肿瘤分割、临床与影像组学数据的脑转移瘤纵向 MRI 数据集</p></div></li><li id="ref-bib.r13" value="13"><span class="jit-ref-num">[13]</span><div><p lang="en">A. Hoopes, J. S. Mora, A. V. Dalca, B. Fischl, and M. Hoffmann (2022) SynthStrip: skull-stripping for any brain image. NeuroImage 260, pp. 119474.</p><p class="jit-ref-zh">SynthStrip：适用于任意脑影像的颅骨剥离</p></div></li><li id="ref-bib.r14" value="14"><span class="jit-ref-num">[14]</span><div><p lang="en">A. A. Joshi, S. Choi, Y. Liu, M. Chong, G. Sonkar, J. Gonzalez-Martinez, et al. (2022) A hybrid high-resolution anatomical mri atlas with sub-parcellation of cortical gyri using resting fmri. Journal of neuroscience methods 374, pp. 109566.</p><p class="jit-ref-zh">一个利用静息态 fMRI 对皮层脑回做子分区的高分辨率混合解剖 MRI 图谱</p></div></li><li id="ref-bib.r15" value="15"><span class="jit-ref-num">[15]</span><div><p lang="en">C. J. Kelly, A. Karthikesalingam, M. Suleyman, G. Corrado, and D. King (2019) Key challenges for delivering clinical impact with artificial intelligence. BMC medicine 17 (1), pp. 195.</p><p class="jit-ref-zh">以人工智能交付临床影响的关键挑战</p></div></li><li id="ref-bib.r16" value="16"><span class="jit-ref-num">[16]</span><div><p lang="en">F. Kofler, H. Möller, J. A. Buchner, E. de la Rosa, I. Ezhov, M. Rosier, et al. (2023) Panoptica – instance-wise evaluation of 3d semantic and instance segmentation maps. External Links: 2312.02608</p><p class="jit-ref-zh">Panoptica：三维语义与实例分割图的实例级评估</p></div></li><li id="ref-bib.r17" value="17"><span class="jit-ref-num">[17]</span><div><p lang="en">F. Kofler, M. Rosier, M. Astaraki, U. Baid, H. Möller, et al. (2025) BraTS orchestrator : democratizing and disseminating state-of-the-art brain tumor image analysis. External Links: 2506.13807, Link</p><p class="jit-ref-zh">BraTS Orchestrator：脑肿瘤图像分析的民主化与传播</p></div></li><li id="ref-bib.r18" value="18"><span class="jit-ref-num">[18]</span><div><p lang="en">D. LaBella, M. Adewole, M. Alonso-Basanta, T. Altes, S. M. Anwar, U. Baid, et al. (2023) The asnr-miccai brain tumor segmentation (brats) challenge 2023: intracranial meningioma. arXiv:2305.07642.</p><p class="jit-ref-zh">ASNR-MICCAI 脑肿瘤分割（BraTS）2023 挑战赛：颅内脑膜瘤</p></div></li><li id="ref-bib.r19" value="19"><span class="jit-ref-num">[19]</span><div><p lang="en">C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, et al. (2023) Llava-med: training a large language-and-vision assistant for biomedicine in one day. NeurIPS 36, pp. 28541–28564.</p><p class="jit-ref-zh">LLaVA-Med：一天内训练面向生物医学的大语言—视觉助手</p></div></li><li id="ref-bib.r20" value="20"><span class="jit-ref-num">[20]</span><div><p lang="en">S. Li, J. Xu, T. Bao, Y. Liu, Y. Liu, Y. Liu, et al. (2025) A co-evolving agentic ai system for medical imaging analysis. arXiv:2509.20279.</p><p class="jit-ref-zh">一个用于医学图像分析的协同演化 agentic AI 系统</p></div></li><li id="ref-bib.r21" value="21"><span class="jit-ref-num">[21]</span><div><p lang="en">F. Liu, J. J. Yoo, and F. Khalvati (2025) A comparison and evaluation of fine-tuned convolutional neural networks to large language models for image classification and segmentation of brain tumors on mri. arXiv:2509.10683.</p><p class="jit-ref-zh">微调卷积神经网络与大语言模型在脑 MRI 肿瘤分类与分割上的比较与评估</p></div></li><li id="ref-bib.r22" value="22"><span class="jit-ref-num">[22]</span><div><p lang="en">A. W. Moawad, A. Janas, U. Baid, D. Ramakrishnan, R. Saluja, N. Ashraf, et al. (2024) The brain tumor segmentation-metastases (brats-mets) challenge 2023: brain metastasis segmentation on pre-treatment mri. arxiv, pp. arXiv–2306.</p><p class="jit-ref-zh">脑肿瘤分割—转移瘤（BraTS-Mets）2023 挑战赛：治疗前 MRI 上的脑转移瘤分割</p></div></li><li id="ref-bib.r23" value="23"><span class="jit-ref-num">[23]</span><div><p lang="en">M. Moor, Q. Huang, S. Wu, M. Yasunaga, Y. Dalmia, J. Leskovec, et al. (2023) Med-flamingo: a multimodal medical few-shot learner. In Machine learning for health (ML4H), pp. 353–367.</p><p class="jit-ref-zh">Med-Flamingo：一个多模态医学少样本学习器</p></div></li><li id="ref-bib.r24" value="24"><span class="jit-ref-num">[24]</span><div><p lang="en">Z. Peng, C. Wang, S. Liu, Z. Liang, Z. Ye, M. Ju, et al. (2025) OmniBrainBench: a comprehensive multimodal benchmark for brain imaging analysis across multi-stage clinical tasks. arXiv:2511.00846.</p><p class="jit-ref-zh">OmniBrainBench：跨多阶段临床任务的脑影像分析综合多模态基准</p></div></li><li id="ref-bib.r25" value="25"><span class="jit-ref-num">[25]</span><div><p lang="en">J. D. Rudie, R. Saluja, D. A. Weiss, P. Nedelec, E. Calabrese, J. B. Colby, et al. (2024) The university of california san francisco brain metastases stereotactic radiosurgery (ucsf-bmsr) mri dataset. Radiology: Artificial Intelligence 6 (2), pp. e230126.</p><p class="jit-ref-zh">加州大学旧金山分校脑转移瘤立体定向放射外科（UCSF-BMSR）MRI 数据集</p></div></li><li id="ref-bib.r26" value="26"><span class="jit-ref-num">[26]</span><div><p lang="en">M. Safari, S. Wang, M. Hu, Z. Eidex, Q. Li, and X. Yang (2025) Performance of gpt-5 in brain tumor mri reasoning. arXiv:2508.10865.</p><p class="jit-ref-zh">GPT-5 在脑肿瘤 MRI 推理上的表现</p></div></li><li id="ref-bib.r27" value="27"><span class="jit-ref-num">[27]</span><div><p lang="en">T. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, E. Hambro, et al. (2023) Toolformer: language models can teach themselves to use tools. NeurIPS 36, pp. 68539–68551.</p><p class="jit-ref-zh">Toolformer：语言模型可以自学使用工具</p></div></li><li id="ref-bib.r28" value="28"><span class="jit-ref-num">[28]</span><div><p lang="en">Y. Suter, U. Knecht, W. Valenzuela, M. Notter, E. Hewer, P. Schucht, et al. (2022) The lumiere dataset: longitudinal glioblastoma mri with expert rano evaluation. Scientific data 9 (1), pp. 768.</p><p class="jit-ref-zh">LUMIERE 数据集：带专家 RANO 评估的纵向胶质母细胞瘤 MRI</p></div></li><li id="ref-bib.r29" value="29"><span class="jit-ref-num">[29]</span><div><p lang="en">A. J. Thirunavukarasu, D. S. J. Ting, K. Elangovan, L. Gutierrez, T. F. Tan, and D. S. W. Ting (2023) Large language models in medicine. Nature medicine 29 (8), pp. 1930–1940.</p><p class="jit-ref-zh">大语言模型在医学中的应用</p></div></li><li id="ref-bib.r30" value="30"><span class="jit-ref-num">[30]</span><div><p lang="en">S. R. van der Voort, F. Incekara, M. M. Wijnenga, G. Kapsas, R. Gahrmann, J. W. Schouten, et al. (2021) The erasmus glioma database (egd): structural mri scans, who 2016 subtypes, and segmentations of 774 patients with glioma. Data in brief 37, pp. 107191.</p><p class="jit-ref-zh">Erasmus 胶质瘤数据库（EGD）：774 位胶质瘤患者的结构 MRI、WHO 2016 亚型与分割</p></div></li><li id="ref-bib.r31" value="31"><span class="jit-ref-num">[31]</span><div><p lang="en">J. J. Van Griethuysen, A. Fedorov, C. Parmar, A. Hosny, N. Aucoin, V. Narayan, et al. (2017) Computational radiomics system to decode the radiographic phenotype. Cancer research 77 (21), pp. e104–e107.</p><p class="jit-ref-zh">解码影像表型的计算影像组学系统</p></div></li><li id="ref-bib.r32" value="32"><span class="jit-ref-num">[32]</span><div><p lang="en">P. Y. Wen, M. Van Den Bent, G. Youssef, T. F. Cloughesy, B. M. Ellingson, and M. o. Weller (2023) RANO 2.0: update to the response assessment in neuro-oncology criteria for high-and low-grade gliomas in adults. Journal of Clinical Oncology 41 (33), pp. 5187–5199.</p><p class="jit-ref-zh">RANO 2.0：成人高级别与低级别胶质瘤神经肿瘤疗效评估标准的更新</p></div></li><li id="ref-bib.r33" value="33"><span class="jit-ref-num">[33]</span><div><p lang="en">Y. Xin, G. C. Ates, K. Gong, and W. Shao (2025) Med3dvlm: an efficient vision-language model for 3d medical image analysis. IEEE Journal of Biomedical and Health Informatics.</p><p class="jit-ref-zh">Med3DVLM：一个高效的三维医学图像分析视觉语言模型</p></div></li><li id="ref-bib.r34" value="34"><span class="jit-ref-num">[34]</span><div><p lang="en">A. Yehudai, L. Eden, A. Li, G. Uziel, Y. Zhao, R. Bar-Haim, et al. (2025) Survey on evaluation of llm-based agents. arXiv:2503.16416.</p><p class="jit-ref-zh">基于 LLM 的 Agent 评测综述</p></div></li></ol>
+  </section>
+
+  <footer class="page-footer"><span>论文精读地图 · 原文优先，解释可追溯</span><a href="../">返回论文库 →</a></footer>
+</main>
+</div>
+
+<dialog class="jit-zoom" id="jit-zoom" aria-label="图片放大">
+  <div class="jit-zoom__bar"><span id="jit-zoom-caption">放大查看</span><span class="jit-zoom__actions"><button type="button" class="jit-chip" data-zoom-fit>适应窗口</button><button type="button" class="jit-chip" data-zoom-close>关闭 (Esc)</button></span></div>
+  <div class="jit-zoom__viewport" id="jit-zoom-viewport"><img id="jit-zoom-img" alt=""></div>
+  <a id="jit-zoom-original" href="#top" target="_blank" rel="noreferrer">在新标签打开原图 ↗</a>
+</dialog>
+<script src="jit-story.js" defer></script>
+</body>
+</html>

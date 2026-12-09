@@ -1,0 +1,2069 @@
+{
+ "meta": {
+  "title": "CineVN: Variational network reconstruction for rapid functional cardiac cine MRI",
+  "titleZh": "CineVN：面向快速功能性心脏电影 MRI 的变分网络重建",
+  "subtitleZh": "CineVN: Variational network reconstruction for rapid functional cardiac cine MRI",
+  "doi": "10.1002/mrm.30260",
+  "pages": 25,
+  "venue": "Magnetic Resonance in Medicine 2025;93(1):138–150",
+  "affiliation": "Friedrich-Alexander-Universität Erlangen-Nürnberg / Siemens Healthineers",
+  "authors": [
+   {
+    "name": "Marc Vornehm",
+    "zh": "Marc Vornehm"
+   },
+   {
+    "name": "Jens Wetzl",
+    "zh": "Jens Wetzl"
+   },
+   {
+    "name": "Daniel Giese",
+    "zh": "Daniel Giese"
+   },
+   {
+    "name": "Florian Fürnrohr",
+    "zh": "Florian Fürnrohr"
+   },
+   {
+    "name": "Jianing Pang",
+    "zh": "Jianing Pang"
+   },
+   {
+    "name": "Kelvin Chow",
+    "zh": "Kelvin Chow"
+   },
+   {
+    "name": "Rolf Gebker",
+    "zh": "Rolf Gebker"
+   },
+   {
+    "name": "Rizwan Ahmad",
+    "zh": "Rizwan Ahmad"
+   },
+   {
+    "name": "Florian Knöll",
+    "zh": "Florian Knöll"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "links": [
+   {
+    "label": "DOI（Wiley 正式版）",
+    "href": "https://doi.org/10.1002/mrm.30260"
+   },
+   {
+    "label": "PMC 全文（PMC11518642）",
+    "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11518642/"
+   },
+   {
+    "label": "PMC 作者稿 PDF",
+    "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11518642/pdf/nihms-2022546.pdf"
+   },
+   {
+    "label": "官方代码",
+    "href": "https://github.com/marcvornehm/CineVN"
+   },
+   {
+    "label": "CC BY 4.0 许可",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "provenance": "来源与版本：原文为 Magnetic Resonance in Medicine 2025;93(1):138–150（2024-08-26 在线发表），DOI 10.1002/mrm.30260，作者 Marc Vornehm、Jens Wetzl、Daniel Giese、Florian Fürnrohr、Jianing Pang、Kelvin Chow、Rolf Gebker、Rizwan Ahmad、Florian Knöll；许可为 CC BY 4.0（Crossref 记录的 vor 版本许可）。本文无 arXiv 预印本。本站阅读与翻译所用的是 PMC 上的作者稿（NIHMS 2022546，25 页），正文、公式、图注与参考文献均取自该版本；已与 8 页的正式版页码信息核对（138–150）。本页改动：逐段中文翻译（英文原文可逐段展开）；公式按原文 MathML 与 PDF 排版重排为 LaTeX，编号 (1)–(8) 与原文一致；图片取自 PMC 原图（JPEG），仅转成 WebP，未重绘、未改动内容，图中英文标签保留原样。"
+ },
+ "stats": {
+  "units": 127,
+  "prose": 77,
+  "headings": 33,
+  "paragraphs": 77,
+  "equations": 8,
+  "figures": 6,
+  "tables": 3,
+  "algorithms": 0,
+  "references": 41,
+  "footnotes": 0,
+  "notes": 11,
+  "figureLabels": 22,
+  "tableRows": 43
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract-purpose-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "abstract",
+   "en": "Purpose:",
+   "zh": "目的"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "To develop a reconstruction method for highly accelerated cardiac cine MRI with high spatiotemporal resolution and low temporal blurring, and to demonstrate accurate estimation of ventricular volumes and myocardial strain in healthy subjects and in patients.",
+   "zh": "开发一种用于高度加速心脏电影 MRI 的重建方法，要求具有高时空分辨率与低时间模糊，并在健康受试者与患者中证明其能准确估计心室容积与心肌应变。"
+  },
+  {
+   "id": "abstract-methods-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "abstract",
+   "en": "Methods:",
+   "zh": "方法"
+  },
+  {
+   "id": "abstract.p2",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "The proposed method, called CineVN, employs a spatiotemporal Variational Network combined with conjugate gradient descent for optimized data consistency and improved image quality. The method is first evaluated on retrospectively undersampled cine MRI data in terms of image quality. Then, prospectively accelerated data are acquired in 18 healthy subjects both segmented over two heartbeats per slice as well as in real-time with 1.6 mm isotropic resolution. Ventricular volumes and strain parameters are computed and compared to a compressed sensing reconstruction and to a conventional reference cine MRI acquisition. Lastly, the method is demonstrated in 46 patients and ventricular volumes and strain parameters are evaluated.",
+   "zh": "所提出的方法称为 CineVN，它把时空变分网络与共轭梯度下降结合起来，以优化数据一致性并改善图像质量。该方法首先在回顾性欠采样的电影 MRI 数据上按图像质量进行评估。随后，在 18 名健康受试者中前瞻性地采集加速数据，既包括每层跨两个心动周期的分段采集，也包括空间分辨率 1.6 mm 各向同性的实时采集。计算心室容积与应变参数，并与压缩感知重建以及常规参考电影 MRI 采集进行比较。最后，在 46 名患者上演示该方法并评估心室容积与应变参数。"
+  },
+  {
+   "id": "abstract-results-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "abstract",
+   "en": "Results:",
+   "zh": "结果"
+  },
+  {
+   "id": "abstract.p3",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "CineVN outperformed compressed sensing in image quality metrics on retrospectively undersampled data. Functional parameters and myocardial strain were the most accurate for CineVN compared to two state-of-the-art compressed sensing methods.",
+   "zh": "在回顾性欠采样数据上，CineVN 在图像质量指标上优于压缩感知。与两种最先进的压缩感知方法相比，CineVN 的功能参数与心肌应变最为准确。"
+  },
+  {
+   "id": "abstract-conclusion-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "abstract",
+   "en": "Conclusion:",
+   "zh": "结论"
+  },
+  {
+   "id": "abstract.p4",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Deep learning-based reconstruction using our proposed method enables accurate evaluation of cardiac function in real-time cine MRI with high spatiotemporal resolution. This has the potential to improve cardiac imaging particularly for patients with arrhythmia or impaired breath-hold capability.",
+   "zh": "使用我们提出的方法进行基于深度学习的重建，可以在高时空分辨率的实时电影 MRI 中准确评估心脏功能。这有望改善心脏成像，特别是对心律失常或屏气能力受损的患者。"
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: variational network, image reconstruction, deep learning, cardiac imaging, cine MRI, ventricular function",
+   "zh": "关键词：变分网络；图像重建；深度学习；心脏成像；电影 MRI；心室功能"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 |. INTRODUCTION",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S1",
+   "en": "1.1 |. Cardiac Cine MRI",
+   "zh": "1.1 心脏电影 MRI"
+  },
+  {
+   "id": "S1.1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Cardiac cine MRI has become the gold-standard technique for the assessment of cardiac function, as it precisely depicts cardiac morphology over the duration of one or multiple cardiac cycles.1 Post-processing of the acquired image series further allows quantification of cardiac function by estimating, for instance, ventricular volumes and myocardial strain.2,3 Cine images are typically acquired in a segmented fashion over multiple cardiac cycles and synchronized with the ECG signal, using classical parallel imaging methods4 with low acceleration. This, however, requires long breath-holds, which may be inconvenient or infeasible for certain patients and can lead to motion artifacts. These ultimately induce errors in quantification, particularly in patients with low breathing compliance or arrhythmias.1",
+   "zh": "心脏电影 MRI 已成为评估心脏功能的金标准技术，因为它能精确描绘一个或多个心动周期内心脏的形态变化[1]。对采集到的图像序列做后处理，还可以通过估计心室容积与心肌应变等量来量化心脏功能[2,3]。电影图像通常是在多个心动周期上分段采集、并与心电信号同步，使用低加速倍数的经典并行成像方法[4]。然而，这需要长时间屏气，对某些患者可能不便或不可行，并可能产生运动伪影。这些因素最终会在量化中引入误差，特别是对呼吸配合差或心律失常的患者[1]。"
+  },
+  {
+   "id": "S1.1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Highly accelerated and, in particular, real-time cine imaging can alleviate these issues by reducing breath-hold duration or by avoiding segmented acquisitions altogether, but usually comes at the cost of lower spatiotemporal resolution.5,6,7 Reconstruction of such highly undersampled acquisitions furthermore requires dedicated reconstruction methods. Such methods include, for instance, approaches that exploit properties of undersampling artifacts in x-f-space,8,9 compressed sensing (CS) methods,10,11,12 and, more recently, deep learning-based (DL) methods.13,14,15,16 Although these methods have been subject to research for more than a decade already, they lack widespread clinical translation and conventional segmented cine acquisitions with extensive breath-holds are still widely used instead.",
+   "zh": "高度加速、尤其是实时电影成像，可以通过缩短屏气时间或完全避免分段采集来缓解这些问题，但通常以更低的时空分辨率为代价[5,6,7]。重建这类高度欠采样的采集还需要专门的重建方法。这类方法包括利用 x-f 空间欠采样伪影特性的途径[8,9]、压缩感知（CS）方法[10,11,12]，以及近年的基于深度学习（DL）的方法[13,14,15,16]。尽管这些方法已被研究了十多年，它们仍缺乏广泛的临床转化，常规的分段电影采集与长时间屏气依然被普遍使用。"
+  },
+  {
+   "id": "S1.1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Many of these methods exploit temporal redundancies in the data, as the majority of the pixels in cine MRI do not change over time. This strategy, however, can lead to temporal blurring, corrupting cardiac motion and consequently functional metrics like ventricular volumes and strain, which rely on the accurate depiction of cardiac phases. For this reason, evaluating ventricular volumes and cardiac function in accelerated cine MRI has been of interest and several studies indicate a bias in accelerated compared to conventional acquisitions.9,17,18 It has furthermore been shown that myocardial strain is commonly underestimated in accelerated MRI.19,20,21 This effect, however, has been studied more extensively for CS methods and less for more recent DL methods.",
+   "zh": "这些方法大多利用数据中的时间冗余，因为电影 MRI 中大部分像素并不随时间变化。但这一策略可能导致时间模糊，破坏心脏运动，进而破坏心室容积与应变这类依赖心相位准确描绘的功能指标。因此，在加速电影 MRI 中评估心室容积与心脏功能一直受到关注，若干研究表明加速采集相对常规采集存在偏差[9,17,18]。此外已有工作显示，心肌应变在加速 MRI 中通常被低估[19,20,21]。不过，这一效应在 CS 方法上研究得更充分，对较新的 DL 方法研究得较少。"
+  },
+  {
+   "id": "S1.1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "In this study, we propose a novel method for reconstruction of highly accelerated cine MRI with high spatial and temporal resolution, that extends the Variational Network (VN) reconstruction approach22,23 to dynamic MR acquisitions and combines it with numerical optimization to improve data consistency and reconstruction quality. We evaluate our method on retrospectively and on prospectively undersampled data and demonstrate real-time cine MRI with high spatial and temporal resolution in both healthy volunteers and patients. Ventricular volumes and myocardial strain parameters are evaluated and results are compared to two state-of-the-art CS reconstruction methods.",
+   "zh": "在本研究中，我们提出一种用于高度加速电影 MRI 重建的新方法，具有高空间与时间分辨率；它把变分网络（VN）重建方法[22,23]扩展到动态 MR 采集，并结合数值优化来改善数据一致性与重建质量。我们在回顾性与前瞻性欠采样数据上评估该方法，并在健康志愿者与患者中演示高时空分辨率的实时电影 MRI。我们评估心室容积与心肌应变参数，并将结果与两种最先进的 CS 重建方法比较。"
+  },
+  {
+   "id": "S1.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S1",
+   "en": "1.2 |. Image Reconstruction Problem",
+   "zh": "1.2 图像重建问题"
+  },
+  {
+   "id": "S1.2.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Let $x∈CT×X×Y$ be a cine series consisting of $T$ temporal frames and spatial dimensions $X$ and $Y$, and let $k∈CC×T×X×Y$ be the corresponding k-space representation, where $C$ is the number of receiver coils. The forward model of undersampled image acquisition can then be formulated as",
+   "zh": "设 $\\mathbf{x}\\in\\mathbb{C}^{T\\times X\\times Y}$ 为一个电影序列，包含 $T$ 个时间帧以及空间维度 $X$ 与 $Y$；设 $\\mathbf{k}\\in\\mathbb{C}^{C\\times T\\times X\\times Y}$ 为对应的 k 空间表示，其中 $C$ 是接收线圈数。欠采样图像采集的前向模型可以写成"
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "latex": "\\mathbf{k} = \\mathbf{M}\\mathcal{F}\\mathbf{S}\\mathbf{x} + \\boldsymbol{\\epsilon}",
+   "note": "$\\mathbf{M}$ 是采样算子（只保留被采集的 k 空间位置），$\\mathcal{F}$ 是空间傅里叶变换，$\\mathbf{S}$ 施加线圈敏感度，$\\boldsymbol{\\epsilon}$ 是测量噪声。",
+   "en": "$\\mathbf{k} = \\mathbf{M}\\mathcal{F}\\mathbf{S}\\mathbf{x} + \\boldsymbol{\\epsilon}$ (1)",
+   "zh": "$\\mathbf{M}$ 是采样算子（只保留被采集的 k 空间位置），$\\mathcal{F}$ 是空间傅里叶变换，$\\mathbf{S}$ 施加线圈敏感度，$\\boldsymbol{\\epsilon}$ 是测量噪声。",
+   "aliases": [
+    "eq1"
+   ],
+   "section": "S1"
+  },
+  {
+   "id": "S1.2.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "where $M$ is the sampling operator, $ℱ$ is the spatial Fourier transform, $S$ is the operator that applies the coil sensitivity profiles, and $ϵ$ is the measurement noise. We further define the forward operator $E=ℱS$ and its adjoint operator $EH$ where $H$ is the Hermitian. The inverse problem of reconstructing the cine series $x*$ can then be formulated as a regularized optimization problem of the form",
+   "zh": "其中 $\\mathbf{M}$ 是采样算子，$\\mathcal{F}$ 是空间傅里叶变换，$\\mathbf{S}$ 是施加线圈敏感度剖面的算子，$\\boldsymbol{\\epsilon}$ 是测量噪声。我们进一步定义前向算子 $\\mathbf{E}=\\mathcal{F}\\mathbf{S}$ 及其伴随算子 $\\mathbf{E}^{H}$，其中 $H$ 表示 Hermitian 共轭。于是重建电影序列 $\\mathbf{x}^{*}$ 的逆问题可以写成如下正则化优化问题"
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "num": 2,
+   "latex": "\\mathbf{x}^{*} = \\arg\\min_{\\mathbf{x}} \\left\\lVert \\mathbf{M}\\mathbf{E}\\mathbf{x} - \\mathbf{k} \\right\\rVert_2^2 + \\mathcal{R}(\\mathbf{x})",
+   "note": "第一项要求重建结果在采样位置上与测量一致，$\\mathcal{R}(\\mathbf{x})$ 是正则项，负责用先验补全未采集的信息。",
+   "en": "$\\mathbf{x}^{*} = \\arg\\min_{\\mathbf{x}} \\left\\lVert \\mathbf{M}\\mathbf{E}\\mathbf{x} - \\mathbf{k} \\right\\rVert_2^2 + \\mathcal{R}(\\mathbf{x})$ (2)",
+   "zh": "第一项要求重建结果在采样位置上与测量一致，$\\mathcal{R}(\\mathbf{x})$ 是正则项，负责用先验补全未采集的信息。",
+   "aliases": [
+    "eq2"
+   ],
+   "section": "S1"
+  },
+  {
+   "id": "S1.2.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "where $ℛ$ is a regularization function.",
+   "zh": "其中 $\\mathcal{R}$ 是正则化函数。"
+  },
+  {
+   "id": "S1.2.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Following the VN approach,22,23 this problem can be solved iteratively by unrolling a gradient descent optimization scheme for a fixed number of iterations, also called cascades, $N$. The update rule for cascade $n$ then becomes",
+   "zh": "按照 VN 的思路[22,23]，该问题可以通过展开一个梯度下降优化格式、固定迭代次数 $N$（也称为级，cascade）来迭代求解。第 $n$ 级的更新规则为"
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "num": 3,
+   "latex": "\\mathbf{x}_{n+1} = \\mathbf{x}_{n} - \\lambda_n \\mathbf{E}^{H}\\left(\\mathbf{M}\\mathbf{E}\\mathbf{x}_{n} - \\mathbf{k}_0\\right) - \\Theta_n(\\mathbf{x}_{n})",
+   "note": "$\\lambda_n$ 是可学习的数据一致性步长，$\\Theta_n$ 是卷积神经网络（CNN）承担的正则项；$\\mathbf{k}_0$ 是在未采集位置补零的测量 k 空间。",
+   "en": "$\\mathbf{x}_{n+1} = \\mathbf{x}_{n} - \\lambda_n \\mathbf{E}^{H}\\left(\\mathbf{M}\\mathbf{E}\\mathbf{x}_{n} - \\mathbf{k}_0\\right) - \\Theta_n(\\mathbf{x}_{n})$ (3)",
+   "zh": "$\\lambda_n$ 是可学习的数据一致性步长，$\\Theta_n$ 是卷积神经网络（CNN）承担的正则项；$\\mathbf{k}_0$ 是在未采集位置补零的测量 k 空间。",
+   "aliases": [
+    "eq3"
+   ],
+   "section": "S1"
+  },
+  {
+   "id": "S1.2.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "where $Θn$ is a convolutional neural network (CNN) and $k0$ is the measured k-space data filled with zeros in non-acquired k-space locations. Equivalently, this can be reformulated in k-space as",
+   "zh": "其中 $\\Theta_n$ 是卷积神经网络（CNN），$\\mathbf{k}_0$ 是在未采集 k 空间位置补零后的测量 k 空间数据。等价地，这可以改写为 k 空间中的形式"
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "num": 4,
+   "latex": "\\mathbf{k}_{n+1} = \\mathbf{k}_{n} - \\underbrace{\\lambda_n \\mathbf{M}\\left(\\mathbf{k}_{n} - \\mathbf{k}_0\\right)}_{\\mathrm{DC}} - \\underbrace{\\mathbf{E}\\,\\Theta_n\\left(\\mathbf{E}^{H}\\mathbf{k}_{n}\\right)}_{\\mathrm{R}}",
+   "note": "DC 项只修正已采集位置，权系数 $\\lambda_n$ 可训练；R 项把当前 k 空间变换到图像域、过 CNN、再变换回去，其幅度不局限于采样位置。",
+   "en": "$\\mathbf{k}_{n+1} = \\mathbf{k}_{n} - \\underbrace{\\lambda_n \\mathbf{M}\\left(\\mathbf{k}_{n} - \\mathbf{k}_0\\right)}_{\\mathrm{DC}} - \\underbrace{\\mathbf{E}\\,\\Theta_n\\left(\\mathbf{E}^{H}\\mathbf{k}_{n}\\right)}_{\\mathrm{R}}$ (4)",
+   "zh": "DC 项只修正已采集位置，权系数 $\\lambda_n$ 可训练；R 项把当前 k 空间变换到图像域、过 CNN、再变换回去，其幅度不局限于采样位置。",
+   "aliases": [
+    "eq4"
+   ],
+   "section": "S1"
+  },
+  {
+   "id": "S1.2.p6",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "where the current k-space estimate $kn$ is updated by a data consistency (DC) term with the trainable data consistency weight $λn$ and a refinement (R) term with the trainable parameters of the CNN $Θn$. The architecture of the CNNs $Θn$ can be, for instance, a U-Net.24 The final reconstructed image series is then obtained by computing $xN=EHkN$.",
+   "zh": "其中当前 k 空间估计 $\\mathbf{k}_n$ 由带可训练数据一致性权重 $\\lambda_n$ 的数据一致性（DC）项，以及带 CNN $\\Theta_n$ 可训练参数的精修（R）项更新。CNN $\\Theta_n$ 的结构可以例如是 U-Net[24]。最终重建的图像序列由 $\\mathbf{x}_N=\\mathbf{E}^{H}\\mathbf{k}_N$ 得到。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 |. METHODS",
+   "zh": "2 方法"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "2.1 |. CineVN Architecture",
+   "zh": "2.1 CineVN 架构"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The architecture of our reconstruction network is illustrated in Figure 1. It follows the structure and mathematical formulation of the E2E-VN23 with updates in k-space as described in Eq. 4. We propose a variant of this VN for processing of spatiotemporal data with enhanced data consistency and improved stability of network training.",
+   "zh": "我们重建网络的结构如图 1 所示。它沿用 E2E-VN[23] 的结构与数学表述，并按式 4 在 k 空间做更新。我们提出该 VN 的一个变体，用于处理时空数据，并具有更强的数据一致性与更好的训练稳定性。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S2.1",
+   "en": "Architecture of the CineVN consisting of $N=15$ cascades. Each cascade contains a data consistency (DC) and a refinement (R) term. After every third cascade, we insert a conjugate gradient (CG) block. Trainable parameters are denoted in red.",
+   "zh": "图 1"
+  },
+  {
+   "id": "S2.1.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The CineVN was unrolled for $N=15$ cascades and receives as input the temporal series of undersampled and zero-filled k-space data $k0$. We treated the number of cascades as a hyperparameter. We chose $N=15$ because early experimental evaluations on the validation dataset revealed that a high number of cascades in combination with fairly shallow refinement networks in each cascade performed best. Complex data was split into two channels for real and imaginary parts, respectively. In contrast to the E2E-VN,23 coil sensitivity maps were pre-estimated from the time-averaged k-space data with ESPIRiT25 using the BART toolbox.26 Network weights were not shared across the VN cascades and the entire network had approximately 2.7 million learnable parameters.",
+   "zh": "CineVN 展开为 $N=15$ 级，输入是欠采样并补零后的 k 空间时间序列 $\\mathbf{k}_0$。我们把级数当作超参数处理。选择 $N=15$ 是因为在验证集上的早期实验评估显示：较多的级数配合每一级内相对较浅的精修网络效果最好。复数数据被拆成实部与虚部两个通道。与 E2E-VN[23] 不同，线圈敏感度图由时间平均的 k 空间数据用 ESPIRiT[25] 预先估计，使用的是 BART 工具箱[26]。各级之间不共享网络权重，整个网络约有 270 万个可学习参数。"
+  },
+  {
+   "id": "S2.1.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.1.1 |. Spatiotemporal U-Net",
+   "zh": "2.1.1 时空 U-Net"
+  },
+  {
+   "id": "S2.1.1.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The architecture of the CNNs $Θn$ was based on the popular U-Net24 architecture, combined with residual connections, as proposed in the V-Net.27 Instead of 3D convolutions, we applied spatiotemporal 2D+t convolutions by splitting the operation into separate 2D spatial and 1D temporal convolutions. Instance normalization28 and leaky ReLU activation functions29 were applied after each spatial and each temporal convolution.",
+   "zh": "CNN $\\Theta_n$ 的结构基于常用的 U-Net[24]，并结合 V-Net[27] 提出的残差连接。我们没有使用 3D 卷积，而是把操作拆成独立的 2D 空间卷积与 1D 时间卷积，从而得到时空 2D+t 卷积。每个空间卷积与每个时间卷积之后都施加实例归一化[28]与 leaky ReLU 激活[29]。"
+  },
+  {
+   "id": "S2.1.1.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Average pooling was applied twice per U-Net, along with corresponding upsampling operations with nearest neighbor interpolation. The number of output channels of the first convolution layer was 16 and was doubled with every pooling operation. To minimize temporal blurring, no pooling was applied along the temporal dimension and the temporal convolution kernel was kept minimal with a kernel size of three. Spatial convolution kernel size was also three. Details of the architecture are illustrated in Supporting Figure S1.",
+   "zh": "每个 U-Net 中做两次平均池化，并配有相应的最近邻插值上采样。第一个卷积层的输出通道数为 16，每做一次池化就翻倍。为把时间模糊降到最低，时间维不做池化，时间卷积核也保持最小，核尺寸为 3。空间卷积核尺寸同样为 3。结构细节见支撑图 S1。"
+  },
+  {
+   "id": "S2.1.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.1.2 |. k-t-Weighted Refinement",
+   "zh": "2.1.2 k-t 加权精修"
+  },
+  {
+   "id": "S2.1.2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We propose a novel extension to the VN called $k-t$-weighted refinement to improve the expressiveness of the refinement blocks. A learnable three-dimensional weighting matrix $Wn∈RT×X×Y$ is applied to the output of the refinement block in k-t-space. This weighting is defined by 10×10×10 trainable control points that are interpolated trilinearly to the size of $kn$ and multiplied element-wise with the refinement term R from Eq. 4. The size of the weighting matrix was chosen such that it has the capacity to model reasonably complex weighting functions, while limiting the number of additional trainable parameters to avoid overfitting. This extension increases the model capacity of the refinement term in a computationally efficient way, as the elementwise multiplication in k-space corresponds to a convolution with a large receptive field in image space. The weighting can further be interpreted as a simple means to allow each VN cascade to represent an update step that is focussed on a specific part of k-t-space, e.g., high- or low-frequency components of the image.",
+   "zh": "我们提出一种 VN 的新扩展，称为 $k$-$t$ 加权精修，用来增强精修模块的表达能力。一个可学习的三维权重矩阵 $\\mathbf{W}_n\\in\\mathbb{R}^{T\\times X\\times Y}$ 被施加在精修模块于 k-t 空间的输出上。该权重由 $10\\times10\\times10$ 个可训练控制点定义，这些控制点被三线性插值到 $\\mathbf{k}_n$ 的尺寸，然后与式 4 中的精修项 R 逐元素相乘。权重矩阵的尺寸这样选取：既足以建模适当复杂的权重函数，又限制新增可训练参数以避免过拟合。这种扩展以计算上高效的方式提高了精修项的表达能力，因为 k 空间中的逐元素乘法对应图像域中一个大感受野的卷积。该加权还可以理解为一种简单手段，让每一级 VN 都能表示聚焦于 k-t 空间某一特定部分（例如图像的高频或低频成分）的更新步。"
+  },
+  {
+   "id": "S2.1.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.1.3 |. Phase Cycling",
+   "zh": "2.1.3 相位循环"
+  },
+  {
+   "id": "S2.1.3.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We observed in preliminary experiments that the network training may converge to a solution that results in reconstructions with incorrect image phases, which may also cause artifacts in the magnitude images. In particular, the network may produce images with piecewise constant phase values and large jumps where a smoothly changing phase is expected, resulting in similar artifacts as previously described in literature on phase-regularized CS reconstruction.30 In our case, however, we attribute this behavior to a form of mode collapse that makes the network produce only few distinct phase values. This can be tackled by choosing a loss function that additionally penalizes phase errors. However, to address the issue independently of the loss function choice, we draw inspiration from the work by Ong et al.,30 and introduce phase cycling as a means of regularization. More specifically, in every cascade, a random phase shift $eϕn$ with $ϕn∈[0,2π]$ is applied to the image $xn$ before it is fed into the spatiotemporal U-Net. The phase shift is then removed from the U-Net output by applying the corresponding negative phase shift $e-ϕn$. Note that the phase shift is applied equally for all cine frames. This way, the refinement terms of the VN are trained to be invariant of the image phase.",
+   "zh": "在初步实验中我们观察到，网络训练可能收敛到一种解，使重建结果的图像相位不正确，并可能在幅度图中造成伪影。具体来说，网络可能产生相位分段常数、在本应平滑变化处出现大幅跳变的图像，由此产生的伪影与相位正则化 CS 重建文献中此前描述过的类似[30]。不过在本例中，我们把这一行为归因于一种模式坍缩，使网络只产生少数几个不同的相位值。可以通过选择额外惩罚相位误差的损失函数来解决。但为了不依赖损失函数的选择，我们从 Ong 等[30] 的工作中获得启发，引入相位循环作为正则化手段。更具体地说，在每一级中，先把随机相位移 $e^{\\phi_n}$（$\\phi_n\\in[0,2\\pi]$）施加到图像 $\\mathbf{x}_n$ 上，再送入时空 U-Net；然后用相应的负相位移 $e^{-\\phi_n}$ 从 U-Net 输出中去除该相位移。注意所有电影帧施加相同的相位移。这样，VN 的精修项就被训练成对图像相位不变。"
+  },
+  {
+   "id": "S2.1.4-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.1.4 |. Conjugate Gradient Blocks",
+   "zh": "2.1.4 共轭梯度模块"
+  },
+  {
+   "id": "S2.1.4.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We hypothesize that the more diverse the dataset and the higher dimensional the reconstruction problem is, the more versatile the data consistency in the reconstruction network needs to be. The data consistency blocks of the VN, however, only perform a simple linear combination of the acquired k-space data $k0$ and the current k-space estimate $kn$ with a scalar weighting that is fixed after training. We assume that this mechanism alone is not sufficiently adaptive to achieve reconstructions with adequate data consistency for highly diverse data. In our proposed CineVN, we therefore integrate additional numerical optimization blocks into the unrolled network architecture. In these blocks, a regularized least-squares solution $\\tilde{\\mathbf{x}}_n$ of the reconstruction problem is computed such that",
+   "zh": "我们假设：数据集越多样、重建问题的维度越高，重建网络中的数据一致性就需要越强的适应能力。然而 VN 的数据一致性模块只是用训练后固定的标量权重，把采集到的 k 空间数据 $\\mathbf{k}_0$ 与当前 k 空间估计 $\\mathbf{k}_n$ 做简单线性组合。我们认为仅凭这一机制不足以对高度多样的数据达到具有充分数据一致性的重建。因此在提出的 CineVN 中，我们把额外的数值优化模块集成进展开网络结构。在这些模块中，重建问题的正则化最小二乘解 $\\tilde{\\mathbf{x}}_n$ 按下式求得"
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "num": 5,
+   "latex": "\\tilde{\\mathbf{x}}_n = \\arg\\min_{\\mathbf{x}} \\left\\lVert \\mathbf{M}\\mathbf{E}\\mathbf{x} - \\mathbf{k}_0 \\right\\rVert_2^2 + \\mu_n \\left\\lVert \\mathbf{x} - \\mathbf{E}^{H}\\mathbf{k}_n \\right\\rVert_2^2",
+   "note": "第一项是与测量的一致性，第二项把解拉向当前网络估计 $\\mathbf{E}^{H}\\mathbf{k}_n$；$\\mu_n$ 可训练，相当于一个学出来的正则强度。",
+   "en": "$\\tilde{\\mathbf{x}}_n = \\arg\\min_{\\mathbf{x}} \\left\\lVert \\mathbf{M}\\mathbf{E}\\mathbf{x} - \\mathbf{k}_0 \\right\\rVert_2^2 + \\mu_n \\left\\lVert \\mathbf{x} - \\mathbf{E}^{H}\\mathbf{k}_n \\right\\rVert_2^2$ (5)",
+   "zh": "第一项是与测量的一致性，第二项把解拉向当前网络估计 $\\mathbf{E}^{H}\\mathbf{k}_n$；$\\mu_n$ 可训练，相当于一个学出来的正则强度。",
+   "aliases": [
+    "eq5"
+   ],
+   "section": "S2"
+  },
+  {
+   "id": "S2.1.4.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "where $μn$ is a trainable parameter. This optimization problem can be solved using the conjugate gradient (CG) method. We choose to initialize the CG optimization with zero and iterate for 10 steps. In other words, we reset the intermediate reconstruction $xn$ and find a solution $\\tilde{\\mathbf{x}}_n$ that is both consistent with the measured data $k0$ and close to the current estimate $xn=EHkn$. The CG blocks are inserted after every c-th VN cascade, where we choose $c=3$, i.e.,",
+   "zh": "其中 $\\mu_n$ 是可训练参数。该优化问题可以用共轭梯度（CG）法求解。我们选择以零初始化 CG 优化并迭代 10 步。换句话说，我们重置中间重建结果 $\\mathbf{x}_n$，求出一个既与测量数据 $\\mathbf{k}_0$ 一致、又接近当前估计 $\\mathbf{x}_n=\\mathbf{E}^{H}\\mathbf{k}_n$ 的解 $\\tilde{\\mathbf{x}}_n$。CG 模块插在每第 $c$ 级 VN 之后，我们取 $c=3$，即"
+  },
+  {
+   "id": "eq6",
+   "kind": "equation",
+   "num": 6,
+   "latex": "\\mathbf{k}_n = \\begin{cases} \\mathbf{E}\\tilde{\\mathbf{x}}_n, & \\text{if } n \\bmod c = 0 \\text{ and } n > 0 \\\\ \\mathbf{k}_n, & \\text{otherwise} \\end{cases}",
+   "note": "每到第三级，就把当前 k 空间替换成 CG 解的 k 空间；其余级维持原样。",
+   "en": "$\\mathbf{k}_n = \\begin{cases} \\mathbf{E}\\tilde{\\mathbf{x}}_n, & \\text{if } n \\bmod c = 0 \\text{ and } n > 0 \\\\ \\mathbf{k}_n, & \\text{otherwise} \\end{cases}$ (6)",
+   "zh": "每到第三级，就把当前 k 空间替换成 CG 解的 k 空间；其余级维持原样。",
+   "aliases": [
+    "eq6"
+   ],
+   "section": "S2"
+  },
+  {
+   "id": "S2.1.4.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Incorporating the CG blocks, k-t-weighted refinement, and phase cycling into the VN update rule from Eq. 4 gives the following update rule associated with each cascade of the CineVN, with $⊙$ being the element-wise multiplication:",
+   "zh": "把 CG 模块、k-t 加权精修与相位循环并入式 4 的 VN 更新规则，就得到 CineVN 每一级对应的更新规则，其中 $\\odot$ 表示逐元素乘法："
+  },
+  {
+   "id": "eq7",
+   "kind": "equation",
+   "num": 7,
+   "latex": "\\mathbf{k}_{n+1} = \\mathbf{k}_n - \\lambda_n \\mathbf{M}\\left(\\mathbf{k}_n - \\mathbf{k}_0\\right) - \\mathbf{W}_n \\odot \\mathbf{E}\\left( e^{-\\phi_n}\\,\\Theta_n\\left( e^{\\phi_n}\\,\\mathbf{E}^{H}\\mathbf{k}_n \\right) \\right)",
+   "note": "三项依次是：保留当前估计、减去数据一致性残差、减去被 $\\mathbf{W}_n$ 加权的精修更新。$\\phi_n$ 是这一级随机抽到的相位。",
+   "en": "$\\mathbf{k}_{n+1} = \\mathbf{k}_n - \\lambda_n \\mathbf{M}\\left(\\mathbf{k}_n - \\mathbf{k}_0\\right) - \\mathbf{W}_n \\odot \\mathbf{E}\\left( e^{-\\phi_n}\\,\\Theta_n\\left( e^{\\phi_n}\\,\\mathbf{E}^{H}\\mathbf{k}_n \\right) \\right)$ (7)",
+   "zh": "三项依次是：保留当前估计、减去数据一致性残差、减去被 $\\mathbf{W}_n$ 加权的精修更新。$\\phi_n$ 是这一级随机抽到的相位。",
+   "aliases": [
+    "eq7"
+   ],
+   "section": "S2"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "2.2 |. Data",
+   "zh": "2.2 数据"
+  },
+  {
+   "id": "S2.2.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.2.1 |. Retrospective Dataset",
+   "zh": "2.2.1 回顾性数据集"
+  },
+  {
+   "id": "S2.2.1.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We used fully sampled cine series from the publicly available OCMR dataset31 for network training and retrospective evaluation. This contains 165 datasets acquired in healthy volunteers with a total of 279 cine series, including short-axis (SAX), 2-chamber (2-Ch), 3-chamber (3-Ch), 4-chamber (4-Ch), and other non-standard image orientations. The data were acquired using a balanced steady-state free precession (bSSFP) sequence on multiple MR scanners with field strengths ranging from 0.55T to 3T (MAGNETOM Free.Max, Avanto, Sola, Prisma, and Vida, Siemens Healthineers AG, Erlangen, Germany). We excluded 11 slices acquired at 0.55T due to particularly low image quality and signal-to-noise ratio. Detailed statistics on the included data are given in Table 1. Undersampling of these data was performed with acceleration rates $R∈{8,12,16,20}$. Details on the sampling patterns are specified in Section 2.2.4.",
+   "zh": "我们使用公开可得的 OCMR 数据集[31]中的全采样电影序列进行网络训练与回顾性评估。该数据集包含在健康志愿者中采集的 165 个数据集，共 279 条电影序列，涵盖短轴（SAX）、2 腔（2-Ch）、3 腔（3-Ch）、4 腔（4-Ch）以及其他非标准图像方位。数据使用平衡稳态自由进动（bSSFP）序列，在多台场强从 0.55T 到 3T 的 MR 扫描仪（MAGNETOM Free.Max、Avanto、Sola、Prisma 与 Vida，Siemens Healthineers AG，德国埃尔朗根）上采集。由于图像质量与信噪比特别低，我们排除了在 0.55T 采集的 11 层。纳入数据的详细统计见表 1。对这些数据以加速倍数 $R\\in\\{8,12,16,20\\}$ 做欠采样。采样模式的细节见 2.2.4 节。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S2.2.1",
+   "en": "Properties of the retrospective dataset and train/validate/test split.",
+   "zh": "表 1"
+  },
+  {
+   "id": "S2.2.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.2.2 |. Prospective Volunteer Dataset",
+   "zh": "2.2.2 前瞻性志愿者数据集"
+  },
+  {
+   "id": "S2.2.2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "For prospective evaluation, we acquired cine data from 18 healthy volunteers using a bSSFP sequence on a 1.5T and a 3T scanner (MAGNETOM Sola and Vida, Siemens Healthineers AG, Erlangen, Germany). Written informed consent was given prior to data acquisition. Cohort statistics are given in Table 2. For each volunteer, a SAX stack with 8–12 slices was acquired along with a 2-Ch, 3-Ch, and 4-Ch view. Each slice was acquired using the following three protocols:",
+   "zh": "为前瞻性评估，我们在 1.5T 与 3T 扫描仪（MAGNETOM Sola 与 Vida，Siemens Healthineers AG，德国埃尔朗根）上使用 bSSFP 序列，采集了 18 名健康志愿者的电影数据。采集前已获得书面知情同意。队列统计见表 2。每位志愿者采集一个 8–12 层的 SAX 层面堆栈，以及 2-Ch、3-Ch 与 4-Ch 视图。每一层都用以下三种协议采集："
+  },
+  {
+   "id": "S2.2.2.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "a reference GRAPPA4 acquisition with acceleration rate $R=2$",
+   "zh": "参考 GRAPPA[4] 采集，加速倍数 $R=2$"
+  },
+  {
+   "id": "S2.2.2.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "a segmented acquisition over two heartbeats per slice with acceleration rate $R≈8$ (two-shot protocol in the following)",
+   "zh": "每层跨两个心动周期的分段采集，加速倍数 $R\\approx8$（下文称两激发协议）"
+  },
+  {
+   "id": "S2.2.2.p4",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "a non-segmented acquisition over one heartbeat per slice with acceleration rate $R≈16$ (real-time protocol in the following)",
+   "zh": "每层一个心动周期、不分段的采集，加速倍数 $R\\approx16$（下文称实时协议）"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "num": 2,
+   "section": "S2.2.2",
+   "en": "Properties of the prospective datasets. Age, height, weight, and heart rate are given as mean and standard deviation.",
+   "zh": "表 2"
+  },
+  {
+   "id": "S2.2.2.p5",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "All protocols included an additional heartbeat per slice without data acquisition to establish the steady state. Spatial resolution was kept constant for all acquisitions at an isotropic pixel size of 1.6 × 1.6 mm2 and slice thickness was 6 mm. Acquired temporal resolution varied between 30 ms and 46 ms and all acquisitions were retrospectively gated to 25 temporal phases before reconstruction.",
+   "zh": "所有协议在每层都额外包含一个不采集数据的心动周期，用于建立稳态。所有采集的空间分辨率保持一致，各向同性像素尺寸为 $1.6\\times1.6\\ \\mathrm{mm}^2$，层厚 6 mm。实际采集的时间分辨率在 30 ms 到 46 ms 之间变化，所有采集在重建前都回顾性门控到 25 个时间相位。"
+  },
+  {
+   "id": "S2.2.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.2.3 |. Prospective Patient Dataset",
+   "zh": "2.2.3 前瞻性患者数据集"
+  },
+  {
+   "id": "S2.2.3.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "To demonstrate the applicability of our method, prospectively undersampled data were acquired in 46 patients referred for a cardiac MRI exam. Written informed consent was given prior to data acquisition and detailed cohort statistics are given in Table 2. As part of their standard examination routine, a stack of 10–14 SAX slices was acquired in these patients. Spatial resolution was 1.7 × 1.7 mm2 and slice thickness was 7 mm. Acquired temporal resolution was between 20 ms and 84 ms, but was larger than 50 ms for only six of the patients (median: 35 ms, upper quartile: 38 ms). Data were only acquired using the real-time protocol, therefore no reference acquisition was available. Similarly to the volunteer data, the measured data were retrospectively gated to 25 temporal phases.",
+   "zh": "为演示方法的适用性，我们对 46 名被转诊做心脏 MRI 检查的患者前瞻性采集了欠采样数据。采集前已获得书面知情同意，详细队列统计见表 2。作为其标准检查流程的一部分，这些患者采集了 10–14 层的 SAX 层面堆栈。空间分辨率为 $1.7\\times1.7\\ \\mathrm{mm}^2$，层厚 7 mm。实际时间分辨率在 20 ms 到 84 ms 之间，但只有 6 名患者大于 50 ms（中位数 35 ms，上四分位数 38 ms）。数据只用实时协议采集，因此没有参考采集可用。与志愿者数据类似，测量数据被回顾性门控到 25 个时间相位。"
+  },
+  {
+   "id": "S2.2.4-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2",
+   "en": "2.2.4 |. Sampling Patterns",
+   "zh": "2.2.4 采样模式"
+  },
+  {
+   "id": "S2.2.4.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Two different sampling patterns were used in our experiments: Firstly, we used a variable density golden ratio offset (GRO) Cartesian sampling pattern known from literature32, and secondly, we used a vendor prototype sampling pattern with incoherent variable density Cartesian sampling. Our retrospective study was conducted twice using both sampling patterns, while the prospective study was conducted using the vendor prototype pattern. The GRO sampling pattern was chosen to allow independent reproduction of the results of our retrospective study, while the vendor prototype pattern was chosen because it is implemented in scanner software and therefore enables our prospective study.",
+   "zh": "实验中使用了两种不同的采样模式：其一是文献[32]中已知的变密度黄金比例偏移（GRO）笛卡尔采样模式；其二是厂商原型的非相干变密度笛卡尔采样模式。我们的回顾性研究用两种模式各做了一遍，前瞻性研究只用厂商原型模式。选择 GRO 模式是为了让回顾性研究结果可以被独立复现；选择厂商原型模式是因为它已在扫描仪软件中实现，从而支持我们的前瞻性研究。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "2.3 |. Network Training and Implementation Details",
+   "zh": "2.3 网络训练与实现细节"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The CineVN was trained by optimizing for a combination of SSIM-loss $LSSIM$ and $\\perp$-loss $\\mathcal{L}_{\\perp}$.33 The latter loss term is defined in the complex domain and is meant to be used in conjunction with a magnitude-based loss function, e.g., SSIM. The two objectives were automatically weighted using an approach from multi-task learning methods.34,35 Following Liebel et al.,35 the final loss function is defined as follows, where $λSSIM$ and $\\lambda_{\\perp}$ are learnable parameters:",
+   "zh": "CineVN 通过优化 SSIM 损失 $\\mathcal{L}_{\\mathrm{SSIM}}$ 与 $\\perp$ 损失 $\\mathcal{L}_{\\perp}$ 的组合来训练[33]。后者定义在复数域上，设计上与基于幅度的损失函数（例如 SSIM）配合使用。这两个目标用多任务学习方法中的途径自动加权[34,35]。按 Liebel 等[35]，最终损失函数定义如下，其中 $\\lambda_{\\mathrm{SSIM}}$ 与 $\\lambda_{\\perp}$ 是可学习参数："
+  },
+  {
+   "id": "eq8",
+   "kind": "equation",
+   "num": 8,
+   "latex": "\\mathcal{L} = \\frac{\\mathcal{L}_{\\mathrm{SSIM}}}{2\\lambda_{\\mathrm{SSIM}}^{2}} + \\frac{\\mathcal{L}_{\\perp}}{2\\lambda_{\\perp}^{2}} + \\ln\\left(1+\\lambda_{\\mathrm{SSIM}}^{2}\\right) + \\ln\\left(1+\\lambda_{\\perp}^{2}\\right)",
+   "note": "每个任务的损失按其可学习不确定性 $\\lambda$ 缩放，后两项惩罚过大的 $\\lambda$，防止训练把某一项权重无限压低。",
+   "en": "$\\mathcal{L} = \\frac{\\mathcal{L}_{\\mathrm{SSIM}}}{2\\lambda_{\\mathrm{SSIM}}^{2}} + \\frac{\\mathcal{L}_{\\perp}}{2\\lambda_{\\perp}^{2}} + \\ln\\left(1+\\lambda_{\\mathrm{SSIM}}^{2}\\right) + \\ln\\left(1+\\lambda_{\\perp}^{2}\\right)$ (8)",
+   "zh": "每个任务的损失按其可学习不确定性 $\\lambda$ 缩放，后两项惩罚过大的 $\\lambda$，防止训练把某一项权重无限压低。",
+   "aliases": [
+    "eq8"
+   ],
+   "section": "S2"
+  },
+  {
+   "id": "S2.3.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Training took approximately eight hours on four NVIDIA A100 GPUs in parallel. Separate models were trained for acceleration rates $R∈{8,12,16,20}$ and for both sampling patterns. As a means of data augmentation, acceleration rates were varied during training by randomly selecting one of five undersampling masks within $R±2$. Furthermore, we applied random flipping along the readout and the phase dimensions to the training data.",
+   "zh": "训练在四块 NVIDIA A100 GPU 上并行进行，约耗时八小时。针对加速倍数 $R\\in\\{8,12,16,20\\}$ 与两种采样模式分别训练模型。作为数据增强，训练时在 $R\\pm2$ 范围内随机选取五张欠采样掩膜之一来改变加速倍数。此外，我们对训练数据沿读出维与相位维做了随机翻转。"
+  },
+  {
+   "id": "S2.3.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The prototype framework for image reconstruction environments (FIRE)36 was used for inline reconstruction of prospectively acquired measurements on scanner reconstruction hardware (NVIDIA Tesla M60). This framework allows to integrate an arbitrary user-defined program for image reconstruction or post-processing into the vendor reconstruction pipeline.",
+   "zh": "前瞻性采集数据在扫描仪重建硬件（NVIDIA Tesla M60）上的在线重建，使用了图像重建环境原型框架（FIRE）[36]。该框架允许把任意用户自定义的图像重建或后处理程序集成到厂商重建流水线中。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "2.4. Baseline Methods and Evaluation",
+   "zh": "2.4 基线方法与评估"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "In the retrospective study, we compared the CineVN to a spatiotemporal VN without the modifications introduced in Sections 2.1.2 to 2.1.4 and to a compressed sensing reconstruction with temporal total variation regularization (TTV-CS) using BART.26 The regularization parameter for TTV-CS was obtained by optimizing the structural similarity (SSIM) on the training dataset using a hyperparameter tuning framework.37 For the prospective evaluation, the CineVN was compared to TTV-CS and to a vendor compressed sensing reconstruction (Vendor CS) which is based on $ℓ1$-Wavelet regularization.38",
+   "zh": "在回顾性研究中，我们把 CineVN 与两个基线比较：一是不含 2.1.2 至 2.1.4 节所引入改动的时空 VN；二是使用 BART[26] 的时间全变分正则压缩感知重建（TTV-CS）。TTV-CS 的正则化参数通过超参数调优框架[37]在训练集上以结构相似性（SSIM）为目标优化得到。在前瞻性评估中，CineVN 与 TTV-CS 以及基于 $\\ell_1$-小波正则的厂商压缩感知重建（下称 Vendor CS）[38]比较。"
+  },
+  {
+   "id": "S2.4.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Retrospectively undersampled datasets were evaluated in terms of peak signal-to-noise ratio (PSNR), SSIM, and spatiotemporal SSIM $SSIMst$. The $SSIMst$ was computed by manually annotating the center of the heart, generating spatiotemporal profiles through this center point with a radial offset $πp$ with the number of profiles $p=8$, and averaging the SSIM values computed on these spatiotemporal profiles. Prospectively acquired cine series were evaluated qualitatively in terms of image quality and quantitatively in terms of functional parameters. Left ventricular function and strain were evaluated using a prototype software (Trufi Strain V3.0, Siemens Healthineers AG, Erlangen, Germany). We computed end-diastolic volume (EDV), end-systolic volume (ESV), stroke volume (SV) and ejection fraction (EF) on the SAX stacks and compared the results of the two-shot and real-time protocols with the corresponding GRAPPA acquisition. Furthermore, peak radial strain (PRS) and peak circumferential strain (PCS) were estimated on mid-ventricular SAX slices. For strain evaluation, we excluded basal slices at or above the left-ventricular outflow tract as well as apical slices with very little or no blood pool, leaving 112 slices from the volunteer dataset and 292 slices from the patient dataset for strain evaluation. Further slices were excluded if the strain computation failed in one or multiple reconstruction methods due to segmentation errors. These failures can be due to particularly bad image quality and we report the number of cases per reconstruction method. Student’s t-tests with significance level $α=0.05$ were used to evaluate statistical significance in image quality metrics, function, and strain values, and Holm-Bonferroni correction was applied to adjust for multiple comparison testing.",
+   "zh": "回顾性欠采样数据集按峰值信噪比（PSNR）、SSIM 与时空 SSIM（$\\mathrm{SSIM}_{st}$）评估。$\\mathrm{SSIM}_{st}$ 的计算方式是：人工标注心脏中心，经过该中心点以径向偏移 $\\pi p$ 生成时空剖面（剖面数 $p=8$），再对这些时空剖面上算得的 SSIM 值取平均。前瞻性采集的电影序列按图像质量做定性评估，并按功能参数做定量评估。左心室功能与应变用原型软件（Trufi Strain V3.0，Siemens Healthineers AG，德国埃尔朗根）评估。我们在 SAX 层面堆栈上计算舒张末期容积（EDV）、收缩末期容积（ESV）、每搏输出量（SV）与射血分数（EF），并把两激发协议与实时协议的结果和对应的 GRAPPA 采集比较。此外，在心室中部的 SAX 层上估计峰值径向应变（PRS）与峰值周向应变（PCS）。做应变评估时，我们排除了位于左心室流出道及以上水平的基底层面，以及血池很少或没有血池的心尖层面，志愿者数据集留下 112 层、患者数据集留下 292 层用于应变评估。若应变计算在一种或多种重建方法中因分割错误而失败，该层进一步被排除。这些失败可能源于特别差的图像质量，我们按重建方法报告病例数。图像质量指标、功能与应变值的统计显著性用显著性水平 $\\alpha=0.05$ 的学生 t 检验评估，并施加 Holm-Bonferroni 校正以调整多重比较。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 |. RESULTS",
+   "zh": "3 结果"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.1 |. Retrospective Study",
+   "zh": "3.1 回顾性研究"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Image quality metrics were computed for each of the 38 slices of the test dataset, where each slice was reconstructed using the proposed CineVN, the plain spatiotemporal VN without the modifications proposed in Sections 2.1.2 to 2.1.4, and using TTV-CS. Mean values and standard deviations are given in Table 3. Results of a more detailed ablation study are presented as Supporting Table S1. The CineVN significantly outperformed both other reconstruction methods in all quality metrics and for all sampling patterns and acceleration rates. Figure 2 illustrates close-ups on exemplary reconstruction results and temporal profiles for a 2-chamber and a short-axis view. Corresponding movies and reconstructions showing the entire field of view are provided as Supporting Videos S1–S4. Supporting Videos S5 and S6 illustrate an additional 4-chamber view example. Inference time of the CineVN was approximately 1s per cine slice on an NVIDIA A100 GPU.",
+   "zh": "图像质量指标在测试集的 38 层上逐层计算，每层都用所提出的 CineVN、不含 2.1.2 至 2.1.4 节改动的纯时空 VN 以及 TTV-CS 重建。均值与标准差见表 3。更详细的消融研究结果见支撑表 S1。在所有质量指标、所有采样模式与加速倍数下，CineVN 都显著优于另外两种重建方法。图 2 给出了 2 腔视图与短轴视图的示例重建及其时间剖面的局部放大。对应视频以及显示完整视野的重建见支撑视频 S1–S4。支撑视频 S5 与 S6 展示了一个额外的 4 腔视图示例。CineVN 的推理时间在一块 NVIDIA A100 GPU 上约为每个电影层 1 秒。"
+  },
+  {
+   "id": "T3",
+   "kind": "table",
+   "num": 3,
+   "section": "S3.1",
+   "en": "Mean and standard deviation of image quality metrics on the retrospectively undersampled dataset using the GRO and the vendor prototype sampling patterns. Boldface denotes each highest value with a significant difference to both other methods.",
+   "zh": "表 3"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S3.1",
+   "en": "Close-ups of exemplary reconstructions of two OCMR datasets retrospectively undersampled with $R∈{8,20}$ using the GRO sampling pattern and reconstructed using CineVN and TTV-CS. Red arrows denote areas were improved temporal fidelity is particularly visible.",
+   "zh": "图 2"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.2 |. Prospective Studies",
+   "zh": "3.2 前瞻性研究"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Prospectively undersampled datasets were evaluated visually in terms of image quality and quantitatively in terms of ventricular function. Exemplary reconstructions are presented in Figure 3. Corresponding movies and reconstructions showing the entire field of view are provided as Supporting Videos S7 and S8.",
+   "zh": "前瞻性欠采样数据集按图像质量做目视评估，并按心室功能做定量评估。示例重建见图 3。对应视频以及显示完整视野的重建见支撑视频 S7 与 S8。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S3.2",
+   "en": "Short-axis slice from a healthy volunteer acquired using the prospective two-shot and real-time protocols, reconstructed using CineVN, Vendor CS, and TTV-CS. Red arrows denote areas were improved temporal fidelity is particularly visible. Yellow arrows show an area with residual aliasing in the CS reconstruction methods and most notably in the TTV-CS reconstruction.",
+   "zh": "图 3"
+  },
+  {
+   "id": "S3.2.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Figure 4 illustrates close-ups of real-time short-axis reconstructions from two patients. The corresponding movie and reconstructions showing the entire field of view are provided as Supporting Videos S9 and S10. Note that the second patient had an artificial aortic valve causing a localized artifact in all reconstructions and that such examples were not included in the training dataset.",
+   "zh": "图 4 展示了两名患者的实时短轴重建局部放大。对应视频以及显示完整视野的重建见支撑视频 S9 与 S10。注意第二名患者有一个人工主动脉瓣，在所有重建中都造成局部伪影，此类样本未包含在训练数据集中。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "num": 4,
+   "section": "S3.2",
+   "en": "Exemplary reconstructions of prospectively acquired real-time cines from two patients. Red arrows denote areas were improved temporal fidelity is particularly visible. Yellow arrows show an artifact from an artificial aortic valve.",
+   "zh": "图 4"
+  },
+  {
+   "id": "S3.2.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Function and strain values and corresponding Bland-Altman analyses for the volunteer dataset are presented in Figure 5. Figure 6 shows function and strain on the prospective patient dataset. Due to the lack of a reference GRAPPA acquisition, we do not show Bland-Altman analyses for the patient dataset. More details are given in Supporting Tables S2 and S3. In the volunteer dataset, two and three slices acquired with the two-shot and the real-time protocols, respectively, were excluded due to segmentation failure in at least one of the reconstruction methods. Fourty-six slices (15.8%) were excluded from the patient dataset for this reason. Broken down by reconstruction method, segmentation failure occured in nine slices (3.1%) for CineVN, 19 slices (6.5%) for Vendor CS, and 33 slices (11.3%) for TTV-CS. Eight out of the nine cases that failed when reconstructed using CineVN also failed in at least one other reconstruction method and six of them failed in all three reconstruction methods. Supporting Figure S2 shows exemplary slices in which the strain analysis failed when using CineVN, together with their segmentation contours.",
+   "zh": "志愿者数据集的功能与应变值及其 Bland-Altman 分析见图 5。图 6 给出前瞻性患者数据集上的功能与应变。由于缺少参考 GRAPPA 采集，我们没有对患者数据集展示 Bland-Altman 分析。更多细节见支撑表 S2 与 S3。在志愿者数据集中，两激发协议与实时协议分别有 2 层与 3 层因在至少一种重建方法中分割失败而被排除。患者数据集有 46 层（15.8%）因此被排除。按重建方法细分，分割失败在 CineVN 中出现于 9 层（3.1%），在 Vendor CS 中出现于 19 层（6.5%），在 TTV-CS 中出现于 33 层（11.3%）。CineVN 重建时失败的 9 例中有 8 例在至少另一种重建方法中也失败，其中 6 例在三种方法中都失败。支撑图 S2 展示了使用 CineVN 时应变分析失败的示例层及其分割轮廓。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "num": 5,
+   "section": "S3.2",
+   "en": "Evaluation of ventricular function metrics in prospectively scanned healthy volunteers. Left-ventricular ejection fraction (EF), stroke volume (SV), end-diastolic volume (EDV) and end-systolic volume (ESV) are evaluated for each short-axis stack. Peak radial (PRS) and circumferential strain (PCS) are evaluated for mid-ventricular short-axis slices individually. Plots in the left column show the absolute values for the reference GRAPPA 2 protocol and for the accelerated protocols using the proposed CineVN, Vendor CS, and TTV-CS reconstruction methods. Red asterisks indicate a significant difference to the corresponding GRAPPA 2 reference. Bland-Altman analyses are presented for each reconstruction method. Means and limits of agreement in the Bland-Altman plots are combined over the two-shot and real-time protocols.",
+   "zh": "图 5"
+  },
+  {
+   "id": "F6",
+   "kind": "figure",
+   "num": 6,
+   "section": "S3.2",
+   "en": "Ventricular function and strain values evaluated on the prospective patient dataset using the proposed CineVN, Vendor CS, and TTV-CS reconstruction methods.",
+   "zh": "图 6"
+  },
+  {
+   "id": "S3.2.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Inline reconstruction on scanner reconstruction hardware using the FIRE framework36 took approximately 6–8 seconds per slice. This mainly depended on the number of coils as well as on the field of view and therefore the matrix size in phase encoding direction, as the spatial resolution was kept constant in all acquisitions.",
+   "zh": "在扫描仪重建硬件上使用 FIRE 框架[36]的在线重建，每层约耗 6–8 秒。这主要取决于线圈数以及视野（从而取决于相位编码方向的矩阵尺寸），因为所有采集的空间分辨率都保持不变。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 |. DISCUSSION",
+   "zh": "4 讨论"
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.1 |. CineVN Architecture",
+   "zh": "4.1 CineVN 架构"
+  },
+  {
+   "id": "S4.1.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Reconstruction of highly undersampled cardiac cine MRI commonly exploits redundancies along the temporal dimension for regularization, which can lead to temporal blurring of cardiac motion. Data-driven regularization, like in the VN,22 can model more complex image properties than regularizers commonly used in CS algorithms. Our CineVN extends this idea to spatiotemporal data, focusing on temporal fidelity and improved data consistency. The proposed architecture is agnostic to the number of cardiac phases and can therefore be used in combination with different ECG synchronization methods, as well as for ungated real-time acquisitions.",
+   "zh": "高度欠采样心脏电影 MRI 的重建通常利用时间维上的冗余做正则化，这可能造成心脏运动的时间模糊。像 VN[22] 这样数据驱动的正则化，能刻画比 CS 算法常用正则项更复杂的图像性质。我们的 CineVN 把这一思想扩展到时空数据，聚焦于时间保真度与更好的数据一致性。所提出的架构对心相位数不敏感，因此可以与不同的心电同步方法配合使用，也适用于非门控的实时采集。"
+  },
+  {
+   "id": "S4.1.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "As we have shown in the ablation study (cf. Supporting Table S1) and partially in previous work,39 the k-t-weighted refinement (cf. Section 2.1.2), phase cycling (cf. Section 2.1.3), and the conjugate gradient blocks (cf. Section 2.1.4) each improved reconstruction results. The k-t weighting increases the model capacity of the refinement terms and allows each cascade to specialize on refining a specific part of k-t-space. Supporting Figure S3 exemplarily illustrates the learned weighting functions of the network trained for $R=8$ using the GRO sampling pattern. A similar effect is achieved by spatial attention mechanisms known from computer vision literature, where the network is trained to detect and focus on features that are important to the task at hand.40 In contrast to the proposed k-t-weighted refinement, however, attention layers generate the weight matrices depending on their input, whereas our k-t-space weighting functions are fixed after training and the same weighting functions are used for every input. Incorporating attention into the k-t-weighted refinement could further increase performance and is subject to future research.",
+   "zh": "正如我们在消融研究（参见支撑表 S1）以及部分在前期工作[39]中所展示的，k-t 加权精修（参见 2.1.2 节）、相位循环（参见 2.1.3 节）与共轭梯度模块（参见 2.1.4 节）各自都改善了重建结果。k-t 加权提高了精修项的表达能力，使每一级都能专门精修 k-t 空间的某个特定部分。支撑图 S3 示例性地展示了用 GRO 采样模式、$R=8$ 训练出的网络学到的权重函数。计算机视觉文献中的空间注意力机制也能取得类似效果：网络被训练去检测并聚焦于当前任务重要的特征[40]。但与所提出的 k-t 加权精修不同，注意力层根据其输入生成权重矩阵，而我们的 k-t 空间权重函数在训练后固定，且对每个输入都用同一组权重函数。把注意力引入 k-t 加权精修可能进一步提高性能，留待未来研究。"
+  },
+  {
+   "id": "S4.1.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The proposed phase cycling acts as an additional regularization of the network and can be interpreted as a form of data augmentation.",
+   "zh": "所提出的相位循环起到对网络的额外正则化作用，可以理解为一种数据增强形式。"
+  },
+  {
+   "id": "S4.1.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Inserting the CG blocks into the network architecture modifies the gradient descent optimization procedure that the variational network represents (Eq. 4). While the proposed CG blocks resemble the data consistency layers in the MoDL architecture for MRI reconstruction,41 we note that they fulfill in part a different role in our network design. We assume that by regularly resetting the current state of the VN gradient descent optimization, we avoid suboptimal solutions corresponding to local minima of the optimization problem. In contrast to MoDL, we further avoid evaluating the CG optimization after every cascade, which would increase reconstruction time considerably.",
+   "zh": "把 CG 模块插入网络结构，改变了变分网络所代表的梯度下降优化过程（式 4）。所提出的 CG 模块虽然与 MRI 重建 MoDL 架构中的数据一致性层相似[41]，但我们注意到它们在我们的网络设计中承担了一部分不同的角色。我们假设，通过定期重置 VN 梯度下降优化的当前状态，可以避免对应于优化问题局部极小的次优解。与 MoDL 不同，我们进一步避免在每一级之后都执行 CG 优化，否则会显著增加重建时间。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.2 |. Retrospective Study",
+   "zh": "4.2 回顾性研究"
+  },
+  {
+   "id": "S4.2.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The proposed CineVN reconstruction method resulted in high image quality for retrospective acceleration rates up to 20, both quantitatively and qualitatively. In addition to the commonly used PSNR and SSIM, our CineVN also achieved better SSIM scores on spatiotemporal profiles $SSIMst$, indicating better temporal fidelity and less blurring over time compared to the plain spatiotemporal VN and the TTV-CS reconstructions. This can further be observed in the time profiles and from the movies (cf. supporting information).",
+   "zh": "所提出的 CineVN 重建方法在回顾性加速倍数高达 20 时，无论在定量还是定性上都取得了很高的图像质量。除常用的 PSNR 与 SSIM 之外，CineVN 在时空剖面上的 SSIM（$\\mathrm{SSIM}_{st}$）也取得更好分数，表明相对于纯时空 VN 与 TTV-CS 重建，它具有更好的时间保真度、随时间模糊更少。这一点还可以从时间剖面与视频（参见支撑信息）中观察到。"
+  },
+  {
+   "id": "S4.2.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Furthermore, we observe that the plain spatiotemporal VN without k-t-weighted refinement, phase cycling, and CG blocks often performed worse than TTV-CS despite the ability of the VN to model more complex regularization functions than TTV. This could be caused by several factors, e.g., the high dimensionality of the dynamic reconstruction problem, or insufficient consistency with the measured k-space data.",
+   "zh": "此外我们观察到，不含 k-t 加权精修、相位循环与 CG 模块的纯时空 VN，尽管有能力建模比 TTV 更复杂的正则函数，却常常不如 TTV-CS。这可能由若干因素造成，例如动态重建问题的高维性，或与测量 k 空间数据的一致性不足。"
+  },
+  {
+   "id": "S4.2.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "For higher acceleration rates, the TTV-CS reconstruction performed considerably better on the GRO sampling pattern than on the vendor prototype pattern. This may be caused by a different sampling density distribution in the two sampling patterns. The performance of the CineVN on the two sampling patterns, however, only differs slightly, suggesting that our method is more robust against the choice of the sampling pattern.",
+   "zh": "在较高加速倍数下，TTV-CS 重建在 GRO 采样模式上的表现明显好于在厂商原型模式上的表现。这可能是由于两种采样模式的采样密度分布不同。然而 CineVN 在两种采样模式上的表现只略有差异，说明我们的方法对采样模式的选择更稳健。"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.3 |. Prospective Studies",
+   "zh": "4.3 前瞻性研究"
+  },
+  {
+   "id": "S4.3.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Due to the lack of a fully sampled ground truth, the prospectively undersampled acquisitions were evaluated visually and in terms of ventricular function and myocardial strain, representing clinically relevant downstream metrics. Visually, we observe higher temporal fidelity, less aliasing artifacts, and less noise in the CineVN reconstructions compared to the CS methods. More precisely, the TTV-CS reconstructions tend to exhibit more temporal blurring, while the Vendor CS reconstructions tend to be more noisy. This tradeoff can generally be controlled by the regularization weight in compressed sensing. While a different regularization weight in the TTV-CS reconstruction could have reduced temporal blurring, it would have increased the noise level and residual aliasing artifacts. We chose to optimize this parameter with respect to SSIM on the training dataset in order to minimize potential bias from manual parameter selection. The example with the artificial aortic valve in Figure 4 further demonstrates the robustness of CineVN against previously unseen features, as the localized artifact around the valve did not lead to a degradation of image quality elsewhere in the image. Note that, while our method generally is agnostic to the number of cardiac phases, we chose to use retrospective gating with a fixed number of phases for the prospective study to ensure comparability of accelerated and reference acquisitions.",
+   "zh": "由于缺少全采样的真实参考，前瞻性欠采样采集是按目视以及按心室功能与心肌应变评估的，而这些是临床相关的下游指标。目视上，我们观察到 CineVN 重建比 CS 方法具有更高的时间保真度、更少的混叠伪影与更低的噪声。更具体地说，TTV-CS 重建倾向于表现出更多时间模糊，而 Vendor CS 重建倾向于噪声更大。这一权衡一般可由压缩感知中的正则化权重控制。虽然换一个正则化权重可能减少 TTV-CS 重建的时间模糊，但会提高噪声水平与残余混叠伪影。我们选择在训练数据集上以 SSIM 为目标优化该参数，以尽量减少人工选参带来的潜在偏差。图 4 中人工主动脉瓣的例子进一步展示了 CineVN 对先前未见特征的稳健性：瓣膜周围的局部伪影并未导致图像其他部分质量下降。注意，虽然我们的方法总体上对心相位数不敏感，但在前瞻性研究中我们选择使用固定相位数目的回顾性门控，以保证加速采集与参考采集的可比性。"
+  },
+  {
+   "id": "S4.3.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Evaluation of ventricular function showed that the CineVN reconstruction resulted in functional metrics closest to those of the reference GRAPPA acquisitions. There was no significant difference for EF, SV, EDV, and ESV in either of the protocols and Bland-Altman analysis revealed little bias and good agreement between CineVN and the GRAPPA reference. Temporal blurring particularly leads to an underestimation of EDV and an overestimation of ESV, consequently resulting in an underestimation of SV and EF.17,19,20 This effect can be observed for all metrics and protocols in the TTV-CS reconstructions. In the Vendor CS reconstructions, only SV and EDV in the two-shot protocol, as well as ESV in both protocols, were not significantly different from the GRAPPA reference. Differences between CineVN and Vendor CS reconstructions were significant for EF in the real-time protocol, ESV in both protocols, and for all strain metrics.",
+   "zh": "心室功能评估表明，CineVN 重建得到的功能指标最接近参考 GRAPPA 采集。两种协议下 EF、SV、EDV 与 ESV 都没有显著差异，Bland-Altman 分析显示 CineVN 与 GRAPPA 参考之间偏差很小、一致性良好。时间模糊尤其会导致 EDV 低估与 ESV 高估，进而导致 SV 与 EF 低估[17,19,20]。在 TTV-CS 重建中，这一效应在两种协议的所有指标上都能观察到。在 Vendor CS 重建中，只有两激发协议下的 SV 与 EDV，以及两种协议下的 ESV 与 GRAPPA 参考没有显著差异。CineVN 与 Vendor CS 重建之间的差异，在实时协议下的 EF、两种协议下的 ESV 以及所有应变指标上显著。"
+  },
+  {
+   "id": "S4.3.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Similar to previous literature,20,21 we observe an under- and overestimation of peak radial and circumferential strain values, respectively. This effect was significant in both accelerated protocols and across reconstruction methods. The CineVN reconstruction, however, had the least bias and narrowest limits of agreement. Differences among reconstruction methods were significant as well. This result indicates best temporal fidelity among the methods, particularly at end-systole, where absolute strain values are highest.",
+   "zh": "与既往文献[20,21]类似，我们观察到峰值径向应变被低估、峰值周向应变被高估。这一效应在两种加速协议下、在各重建方法中都显著。不过 CineVN 重建的偏差最小、一致性界限最窄。重建方法之间的差异同样显著。这一结果表明，在各方法中 CineVN 的时间保真度最好，特别是在收缩末期——那正是应变绝对值最大的时刻。"
+  },
+  {
+   "id": "S4.3.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Ventricular function and strain values in the patients generally had a wider range than in the healthy volunteers, as is to be expected due to pathologies impacting these metrics. Differences between the CineVN and the Vendor CS reconstructions were significant for EDV, PRS, and PCS. Differences between TTV-CS and any of the other methods were significant for all metrics. Following the observations from the volunteer cohort, we assume that EF, SV, EDV, and PRS are generally underestimated, while ESV and PCS are generally overestimated in accelerated acquisitions. This suggests that the CineVN was superior to the other evaluated methods for estimating strain parameters, while the Vendor CS was superior for estimating EDV, and both of these methods were similarly suited and superior to TTV-CS for estimating EF, SV, and ESV. However, due to the lack of reference functional parameters in the patients, it is difficult to assess the accuracy of these values. More thorough studies will be necessary in the future to assess our method’s diagnostic performance.",
+   "zh": "患者的室功能与应变值范围总体比健康志愿者更宽，这在预期之内，因为病理会影响这些指标。CineVN 与 Vendor CS 重建之间的差异在 EDV、PRS 与 PCS 上显著。TTV-CS 与其他任一方法之间的差异在所有指标上都显著。依照志愿者队列的观察，我们假设在加速采集中 EF、SV、EDV 与 PRS 总体被低估，而 ESV 与 PCS 总体被高估。这提示 CineVN 在估计应变参数上优于其他被评估方法，而 Vendor CS 在估计 EDV 上更优，两者在估计 EF、SV 与 ESV 上表现相近且都优于 TTV-CS。不过，由于患者缺少参考功能参数，难以评估这些数值的准确度。未来需要更充分的研究来评估本方法的诊断性能。"
+  },
+  {
+   "id": "S4.3.p5",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Considering the results from our retrospective study using the two different sampling patterns, we note that the CS reconstructions of the real-time acquisitions could benefit from using the GRO sampling pattern or optimizing the density distribution of the vendor prototype pattern. We nevertheless chose to conduct our prospective study using the suboptimal sampling pattern due to the availability in the scanner software. The effect of the sampling pattern design on ventricular function and strain in prospective acquisitions is beyond the scope of this work and subject to future research.",
+   "zh": "鉴于我们用两种采样模式所做回顾性研究的结果，我们注意到实时采集的 CS 重建本可以从使用 GRO 采样模式或优化厂商原型模式的密度分布中获益。尽管如此，由于扫描仪软件中只有后者可用，我们仍选择用这个次优的采样模式开展前瞻性研究。采样模式设计对前瞻性采集中心室功能与应变的影响超出本工作的范围，留待未来研究。"
+  },
+  {
+   "id": "S4.3.p6",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Estimation of ventricular function and strain also depends on the quality of the myocardial segmentation used in the prototype software. Segmentation failure led to the exclusion of the respective slice and at the same time can be interpreted as a measure for reconstruction quality. These failures occured most often in the TTV-CS reconstructions and the least often in the CineVN reconstructions. Furthermore, outliers in either of the evaluated metrics were manually checked for segmentation quality, but none had to be discarded due to erroneous segmentations.",
+   "zh": "室功能与应变的估计还依赖原型软件所用心肌分割的质量。分割失败导致相应层面被排除，同时也可以当作重建质量的一种度量。这些失败在 TTV-CS 重建中出现得最频繁，在 CineVN 重建中出现得最少。此外，任一评估指标中的离群值都经过人工检查分割质量，但没有一个因分割错误而必须丢弃。"
+  },
+  {
+   "id": "S4.3.p7",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "A further limitation of our comparison between accelerated and GRAPPA acquisitions are differences in breath-holds. Although all measurements were acquired in exhalation in order to maximize breath-hold consistency, differences in breathing states may still be present. Ventricular volumes in the reference GRAPPA acquisitions in particular may be affected by this due to the higher number of breath-holds required to cover a full short-axis stack.",
+   "zh": "我们比较加速采集与 GRAPPA 采集的另一局限是屏气状态的差异。尽管所有测量都在呼气末采集以最大化屏气一致性，呼吸状态仍可能存在差异。参考 GRAPPA 采集中的心室容积尤其可能受此影响，因为覆盖完整短轴层面堆栈需要更多次屏气。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5 |. CONCLUSIONS",
+   "zh": "5 结论"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We presented a deep learning-based method for reconstruction of highly accelerated cardiac cine MRI, combining the VN architecture22,23 with numerical optimization. Two-shot and real-time cine MRI with 1.6 mm2 isotropic spatial and < 46ms temporal resolution was demonstrated in healthy volunteers. The ability of our method to produce reconstructions with high temporal fidelity was evaluated visually, quantitatively on retrospectively undersampled data, and in terms of functional metrics. In addition, we demonstrated the effectiveness and robustness of our method on prospectively acquired real-time cine MRI from a patient cohort. Through inline implementation on scanner hardware with reasonable reconstruction times, we further demonstrated the feasibility of applying our method in clinical routine.",
+   "zh": "我们提出了一种基于深度学习的高度加速心脏电影 MRI 重建方法，把 VN 架构[22,23]与数值优化结合起来。在健康志愿者中演示了空间分辨率 1.6 mm$^2$ 各向同性、时间分辨率 < 46 ms 的两激发与实时电影 MRI。我们从目视、回顾性欠采样数据上的定量指标以及功能指标三方面评估了本方法产生高时间保真度重建的能力。此外，我们在一个患者队列前瞻性采集的实时电影 MRI 上展示了方法的有效性与稳健性。通过把方法在线实现在扫描仪硬件上并获得合理的重建时间，我们进一步展示了把本方法用于临床常规的可行性。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "Supplementary Material",
+   "zh": "补充材料"
+  },
+  {
+   "id": "S6.t1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Table S1. Results of a retrospective ablation study with different combinations of k-t-weighted refinement, phase cycling, and conjugate gradient blocks using the GRO sampling pattern and acceleration rates R ∈ {8, 20}.",
+   "zh": "表 S1。回顾性消融研究的结果：在 GRO 采样模式、加速倍数 $R\\in\\{8,20\\}$ 下，k-t 加权精修、相位循环与共轭梯度模块的不同组合。"
+  },
+  {
+   "id": "S6.t2",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Table S2. Mean and standard deviations of ventricular volumes and strain parameters in the prospective volunteer datasets. Differences to the reference GRAPPA acquisitions are written in italics and asterisks indicate statistically significant differences.",
+   "zh": "表 S2。前瞻性志愿者数据集中室容积与应变参数的均值与标准差。与参考 GRAPPA 采集的差异以斜体表示，星号表示统计学显著差异。"
+  },
+  {
+   "id": "S6.t3",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Table S3. Mean and standard deviations of ventricular volumes and strain parameters in the prospective patient datasets.",
+   "zh": "表 S3。前瞻性患者数据集中室容积与应变参数的均值与标准差。"
+  },
+  {
+   "id": "S6.f1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Figure S1. Detailed network architecture of the spatiotemporal U-Net.",
+   "zh": "图 S1。时空 U-Net 的详细网络结构。"
+  },
+  {
+   "id": "S6.f2",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Figure S2. Exemplary slices in which the strain analysis failed on the CineVN reconstructions. CineVN, Vendor CS, and TTV-CS reconstructions are shown from left to right. Endo- and epicardial segmentation contours are illustrated in green and yellow, respectively.",
+   "zh": "图 S2。在 CineVN 重建上应变分析失败的示例层。从左到右依次为 CineVN、Vendor CS 与 TTV-CS 重建。心内膜与心外膜分割轮廓分别用绿色与黄色表示。"
+  },
+  {
+   "id": "S6.f3",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Figure S3. Exemplary k-t-space weighting functions after training. Note that the temporal dimension of the weighting functions is averaged for illustration purposes. Blue denotes the lowest and yellow denotes the highest values within each subplot.",
+   "zh": "图 S3。训练后 k-t 空间权重函数的示例。注意为便于展示，权重函数的时间维被平均。蓝色表示各子图中最低值，黄色表示最高值。"
+  },
+  {
+   "id": "S6.v2",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S2. Reconstructions with entire field of view corresponding to Supporting Video S1.",
+   "zh": "视频 S2。与支撑视频 S1 对应的完整视野重建。"
+  },
+  {
+   "id": "S6.v3",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S3. Close-ups on exemplary short-axis view reconstructions from retrospective study (cf. Figure 2).",
+   "zh": "视频 S3。回顾性研究中短轴视图示例重建的局部放大（参见图 2）。"
+  },
+  {
+   "id": "S6.v1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S1. Close-ups on exemplary 2-chamber view reconstructions from retrospective study (cf. Figure 2).",
+   "zh": "视频 S1。回顾性研究中 2 腔视图示例重建的局部放大（参见图 2）。"
+  },
+  {
+   "id": "S6.v4",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S4. Reconstructions with entire field of view corresponding to Supporting Video S3.",
+   "zh": "视频 S4。与支撑视频 S3 对应的完整视野重建。"
+  },
+  {
+   "id": "S6.v5",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S5. Close-ups on exemplary 4-chamber view reconstructions from retrospective study.",
+   "zh": "视频 S5。回顾性研究中 4 腔视图示例重建的局部放大。"
+  },
+  {
+   "id": "S6.v6",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S6. Reconstructions with entire field of view corresponding to Supporting Video S5.",
+   "zh": "视频 S6。与支撑视频 S5 对应的完整视野重建。"
+  },
+  {
+   "id": "S6.v7",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S7. Close-ups on exemplary reconstructions from prospective volunteer study (cf. Figure 3).",
+   "zh": "视频 S7。前瞻性志愿者研究示例重建的局部放大（参见图 3）。"
+  },
+  {
+   "id": "S6.v8",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S8. Reconstructions with entire field of view corresponding to Supporting Video S7.",
+   "zh": "视频 S8。与支撑视频 S7 对应的完整视野重建。"
+  },
+  {
+   "id": "S6.v9",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S9. Close-ups on exemplary reconstructions from prospective patient study (cf. Figure 4).",
+   "zh": "视频 S9。前瞻性患者研究示例重建的局部放大（参见图 4）。"
+  },
+  {
+   "id": "S6.v10",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Video S10. Reconstructions with entire field of view corresponding to Supporting Video S9.",
+   "zh": "视频 S10。与支撑视频 S9 对应的完整视野重建。"
+  },
+  {
+   "id": "S7-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S7",
+   "en": "Funding Information",
+   "zh": "资助信息"
+  },
+  {
+   "id": "S7.p1",
+   "kind": "paragraph",
+   "section": "S7",
+   "en": "National Institute of Health, Grant/Award Number: R01-EB029957; Erlangen National High Performance Computing Center, Grant/Award Number: b143dc; Siemens Healthineers AG",
+   "zh": "美国国立卫生研究院（National Institute of Health），资助编号 R01-EB029957；埃尔朗根国家高性能计算中心（Erlangen National High Performance Computing Center），资助编号 b143dc；Siemens Healthineers AG。"
+  },
+  {
+   "id": "S8-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S8",
+   "en": "Footnotes",
+   "zh": "脚注"
+  },
+  {
+   "id": "S8.coi-heading",
+   "kind": "paragraph",
+   "section": "S8",
+   "en": "CONFLICT OF INTEREST STATEMENT",
+   "zh": "利益冲突声明"
+  },
+  {
+   "id": "S8.p1",
+   "kind": "paragraph",
+   "section": "S8",
+   "en": "MV receives PhD funding from and is shareholder of Siemens Healthineers AG. JW and DG are employees and shareholders of Siemens Healthineers AG. JP and KC are employees of Siemens Medical Solutions USA Inc. FK receives research funding from Siemens Healthineers AG and holds stock options from Subtle Medical Inc.",
+   "zh": "MV 从 Siemens Healthineers AG 获得博士资助并持有其股份。JW 与 DG 是 Siemens Healthineers AG 的员工和股东。JP 与 KC 是 Siemens Medical Solutions USA Inc 的员工。FK 从 Siemens Healthineers AG 获得研究资助，并持有 Subtle Medical Inc 的股票期权。"
+  },
+  {
+   "id": "S9-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S9",
+   "en": "DATA AVAILABILITY STATEMENT",
+   "zh": "数据可得性声明"
+  },
+  {
+   "id": "S9.p1",
+   "kind": "paragraph",
+   "section": "S9",
+   "en": "The source code for network training and to reproduce the results of our retrospective study using the GRO sampling pattern is available on Github: https://github.com/marcvornehm/CineVN.",
+   "zh": "用于网络训练、以及用 GRO 采样模式复现我们回顾性研究结果的源代码可在 Github 获取：https://github.com/marcvornehm/CineVN。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "CineVN 总体结构：15 级 VN 与每三级一个 CG 块",
+   "caption": "图 1：CineVN 的结构，共 $N=15$ 级。每一级包含一个数据一致性（DC）项与一个精修（R）项。每三级之后插入一个共轭梯度（CG）块。可训练参数用红色标出。",
+   "labels": [
+    {
+     "en": "Input k-space $\\mathbf{k}_0$",
+     "zh": "输入 k 空间 $\\mathbf{k}_0$"
+    },
+    {
+     "en": "Data consistency (DC)",
+     "zh": "数据一致性（DC）"
+    },
+    {
+     "en": "Refinement (R)",
+     "zh": "精修（R）"
+    },
+    {
+     "en": "Conjugate gradient block",
+     "zh": "共轭梯度块"
+    },
+    {
+     "en": "Trainable",
+     "zh": "可训练参数"
+    }
+   ],
+   "section": "S2.1",
+   "source": "nihms-2022546-f0001.jpg",
+   "image": "cinevn-assets/figure-01.webp",
+   "original": "cinevn-assets/figure-01.webp",
+   "read": [
+    "蓝色框是 k 空间输入与各级之间的 k 空间状态，胶囊形状表示该级算出的图像域张量。",
+    "每一级内：先做 DC（只把已采集位置拉回测量），再过时空 U-Net 得到精修量，精修量乘上 k-t 权重后加回。",
+    "红色只标在 U-Net 与权重矩阵上——DC 权重 $\\lambda_n$ 与 CG 的 $\\mu_n$ 同样是可训练的标量。",
+    "CG 块每三级出现一次：它不看网络先验，只用当前敏感度图求解一个正则化最小二乘问题。"
+   ],
+   "takeaway": "这张图说明了本文的三个改动各自的插入位置：k-t 权重在精修输出上、相位循环在 U-Net 前后、CG 块在级与级之间。",
+   "boundary": "图里没有画出相位循环（否则太乱）；相位循环只作用在 U-Net 的输入与输出上，见第 2.1.3 节。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "回顾性欠采样下的重建局部放大（R=8 与 R=20）",
+   "caption": "图 2：两个 OCMR 数据集示例重建的局部放大。数据用 GRO 采样模式回顾性欠采样（$R\\in\\{8,20\\}$），分别用 CineVN 与 TTV-CS 重建。红色箭头标出时间保真度改善特别明显的位置。",
+   "labels": [
+    {
+     "en": "Reference",
+     "zh": "参考（全采样）"
+    },
+    {
+     "en": "CineVN",
+     "zh": "CineVN 重建"
+    },
+    {
+     "en": "TTV-CS",
+     "zh": "TTV-CS 重建"
+    },
+    {
+     "en": "Error map",
+     "zh": "误差图"
+    }
+   ],
+   "section": "S3.1",
+   "source": "nihms-2022546-f0002.jpg",
+   "image": "cinevn-assets/figure-02.webp",
+   "original": "cinevn-assets/figure-02.webp",
+   "read": [
+    "每一行对应一个数据集/一个加速倍数，列依次是参考、CineVN、TTV-CS，以及与参考的误差图。",
+    "看红箭头处的时间剖面：TTV-CS 的剖面更平滑，峰谷被削平；CineVN 更接近参考的起伏。",
+    "误差图（若有）在 TTV-CS 上更亮，说明误差能量更大。"
+   ],
+   "takeaway": "时间剖面被削平正是“时间模糊”的直观表现，也是后续心室容积与应变偏差的来源。",
+   "boundary": "这是回顾性实验，参考是同一批全采样 OCMR 数据的重建，不是独立金标准。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "志愿者前瞻性两激发与实时重建对比",
+   "caption": "图 3：一名健康志愿者的短轴层面，用前瞻性两激发协议与实时协议采集，分别用 CineVN、Vendor CS 与 TTV-CS 重建。红色箭头标出时间保真度改善特别明显的位置。黄色箭头标出 CS 重建方法中存在残余混叠的区域，在 TTV-CS 中最明显。",
+   "labels": [
+    {
+     "en": "Two-shot",
+     "zh": "两激发协议，$R\\approx8$"
+    },
+    {
+     "en": "Real-time",
+     "zh": "实时协议，$R\\approx16$"
+    },
+    {
+     "en": "Vendor CS",
+     "zh": "厂商压缩感知"
+    },
+    {
+     "en": "TTV-CS",
+     "zh": "时间全变分压缩感知"
+    }
+   ],
+   "section": "S3.2",
+   "source": "nihms-2022546-f0003.jpg",
+   "image": "cinevn-assets/figure-03.webp",
+   "original": "cinevn-assets/figure-03.webp",
+   "read": [
+    "上排/下排分别是两激发（R≈8）与实时（R≈16）协议。",
+    "黄色箭头处 TTV-CS 有明显残余混叠，Vendor CS 的噪声更大。",
+    "红箭头处比较心内膜边界的锐度与心肌纹理。"
+   ],
+   "takeaway": "前瞻性数据没有全采样参考，因此这里只能目视判断；定量评估改用下游功能指标（图 5）。",
+   "boundary": "少数切片在应变分析中因分割失败被排除，未在此图展示。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "患者实时电影重建：含人工主动脉瓣的病例",
+   "caption": "图 4：两名患者前瞻性采集的实时电影示例重建。红色箭头标出时间保真度改善特别明显的位置。黄色箭头显示人工主动脉瓣造成的伪影。",
+   "labels": [
+    {
+     "en": "Patient 1",
+     "zh": "患者 1"
+    },
+    {
+     "en": "Patient 2 (aortic valve)",
+     "zh": "患者 2（人工主动脉瓣）"
+    },
+    {
+     "en": "CineVN",
+     "zh": "CineVN 重建"
+    }
+   ],
+   "section": "S3.2",
+   "source": "nihms-2022546-f0004.jpg",
+   "image": "cinevn-assets/figure-04.webp",
+   "original": "cinevn-assets/figure-04.webp",
+   "read": [
+    "第二名患者植入了人工主动脉瓣，黄色箭头处三种重建都有局部伪影。",
+    "重点是看伪影是否扩散：CineVN 的伪影局限在局部，没有把整幅图拉坏。",
+    "这类样本不在训练集里，因此是分布外泛化的直接证据。"
+   ],
+   "takeaway": "作者用这一例说明数据驱动正则不会把未见结构“抹平”成训练分布里的样子。",
+   "boundary": "单个病例的定性观察，不能替代系统性的伪影/失败率统计。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "志愿者心室功能与应变的一致性分析",
+   "caption": "图 5：前瞻性扫描健康志愿者的心室功能指标评估。左心室射血分数（EF）、每搏输出量（SV）、舒张末期容积（EDV）与收缩末期容积（ESV）按每个短轴层面堆栈评估。峰值径向应变（PRS）与峰值周向应变（PCS）按心室中部短轴层逐层评估。左列为参考 GRAPPA 2 协议与使用 CineVN、Vendor CS、TTV-CS 的加速协议的绝对值。红色星号表示与对应 GRAPPA 2 参考存在显著差异。每种重建方法都给出 Bland-Altman 分析。Bland-Altman 图中的均值与一致性界限把两激发与实时两种协议合并计算。",
+   "labels": [
+    {
+     "en": "Absolute values",
+     "zh": "绝对值散点（对 GRAPPA 参考）"
+    },
+    {
+     "en": "Bland-Altman",
+     "zh": "Bland-Altman 一致性图"
+    },
+    {
+     "en": "GRAPPA 2 reference",
+     "zh": "GRAPPA $R=2$ 参考"
+    }
+   ],
+   "section": "S3.2",
+   "source": "nihms-2022546-f0005.jpg",
+   "image": "cinevn-assets/figure-05.webp",
+   "original": "cinevn-assets/figure-05.webp",
+   "read": [
+    "左列散点：横轴是 GRAPPA 参考值，纵轴是加速重建后的值；点越贴近对角线越准。",
+    "右列 Bland-Altman：虚线是偏差均值，点线是一致性界限；范围越窄越稳定。",
+    "星号只标在 TTV-CS 与部分 Vendor CS 上，CineVN 的六个指标都没有星号。"
+   ],
+   "takeaway": "这是全文最强的证据：EF、SV、EDV、ESV 四项在两种协议下都不显著偏离 GRAPPA 参考；两项应变虽然在各方法上都显著偏离，但 CineVN 的偏差最小、一致性界限最窄〔论文 §4.3〕。",
+   "boundary": "样本为 18 名健康志愿者，且两种协议合并统计；单协议样本量更小。"
+  },
+  {
+   "id": "F6",
+   "num": 6,
+   "title": "患者数据集上的功能与应变",
+   "caption": "图 6：在患者数据集上，用所提出的 CineVN、Vendor CS 与 TTV-CS 重建方法评估的心室功能与应变值。",
+   "labels": [
+    {
+     "en": "EF / SV",
+     "zh": "射血分数 / 每搏输出量"
+    },
+    {
+     "en": "EDV / ESV",
+     "zh": "舒张末期 / 收缩末期容积"
+    },
+    {
+     "en": "PRS / PCS",
+     "zh": "峰值径向 / 周向应变"
+    }
+   ],
+   "section": "S3.2",
+   "source": "nihms-2022546-f0006.jpg",
+   "image": "cinevn-assets/figure-06.webp",
+   "original": "cinevn-assets/figure-06.webp",
+   "read": [
+    "患者没有 GRAPPA 参考，所以这里只比较三种重建方法之间的差异。",
+    "箱线图展示各指标的分布，患者分布明显比志愿者更宽。",
+    "TTV-CS 与另外两种方法在所有指标上都显著不同。"
+   ],
+   "takeaway": "患者上只能说明方法之间的相对差异，不能说明绝对准确度。",
+   "boundary": "缺少参考功能参数是本节最大的解释限制，作者自己也在 4.3 节承认。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "回顾性数据集构成与划分",
+   "caption": "表 1：回顾性数据集的性质以及训练/验证/测试划分。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "属性",
+      "取值",
+      "训练集",
+      "验证集",
+      "测试集"
+     ],
+     "rows": [
+      [
+       "总切片数",
+       "",
+       "186",
+       "44",
+       "38"
+      ],
+      [
+       "场强（切片）",
+       "0.55T",
+       "27",
+       "13",
+       "10"
+      ],
+      [
+       "",
+       "1.5T",
+       "119",
+       "17",
+       "16"
+      ],
+      [
+       "",
+       "3T",
+       "40",
+       "14",
+       "12"
+      ],
+      [
+       "方位（切片）",
+       "SAX",
+       "140",
+       "19",
+       "15"
+      ],
+      [
+       "",
+       "2-Ch",
+       "12",
+       "8",
+       "8"
+      ],
+      [
+       "",
+       "3-Ch",
+       "8",
+       "5",
+       "4"
+      ],
+      [
+       "",
+       "4-Ch",
+       "15",
+       "7",
+       "8"
+      ],
+      [
+       "",
+       "其他",
+       "11",
+       "5",
+       "3"
+      ],
+      [
+       "时间相位",
+       "",
+       "10–31",
+       "",
+       ""
+      ],
+      [
+       "时间分辨率",
+       "",
+       "28–55 ms",
+       "",
+       ""
+      ],
+      [
+       "空间分辨率",
+       "",
+       "1.17–2.75 mm",
+       "",
+       ""
+      ],
+      [
+       "层厚",
+       "",
+       "6.0–8.0 mm",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "三个划分的切片数加起来是 268，比 279 条电影序列少，因为一条序列可含多层、且部分 0.55T 切片被排除。",
+    "训练集只有 186 层，规模很小——这是全文所有结论的样本基础。",
+    "时间分辨率的范围 28–55 ms 说明训练数据本身的采样条件就不统一。"
+   ],
+   "takeaway": "训练数据量小（186 层）、场强与方位混杂，这解释了为什么作者要用多级浅网络而不是大模型。",
+   "note": "原表把“时间相位/时间分辨率/空间分辨率/层厚”作为跨三列的行；这里保留同样的信息，空白格表示原文未按列拆分。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "前瞻性志愿者与患者队列",
+   "caption": "表 2：前瞻性数据集的性质。年龄、身高、体重与心率以均值与标准差给出。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "属性",
+      "取值",
+      "健康志愿者",
+      "患者"
+     ],
+     "rows": [
+      [
+       "受试者总数",
+       "",
+       "18",
+       "46"
+      ],
+      [
+       "切片总数",
+       "",
+       "248",
+       "560"
+      ],
+      [
+       "场强（受试者）",
+       "1.5T",
+       "10",
+       "0"
+      ],
+      [
+       "",
+       "3T",
+       "8",
+       "46"
+      ],
+      [
+       "方位（切片）",
+       "SAX",
+       "194",
+       "560"
+      ],
+      [
+       "",
+       "2-Ch",
+       "18",
+       "0"
+      ],
+      [
+       "",
+       "3-Ch",
+       "18",
+       "0"
+      ],
+      [
+       "",
+       "4-Ch",
+       "18",
+       "0"
+      ],
+      [
+       "性别（受试者）",
+       "女",
+       "3",
+       "12"
+      ],
+      [
+       "",
+       "男",
+       "15",
+       "34"
+      ],
+      [
+       "时间相位",
+       "",
+       "25",
+       "25"
+      ],
+      [
+       "时间分辨率",
+       "",
+       "30–46 ms",
+       "20–84 ms"
+      ],
+      [
+       "空间分辨率",
+       "",
+       "1.6 mm",
+       "1.7 mm"
+      ],
+      [
+       "层厚",
+       "",
+       "6.0 mm",
+       "7.0 mm"
+      ],
+      [
+       "年龄 [岁]",
+       "",
+       "38 ± 17",
+       "59 ± 17"
+      ],
+      [
+       "身高 [cm]",
+       "",
+       "182 ± 9",
+       "175 ± 10"
+      ],
+      [
+       "体重 [kg]",
+       "",
+       "84 ± 12",
+       "83 ± 19"
+      ],
+      [
+       "心率 [bpm]",
+       "",
+       "67 ± 8",
+       "68 ± 17"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "志愿者同时有 1.5T 与 3T，患者全部是 3T。",
+    "患者时间分辨率跨度 20–84 ms，明显比志愿者宽；只有 6 人超过 50 ms。",
+    "志愿者每人 8–12 层 SAX 加三个长轴视图；患者只取 10–14 层 SAX。"
+   ],
+   "takeaway": "患者组只有实时协议、没有 GRAPPA 参考，这是后文功能指标只能做方法间比较的原因。"
+  },
+  {
+   "id": "T3",
+   "num": 3,
+   "title": "回顾性图像质量指标（两种采样模式）",
+   "caption": "表 3：使用 GRO 与厂商原型采样模式时，回顾性欠采样数据上图像质量指标的均值与标准差。粗体表示各行的最高值，且与另外两种方法都有显著差异。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "指标",
+      "R",
+      "GRO CineVN",
+      "GRO VN",
+      "GRO TTV-CS",
+      "原型 CineVN",
+      "原型 VN",
+      "原型 TTV-CS"
+     ],
+     "rows": [
+      [
+       "PSNR [dB]",
+       "8x",
+       "**44.7** ±3.7",
+       "40.4 ±3.1",
+       "42.3 ±3.1",
+       "**44.5** ±3.6",
+       "41.2 ±3.3",
+       "42.2 ±3.0"
+      ],
+      [
+       "",
+       "12x",
+       "**43.4** ±3.4",
+       "40.1 ±2.9",
+       "41.4 ±3.1",
+       "**43.1** ±3.3",
+       "39.3 ±2.9",
+       "39.4 ±3.6"
+      ],
+      [
+       "",
+       "16x",
+       "**42.6** ±3.2",
+       "36.4 ±2.3",
+       "40.5 ±3.0",
+       "**42.3** ±3.1",
+       "39.8 ±2.5",
+       "37.7 ±3.5"
+      ],
+      [
+       "",
+       "20x",
+       "**41.7** ±3.0",
+       "35.3 ±2.1",
+       "39.8 ±2.9",
+       "**41.4** ±3.0",
+       "35.8 ±2.4",
+       "35.9 ±3.3"
+      ],
+      [
+       "SSIM [%]",
+       "8x",
+       "**98.0** ±1.8",
+       "96.4 ±2.8",
+       "97.1 ±2.2",
+       "**97.9** ±1.8",
+       "96.7 ±2.7",
+       "97.0 ±2.2"
+      ],
+      [
+       "",
+       "12x",
+       "**97.6** ±2.0",
+       "96.1 ±3.0",
+       "96.5 ±2.5",
+       "**97.5** ±2.0",
+       "96.1 ±2.6",
+       "93.6 ±4.4"
+      ],
+      [
+       "",
+       "16x",
+       "**97.3** ±2.1",
+       "94.4 ±2.7",
+       "95.8 ±2.8",
+       "**97.2** ±2.0",
+       "96.0 ±2.3",
+       "91.8 ±4.7"
+      ],
+      [
+       "",
+       "20x",
+       "**96.9** ±2.1",
+       "93.5 ±2.5",
+       "95.2 ±2.9",
+       "**96.7** ±2.3",
+       "93.6 ±2.8",
+       "89.3 ±5.1"
+      ],
+      [
+       "$\\mathrm{SSIM}_{st}$ [%]",
+       "8x",
+       "**95.6** ±2.8",
+       "92.7 ±4.1",
+       "91.8 ±3.8",
+       "**95.4** ±2.9",
+       "93.2 ±3.7",
+       "91.8 ±3.8"
+      ],
+      [
+       "",
+       "12x",
+       "**94.3** ±3.2",
+       "91.5 ±4.1",
+       "90.6 ±4.3",
+       "**94.1** ±3.2",
+       "91.1 ±3.8",
+       "89.7 ±4.6"
+      ],
+      [
+       "",
+       "16x",
+       "**93.3** ±3.4",
+       "86.8 ±4.9",
+       "88.9 ±4.7",
+       "**93.1** ±3.5",
+       "90.1 ±4.0",
+       "87.5 ±4.9"
+      ],
+      [
+       "",
+       "20x",
+       "**92.1** ±3.6",
+       "84.2 ±5.0",
+       "87.7 ±4.9",
+       "**91.6** ±4.0",
+       "85.2 ±4.9",
+       "85.0 ±5.5"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看每行粗体：12 行全部属于 CineVN，两种采样模式都是。",
+    "VN 与 TTV-CS 谁更强取决于采样模式：GRO 上 TTV-CS 明显更好，原型模式上两者接近。",
+    "$\\mathrm{SSIM}_{st}$ 是本文自己定义的时空剖面指标，差距比普通 SSIM 更大，说明它更敏感于时间模糊。"
+   ],
+   "takeaway": "CineVN 相对次优方法在 PSNR 上领先 1.9–5.5 dB（按表逐格计算：GRO 为 1.9–2.4 dB，原型为 2.3–5.5 dB），且领先幅度随加速倍数增大而扩大。",
+   "note": "粗体沿用原文：表示该行最高值且与另外两种方法都有显著差异。原文正文未逐项给出显著性检验的 p 值。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "Cardiac MRI: State of the Art",
+   "en": "Rajiah PS, François CJ, Leiner T. Cardiac MRI: State of the Art. Radiology. 2023;307(3):e223008.",
+   "zhTitle": "心脏 MRI：最新进展"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "Quantitative Cardiac MRI",
+   "en": "Seraphim A, Knott KD, Augusto J, Bhuva AN, Manisty C, Moon JC. Quantitative Cardiac MRI. J Magn Reson Imaging. 2020;51(3):693–711.",
+   "zhTitle": "定量心脏 MRI"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "Myocardial Strain Evaluation with Cardiovascular MRI: Physics, Principles, and Clinical Applications",
+   "en": "Rajiah PS, Kalisz K, Broncano J, et al. Myocardial Strain Evaluation with Cardiovascular MRI: Physics, Principles, and Clinical Applications. Radiographics. 2022;42(4):968–990.",
+   "zhTitle": "心血管 MRI 的心肌应变评估：物理、原理与临床应用"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "Generalized Autocalibrating Partially Parallel Acquisitions (GRAPPA)",
+   "en": "Griswold MA, Jakob PM, Heidemann RM, et al. Generalized Autocalibrating Partially Parallel Acquisitions (GRAPPA). Magn Reson Med. 2002;47(6):1202–1210.",
+   "zhTitle": "广义自动校准部分并行采集（GRAPPA）"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "Standardized Cardiovascular Magnetic Resonance Imaging (CMR) Protocols: 2020 Update",
+   "en": "Kramer CM, Barkhausen J, Bucciarelli-Ducci C, Flamm SD, Kim RJ, Nagel E. Standardized Cardiovascular Magnetic Resonance Imaging (CMR) Protocols: 2020 Update. J Cardiovasc Magn Reson. 2020;22:17.",
+   "zhTitle": "标准化心血管磁共振成像（CMR）协议：2020 更新"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "Compressed Sensing Real-Time Cine Reduces CMR Arrhythmia-Related Artifacts",
+   "en": "Longère B, Allard PE, Gkizas CV, et al. Compressed Sensing Real-Time Cine Reduces CMR Arrhythmia-Related Artifacts. J Clin Med. 2021;10(15):3274.",
+   "zhTitle": "压缩感知实时电影成像减少 CMR 心律失常相关伪影"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "Real Time Cardiac MRI and Its Clinical Usefulness in Arrhythmias and Wall Motion Abnormalities",
+   "en": "Unterberg-Buchwald C, Fasshauer M, Sohns JM, et al. Real Time Cardiac MRI and Its Clinical Usefulness in Arrhythmias and Wall Motion Abnormalities. J Cardiovasc Magn Reson. 2014;16(S1):P34.",
+   "zhTitle": "实时心脏 MRI 及其在心律失常与室壁运动异常中的临床价值"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "Optimizing Spatiotemporal Sampling for <em>k</em>-<em>t</em> BLAST and <em>k</em>-<em>t</em> SENSE: Application to High-Resolution Real-Time Cardiac Steady-State Free Precession",
+   "en": "Tsao J, Kozerke S, Boesiger P, Pruessmann KP. Optimizing Spatiotemporal Sampling for <em>k</em>-<em>t</em> BLAST and <em>k</em>-<em>t</em> SENSE: Application to High-Resolution Real-Time Cardiac Steady-State Free Precession. Magn Reson Med. 2005;53(6):1372–1382.",
+   "zhTitle": "为 k-t BLAST 与 k-t SENSE 优化时空采样"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "Highly Accelerated Real-Time Cardiac Cine MRI Using <em>k</em>-<em>t</em> SPARSE-SENSE",
+   "en": "Feng L, Srichai MB, Lim RP, et al. Highly Accelerated Real-Time Cardiac Cine MRI Using <em>k</em>-<em>t</em> SPARSE-SENSE. Magn Reson Med. 2013;70(1):64–74.",
+   "zhTitle": "使用 k-t SPARSE-SENSE 的高度加速实时心脏电影 MRI"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "Nonrigid Motion Compensation in Compressed Sensing Reconstruction of Cardiac Cine MRI",
+   "en": "Tolouee A, Alirezaie J, Babyn P. Nonrigid Motion Compensation in Compressed Sensing Reconstruction of Cardiac Cine MRI. Magn Reson Imaging. 2018;46:114–120.",
+   "zhTitle": "心脏电影 MRI 压缩感知重建中的非刚性运动补偿"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "Accelerated Cardiac Cine MRI Using Locally Low Rank and Finite Difference Constraints",
+   "en": "Miao X, Lingala SG, Guo Y, et al. Accelerated Cardiac Cine MRI Using Locally Low Rank and Finite Difference Constraints. Magn Reson Imaging. 2016;34(6):707–714.",
+   "zhTitle": "使用局部低秩与有限差分约束的加速心脏电影 MRI"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "Single-heartbeat Cardiac Cine Imaging via Jointly Regularized Nonrigid Motion-corrected Reconstruction",
+   "en": "Cruz G, Hammernik K, Kuestner T, et al. Single-heartbeat Cardiac Cine Imaging via Jointly Regularized Nonrigid Motion-corrected Reconstruction. NMR Biomed. 2023;36(9):e4942.",
+   "zhTitle": "通过联合正则非刚性运动校正重建实现单心动周期心脏电影成像"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "A Deep Cascade of Convolutional Neural Networks for Dynamic MR Image Reconstruction",
+   "en": "Schlemper J, Caballero J, Hajnal JV, Price AN, Rueckert D. A Deep Cascade of Convolutional Neural Networks for Dynamic MR Image Reconstruction. IEEE Trans Med Imaging. 2018;37(2):491–503.",
+   "zhTitle": "用于动态 MR 图像重建的深度级联卷积神经网络"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "Convolutional Recurrent Neural Networks for Dynamic MR Image Reconstruction",
+   "en": "Qin C, Schlemper J, Caballero J, Price AN, Hajnal JV, Rueckert D. Convolutional Recurrent Neural Networks for Dynamic MR Image Reconstruction. IEEE Trans Med Imaging. 2019;38(1):280–290.",
+   "zhTitle": "用于动态 MR 图像重建的卷积循环神经网络"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "Real-time Cardiac MRI Using an Undersampled Spiral K-space Trajectory and a Reconstruction Based on a Variational Network",
+   "en": "Kleineisel J, Heidenreich JF, Eirich P, et al. Real-time Cardiac MRI Using an Undersampled Spiral K-space Trajectory and a Reconstruction Based on a Variational Network. Magn Reson Med. 2022;88(5):2167–2178.",
+   "zhTitle": "使用欠采样螺旋 k 空间轨迹与基于变分网络的重建的实时心脏 MRI"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "Unrolled and Rapid Motion-Compensated Reconstruction for Cardiac CINE MRI",
+   "en": "Pan J, Hamdi M, Huang W, Hammernik K, Kuestner T, Rueckert D. Unrolled and Rapid Motion-Compensated Reconstruction for Cardiac CINE MRI. Med Image Anal. 2024;91:103017.",
+   "zhTitle": "用于心脏 CINE MRI 的展开式快速运动补偿重建"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "Biases in the Assessment of Left Ventricular Function by Compressed Sensing Cardiovascular Cine MRI",
+   "en": "Yoon JH, Kim PK, Yang YJ, Park J, Choi BW, Ahn CB. Biases in the Assessment of Left Ventricular Function by Compressed Sensing Cardiovascular Cine MRI. Investig Magn Reson Imaging. 2019;23(2):114–124.",
+   "zhTitle": "压缩感知心血管电影 MRI 评估左心室功能的偏差"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "Comparison between Compressed Sensing and Segmented Cine Cardiac Magnetic Resonance: A Meta-Analysis",
+   "en": "Craft J, Li Y, Nashta NF, Weber J. Comparison between Compressed Sensing and Segmented Cine Cardiac Magnetic Resonance: A Meta-Analysis. BMC Cardiovasc Disord. 2023;23:473.",
+   "zhTitle": "压缩感知与分段电影心脏磁共振的比较：一项荟萃分析"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "Estimation of Myocardial Strain from Non-Rigid Registration and Highly Accelerated Cine CMR",
+   "en": "Langton JEN, Lam HI, Cowan BR, et al. Estimation of Myocardial Strain from Non-Rigid Registration and Highly Accelerated Cine CMR. Int J Cardiovasc Imaging. 2017;33(1):101–107.",
+   "zhTitle": "由非刚性配准与高度加速电影 CMR 估计心肌应变"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "Feasibility of Single-Shot Compressed Sensing Cine Imaging for Analysis of Left Ventricular Function and Strain in Cardiac MRI",
+   "en": "Chen Y, Qian W, Liu W, et al. Feasibility of Single-Shot Compressed Sensing Cine Imaging for Analysis of Left Ventricular Function and Strain in Cardiac MRI. Clin Radiol. 2021;76(6):471.e1–471.e7.",
+   "zhTitle": "单次激发压缩感知电影成像用于心脏 MRI 左心室功能与应变分析的可行性"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "Feature-Tracking Strain Parameters Differ Between Highly Accelerated and Conventional Acquisitions: A Multisoftware Assessment",
+   "en": "Halfmann MC, Klimzak T, Schoepf UJ, et al. Feature-Tracking Strain Parameters Differ Between Highly Accelerated and Conventional Acquisitions: A Multisoftware Assessment. J Thorac Imaging. 2023;39(2):127–135.",
+   "zhTitle": "特征追踪应变参数在高度加速与传统采集之间存在差异"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "Learning a Variational Network for Reconstruction of Accelerated MRI Data",
+   "en": "Hammernik K, Klatzer T, Kobler E, et al. Learning a Variational Network for Reconstruction of Accelerated MRI Data. Magn Reson Med. 2018;79(6):3055–3071.",
+   "zhTitle": "学习用于加速 MRI 数据重建的变分网络"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "End-to-End Variational Networks for Accelerated MRI Reconstruction",
+   "en": "Sriram A, Zbontar J, Murrell T, et al. End-to-End Variational Networks for Accelerated MRI Reconstruction. In: Martel AL, Abolmaesumi P, Stoyanov D, et al. , eds. Medical Image Computing and Computer Assisted Intervention – MICCAI 2020, Lecture Notes in Computer Science. Springer International Publishing; 2020. (pp. 64–73).",
+   "zhTitle": "用于加速 MRI 重建的端到端变分网络"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+   "en": "Ronneberger O, Fischer P, Brox T. U-Net: Convolutional Networks for Biomedical Image Segmentation. In: Navab N, Hornegger J, Wells WM, Frangi AF, eds. Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015, Lecture Notes in Computer Science. Springer International Publishing; 2015. (pp. 234–241).",
+   "zhTitle": "U-Net：用于生物医学图像分割的卷积网络"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "title": "ESPIRiT—an Eigenvalue Approach to Autocalibrating Parallel MRI: Where SENSE Meets GRAPPA",
+   "en": "Uecker M, Lai P, Murphy MJ, et al. ESPIRiT—an Eigenvalue Approach to Autocalibrating Parallel MRI: Where SENSE Meets GRAPPA. Magn Reson Med. 2014;71(3):990–1001.",
+   "zhTitle": "ESPIRiT——自校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "title": "mrirecon/bart: version 0.8.00",
+   "en": "Blumenthal M, Holme C, Roeloffs V, et al. mrirecon/bart: version 0.8.00. 2022.",
+   "zhTitle": "mrirecon/bart：0.8.00 版"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "title": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+   "en": "Milletari F, Navab N, Ahmadi SA. V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation. In: 2016 Fourth International Conference on 3D Vision (3DV):565–571; 2016; Stanford, CA, USA.",
+   "zhTitle": "V-Net：用于体数据医学图像分割的全卷积神经网络"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "title": "Instance Normalization: The Missing Ingredient for Fast Stylization",
+   "en": "Ulyanov D, Vedaldi A, Lempitsky V. Instance Normalization: The Missing Ingredient for Fast Stylization. arXiv:1607.08022v3; 2017.",
+   "zhTitle": "实例归一化：快速风格化缺失的一味"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "title": "Rectifier Nonlinearities Improve Neural Network Acoustic Models",
+   "en": "Maas AL, Hannun AY, Ng AY. Rectifier Nonlinearities Improve Neural Network Acoustic Models. In: Proceedings of the 30th International Conference on Machine Learning (ICML); 2013; Atlanta, GA, USA.",
+   "zhTitle": "整流非线性改进神经网络声学模型"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "title": "General Phase Regularized Reconstruction Using Phase Cycling",
+   "en": "Ong F, Cheng JY, Lustig M. General Phase Regularized Reconstruction Using Phase Cycling. Magn Reson Med. 2018;80(1):112–125.",
+   "zhTitle": "使用相位循环的一般相位正则化重建"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "title": "OCMR (v1.0)–Open-Access Multi-Coil k-Space Dataset for Cardiovascular Magnetic Resonance Imaging",
+   "en": "Chen C, Liu Y, Schniter P, et al. OCMR (v1.0)–Open-Access Multi-Coil k-Space Dataset for Cardiovascular Magnetic Resonance Imaging. arXiv:2008.03410v2; 2020.",
+   "zhTitle": "OCMR（v1.0）——用于心血管磁共振成像的开放多线圈 k 空间数据集"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "title": "Technical Report (v1.0)–Pseudo-random Cartesian Sampling for Dynamic MRI",
+   "en": "Joshi M, Pruitt A, Chen C, Liu Y, Ahmad R. Technical Report (v1.0)–Pseudo-random Cartesian Sampling for Dynamic MRI. arXiv:2206.03630v1; 2022.",
+   "zhTitle": "技术报告（v1.0）——用于动态 MRI 的伪随机笛卡尔采样"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "title": "⊥-Loss: A Symmetric Loss Function for Magnetic Resonance Imaging Reconstruction and Image Registration with Deep Learning",
+   "en": "Terpstra ML, Maspero M, Sbrizzi A, van den Berg CAT. ⊥-Loss: A Symmetric Loss Function for Magnetic Resonance Imaging Reconstruction and Image Registration with Deep Learning. Med Image Anal. 2022;80:102509.",
+   "zhTitle": "⊥ 损失：用于深度学习 MRI 重建与图像配准的对称损失函数"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "title": "Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics",
+   "en": "Kendall A, Gal Y, Cipolla R. Multi-Task Learning Using Uncertainty to Weigh Losses for Scene Geometry and Semantics. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR):7482–7491; 2018; Salt Lake City, UT, USA.",
+   "zhTitle": "用不确定性为场景几何与语义损失加权的多任务学习"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "title": "Auxiliary Tasks in Multi-task Learning",
+   "en": "Liebel L, Körner M. Auxiliary Tasks in Multi-task Learning. arXiv:1805.06334v2; 2018.",
+   "zhTitle": "多任务学习中的辅助任务"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "title": "Prototyping Image Reconstruction and Analysis with FIRE",
+   "en": "Chow K, Kellman P, Xue H. Prototyping Image Reconstruction and Analysis with FIRE. In: Proceedings SCMR 24th Annual Scientific Sessions:838972; 2021; Virtual Meeting.",
+   "zhTitle": "用 FIRE 进行图像重建与分析原型开发"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "title": "Optuna: A Next-generation Hyperparameter Optimization Framework",
+   "en": "Akiba T, Sano S, Yanase T, Ohta T, Koyama M. Optuna: A Next-generation Hyperparameter Optimization Framework. In: Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining:2623–2631; 2019; Anchorage, AK, USA.",
+   "zhTitle": "Optuna：新一代超参数优化框架"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "title": "Dynamic Cardiac MRI Reconstruction with Weighted Redundant Haar Wavelets",
+   "en": "Liu J, Rapin J, Chang TC, et al. Dynamic Cardiac MRI Reconstruction with Weighted Redundant Haar Wavelets. In: Proc Intl Soc Mag Reson Med 20:4249; 2012; Melbourne, Australia.",
+   "zhTitle": "用加权冗余 Haar 小波的动态心脏 MRI 重建"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "title": "Variational Network Meets Conjugate Gradient: Inline Reconstruction and Strain Analysis of Accelerated Cardiac Cine MRI",
+   "en": "Vornehm M, Wetzl J, Fürnrohr F, Giese D, Ahmad R, Knoll F. Variational Network Meets Conjugate Gradient: Inline Reconstruction and Strain Analysis of Accelerated Cardiac Cine MRI. In: Proc Intl Soc Mag Reson Med 32:2744; 2024; Singapore.",
+   "zhTitle": "变分网络遇上共轭梯度：加速心脏电影 MRI 的在线重建与应变分析"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "title": "CBAM: Convolutional Block Attention Module",
+   "en": "Woo S, Park J, Lee JY, Kweon IS. CBAM: Convolutional Block Attention Module. In: Proceedings of the European Conference on Computer Vision (ECCV):3–19; 2018; Munich, Germany.",
+   "zhTitle": "CBAM：卷积块注意力模块"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "title": "MoDL: Model-Based Deep Learning Architecture for Inverse Problems",
+   "en": "Aggarwal HK, Mani MP, Jacob M. MoDL: Model-Based Deep Learning Architecture for Inverse Problems. IEEE Trans Med Imaging. 2019;38(2):394–405.",
+   "zhTitle": "MoDL：面向逆问题的基于模型的深度学习架构"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p2",
+   "title": "一句话结论与证据强度",
+   "text": "方法上是“E2E-VN 展开 + 三个改动”：k-t 加权精修、相位循环、每三级一次的共轭梯度数据一致性块，主干是 2D+t 浅 U-Net，共 15 级、约 2.7 M 参数〔论文 §2.1〕。证据强度在回顾性部分较强（38 层测试、两种采样模式、12 个指标全部领先）；前瞻性部分只有目视与下游功能指标，患者组没有参考 GRAPPA〔论文 §3〕。"
+  },
+  {
+   "after": "S1.1.p3",
+   "title": "为什么这篇一直强调“时间保真度”",
+   "text": "因为加速电影 MRI 的常见失效方式不是图像不好看，而是把心脏运动抹平。抹平会系统性压低 EDV、抬高 ESV，从而低估 SV 与 EF，并让应变曲线变形〔论文 §4.3，引文献 17/19/20〕。所以本文把 $\\mathrm{SSIM}_{st}$（时空剖面上的 SSIM）当作与 PSNR/SSIM 并列的主指标。"
+  },
+  {
+   "after": "S1.2.p4",
+   "title": "展开网络与数值优化在这里是怎么接上的",
+   "text": "式 4 的每一级只做两件事：把已采集位置的 k 空间拉回测量（DC），再用 CNN 在图像域做一次精修（R）。作者认为单靠这两件事对高维动态问题不够，于是在级与级之间插入一个真正求解最小二乘的模块（CG），并把它的解直接作为下一级的 k 空间起点〔论文 §2.1.4〕。"
+  },
+  {
+   "after": "S2.1.p2",
+   "title": "2.7 M 参数是怎么来的",
+   "text": "主干是 16 通道、两次池化的 2D+t U-Net，每级独立权重，共 15 级。粗算：单级 U-Net 约 0.18 M 参数，乘 15 级已接近 2.7 M，说明 k-t 权重（每级 1000 个点）与 DC 权重几乎不占参数〔本站按配置推算，非论文数字〕。这也解释了为什么它能在一张 M60 上做到 6–8 s/层。"
+  },
+  {
+   "after": "S2.1.2.p1",
+   "title": "k-t 加权为什么“便宜但有用”",
+   "text": "在 k 空间做逐元素乘法，等价于图像域用一个大感受野的卷积去调制精修量。代价只有每级 1000 个参数和一次三线性插值。它的作用不是增加非线性，而是让不同级分工：有的级主要改低频，有的级主要改高频〔论文 §2.1.2、支撑图 S3〕。"
+  },
+  {
+   "after": "S2.1.3.p1",
+   "title": "代码事实：推理时也在随机旋转相位",
+   "text": "论文只说训练时施加随机相位移以让精修项对相位不变。但仓库 src/cinevn/models/varnet.py 的 reg_term 里，只要 phase_cycling=True 就调用 rotate_phase，没有判断 self.training；而配置 configs/cine.yaml 正是 phase_cycling: True。因此**默认配置下推理是随机的**，同一输入两次重建不完全相同〔核查仓库，2026-12-09〕。若要确定性推理，需在推理前把该开关关掉。"
+  },
+  {
+   "after": "S2.1.4.p1",
+   "title": "CG 块与 MoDL 的区别",
+   "text": "MoDL 在每一级之后都解一次 CG；本文每 3 级才解一次，且用零初始化、固定 10 步。作者的解读是：定期“重置”梯度下降的状态，可以跳出局部极小〔论文 §4.1〕。实现上 cgdc.py 的 conjgrad 求解 $(E^{H}E+\\mu I)x=E^{H}y+\\mu z$，$\\mu$ 可训练（cgdc_mu: null 时按可学习参数处理）。"
+  },
+  {
+   "after": "S2.3.p1",
+   "title": "⊥ 损失在做什么",
+   "text": "$\\perp$ 损失（文献 33）定义在复数域，约束实部与虚部的误差正交，用来补 SSIM 这类只看幅度的损失。两项的权重不是手调，而是按 Liebel 等的多任务不确定性加权自动学出来，即式 8 的 $\\lambda_{\\mathrm{SSIM}}$ 与 $\\lambda_{\\perp}$〔论文 §2.3〕。"
+  },
+  {
+   "after": "S3.1.p1",
+   "title": "表 3 里最值得记的两个数",
+   "text": "$R=20$、GRO 模式：CineVN 41.7 dB，TTV-CS 39.8 dB，纯 VN 只有 35.3 dB；原型模式：CineVN 41.4 dB，TTV-CS 与 VN 都掉到 35.9/35.8 dB。也就是说加速越高、采样越不理想，三个改动的价值越大〔论文表 3〕。"
+  },
+  {
+   "after": "S4.3.p2",
+   "title": "低/高估的方向要记牢",
+   "text": "时间模糊 → EDV 低估、ESV 高估 → SV、EF 低估；应变则是 PRS 低估、PCS 高估〔论文 §4.3〕。读这类论文时先确认方向，否则容易把“数值接近参考”误读成“没有偏差”。"
+  },
+  {
+   "after": "S6.t1",
+   "title": "补充表没有随正文提供数值",
+   "text": "支撑表 S1（三项改动的消融）、S2/S3（功能与应变均值）在 PMC 页面上只以附件形式存在，本次未取得附件内容，因此本页没有引用其中任何具体数字。正文只说三项改动“各自都有改善”〔论文 §4.1〕。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "变分网络（Variational Network, VN）",
+    "把梯度下降的固定步数展开成网络层，每层的数据一致性权重与正则项（CNN）都可学习。本文沿用 E2E-VN 的 k 空间写法。"
+   ],
+   [
+    "级（cascade）",
+    "展开网络的一层。本文 $N=15$，各级权重不共享。"
+   ],
+   [
+    "数据一致性（DC）",
+    "把当前 k 空间在已采集位置上拉回测量值。本文的 DC 权重 $\\lambda_n$ 是可训练标量。"
+   ],
+   [
+    "精修（R）项",
+    "用 CNN 在图像域产生一个更新量，再变回 k 空间加回去。"
+   ],
+   [
+    "k-t 加权精修",
+    "在 k 空间用一张可学习的 $T\\times X\\times Y$ 权重图（由 $10^3$ 个控制点三线性插值得到）逐元素调制精修量。"
+   ],
+   [
+    "相位循环",
+    "每级给 U-Net 输入乘 $e^{i\\phi}$、输出乘 $e^{-i\\phi}$，$\\phi$ 随机；迫使精修项对全局相位不变。"
+   ],
+   [
+    "共轭梯度（CG）块",
+    "每 3 级插入一次，求解 $\\min_x \\|MEx-k_0\\|^2+\\mu\\|x-E^{H}k_n\\|^2$，10 步迭代，零初始化。"
+   ],
+   [
+    "$\\mathrm{SSIM}_{st}$",
+    "在过心脏中心的 8 条时空剖面上算 SSIM 再平均。比普通 SSIM 更敏感于时间方向的模糊。"
+   ],
+   [
+    "two-shot 协议",
+    "每层跨两个心动周期、$R\\approx8$ 的分段采集。"
+   ],
+   [
+    "real-time 协议",
+    "每层一个心动周期、不分段、$R\\approx16$ 的采集。"
+   ]
+  ]
+ }
+}

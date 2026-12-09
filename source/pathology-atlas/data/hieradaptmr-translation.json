@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "title": "HierAdaptMR: Cross-Center Cardiac MRI Reconstruction with Hierarchical Feature Adapters",
+    "titleZh": "HierAdaptMR：用分层特征适配器做跨中心心脏 MRI 重建",
+    "subtitleZh": "HierAdaptMR: Cross-Center Cardiac MRI Reconstruction with Hierarchical Feature Adapters",
+    "arxiv": "2508.13026v1",
+    "arxivDate": "2025-08-18",
+    "pages": 12,
+    "venue": "MICCAI 2025 CMRxRecon2025 Challenge 论文（arXiv 预印本）；正式版见 STACOM 2025（Statistical Atlases and Computational Models of the Heart，LNCS，pp. 299–310，2026）",
+    "affiliation": "Istanbul Technical University（伊斯坦布尔理工大学）计算机工程系",
+    "authors": [
+      { "name": "Ruru Xu", "zh": "Ruru Xu（徐如如）" },
+      { "name": "Ilkay Oksuz", "zh": "Ilkay Oksuz" }
+    ],
+    "license": "CC BY 4.0（arXiv 摘要页标注）",
+    "links": [
+      { "label": "arXiv 摘要（v1）", "href": "https://arxiv.org/abs/2508.13026v1" },
+      { "label": "原文 PDF（v1，CC BY 4.0）", "href": "https://arxiv.org/pdf/2508.13026v1" },
+      { "label": "Springer 章节 DOI（STACOM 2025）", "href": "https://doi.org/10.1007/978-3-032-17734-6_28" },
+      { "label": "JCMR 期刊 DOI（全文未读取）", "href": "https://doi.org/10.1016/j.jocmr.2025.102490" },
+      { "label": "官方代码", "href": "https://github.com/Ruru-Xu/HierAdaptMR" },
+      { "label": "CC BY 4.0 许可", "href": "https://creativecommons.org/licenses/by/4.0/" }
+    ],
+    "provenance": "来源与版本：本页依据 arXiv:2508.13026v1（2025-08-18，12 页，CC BY 4.0）逐段对译。arXiv 备注写明这是 MICCAI 2025 CMRxRecon2025 Challenge 论文；Crossref 另记录 Springer 书章 DOI 10.1007/978-3-032-17734-6_28（pp. 299–310，2026）与 Elsevier 期刊 DOI 10.1016/j.jocmr.2025.102490（JCMR，p. 102490，CC BY-NC-ND），这两份正式版全文本次未取得（ScienceDirect 返回 403），因此本页不以它们为依据。原文的公式在 LaTeX 里没有编号，这里按出现顺序编为 (1)–(9) 以便引用；图片取自作者 arXiv 源码 img/ 下的原始 PNG（原文件扩展名误写为 .pdf），只转为 WebP，未重绘、未改内容，图内英文亦未替换。图 2、表 1、表 2 的位置与原文一致。",
+    "doi": "10.1007/978-3-032-17734-6_28"
+  },
+  "stats": {
+    "units": 86,
+    "prose": 60,
+    "headings": 12,
+    "paragraphs": 60,
+    "equations": 9,
+    "figures": 3,
+    "tables": 2,
+    "algorithms": 0,
+    "references": 17,
+    "footnotes": 0,
+    "notes": 12,
+    "figureLabels": 40,
+    "tableRows": 18
+  },
+  "units": [
+    { "id": "abstract-heading", "kind": "heading", "level": 2, "section": "abstract", "en": "Abstract", "zh": "摘要" },
+    {
+      "id": "abstract.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Deep learning-based cardiac MRI reconstruction faces significant domain shift challenges when deployed across multiple clinical centers with heterogeneous scanner configurations and imaging protocols. We propose HierAdaptMR, a hierarchical feature adaptation framework that addresses multi-level domain variations through parameter-efficient adapters. Our method employs Protocol-Level Adapters for sequence-specific characteristics and Center-Level Adapters for scanner-dependent variations, built upon a variational unrolling backbone. A Universal Adapter enables generalization to entirely unseen centers through stochastic training that learns center-invariant adaptations. The framework utilizes multi-scale SSIM loss with frequency domain enhancement and contrast-adaptive weighting for robust optimization. Comprehensive evaluation on the CMRxRecon2025 dataset spanning 5+ centers, 10+ scanners, and 9 modalities demonstrates superior cross-center generalization while maintaining reconstruction quality.",
+      "zh": "基于深度学习的心脏 MRI 重建在跨多个临床中心部署时面临显著的域偏移问题，这些中心的扫描仪配置与成像协议各不相同。我们提出 HierAdaptMR，一个分层特征适配框架，通过参数高效的适配器处理多层次的域差异。该方法在变分展开主干之上，用协议级适配器处理序列相关的特性，用中心级适配器处理扫描仪相关的差异。一个通用适配器通过随机训练学出与中心无关的适配，从而泛化到完全未见的中心。该框架使用多尺度 SSIM 损失，配合频域增强与对比度自适应加权来做稳健优化。在覆盖 5 个以上中心、10 台以上扫描仪与 9 种成像模态的 CMRxRecon2025 数据集上，综合评估显示该方法在保持重建质量的同时具有更优的跨中心泛化能力。"
+    },
+    {
+      "id": "abstract.keywords",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Keywords: Cardiac MRI · MRI Reconstruction.",
+      "zh": "关键词：心脏 MRI · MRI 重建。"
+    },
+
+    { "id": "S1-heading", "kind": "heading", "level": 2, "section": "S1", "en": "1 Introduction", "zh": "1 引言" },
+    {
+      "id": "S1.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Accelerated cardiac MRI reconstruction using deep learning has achieved remarkable single-center performance, yet deployment across multiple clinical sites reveals significant domain shift challenges [10]. The CMRxRecon2025 [13][12] challenge exposes this limitation by evaluating models on entirely unseen centers, reflecting real-world clinical scenarios where reconstruction systems must generalize across hierarchical domain variations. These variations span multiple levels: scanner-level differences including field strengths from 1.5T to 5.0T, vendor implementations from GE, Philips, Siemens, and UIH, along with diverse coil configurations; protocol-level variations encompassing cine, LGE, T1/T2 mapping, and perfusion sequences with distinct reconstruction requirements [9][5]; and acquisition-level differences featuring uniform 8× to 24× acceleration with k-t Gaussian and radial sampling patterns across various anatomical orientations.",
+      "zh": "用深度学习做加速心脏 MRI 重建，在单中心已经取得很好的性能，但部署到多个临床站点时暴露出显著的域偏移问题 [10]。CMRxRecon2025 [13][12] 挑战赛在完全未见的中心上评估模型，正好把这一局限摆上台面，也对应真实临床场景：重建系统必须跨越多个层次的域差异做泛化。这些差异跨越多个层级：扫描仪层面包括 1.5T 到 5.0T 的场强、GE／Philips／Siemens／UIH 不同厂商的实现以及各异的线圈配置；协议层面包括 cine、LGE、T1/T2 mapping、灌注等序列，它们对重建的要求各不相同 [9][5]；采集层面则包括 8× 到 24× 的均匀加速，以及 k-t 高斯与径向采样模式在不同解剖方位上的组合。"
+    },
+    {
+      "id": "S1.p2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Existing domain adaptation approaches either require full model retraining for each target site or apply post-processing harmonization that may remove diagnostic information. Parameter-efficient adaptation techniques, successful in computer vision, remain unexplored for medical image reconstruction where both reconstruction quality and computational efficiency are critical. Traditional MRI reconstruction methods have evolved from classical approaches [7][8] to advanced deep learning frameworks incorporating GANs [3], and federated learning [4]. PromptMR [14] introduced a pioneering framework for dynamic and multi-contrast MRI reconstruction through k-space filling and image refinement with learnable prompts. The subsequent PromptMR-plus [15] further enhanced this approach by rethinking deep unrolled models for accelerated MRI reconstruction. These advances have inspired numerous applications in cardiac MRI, including recent developments in the CMRxRecon2024 Challenge where PromptMR-based methods demonstrated competitive performance across various reconstruction tasks [16][1][6]. Additional works have extended PromptMR's capabilities to reinforcement learning-based sampling optimization [17], progressive divide-and-conquer strategies [11], and quality assessment [2].",
+      "zh": "现有的域适应方法要么需要为每个目标站点完整重训模型，要么采用后处理式的协调（harmonization），而后者可能抹掉诊断信息。参数高效的适配技术在计算机视觉里已经成功，但在医学图像重建里仍未被探索，而这一领域既看重重建质量又看重计算效率。传统 MRI 重建方法从经典方法 [7][8] 演进到结合 GAN [3] 与联邦学习 [4] 的深度学习框架。PromptMR [14] 提出了一个开创性框架，用可学习提示做 k 空间填充与图像精修，面向动态与多对比度 MRI 重建。随后的 PromptMR-plus [15] 重新思考加速 MRI 的深度展开模型，进一步完善了这条路线。这些进展启发了心脏 MRI 中的大量应用，包括 CMRxRecon2024 挑战赛中基于 PromptMR 的方法在多种重建任务上表现出竞争力 [16][1][6]。还有工作把 PromptMR 的能力扩展到基于强化学习的采样优化 [17]、渐进式分治策略 [11] 与质量评估 [2]。"
+    },
+    {
+      "id": "S1.p3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Building upon the previous work HyperCMR [16], which achieved 5th place in the CMRxRecon2024 Challenge, we propose a hierarchical feature adaptation framework for cross-center cardiac MRI reconstruction. Our approach addresses the fundamental challenge of deploying reconstruction models across diverse clinical environments while maintaining reconstruction quality across different centers. The framework extends HyperCMR [16] with lightweight adapters that perform feature-level adaptation, enabling end-to-end optimization of the entire network architecture. The architecture addresses scanner variations through center-specific networks and protocol variations through contrast-specific networks. A hybrid training strategy combines specialized and universal adaptation, enabling generalization to unseen centers while maintaining performance on known domains.",
+      "zh": "在前期工作 HyperCMR [16]（在 CMRxRecon2024 挑战赛中获得第 5 名）的基础上，我们提出一个用于跨中心心脏 MRI 重建的分层特征适配框架。我们的方法直面一个根本挑战：把重建模型部署到多样的临床环境，同时在不同中心之间维持重建质量。该框架在 HyperCMR [16] 上增加轻量适配器来做特征级适配，并允许整个网络端到端优化。架构上，用中心专属网络处理扫描仪差异，用对比度专属网络处理协议差异。一种混合训练策略把专用适配与通用适配结合起来，既能泛化到未见的中心，又能保持在已知域上的性能。"
+    },
+    {
+      "id": "S1.p4",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Our contributions include:",
+      "zh": "我们的贡献包括："
+    },
+    {
+      "id": "S1.b1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "A hierarchical feature adaptation framework addressing both scanner-level and protocol-level domain shifts through parameter-efficient adapters while preserving pre-trained model capabilities.",
+      "zh": "· 一个分层特征适配框架，通过参数高效的适配器同时处理扫描仪层面与协议层面的域偏移，并保住预训练模型已有的能力。"
+    },
+    {
+      "id": "S1.b2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "A novel hybrid training strategy with probability-based adapter selection that enables effective generalization to unseen centers through universal adapter learning.",
+      "zh": "· 一种新的混合训练策略，用基于概率的适配器选择，通过通用适配器的学习实现向未见中心的有效泛化。"
+    },
+    {
+      "id": "S1.b3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Comprehensive evaluation on the CMRxRecon2025 dataset spanning 5+ centers, 10+ scanners, and 9 imaging modalities, demonstrating superior cross-center generalization.",
+      "zh": "· 在覆盖 5 个以上中心、10 台以上扫描仪与 9 种成像模态的 CMRxRecon2025 数据集上的综合评估，展示出更优的跨中心泛化。"
+    },
+
+    { "id": "S2-heading", "kind": "heading", "level": 2, "section": "S2", "en": "2 Method", "zh": "2 方法" },
+    { "id": "S2.1-heading", "kind": "heading", "level": 3, "section": "S2.1", "en": "2.1 Network Architecture", "zh": "2.1 网络架构" },
+    {
+      "id": "S2.1.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "As shown in Figure 1, we propose a hierarchical feature adaptation framework for cross-center cardiac MRI reconstruction that addresses multi-level domain shifts encountered when deploying models to entirely unseen clinical centers, as required by the CMRxRecon2025 challenge.",
+      "zh": "如图 1 所示，我们提出一个用于跨中心心脏 MRI 重建的分层特征适配框架，用来应对把模型部署到完全未见的临床中心时遇到的多层次域偏移——这正是 CMRxRecon2025 挑战赛的要求。"
+    },
+    {
+      "id": "F1",
+      "kind": "figure",
+      "section": "S2.1",
+      "en": "Figure 1. Hierarchical Feature Adaptation Framework. The architecture integrates HyperCMR's variational unrolling with dual-level adaptation: Protocol-Level Adapters address sequence-dependent variations while Center-Level Adapters handle scanner-specific differences. A Universal Adapter enables generalization to entirely unseen centers during evaluation.",
+      "zh": "图 1：分层特征适配框架。架构把 HyperCMR 的变分展开与双级适配整合在一起：协议级适配器处理序列相关差异，中心级适配器处理扫描仪相关差异。评估时由通用适配器提供向完全未见中心的泛化。"
+    },
+    {
+      "id": "S2.1.p2",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Reconstruction Backbone: Comprehensive optimization of HyperCMR and PromptMR-plus. HyperCMR [16], which implements variational network unrolling with learnable prompts. The iterative k-space refinement follows:",
+      "zh": "重建主干：对 HyperCMR 与 PromptMR-plus 做综合优化。HyperCMR [16] 用可学习提示实现变分网络展开，其迭代式 k 空间精修为："
+    },
+    {
+      "id": "eq1",
+      "kind": "equation",
+      "num": 1,
+      "section": "S2.1",
+      "latex": "\\mathbf{k}^{(t+1)} = \\mathbf{k}^{(t)} - \\lambda_t \\odot \\mathcal{A}^H \\left( \\mathcal{M}\\left(\\mathcal{A}\\mathbf{k}^{(t)} - \\mathbf{y}\\right) + \\mathcal{R}_{\\theta_t}\\left(\\mathcal{A}\\mathbf{k}^{(t)}\\right) \\right)",
+      "note": "一步展开：先把当前 k 空间经编码算子 $\\mathcal{A}$ 送到图像域；括号内第一项 $\\mathcal{M}(\\mathcal{A}\\mathbf{k}^{(t)}-\\mathbf{y})$ 是只在采样位置上计算的测量残差（数据一致性），第二项 $\\mathcal{R}_{\\theta_t}$ 是第 $t$ 级的可学习正则（提示 UNet）；两项相加后用 $\\mathcal{A}^H$ 送回 k 空间，乘上逐位置步长 $\\lambda_t$ 再从当前估计里减掉。",
+      "en": "\\mathbf{k}^{(t+1)} = \\mathbf{k}^{(t)} - \\lambda_t \\odot \\mathcal{A}^H \\left( \\mathcal{M}(\\mathcal{A}\\mathbf{k}^{(t)} - \\mathbf{y}) + \\mathcal{R}_{\\theta_t}(\\mathcal{A}\\mathbf{k}^{(t)}) \\right)  (1)",
+      "zh": "展开网络的 k 空间更新：数据一致性残差与可学习正则项相加后回投。",
+      "aliases": ["eq1"]
+    },
+    {
+      "id": "S2.1.p3",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where A denotes the forward encoding operator, M represents the sampling mask, y is the acquired k-space data, and Rθt is the learnable regularization term at unrolling step t.",
+      "zh": "其中 $\\mathcal{A}$ 表示前向编码算子，$\\mathcal{M}$ 表示采样掩膜，$\\mathbf{y}$ 是采集到的 k 空间数据，$\\mathcal{R}_{\\theta_t}$ 是第 $t$ 级展开步的可学习正则项。"
+    },
+    {
+      "id": "F2",
+      "kind": "figure",
+      "section": "S2.1",
+      "en": "Figure 2. Historical feature fusion architecture for enhanced cascade-based reconstruction. The proposed framework addresses feature information loss in traditional cascade networks through adaptive attention mechanisms and multi-scale memory integration.",
+      "zh": "图 2：用于增强级联重建的历史特征融合架构。该框架用自适应注意力机制与多尺度记忆整合，解决传统级联网络在级间丢失特征信息的问题。"
+    },
+    {
+      "id": "S2.1.p4",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "We combine HyperCMR and PromptMR-plus [15] as our backbone. But the PromptMR-plus identified a key limitation: cascade networks discard valuable intermediate features between stages. Figure 2 shows our solution.",
+      "zh": "我们把 HyperCMR 与 PromptMR-plus [15] 组合成主干。但 PromptMR-plus 指出了一个关键局限：级联网络在各级之间丢弃了有价值的中间特征。图 2 是我们的解法。"
+    },
+    {
+      "id": "S2.1.p5",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "We introduce a historical feature memory that preserves and selectively reuses accumulated representations across cascade stages. The framework employs adaptive attention to dynamically weight current against historical features, maintains a multi-scale memory bank preserving intermediate outputs, and uses momentum-based integration for stable convergence.",
+      "zh": "我们引入一个历史特征记忆，在各展开级之间保存并选择性地复用累积的表示。该框架用自适应注意力在当前特征与历史特征之间动态加权，维护一个保存中间输出的多尺度记忆库，并用基于动量的整合保证收敛稳定。"
+    },
+    {
+      "id": "S2.1.p6",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "For cascade stage i, enhanced features are computed as:",
+      "zh": "对第 $i$ 级展开，增强后的特征按下式计算："
+    },
+    {
+      "id": "eq2",
+      "kind": "equation",
+      "num": 2,
+      "section": "S2.1",
+      "latex": "\\mathbf{F}_i^{\\text{enhanced}} = \\alpha_i \\odot \\mathbf{F}_i^{\\text{current}} + (1-\\alpha_i) \\odot \\mathcal{M}\\left(\\{\\mathbf{F}_j\\}_{j=1}^{i-1}\\right)",
+      "note": "这本质是一个逐位置的凸组合：$\\alpha_i$ 是学出来的注意力权重，控制本级的当前特征占多少；$\\mathcal{M}(\\cdot)$ 把前面所有级的历史特征聚合起来。$\\alpha_i$ 越小，本级越依赖历史。",
+      "en": "\\mathbf{F}_i^{\\text{enhanced}} = \\alpha_i \\odot \\mathbf{F}_i^{\\text{current}} + (1-\\alpha_i) \\odot \\mathcal{M}(\\{\\mathbf{F}_j\\}_{j=1}^{i-1})  (2)",
+      "zh": "当前级特征与历史特征按注意力权重做逐位置加权组合。",
+      "aliases": ["eq2"]
+    },
+    {
+      "id": "S2.1.p7",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where αi represents learned attention weights, F_i^current denotes current stage features, and M(·) is the memory aggregation function.",
+      "zh": "其中 $\\alpha_i$ 表示学习到的注意力权重，$\\mathbf{F}_i^{\\text{current}}$ 表示当前级的特征，$\\mathcal{M}(\\cdot)$ 是记忆聚合函数。"
+    },
+    {
+      "id": "S2.1.p8",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "This transforms traditional feed-forward cascades into recurrent-like structures that maintain long-term dependencies while preserving computational efficiency, yielding improved reconstruction fidelity for fine anatomical structures.",
+      "zh": "这把传统的前馈级联变成类递归结构：既能维持长程依赖，又保住了计算效率，从而改善细解剖结构的重建保真度。"
+    },
+    {
+      "id": "S2.1.p9",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Hierarchical Adaptation Strategy. To address the challenge of generalizing to entirely unseen centers with unknown scanner configurations and protocols, our adaptation operates on reconstructed images I_base = RSS(|F⁻¹(k_recon)|) through two complementary levels:",
+      "zh": "分层适配策略。为了应对向扫描仪配置与协议都未知的完全未见中心泛化这一挑战，我们的适配作用在重建图像 $\\mathbf{I}_{\\text{base}} = \\text{RSS}(|\\mathcal{F}^{-1}(\\mathbf{k}_{\\text{recon}})|)$ 上，分两个互补层级进行："
+    },
+    {
+      "id": "S2.1.p10",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Protocol-Level Adaptation employs specialized networks T_p^(protocol) for different imaging sequences (cine, LGE, T1/T2 mapping, perfusion) to adapt to sequence-specific characteristics, including temporal dynamics, contrast behavior, and reconstruction requirements.",
+      "zh": "协议级适配为不同成像序列（cine、LGE、T1/T2 mapping、灌注）使用专用网络 $\\mathcal{T}_p^{(\\text{protocol})}$，以适应序列相关特性，包括时间动态、对比度行为与重建要求。"
+    },
+    {
+      "id": "S2.1.p11",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Center-Level Adaptation uses dedicated networks T_c^(center) for known training centers to capture scanner-dependent variations such as field strengths (1.5T-5.0T), vendor differences (GE, Philips, Siemens, UIH), coil configurations, and acquisition patterns.",
+      "zh": "中心级适配为已知训练中心使用专属网络 $\\mathcal{T}_c^{(\\text{center})}$，以捕捉扫描仪相关差异，例如场强（1.5T–5.0T）、厂商差异（GE、Philips、Siemens、UIH）、线圈配置与采集模式。"
+    },
+    {
+      "id": "S2.1.p12",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Adapter Architecture. Each adapter implements a lightweight residual learning structure:",
+      "zh": "适配器架构。每个适配器实现一个轻量的残差学习结构："
+    },
+    {
+      "id": "eq3",
+      "kind": "equation",
+      "num": 3,
+      "section": "S2.1",
+      "latex": "\\mathcal{T}(\\mathbf{x}) = \\mathbf{x} + \\alpha \\cdot \\tanh\\left(\\mathbf{W}_3 \\ast \\phi\\left(\\mathbf{W}_2 \\ast \\phi\\left(\\mathbf{W}_1 \\ast \\mathcal{N}(\\mathbf{x})\\right)\\right)\\right)",
+      "note": "输入先做实例归一化 $\\mathcal{N}$，过三层卷积（每层之间是 BN + ReLU 的 $\\phi$），末端 $\\tanh$ 把更新量压到 $[-1,1]$，再乘一个可学习标量 $\\alpha$ 加回输入。$\\alpha$ 初始化很小，所以训练起点几乎等于不动主干。",
+      "en": "\\mathcal{T}(\\mathbf{x}) = \\mathbf{x} + \\alpha \\cdot \\tanh(\\mathbf{W}_3 \\ast \\phi(\\mathbf{W}_2 \\ast \\phi(\\mathbf{W}_1 \\ast \\mathcal{N}(\\mathbf{x}))))  (3)",
+      "zh": "适配器是一个带小系数的残差块：输入 + 缩放后的三层卷积输出。",
+      "aliases": ["eq3"]
+    },
+    {
+      "id": "S2.1.p13",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where φ(·) combines batch normalization and ReLU activation, N(·) applies instance normalization for input standardization. The architecture uses three convolutional layers with channel dimensions [C, C/4, C/16, 1], where C is the input channel dimension, maintaining spatial dimensions while progressively reducing feature complexity. The scaling factor α is initialized to small values (e.g., 0.1) to ensure stable adaptation without disrupting the backbone's reconstruction capability.",
+      "zh": "其中 $\\phi(\\cdot)$ 组合了批归一化与 ReLU 激活，$\\mathcal{N}(\\cdot)$ 施加实例归一化以标准化输入。架构用三层卷积，通道维度依次为 $[C, C/4, C/16, 1]$，其中 $C$ 是输入通道数；空间尺寸保持不变，特征复杂度逐层下降。缩放因子 $\\alpha$ 初始化为小值（例如 0.1），以保证适配稳定、不破坏主干的 reconstruction 能力。"
+    },
+    {
+      "id": "S2.1.p14",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Universal Adapter for Unseen Center Generalization. The key challenge of CMRxRecon2025 is to generalize to the entirely unseen centers during evaluation. To address this, we introduce a Universal Adapter T_u that learns center-invariant adaptations. During training on known centers, we employ stochastic adapter selection for center-level adaptation:",
+      "zh": "用于未见中心泛化的通用适配器。CMRxRecon2025 的关键挑战是在评估阶段泛化到完全未见的中心。为此我们引入一个通用适配器 $\\mathcal{T}_u$，学习与中心无关的适配。在已知中心上训练时，我们对中心级适配采用随机的适配器选择："
+    },
+    {
+      "id": "eq4",
+      "kind": "equation",
+      "num": 4,
+      "section": "S2.1",
+      "latex": "\\mathcal{T}_{\\text{center-active}} = \\begin{cases} \\mathcal{T}_c^{(\\text{center})} & \\text{with probability } p \\\\ \\mathcal{T}_u & \\text{with probability } 1-p \\end{cases}",
+      "note": "训练时以概率 $p$ 用该中心自己的适配器，以概率 $1-p$ 强制改用通用适配器。这样通用适配器必须见过多个中心的样本，才可能学到跨中心的共性。注意符号口径：附录 B 写的是「通用适配器概率 $p=0.15$、已知中心 85% 走专属」，若按式 (4) 的定义（$p$ 属于专属分支），则实际取的是 $p=0.85$。两处对 $p$ 的定义相反，读的时候以「专属 85% / 通用 15%」这个比例为准。",
+      "en": "\\mathcal{T}_{\\text{center-active}} = \\begin{cases} \\mathcal{T}_c^{(\\text{center})} & \\text{with probability } p \\\\ \\mathcal{T}_u & \\text{with probability } 1-p \\end{cases}  (4)",
+      "zh": "中心级适配器按概率在专属与通用之间二选一。",
+      "aliases": ["eq4"]
+    },
+    {
+      "id": "S2.1.p15",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "This mixed training strategy forces T_u to learn generalizable adaptations by experiencing diverse scanner and protocol variations from multiple known centers.",
+      "zh": "这种混合训练策略迫使 $\\mathcal{T}_u$ 通过接触多个已知中心里多样的扫描仪与协议变化，学出可泛化的适配。"
+    },
+    {
+      "id": "S2.1.p16",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Adapter Selection Strategy. During training, the active adapter combination is determined as:",
+      "zh": "适配器选择策略。训练时，当前生效的适配器组合由下式确定："
+    },
+    {
+      "id": "eq5",
+      "kind": "equation",
+      "num": 5,
+      "section": "S2.1",
+      "latex": "\\mathcal{T}_{\\text{active}} = \\mathcal{T}_p^{(\\text{seq})} \\circ \\mathcal{T}_{\\text{center-active}}",
+      "note": "复合顺序是先做中心级（含通用）适配，再做协议级适配：$\\mathcal{T}_p$ 作用在中心适配的输出上。$\\mathcal{T}_p$ 由序列标签确定性选择，只有中心那一级是随机的。",
+      "en": "\\mathcal{T}_{\\text{active}} = \\mathcal{T}_p^{(\\text{seq})} \\circ \\mathcal{T}_{\\text{center-active}}  (5)",
+      "zh": "协议级适配器与（随机选择的）中心级适配器串联。",
+      "aliases": ["eq5"]
+    },
+    {
+      "id": "S2.1.p17",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where T_p^(seq) is deterministically selected based on the imaging sequence, and T_center-active follows the stochastic selection described above. During evaluation on unseen centers, T_center-active = T_u, while protocol-specific adapters are selected based on the known imaging sequence.",
+      "zh": "其中 $\\mathcal{T}_p^{(\\text{seq})}$ 依据成像序列确定性地选择，$\\mathcal{T}_{\\text{center-active}}$ 按上文所述的随机方式选择。在未见中心上评估时，$\\mathcal{T}_{\\text{center-active}} = \\mathcal{T}_u$，而协议专属适配器仍按已知的成像序列选择。"
+    },
+    {
+      "id": "S2.1.p18",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "The final adapted reconstruction is obtained as: I_final = T_active(I_base).",
+      "zh": "最终适配后的重建结果为：$\\mathbf{I}_{\\text{final}} = \\mathcal{T}_{\\text{active}}(\\mathbf{I}_{\\text{base}})$。"
+    },
+    {
+      "id": "S2.1.p19",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "End-to-End Optimization. The entire framework is trained end-to-end to optimize both reconstruction quality and cross-center generalization:",
+      "zh": "端到端优化。整个框架端到端训练，同时优化重建质量与跨中心泛化："
+    },
+    {
+      "id": "eq6",
+      "kind": "equation",
+      "num": 6,
+      "section": "S2.1",
+      "latex": "\\min_{\\theta_{\\text{base}}, \\Theta_{\\text{adapt}}} \\mathbb{E}_{(\\mathbf{x},\\mathbf{y}), \\mathcal{T}_{\\text{active}}} \\left[ \\ell\\left(\\mathcal{T}_{\\text{active}}\\left(\\mathcal{F}(\\mathbf{x};\\theta_{\\text{base}})\\right), \\mathbf{y}\\right) + \\beta \\sum_{i} \\left\\lVert \\Theta_{\\text{adapt}}^{(i)} \\right\\rVert_F^2 \\right]",
+      "note": "期望同时取在数据 $(\\mathbf{x},\\mathbf{y})$ 与随机选出的适配器组合上——这一项才是混合训练的关键：同一样本每次可能走不同适配路径。第二项是对全部适配器参数的 Frobenius 范数惩罚，$\\beta$ 控制强度。",
+      "en": "\\min_{\\theta_{\\text{base}}, \\Theta_{\\text{adapt}}} \\mathbb{E}_{(\\mathbf{x},\\mathbf{y}), \\mathcal{T}_{\\text{active}}} [ \\ell(\\mathcal{T}_{\\text{active}}(\\mathcal{F}(\\mathbf{x};\\theta_{\\text{base}})), \\mathbf{y}) + \\beta \\sum_{i} \\|\\Theta_{\\text{adapt}}^{(i)}\\|_F^2 ]  (6)",
+      "zh": "在数据与随机适配器上取期望的损失，加适配器参数的 Frobenius 惩罚。",
+      "aliases": ["eq6"]
+    },
+    {
+      "id": "S2.1.p20",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where ℓ(·,·) combines reconstruction loss terms (e.g., L1 and SSIM losses), F(x; θ_base) represents the HyperCMR backbone, θ_base denotes backbone parameters, and Θ_adapt = {T_c^(center), T_p^(protocol), T_u} represents all adapter parameters. The expectation over T_active accounts for the stochastic adapter selection during training.",
+      "zh": "其中 $\\ell(\\cdot,\\cdot)$ 组合若干重建损失项（例如 L1 与 SSIM 损失），$\\mathcal{F}(\\mathbf{x};\\theta_{\\text{base}})$ 表示 HyperCMR 主干，$\\theta_{\\text{base}}$ 是主干参数，$\\Theta_{\\text{adapt}} = \\{\\mathcal{T}_c^{(\\text{center})}, \\mathcal{T}_p^{(\\text{protocol})}, \\mathcal{T}_u\\}$ 表示全部适配器参数。对 $\\mathcal{T}_{\\text{active}}$ 取期望，是为了把训练中的随机适配器选择纳入目标。"
+    },
+    {
+      "id": "S2.1.p21",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Adapter Functionality. It is important to note that the proposed adapters serve a specific purpose distinct from traditional image enhancement techniques. The Protocol-Level Adapters process initial reconstructed images to address sequence-specific characteristics across different imaging modalities (cine, LGE, T1/T2 mapping, perfusion), while Center-Level Adapters handle scanner-dependent variations including field strength differences, vendor-specific implementations, and coil configuration disparities. These adapters are designed for domain adaptation rather than image enhancement tasks such as denoising or super-resolution. The primary resolution enhancement occurs within the HyperCMR backbone through the reconstruction process from undersampled k-space to fully reconstructed images. The adapters operate as post-processing modules that perform feature-level domain alignment to ensure consistent reconstruction quality across diverse clinical environments, thereby addressing the fundamental challenge of cross-center generalization in cardiac MRI reconstruction.",
+      "zh": "适配器的功能定位。需要强调，所提出的适配器有特定用途，与传统图像增强技术不同。协议级适配器处理初始重建图像，应对不同成像模态（cine、LGE、T1/T2 mapping、灌注）的序列相关特性；中心级适配器处理扫描仪相关变化，包括场强差异、厂商实现差异与线圈配置差异。这些适配器面向域适应，而不是去噪、超分这类图像增强任务。主要的分辨率提升发生在 HyperCMR 主干内部，即从欠采样 k 空间重建出完整图像的过程。适配器作为后处理模块，执行特征级的域对齐，以保证在多样临床环境中重建质量一致，从而回应心脏 MRI 跨中心泛化这一根本挑战。"
+    },
+
+    { "id": "S2.2-heading", "kind": "heading", "level": 3, "section": "S2.2", "en": "2.2 Loss Function", "zh": "2.2 损失函数" },
+    {
+      "id": "S2.2.p1",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Our loss function design addresses the specific challenges of cardiac MRI reconstruction across diverse imaging contrasts and acquisition protocols. Rather than relying solely on pixel-wise metrics, we develop a comprehensive SSIM-based framework that operates across multiple spatial and frequency domains to ensure robust reconstruction quality in heterogeneous clinical environments.",
+      "zh": "我们的损失函数设计针对跨多样成像对比度与采集协议的心脏 MRI 重建难点。我们不只依赖逐像素的度量，而是构建一个综合的、基于 SSIM 的框架，让它在多个空间尺度与频域上共同作用，以在异构临床环境中保证稳健的重建质量。"
+    },
+    {
+      "id": "S2.2.p2",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Multi-Scale SSIM Framework. We leverage multi-scale structural similarity assessment to capture anatomical features at different resolution levels:",
+      "zh": "多尺度 SSIM 框架。我们利用多尺度结构相似性评估，在不同分辨率层次上捕捉解剖特征："
+    },
+    {
+      "id": "eq7",
+      "kind": "equation",
+      "num": 7,
+      "section": "S2.2",
+      "latex": "\\mathcal{L}_{\\text{MS-SSIM}} = \\frac{1}{|\\mathcal{S}|} \\sum_{s \\in \\mathcal{S}} \\frac{1}{s} \\left(1 - \\text{SSIM}\\left(\\mathcal{D}_s(\\hat{\\mathbf{I}}), \\mathcal{D}_s(\\mathbf{I})\\right)\\right)",
+      "note": "$\\mathcal{D}_s$ 是用核大小 $s$ 的平均池化做下采样，$\\mathcal{S}$ 是尺度集合。每个尺度上算 $1-\\text{SSIM}$，再乘权重 $1/s$——尺度越小（越接近原分辨率）权重越大，所以细纹理被强调。最后按尺度数取平均。",
+      "en": "\\mathcal{L}_{\\text{MS-SSIM}} = \\frac{1}{|\\mathcal{S}|} \\sum_{s \\in \\mathcal{S}} \\frac{1}{s} (1 - \\text{SSIM}(\\mathcal{D}_s(\\hat{\\mathbf{I}}), \\mathcal{D}_s(\\mathbf{I})))  (7)",
+      "zh": "逐尺度计算结构差异并按尺度倒数加权平均。",
+      "aliases": ["eq7"]
+    },
+    {
+      "id": "S2.2.p3",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "where S represents downsampling scales, D_s(·) denotes average pooling with kernel size s, and the scale-dependent weighting 1/s emphasizes fine-scale details while preserving coarse structural features. This multi-resolution approach maintains both global anatomical coherence and local textural fidelity across different imaging protocols.",
+      "zh": "其中 $\\mathcal{S}$ 表示下采样尺度集合，$\\mathcal{D}_s(\\cdot)$ 表示核大小为 $s$ 的平均池化，与尺度相关的权重 $1/s$ 强调细尺度细节，同时保留粗尺度结构特征。这种多分辨率做法在不同成像协议下同时维持全局解剖一致性与局部纹理保真。"
+    },
+    {
+      "id": "S2.2.p4",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Frequency Domain Enhancement. To complement spatial evaluation, we incorporate frequency domain analysis that captures spectral characteristics essential for medical image quality:",
+      "zh": "频域增强。为了补充空间域评估，我们加入频域分析，捕捉对医学图像质量至关重要的频谱特性："
+    },
+    {
+      "id": "eq8",
+      "kind": "equation",
+      "num": 8,
+      "section": "S2.2",
+      "latex": "\\mathcal{L}_{\\text{Freq-SSIM}} = 1 - \\text{SSIM}\\left(\\mathcal{N}\\left(|\\mathcal{F}(\\hat{\\mathbf{I}})|\\right), \\mathcal{N}\\left(|\\mathcal{F}(\\mathbf{I})|\\right)\\right)",
+      "note": "只比较傅里叶幅度谱：$|\\mathcal{F}(\\cdot)|$ 取幅度，$\\mathcal{N}$ 做归一化，再算 SSIM。它不含相位信息，所以这项只管「频谱包络」是否被重建对，不管相位。",
+      "en": "\\mathcal{L}_{\\text{Freq-SSIM}} = 1 - \\text{SSIM}(\\mathcal{N}(|\\mathcal{F}(\\hat{\\mathbf{I}})|), \\mathcal{N}(|\\mathcal{F}(\\mathbf{I})|))  (8)",
+      "zh": "在归一化幅度谱上计算 1 减 SSIM。",
+      "aliases": ["eq8"]
+    },
+    {
+      "id": "S2.2.p5",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "where F(·) represents the 2D Fourier transform and N(·) applies normalization. This component ensures preservation of both low-frequency anatomical structures and high-frequency textural details critical for clinical interpretation.",
+      "zh": "其中 $\\mathcal{F}(\\cdot)$ 表示二维傅里叶变换，$\\mathcal{N}(\\cdot)$ 施加归一化。这一项保证低频解剖结构与高频纹理细节都被保住，二者对临床判读都很关键。"
+    },
+    {
+      "id": "S2.2.p6",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Contrast-Adaptive Weighting. Recognizing the heterogeneous nature of cardiac MRI protocols, we implement contrast-adaptive weighting that adjusts loss contributions based on imaging sequence characteristics:",
+      "zh": "对比度自适应加权。考虑到心脏 MRI 协议的高度异质性，我们实现对比度自适应加权，依据成像序列特性调整各项损失的贡献："
+    },
+    {
+      "id": "eq9",
+      "kind": "equation",
+      "num": 9,
+      "section": "S2.2",
+      "latex": "\\mathcal{L}_{\\text{total}} = w_{\\text{base}}^{c} \\cdot \\mathcal{L}_{\\text{SSIM}} + w_{\\text{ms}}^{c} \\cdot \\mathcal{L}_{\\text{MS-SSIM}} + w_{\\text{freq}}^{c} \\cdot \\mathcal{L}_{\\text{Freq-SSIM}}",
+      "note": "三个权重都带对比度上标 $c$，即每个协议（cine、LGE、mapping…）各有一套权重。注意式子里出现的 $\\mathcal{L}_{\\text{SSIM}}$ 是单尺度基础项，它在前文没有单独给公式。",
+      "en": "\\mathcal{L}_{\\text{total}} = w_{\\text{base}}^{c} \\cdot \\mathcal{L}_{\\text{SSIM}} + w_{\\text{ms}}^{c} \\cdot \\mathcal{L}_{\\text{MS-SSIM}} + w_{\\text{freq}}^{c} \\cdot \\mathcal{L}_{\\text{Freq-SSIM}}  (9)",
+      "zh": "三项损失按对比度专属权重线性组合。",
+      "aliases": ["eq9"]
+    },
+    {
+      "id": "S2.2.p7",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "The weights {w_base^c, w_ms^c, w_freq^c} are optimized for each protocol: cine sequences emphasize base SSIM for temporal consistency, LGE sequences employ elevated multi-scale weighting for contrast preservation, and mapping sequences prioritize spatial fidelity with reduced frequency contribution. This adaptive strategy ensures appropriate response to the specific requirements of different cardiac imaging modalities while maintaining computational efficiency for clinical deployment.",
+      "zh": "权重 $\\{w_{\\text{base}}^{c}, w_{\\text{ms}}^{c}, w_{\\text{freq}}^{c}\\}$ 按协议分别设定：cine 序列强调基础 SSIM 以保时间一致性，LGE 序列提高多尺度权重以保对比度，mapping 序列优先空间保真、降低频域贡献。这一自适应策略让损失对不同心脏成像模态的具体需求做出恰当响应，同时维持可用于临床部署的计算效率。"
+    },
+
+    { "id": "S3-heading", "kind": "heading", "level": 2, "section": "S3", "en": "3 Experiments and Results Analysis", "zh": "3 实验与结果分析" },
+    { "id": "S3.1-heading", "kind": "heading", "level": 3, "section": "S3.1", "en": "3.1 Experiments", "zh": "3.1 实验设置" },
+    {
+      "id": "S3.1.p1",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "Dataset and Experimental Setup: We evaluate on the CMRxRecon2025 dataset comprising 5+ medical centers with 10+ scanners from major vendors (GE, Philips, Siemens, UIH) across field strengths of 1.5T-5.0T. The dataset includes 9 modalities (Cine, LGE, Mapping, Perfusion, T1rho, Flow2d, BlackBlood, T1w, T2w) with multiple anatomical views. Raw k-space data is converted from MATLAB to HDF5 format with RSS ground truth reconstruction. We implement a rigorous center-based splitting strategy where one complete center is intelligently selected as validation set to simulate unseen domain evaluation. The validation center is automatically chosen to achieve approximately 15% data split while ensuring zero patient overlap between training and validation sets. This splitting methodology guarantees that the model never sees any data from the validation center during training, providing a realistic assessment of cross-center generalization capability.",
+      "zh": "数据集与实验设置：我们在 CMRxRecon2025 数据集上评估，它包含 5 个以上医学中心、10 台以上来自主要厂商（GE、Philips、Siemens、UIH）的扫描仪，场强覆盖 1.5T–5.0T。数据集含 9 种模态（Cine、LGE、Mapping、Perfusion、T1rho、Flow2d、BlackBlood、T1w、T2w）与多种解剖方位。原始 k 空间数据从 MATLAB 转换为 HDF5 格式，参考图像用 RSS 重建。我们采用严格的按中心划分策略：整体挑一个中心作为验证集，以模拟未见域的评估。验证中心自动选取，使数据划分约为 15%，同时保证训练集与验证集之间零患者重叠。这一划分保证模型在训练中从未见过验证中心的任何数据，从而对跨中心泛化能力给出贴近实际的评估。"
+    },
+    {
+      "id": "S3.1.p2",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "Implementation Details: Training employs PyTorch on NVIDIA A100 80GB with mixed-precision and gradient accumulation (8 steps). Our framework utilizes the HyperCMR backbone (12 cascades, 48 → [72,96,120] features) with lightweight adaptation modules in an end-to-end training paradigm. We employ differentiated learning rates for optimal convergence: backbone parameters at 2×10⁻⁴, adapter modules at 4×10⁻⁴ using AdamW optimizer (weight decay=1×10⁻⁴). The higher learning rate for adapters enables faster domain-specific feature learning while maintaining the stability of the reconstruction backbone. Training uses cosine annealing scheduling (η_min=1×10⁻⁶) with early stopping (patience=2 epochs) based on validation SSIM. The framework processes 5 adjacent temporal slices with circular padding and employs hierarchical stratified sampling (30% subset) maintaining Center→Vendor→Modality→Patient diversity structure.",
+      "zh": "实现细节：训练在 NVIDIA A100 80GB 上用 PyTorch 进行，混合精度、梯度累积（8 步）。框架采用 HyperCMR 主干（12 级展开，特征宽度 48 → [72,96,120]），配轻量适配模块，端到端训练。为了最优收敛，我们对不同部分用不同学习率：主干参数 $2\\times10^{-4}$，适配模块 $4\\times10^{-4}$，优化器为 AdamW（weight decay $=1\\times10^{-4}$）。适配器用更高的学习率，是为了更快学到域相关特征，同时保持重建主干的稳定。训练使用余弦退火（$\\eta_{\\min}=1\\times10^{-6}$），并按验证集 SSIM 早停（patience = 2 个 epoch）。框架处理 5 个相邻时间层，时间维用 circular padding，并采用分层分层抽样（30% 子集），保持 Center→Vendor→Modality→Patient 的多样性结构。"
+    },
+
+    { "id": "S3.2-heading", "kind": "heading", "level": 3, "section": "S3.2", "en": "3.2 Results Analysis", "zh": "3.2 结果分析" },
+    {
+      "id": "S3.2.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "The comprehensive evaluation results warrant detailed examination across both quantitative metrics and qualitative assessments. We analyze these findings through multiple perspectives to demonstrate the robustness and clinical applicability of our approach.",
+      "zh": "综合评估的结果值得从定量指标与定性评估两方面细看。我们从多个角度分析这些发现，以说明方法的稳健性与临床适用性。"
+    },
+    {
+      "id": "T1",
+      "kind": "table",
+      "section": "S3.2",
+      "en": "Table 1. Quantitative cross-center performance evaluation on CMRxRecon2025 dataset. Results show SSIM and PSNR metrics comparing HyperCMR baseline with our HierAdaptMR method across different center configurations and scanner vendors (UIH, Siemens, GE) at 1.5T and 3.0T field strengths.",
+      "zh": "表 1：CMRxRecon2025 数据集上的跨中心定量性能评估。表中给出 HyperCMR 基线与本方法在不同中心配置、不同厂商（UIH、Siemens、GE）、1.5T 与 3.0T 场强下的 SSIM 与 PSNR。"
+    },
+    {
+      "id": "S3.2.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Quantitative Analysis: Table 1 demonstrates consistent performance gains across diverse multi-center configurations. Our HierAdaptMR method achieves substantial improvements over the HyperCMR baseline across all tested scenarios.",
+      "zh": "定量分析：表 1 显示在多样的多中心配置下性能提升保持一致。在所有测试场景中，HierAdaptMR 相对 HyperCMR 基线都取得明显改进。"
+    },
+    {
+      "id": "S3.2.b1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Consistent cross-center improvements: Overall SSIM and PSNR enhancements of 12.9% and 13.0% respectively, with no performance degradation observed across any configuration.",
+      "zh": "· 一致的跨中心提升：SSIM 与 PSNR 总体分别提升 12.9% 与 13.0%，任何配置上都没有观察到性能下降。"
+    },
+    {
+      "id": "S3.2.b2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Adaptive performance scaling: Centers with lower baseline metrics exhibit more pronounced improvements (up to 25.6% SSIM gain for C001), while high-performing centers maintain consistent enhancement, indicating effective adaptation to varying data quality conditions.",
+      "zh": "· 自适应的提升幅度：基线指标较低的中心改进更明显（C001 的 SSIM 提升最高达 25.6%），而基线较高的中心仍保持同等增强，说明方法能有效适应不同数据质量条件。"
+    },
+    {
+      "id": "S3.2.b3",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Vendor-agnostic generalization: Robust performance across UIH, Siemens, and GE systems without manufacturer-specific optimization, demonstrating broad clinical applicability with improvements ranging from 6.9% to 25.6% in SSIM.",
+      "zh": "· 与厂商无关的泛化：在 UIH、Siemens、GE 系统上都稳健，且没有做厂商专属优化，SSIM 提升范围为 6.9%–25.6%，显示较广的临床适用性。"
+    },
+    {
+      "id": "S3.2.b4",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Field strength invariance: Comparable improvements at both 1.5T (mean: +9.6% SSIM, +12.2% PSNR) and 3.0T (mean: +14.5% SSIM, +13.4% PSNR) configurations validate the method's adaptability to different SNR characteristics and magnetic field environments.",
+      "zh": "· 场强不敏感：1.5T（平均 +9.6% SSIM、+12.2% PSNR）与 3.0T（平均 +14.5% SSIM、+13.4% PSNR）两种配置的提升相当，验证了方法对不同 SNR 特性与磁场环境的适应性。"
+    },
+    {
+      "id": "S3.2.b5",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Clinical deployment readiness: Consistent performance across this heterogeneous multi-center dataset confirms the method's suitability for diverse real-world imaging environments without site-specific fine-tuning.",
+      "zh": "· 可部署性：在这一异构多中心数据集上性能一致，说明方法适合多样化的真实成像环境，无需针对站点微调。"
+    },
+    {
+      "id": "T2",
+      "kind": "table",
+      "section": "S3.2",
+      "en": "Table 2. Performance Comparison of MRI Reconstruction Methods. The ours means the optimized PromptMR-plus & Adapters.",
+      "zh": "表 2：MRI 重建方法的性能比较。表中的 Ours 指「经过优化的 PromptMR-plus ＋ 适配器」。"
+    },
+    {
+      "id": "S3.2.p3",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Regular Task1 and Regular Task2 Results: The experimental results demonstrate the progressive improvement achieved through our multi-center adaptation strategy, as shown in Table 2. While the baseline HyperCMR method achieves modest performance with limited training data, our optimized PromptMR-plus with adapters significantly outperforms all competing approaches, achieving the highest SSIM scores and PSNR values using only 26.5% of the training dataset. In particular, our method exceeds even the HyperCMR baseline in the complete data set by substantial margins (SSIM improvement: +0.042/+0.035, PSNR improvement: +2.112/+1.979 dB), demonstrating the effectiveness of center-aware adaptation and progressive fine-tuning in achieving superior reconstruction quality with reduced computational requirements. The consistent performance gains across both regular tasks validate the robustness and generalizability of our proposed approach for multi-center MRI reconstruction scenarios.",
+      "zh": "Regular Task1 与 Regular Task2 结果：如表 2 所示，实验结果展示了多中心适配策略带来的渐进式改进。基线 HyperCMR 在训练数据有限时表现一般，而我们经过优化、带适配器的 PromptMR-plus 显著超过所有对比方法——只用 26.5% 的训练数据就拿到最高的 SSIM 与 PSNR。尤其是，本方法相对「在全量数据上训练的 HyperCMR 基线」仍有明显优势（SSIM 提升 +0.042/+0.035，PSNR 提升 +2.112/+1.979 dB），说明中心感知适配与渐进式微调能在更少计算需求下取得更好的重建质量。两个 regular 任务上一致的增益，验证了该方法在多中心 MRI 重建场景下的稳健性与泛化性。"
+    },
+    {
+      "id": "F3",
+      "kind": "figure",
+      "section": "S3.2",
+      "en": "Figure 3. Qualitative cross-center reconstruction results on CMRxRecon2025 validation set. Each column represents a different center configuration with varying undersampling patterns. From top to bottom: masked k-space with undersampling artifacts, recovered k-space, and final reconstructed cardiac images.",
+      "zh": "图 3：CMRxRecon2025 验证集上的跨中心定性重建结果。每一列代表一种中心配置与相应的欠采样模式。自上而下三行分别是：带欠采样伪影的掩膜 k 空间、恢复后的 k 空间、最终重建的心脏图像。"
+    },
+    {
+      "id": "S3.2.p4",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Qualitative Analysis: Figure 3 illustrates reconstruction performance across 11 center configurations with diverse acquisition protocols. Several critical aspects emerge from this analysis:",
+      "zh": "定性分析：图 3 展示了 11 种中心配置、多种采集协议下的重建表现。分析中有几点值得注意："
+    },
+    {
+      "id": "S3.2.b6",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "K-space completion: The recovered k-space (middle row) demonstrates effective frequency domain reconstruction across all configurations. High-frequency components are well-preserved, indicating successful detail recovery despite varying undersampling ratios.",
+      "zh": "· k 空间补全：恢复后的 k 空间（中间一行）在所有配置下都表现出有效的频域重建。高频成分保留得较好，说明在不同欠采样倍数下细节恢复都成功。"
+    },
+    {
+      "id": "S3.2.b7",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Protocol robustness: Reconstructions maintain diagnostic quality across uniform, radial, and Gaussian sampling patterns. This cross-protocol consistency validates the method's generalization capability.",
+      "zh": "· 协议稳健性：在均匀、径向与高斯三种采样模式下，重建都保持了诊断质量。这种跨协议的一致性验证了方法的泛化能力。"
+    },
+    {
+      "id": "S3.2.b8",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Artifact suppression: Radial undersampling typically introduces streaking artifacts, yet the reconstructed images show minimal residual contamination. Similarly, uniform undersampling aliasing is effectively mitigated.",
+      "zh": "· 伪影抑制：径向欠采样通常会引入条纹伪影，但重建图像中的残留污染很少；同样，均匀欠采样的混叠也被有效抑制。"
+    },
+    {
+      "id": "S3.2.b9",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Anatomical fidelity: Cardiac morphology remains intact across all cases, with clear delineation of ventricular cavities and myocardial walls. Blood-myocardium contrast is preserved, maintaining clinical interpretability.",
+      "zh": "· 解剖保真：所有病例的心脏形态保持完整，心室腔与心肌壁边界清晰。血池—心肌对比度得以保留，临床可读性未受损。"
+    },
+    {
+      "id": "S3.2.p5",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "These visual findings corroborate the quantitative metrics in Table 1, demonstrating that HierAdaptMR achieves consistent reconstruction quality without center-specific adaptation, addressing a key challenge in multi-site cardiac MR acceleration.",
+      "zh": "这些视觉发现与表 1 的定量指标互相印证：HierAdaptMR 在不做中心专属适配的情况下仍取得一致的重建质量，回应了多站点心脏 MR 加速中的一个关键挑战。"
+    },
+
+    { "id": "S4-heading", "kind": "heading", "level": 2, "section": "S4", "en": "4 Conclusion", "zh": "4 结论" },
+    {
+      "id": "S4.p1",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "We present HierAdaptMR, a hierarchical feature adaptation framework that addresses cross-center domain shift in cardiac MRI reconstruction through parameter-efficient adapters. The dual-level adaptation strategy effectively handles protocol-specific and scanner-dependent variations, while the Universal Adapter enables generalization to unseen centers through stochastic training.",
+      "zh": "我们提出 HierAdaptMR，一个分层特征适配框架，用参数高效的适配器处理心脏 MRI 重建中的跨中心域偏移。双级适配策略有效应对协议相关与扫描仪相关的变化，通用适配器则通过随机训练实现向未见中心的泛化。"
+    },
+    {
+      "id": "S4.p2",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Comprehensive evaluation across the CMRxRecon2025 dataset demonstrates consistent performance improvements spanning multiple vendors and field strengths. The proposed hierarchical adaptation paradigm addresses fundamental generalization challenges in clinical deployment of deep learning algorithms.",
+      "zh": "在 CMRxRecon2025 数据集上的综合评估显示出跨越多个厂商与场强的一致性能提升。所提出的分层适配范式回应了深度学习算法在临床部署中的根本泛化挑战。"
+    },
+
+    { "id": "S5-heading", "kind": "heading", "level": 2, "section": "S5", "en": "Acknowledgements", "zh": "致谢" },
+    {
+      "id": "S5.p1",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "This paper has been benefitted from the 2232 International Fellowship for Outstanding Researchers Program of TUBITAK (Project No: 118C353). The paper also benefited from the TUBITAK bilateral research grant (Project No: 124N419) and the ITU BAP research funds (Project IDs: 47296 and 47363). Computing resources used in this work were provided by the National Center for High Performance Computing of Turkey (UHeM) under grant number 1023642025. However, the entire responsibility of the paper belongs to the owner. The financial support received from TUBITAK does not mean that the content of the paper is approved in a scientific sense by TUBITAK.",
+      "zh": "本论文受益于土耳其科学技术研究理事会（TUBITAK）2232 杰出研究者国际奖学金计划（项目号 118C353）。本论文还受益于 TUBITAK 双边研究资助（项目号 124N419）与伊斯坦布尔理工大学 BAP 研究基金（项目号 47296、47363）。本工作所用计算资源由土耳其国家高性能计算中心（UHeM）提供，资助号 1023642025。但论文的全部责任属于作者本人。接受 TUBITAK 的资助不代表 TUBITAK 在科学意义上认可论文内容。"
+    },
+
+    { "id": "S6-heading", "kind": "heading", "level": 2, "section": "S6", "en": "Appendix A Progressive Fine-tuning Strategy", "zh": "附录 A 渐进式微调策略" },
+    {
+      "id": "S6.p1",
+      "kind": "paragraph",
+      "section": "S6",
+      "en": "To address performance disparities across imaging centers in multi-center MRI reconstruction, we propose a progressive fine-tuning strategy with center-aware adaptation. Our approach employs a weight w_c to the loss function, where center-specific weights w_c range from 0.3 to 5.0 based on baseline performance, prioritizing underperforming centers during training. We implement selective parameter training that fine-tunes only critical reconstruction components (final cascade layers, decoders, and data consistency modules) while applying differentiated learning rates to center-specific adapters (lr_adapter = {0.02-0.3} × lr_base). An adaptive sampling strategy ensures balanced training exposure with sampling ratios inversely proportional to center performance.",
+      "zh": "针对多中心 MRI 重建中各成像中心之间的性能差异，我们提出一种带中心感知适配的渐进式微调策略。做法是给损失函数引入权重 $w_c$：按基线性能把中心专属权重 $w_c$ 设在 0.3 到 5.0 之间，从而在训练中优先照顾表现较差的中心。我们还做选择性参数训练，只微调关键重建部件（末级展开层、解码器、数据一致性模块），同时给中心专属适配器设置差异化学习率（$lr_{\\text{adapter}} = \\{0.02\\text{–}0.3\\} \\times lr_{\\text{base}}$）。此外，自适应采样策略保证各中心训练曝光均衡，采样比与中心性能成反比。"
+    },
+    {
+      "id": "S6.p2",
+      "kind": "paragraph",
+      "section": "S6",
+      "en": "The training protocol utilizes gradient accumulation (8 steps), Cosine Annealing with Warm Restarts (T_0=5, η_min=10⁻⁷), and gradient clipping (max_norm=1.0) for stability.",
+      "zh": "训练协议使用梯度累积（8 步）、带热重启的余弦退火（$T_0=5$，$\\eta_{\\min}=10^{-7}$）以及梯度裁剪（max_norm=1.0）来保证稳定。"
+    },
+
+    { "id": "S7-heading", "kind": "heading", "level": 2, "section": "S7", "en": "Appendix B Key Technical Questions", "zh": "附录 B 关键技术问题" },
+    {
+      "id": "S7.p1",
+      "kind": "paragraph",
+      "section": "S7",
+      "en": "Parameter Efficiency & Architecture Design: HierAdaptMR adds only 2.1M parameters (3.2% of baseline) through hierarchical adapters: 32K per center adapter, 28K per protocol adapter. The three-layer design with C/4, C/16 compression achieves optimal performance-efficiency trade-off—deeper architectures show no gains while shallower designs lack capacity. This delivers 95% parameter reduction versus full fine-tuning with superior cross-center generalization.",
+      "zh": "参数效率与架构设计：HierAdaptMR 通过分层适配器只增加 2.1M 参数（基线的 3.2%）：每个中心适配器 32K，每个协议适配器 28K。采用 $C/4$、$C/16$ 压缩的三层设计取得了性能与效率的最优折中——更深的架构没有增益，更浅的设计又容量不足。相比全量微调，这带来 95% 的参数削减，同时跨中心泛化更好。"
+    },
+    {
+      "id": "S7.p2",
+      "kind": "paragraph",
+      "section": "S7",
+      "en": "Universal Adapter Training Strategy: Mixed training with p=0.15 universal adapter probability on known centers (001-003, 005-006) balances specialization and generalization. Known centers use 85% center-specific, 15% universal adaptation during training. Unseen centers (004, 007-008) rely solely on universal adapter, demonstrating zero-shot generalization. This asymmetric strategy ensures robust performance from specialized domains to completely unknown centers.",
+      "zh": "通用适配器训练策略：在已知中心（001–003、005–006）上以 0.15 的通用适配器概率做混合训练，在专用与通用之间取得平衡。训练时已知中心有 85% 走中心专属适配、15% 走通用适配。未见中心（004、007–008）只依赖通用适配器，以此体现零样本泛化。这种非对称策略保证了从专用域到完全未知中心的稳健性能。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "num": 1,
+      "title": "分层特征适配框架总览：PromptMR 主干 + 协议级与中心级适配",
+      "caption": "图 1：分层特征适配框架。架构把 HyperCMR 的变分展开与双级适配整合在一起：协议级适配器处理序列相关差异，中心级适配器处理扫描仪相关差异。评估时由通用适配器提供向完全未见中心的泛化。",
+      "labels": [
+        { "en": "under-sampled kspace", "zh": "欠采样 k 空间" },
+        { "en": "Sensitivity Model", "zh": "线圈敏感度模型" },
+        { "en": "Sens Expand / PromptUNet / Sens Reduce", "zh": "敏感度扩展 / 提示 UNet / 敏感度压缩" },
+        { "en": "Data Consistency", "zh": "数据一致性" },
+        { "en": "12×", "zh": "重复 12 级展开" },
+        { "en": "recovered kspace", "zh": "恢复后的 k 空间" },
+        { "en": "Base reconstructed image (iFFT / RSS)", "zh": "基础重建图像（逆傅里叶后做 RSS 线圈合并）" },
+        { "en": "Protocol-Level Adapter", "zh": "协议级适配器（绿）" },
+        { "en": "Center-Level Adapter", "zh": "中心级适配器（黄）" },
+        { "en": "Domain-adapted image", "zh": "域适配后的图像" },
+        { "en": "Contrast Adapter_c / Specific Adapter_s / Universal Adapter_s", "zh": "对比度适配器 / 中心专属适配器 / 通用适配器" },
+        { "en": "C ∈ {BlackBlood, Cine, LGE, Perfusion, Mapping, T1rho, T1w, T2w, Flow2d}", "zh": "对比度集合（9 种模态）" },
+        { "en": "S ∈ {Center001, 2, 3, 5, 6, 7, others}", "zh": "中心集合（含 others 兜底）" }
+      ],
+      "section": "S2.1",
+      "source": "img/method.pdf（实为 PNG）",
+      "image": "hieradaptmr-assets/figure-01.webp",
+      "original": "hieradaptmr-assets/figure-01.webp",
+      "read": [
+        "左半部分是主干：欠采样 k 空间进入敏感度模型，得到 sense_map；然后循环 12 次「敏感度扩展 → PromptUNet → 敏感度压缩 → 数据一致性」，输出恢复后的 k 空间。",
+        "中间一步是 $\\text{iFFT}+\\text{RSS}$：k 空间转成幅度图，这就是正文里的 $\\mathbf{I}_{\\text{base}}$。注意适配器作用在这个单通道幅度图上，不是作用在 k 空间或主干中间特征上。",
+        "右半部分是两个串联的适配器：黄色中心级在前、绿色协议级在后，与式 (5) 的复合顺序一致。",
+        "虚线框画的是「检测 + 适配」：对比度从多对比度 MRI 数据里判定，中心从多中心 MRI 数据里判定，都依据文件名而非额外输入。",
+        "底部图例给出中心集合含 others 一项——这是未见中心的兜底路径，但开源代码里并没有对应的 u 适配器（见讲解）。"
+      ],
+      "takeaway": "整张图的因果链是：重建主干负责把图像从欠采样 k 空间恢复出来，适配器只在最后一步改写幅度图的灰度分布，以抹平中心/序列差异。",
+      "boundary": "图文里只标了 SSIM 与两个损失无关；此外图里没有画出参数量的量级，也没有画出 p=0.15 的随机选择（式 4）发生在哪一层。"
+    },
+    {
+      "id": "F2",
+      "num": 2,
+      "title": "历史特征融合：把前馈级联改成类递归",
+      "caption": "图 2：用于增强级联重建的历史特征融合架构。该框架用自适应注意力机制与多尺度记忆整合，解决传统级联网络在级间丢失特征信息的问题。",
+      "labels": [
+        { "en": "cascade1 … cascade12", "zh": "第 1 级到第 12 级展开" },
+        { "en": "dotted arrows", "zh": "虚线箭头：把前几级的输出回传到后面的级" },
+        { "en": "Current Feature x", "zh": "当前级特征 x" },
+        { "en": "Attention Weight", "zh": "注意力权重" },
+        { "en": "Attn_Proj 1×1 Conv", "zh": "注意力投影（1×1 卷积）" },
+        { "en": "History Feature", "zh": "历史特征" },
+        { "en": "Concatenate", "zh": "通道拼接" },
+        { "en": "Momentum Layer", "zh": "动量层（1×1 卷积 + 注意力块）" },
+        { "en": "output", "zh": "输出" }
+      ],
+      "section": "S2.1",
+      "source": "img/history.pdf（实为 PNG）",
+      "image": "hieradaptmr-assets/figure-02.webp",
+      "original": "hieradaptmr-assets/figure-02.webp",
+      "read": [
+        "(a) 画的是连接关系：第 1、2 级的输出被虚线送到第 3 级，第 3 级又往后送，一直到第 12 级。这就是式 (2) 里 $\\{\\mathbf{F}_j\\}_{j=1}^{i-1}$ 的来源。",
+        "(b) 是单个融合单元的分解：当前特征先算注意力权重，经 1×1 卷积把维度投影到 $n_{\\text{history}}\\times$ 通道数，再乘到历史特征上，最后拼接进动量层。",
+        "动量层是 1×1 卷积降维加一个注意力块，对应代码里 UpBlock 的 `momentum`（Conv2d(in_dim*(n_history+1), in_dim) + CAB）。"
+      ],
+      "takeaway": "所谓「历史特征融合」不是把旧图像加回来，而是把旧的特征张量按通道堆叠后学一个加权和——代价是通道数从 $C$ 涨到 $C\\times(n_{\\text{history}}+1)$，只在解码器上做。",
+      "boundary": "论文正文把这一步写成「记忆库 + 多尺度整合」，但图里只有一条历史支路，没有多尺度；代码里 `n_history=11`，即固定堆 11 份历史，也不是动态记忆库。"
+    },
+    {
+      "id": "F3",
+      "num": 3,
+      "title": "11 种中心配置下的定性重建：掩膜 k 空间、恢复 k 空间与图像",
+      "caption": "图 3：CMRxRecon2025 验证集上的跨中心定性重建结果。每一列代表一种中心配置与相应的欠采样模式。自上而下三行分别是：带欠采样伪影的掩膜 k 空间、恢复后的 k 空间、最终重建的心脏图像。",
+      "labels": [
+        { "en": "masked kspace", "zh": "掩膜后的 k 空间（第一行）" },
+        { "en": "recovered kspace", "zh": "恢复后的 k 空间（第二行）" },
+        { "en": "reconstructed image", "zh": "重建图像（第三行）" },
+        { "en": "Uniform8 / Uniform16 / Uniform24", "zh": "均匀掩膜，加速 8×/16×/24×" },
+        { "en": "ktRadial8 / ktRadial16 / ktRadial24", "zh": "k-t 径向掩膜，加速 8×/16×/24×" },
+        { "en": "ktGaussian8 / ktGaussian16", "zh": "k-t 高斯掩膜，加速 8×/16×" },
+        { "en": "Center001–Center008 + contrast + view", "zh": "列标题：中心编号 + 对比度 + 解剖方位" }
+      ],
+      "section": "S3.2",
+      "source": "img/vis-result.pdf（实为 PNG）",
+      "image": "hieradaptmr-assets/figure-03.webp",
+      "original": "hieradaptmr-assets/figure-03.webp",
+      "read": [
+        "11 列依次是：Center006 cine_sax Uniform8、Center003 cine_lax ktRadial16、Center006 Blackblood ktGaussian8、Center006 Flow2d ktRadial24、Center001 lge_lax Uniform16、Center002 T2map Uniform24、Center001 Perfusion ktGaussian16、Center001 T1rho ktRadial8、Center005 T1w Uniform8、Center008 T2w ktGaussian8、Center004 T2map ktRadial8。",
+        "第一行只看哪些 k 空间位置被采到：均匀掩膜是竖条，径向是放射线，高斯是按概率散点。",
+        "第二行是网络恢复出的 k 空间幅度，高频区基本是暗的（没被完整恢复），所以它更像「残余」而不是完整测量。",
+        "第三行才是论文要展示的东西：不同对比度（cine、LGE、T1rho、Flow2d、T2map、T1w、T2w、BlackBlood、Perfusion）的图像都能出图，未见中心 C004 与 C008 也在列。"
+      ],
+      "takeaway": "这张图是唯一的跨中心定性证据：它证明模型在 9 种对比度、3 种掩膜、1.5T/3T 上都能出可看的图像，但它不是与基线并排的对比图——没有 HyperCMR 的同列对照。",
+      "boundary": "图里没有参考图，也没有误差图；因此「伪影抑制」与「解剖保真」这两条结论只有目视支持，无法从图上量化。另外列标题写 8 种中心（001、002、003、004、005、006、008，共 7 个编号），正文却说 11 种中心配置，实际是 11 列而非 11 个中心。"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "num": 1,
+      "title": "跨中心定量结果（HyperCMR 基线 vs 本方法）",
+      "caption": "表 1：CMRxRecon2025 数据集上的跨中心定量性能评估。表中给出 HyperCMR 基线与本方法在不同中心配置、不同厂商（UIH、Siemens、GE）、1.5T 与 3.0T 场强下的 SSIM 与 PSNR。",
+      "grids": [
+        {
+          "title": "",
+          "headers": ["中心", "厂商-场强", "HyperCMR SSIM", "HyperCMR PSNR", "本方法 SSIM", "本方法 PSNR", "提升 SSIM / PSNR"],
+          "rows": [
+            ["C001", "UIH-3.0T", "0.695", "28.30", "0.873", "31.79", "+25.6% / +12.3%"],
+            ["C002", "Siemens-3.0T", "0.682", "25.01", "0.797", "28.34", "+16.9% / +13.3%"],
+            ["", "UIH-3.0T", "0.770", "27.44", "0.856", "31.20", "+11.2% / +13.7%"],
+            ["C003", "UIH-3.0T", "0.808", "29.31", "0.878", "32.86", "+8.7% / +12.1%"],
+            ["C004", "Siemens-1.5T", "0.726", "26.38", "0.829", "29.97", "+14.2% / +13.6%"],
+            ["C005", "GE-1.5T", "0.846", "30.30", "0.904", "33.78", "+6.9% / +11.5%"],
+            ["", "Siemens-3.0T", "0.745", "27.14", "0.874", "31.18", "+17.3% / +14.9%"],
+            ["C006", "Siemens-3.0T", "0.753", "27.40", "0.866", "31.14", "+15.0% / +13.6%"],
+            ["", "UIH-3.0T", "0.845", "29.62", "0.916", "33.65", "+8.4% / +13.6%"],
+            ["C008", "GE-1.5T", "0.823", "28.83", "0.886", "32.12", "+7.7% / +11.4%"],
+            ["总体均值", "—", "0.769", "27.97", "0.868", "31.60", "+12.9% / +13.0%"]
+          ]
+        }
+      ],
+      "read": [
+        "每行是一个「中心 × 厂商 × 场强」组合；同一中心有两个厂商时拆成两行，第二行中心名留空。",
+        "提升是相对同一行的 HyperCMR 数字算的百分比：SSIM 与 PSNR 各自独立计算，不是 dB 差值。",
+        "先看总体均值：SSIM 0.769 → 0.868，PSNR 27.97 → 31.60 dB，与正文的 +12.9%/+13.0% 一致。",
+        "再看分布：C002（Siemens-3.0T）基线最差 0.682，提升到 0.797；C005（GE-1.5T）基线最好 0.846，提升到 0.904。绝对提升与基线高低无单调关系。"
+      ],
+      "takeaway": "这张表的算术是自洽的：我按行重算 SSIM 均值 0.7693、PSNR 均值 27.973，与表中 0.769 / 27.97 相符；1.5T 三行的平均提升 9.6% SSIM / 12.2% PSNR 也与正文一致。",
+      "note": "但 3.0T 七行的 SSIM 平均提升重算为 14.7%，正文写 14.5%；差异不大，可能是正文按未舍入的原始数字算。表里也没有列出 C007，正文与附录却把 C007 当作未见中心，两者的数据划分口径需要对照附录 B 才能看全。"
+    },
+    {
+      "id": "T2",
+      "num": 2,
+      "title": "Regular Task1 / Task2 的方法对比（26.5% 训练数据）",
+      "caption": "表 2：MRI 重建方法的性能比较。表中的 Ours 指「经过优化的 PromptMR-plus ＋ 适配器」。",
+      "grids": [
+        {
+          "title": "",
+          "headers": ["方法", "训练数据", "SSIM Task1", "SSIM Task2", "PSNR Task1", "PSNR Task2"],
+          "rows": [
+            ["HyperCMR", "26.5% 数据集", "0.814", "0.810", "29.069", "29.772"],
+            ["HyperCMR", "全量数据集", "0.826", "0.828", "29.492", "30.474"],
+            ["HyperCMR + 适配器", "26.5% 数据集", "0.831", "0.834", "29.836", "30.930"],
+            ["PromptMR-plus + 适配器", "26.5% 数据集", "0.845", "0.857", "30.747", "32.223"],
+            ["Ours（优化 PromptMR-plus + 适配器）", "26.5% 数据集", "0.868", "0.863", "31.604", "32.453"]
+          ]
+        }
+      ],
+      "read": [
+        "第 2 行是「全量数据训练的 HyperCMR」，它是本文最想超过的对照：本方法只用 26.5% 数据就在 Task1/Task2 的 SSIM 与 PSNR 上全部超过它。",
+        "第 3、4 行是两个消融台阶：同一个 26.5% 数据下，HyperCMR 加适配器、PromptMR-plus 加适配器，逐步爬升到 Ours。",
+        "Ours 与「PromptMR-plus + 适配器」之间的差（SSIM 0.845→0.868、PSNR 30.747→31.604）就是「优化」带来的，但论文没有说清「优化」具体指什么。"
+      ],
+      "takeaway": "对照第 2 行重算：SSIM 差 0.868−0.826=0.042、0.863−0.828=0.035；PSNR 差 31.604−29.492=2.112、32.453−30.474=1.979 dB，与正文括号里的数字完全一致。",
+      "note": "注意口径：这里的 SSIM/PSNR 是挑战赛 Regular Task 1/2 的排行榜平均，与表 1 按中心统计的 0.868/31.60 数值接近但含义不同，不能当成同一组实验。表 2 的 Ours 与表 1 的总体均值恰好都是 0.868 / 31.60，容易被误读成同一次评测。"
+    }
+  ],
+  "algorithms": [],
+  "references": [
+    { "id": "bib.r1", "num": 1, "en": "Anvari Hamedani, K., Razizadeh, N., Nabavi, S. & Ebrahimi Moghaddam, M. An All-in-One Approach for Accelerated Cardiac MRI Reconstruction. International Workshop on Statistical Atlases and Computational Models of the Heart. pp. 464-475 (2024)", "zhTitle": "加速心脏 MRI 重建的一体化方法" },
+    { "id": "bib.r2", "num": 2, "en": "Nabavi, S., Hamedani, K., Moghaddam, M., Abin, A. & Frangi, A. Statistical distance-guided unsupervised domain adaptation for automated multi-class cardiovascular magnetic resonance image quality assessment. ArXiv Preprint arXiv:2409.00375 (2024)", "zhTitle": "用统计距离引导的无监督域适应做多类别心血管磁共振图像质量自动评估" },
+    { "id": "bib.r3", "num": 3, "en": "Lyu, J., Tong, X. & Wang, C. Parallel imaging with a combination of SENSE and generative adversarial networks (GAN). Quantitative Imaging in Medicine and Surgery. 10, 2260-2273 (2020)", "zhTitle": "SENSE 与生成对抗网络（GAN）结合的并行成像" },
+    { "id": "bib.r4", "num": 4, "en": "Lyu, J., Tian, Y., Cai, Q., Wang, C. & Qin, J. Adaptive channel-modulated personalized federated learning for magnetic resonance image reconstruction. Computers in Biology and Medicine. 165, 107330 (2023)", "zhTitle": "用于磁共振图像重建的自适应通道调制个性化联邦学习" },
+    { "id": "bib.r5", "num": 5, "en": "Lyu, J., Wang, S., Tian, Y., Zou, J., Dong, S., Wang, C., Aviles-Rivero, A. & Qin, J. STADNet: Spatial-temporal attention-guided dual-path network for cardiac cine MRI super-resolution. Medical Image Analysis. 94, 103142 (2024)", "zhTitle": "STADNet：时空注意力引导的双路径心脏电影 MRI 超分辨率网络" },
+    { "id": "bib.r6", "num": 6, "en": "Lyu, D., Rao, C., Staring, M., Osch, M., Doneva, M., Lamb, H. & Pezzotti, N. UPCMR: A Universal Prompt-Guided Model for Random Sampling Cardiac MRI Reconstruction. International Workshop on Statistical Atlases and Computational Models of the Heart. pp. 453-463 (2024)", "zhTitle": "UPCMR：面向随机采样心脏 MRI 重建的通用提示引导模型" },
+    { "id": "bib.r7", "num": 7, "en": "Qin, C., Schlemper, J., Caballero, J., Price, A., Hajnal, J. & Rueckert, D. Convolutional recurrent neural networks for dynamic MR image reconstruction. IEEE Transactions on Medical Imaging. 38, 280-290 (2018)", "zhTitle": "用于动态 MR 图像重建的卷积循环神经网络" },
+    { "id": "bib.r8", "num": 8, "en": "Qin, C., Duan, J., Hammernik, K., Schlemper, J., Küstner, T., Botnar, R., Prieto, C., Price, A., Hajnal, J. & Rueckert, D. Complementary time-frequency domain networks for dynamic parallel MR image reconstruction. Magnetic Resonance in Medicine. 86, 3274-3291 (2021)", "zhTitle": "用于动态并行 MR 图像重建的互补时频域网络" },
+    { "id": "bib.r9", "num": 9, "en": "Wang, C., Jang, J., Neisius, U., Nezafat, M., Fahmy, A., Kang, J., Rodriguez, J., Goddu, B., Pierce, P., Berg, S. & Others. Black blood myocardial T2 mapping. Magnetic Resonance in Medicine. 81, 153-166 (2019)", "zhTitle": "黑血心肌 T2 定量成像" },
+    { "id": "bib.r10", "num": 10, "en": "Wang, C., Lyu, J., Wang, S., Qin, C., Guo, K., Zhang, X., Yu, X., Li, Y., Wang, F., Jin, J. & Others. CMRxRecon: A publicly available k-space dataset and benchmark to advance deep learning for cardiac MRI. Scientific Data. 11, 687 (2024)", "zhTitle": "CMRxRecon：一个公开可用的 k 空间数据集与基准，推动心脏 MRI 的深度学习" },
+    { "id": "bib.r11", "num": 11, "en": "Wang, C., Guo, L., Wang, Y., Cheng, H., Yu, Y. & Wen, B. Progressive divide-and-conquer via subsampling decomposition for accelerated MRI. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 25128-25137 (2024)", "zhTitle": "通过子采样分解做渐进式分治的加速 MRI" },
+    { "id": "bib.r12", "num": 12, "en": "Wang, Z., Wang, F., Qin, C., Lyu, J., Ouyang, C., Wang, S., Li, Y., Yu, M., Zhang, H., Guo, K. & Others. CMRxRecon2024: A multimodality, multiview k-space dataset boosting universal machine learning for accelerated cardiac MRI. Radiology: Artificial Intelligence. 7, e240443 (2025)", "zhTitle": "CMRxRecon2024：推动加速心脏 MRI 通用机器学习的多模态、多视角 k 空间数据集" },
+    { "id": "bib.r13", "num": 13, "en": "Wang, F., Wang, Z., Li, Y., Lyu, J., Qin, C., Wang, S., Guo, K., Sun, M., Huang, M., Zhang, H. & Others. Towards Universal Learning-based Model for Cardiac Image Reconstruction: Summary of the CMRxRecon2024 Challenge. ArXiv Preprint arXiv:2503.03971 (2025)", "zhTitle": "走向心脏图像重建的通用学习模型：CMRxRecon2024 挑战赛总结" },
+    { "id": "bib.r14", "num": 14, "en": "Xin, B., Ye, M., Axel, L. & Metaxas, D. Fill the k-space and refine the image: Prompting for dynamic and multi-contrast MRI reconstruction. International Workshop on Statistical Atlases and Computational Models of the Heart. pp. 261-273 (2023)", "zhTitle": "填满 k 空间并精修图像：用提示做动态与多对比度 MRI 重建" },
+    { "id": "bib.r15", "num": 15, "en": "Xin, B., Ye, M., Axel, L. & Metaxas, D. Rethinking deep unrolled model for accelerated MRI reconstruction. European Conference on Computer Vision. pp. 164-181 (2024)", "zhTitle": "重新思考用于加速 MRI 重建的深度展开模型" },
+    { "id": "bib.r16", "num": 16, "en": "Xu, R., Özer, C. & Oksuz, I. HyperCMR: Enhanced multi-contrast CMR reconstruction with eagle loss. International Workshop on Statistical Atlases and Computational Models of the Heart. pp. 152-163 (2024)", "zhTitle": "HyperCMR：用 Eagle 损失增强的多对比度心脏 MR 重建" },
+    { "id": "bib.r17", "num": 17, "en": "Xu, R. & Oksuz, I. A reinforcement learning approach for optimized MRI sampling with region-specific fidelity. Neurocomputing. 638, 130116 (2025)", "zhTitle": "一种带区域特定保真度的强化学习 MRI 采样优化方法" }
+  ],
+  "footnotes": [],
+  "notes": [
+    {
+      "after": "abstract.p1",
+      "title": "证据强度与版本边界",
+      "text": "本页读的是 arXiv v1（12 页，含 2 页附录，CC BY 4.0）。正式版至少有两处记录：Springer STACOM 章节（pp. 299–310）与 JCMR 期刊文章（p. 102490），后者据 Crossref 标注为 CC BY-NC-ND，但本次拿不到全文（ScienceDirect 返回 403），所以本页所有数字都来自 arXiv v1，不能保证与期刊版一致〔论文〕。证据结构是：一张 10 行的跨中心表、一张 5 行的挑战赛对比表、一张 11 列的定性图，没有消融表，没有参数量实测，也没有推理时间。代码仓库只有训练脚本，不含推理、评测与权重，因此表里的数字在本站无法复现，只能核对算术与口径。"
+    },
+    {
+      "after": "S2.1.p1",
+      "title": "图 1 与正文的三处不一致",
+      "text": "第一，图里主干写的是 PromptMR，正文说主干是 HyperCMR「与 PromptMR-plus 组合」；代码里 `MultiCenterAdaptivePromptMR` 封装的是 `promptmrplusV2.PromptMR`，12 级、特征宽度 48→[72,96,120]〔代码〕。第二，图里适配器画在 RSS 幅度图之后，正文式 (3) 却写成带通道压缩 $[C,C/4,C/16,1]$ 的特征级结构——两处描述的输入维度不同。第三，图例的中心集合是 {1,2,3,5,6,7,others}，而表 1 出现的是 C004 与 C008，C007 没有出现〔论文〕。"
+    },
+    {
+      "after": "S2.1.p12",
+      "title": "「特征适配」实际是图像域后处理",
+      "text": "正文自己在这一节末尾（Adapter Functionality 段）承认适配器是 post-processing 模块，作用在 $\\mathbf{I}_{\\text{base}}=\\text{RSS}(|\\mathcal{F}^{-1}(\\mathbf{k}_{\\text{recon}})|)$ 这张单通道幅度图上。仓库实现完全一致：`FeatureAdapter` 输入 `[B,H,W]` 时先 `unsqueeze(1)` 成单通道，过 `Conv2d(1,32,3)-BN-ReLU-Conv2d(32,32,3)-BN-ReLU-Conv2d(32,1,3)-Tanh`，再 `x + clamp(alpha,-0.1,0.1)*residual`〔代码，multi_center_adapter.py〕。所以标题里的 feature adapter 应理解为「图像域残差适配器」，不是把模块插进主干中间层。这一点很重要：它意味着适配器只能改写灰度分布与局部对比，不能补回主干已经丢掉的高频。"
+    },
+    {
+      "after": "S2.1.p14",
+      "title": "通用适配器在开源代码里不存在",
+      "text": "论文把 Universal Adapter 写成三大贡献之一（式 4、式 5，附录 B 给出 $p=0.15$），但仓库 `MultiCenterAdaptivePromptMR.__init__` 只注册了 `Center001/002/003/005/006/007` 六个中心适配器，没有任何 `universal` 或 `T_u` 模块；`forward` 里按文件名匹配，匹配不到就跳过中心级、只做对比度级适配〔代码〕。也就是说：论文说未见中心（004、007–008）靠通用适配器，代码里 004 走的是「无中心适配」，007 反而有自己的适配器。这一条直接影响复现结论，读表时不能假设权重里有一个学过跨中心共性的模块。"
+    },
+    {
+      "after": "S2.1.p20",
+      "title": "式 (6) 与仓库训练目标的差别",
+      "text": "式 (6) 的期望写在随机适配器上，并加适配器参数的 Frobenius 惩罚。仓库 `train_adapter.py` 的优化器确实把主干与两类适配器分成三个参数组（主干 $lr$、适配器 $0.1\\times lr$），但没有 Frobenius 项，只有 AdamW 的 weight decay〔代码〕。另外式 (6) 里 $\\ell$ 说是 L1 + SSIM 的组合，代码里只有 `SSIMLoss`（`mri_utils.losses`）一项〔代码〕。"
+    },
+    {
+      "after": "S2.2.p7",
+      "title": "三段式损失在发布脚本里没被启用",
+      "text": "仓库里有 `mri_network/MultiScaleSSIMLoss.py`，实现了自适应多尺度 SSIM、频域 SSIM、相位一致性与按对比度/中心加权的组合损失，结构与式 (7)–(9) 对得上。但 `train_adapter.py` 的训练循环用的是 `SSIMLoss()`（单尺度），把 `SSIMOptimizedLoss` 那行注释掉了；`finetun.py` 同样只用 `SSIMLoss`〔代码〕。所以论文报告的数字来自哪套损失无法从仓库确认——这是一个复现缺口，不是笔误。"
+    },
+    {
+      "after": "S3.1.p1",
+      "title": "数据划分：15% 验证中心与「未见中心」的口径",
+      "text": "正文说随机挑一个中心做验证（约 15%），附录 B 又说已知中心是 001–003、005–006，未见中心是 004、007–008。两句话合起来意味着：训练集里没有 004/007/008，验证/测试就在这三个中心上做。但表 1 的 10 行只覆盖 C001–C006 与 C008，缺 C007；而且表 1 把 C001–C003、C005、C006 也列了出来——这些是训练见过的中心〔论文〕。所以表 1 的「跨中心」其实是「见过与没见过的中心混在一起」，不能整体当成零样本结果。"
+    },
+    {
+      "after": "S3.1.p2",
+      "title": "论文超参与仓库超参的方向相反",
+      "text": "论文：主干 $2\\times10^{-4}$、适配器 $4\\times10^{-4}$（适配器更快），余弦退火 $\\eta_{\\min}=10^{-6}$，早停 patience=2。仓库：`--lr` 默认 $2\\times10^{-4}$ 给主干，适配器取 $0.1\\times lr=2\\times10^{-5}$（适配器更慢），调度器是 `StepLR(step=3, gamma=0.9)`，早停 patience=6，梯度裁剪 max_norm=3〔代码，train_adapter.py〕。`finetun.py` 更极端：主干 $0.01\\times lr$，中心适配器按性能分档取 0.01–0.1 倍，调度用 `ReduceLROnPlateau`〔代码〕。谁对应论文表里的数字，仓库没有说明。"
+    },
+    {
+      "after": "S3.2.p1",
+      "title": "表 1 的算术核对与两处口径问题",
+      "text": "按要求重算：10 行 SSIM 均值 0.7693（表中 0.769）、PSNR 均值 27.973（表中 27.97），逐行提升百分比也都对得上。1.5T 三行均值提升 9.6% SSIM / 12.2% PSNR，与正文一致；3.0T 七行重算为 14.7% SSIM，正文写 14.5%。两点口径问题：一是「每行一个中心×厂商」但同一中心被拆成两行，行数 10 不等于中心数 7；二是缺 C007，而附录 B 把 C007 列为未见中心。"
+    },
+    {
+      "after": "S3.2.p3",
+      "title": "表 2 与表 1 的数字巧合",
+      "text": "表 2 的 Ours（Task1）是 SSIM 0.868 / PSNR 31.604，表 1 的总体均值是 0.868 / 31.60，两个数字撞在一起。但表 2 是挑战赛 Regular Task 1/2 的排行榜口径（任务内平均），表 1 是按中心逐行统计的均值；同样的数值不代表同一次评测，也不代表相同样本量。论文没有给出表 1 每个中心的行数或病例数，无法判断加权方式。读的时候把两表当两条独立证据更安全。"
+    },
+    {
+      "after": "S6.p1",
+      "title": "附录 A 与代码的学习率倍率相反",
+      "text": "附录 A 写 $lr_{\\text{adapter}}=\\{0.02\\text{–}0.3\\}\\times lr_{\\text{base}}$，即适配器学习率低于主干；正文 §3.1 却写适配器 $4\\times10^{-4}$ 高于主干 $2\\times10^{-4}$。两处互相矛盾。仓库 `finetun.py` 的分档（0.01–0.1 倍）与附录 A 的区间更接近，`train_adapter.py` 则是统一 0.1 倍〔代码〕。复现时以代码为准，并注意「渐进式微调」这条策略在 `train_adapter.py` 里并没有实现——它只出现在 `finetun.py` 的采样权重与分档学习率里。"
+    },
+    {
+      "after": "S7.p1",
+      "title": "2.1M 参数的说法与仓库实现差一个量级",
+      "text": "论文：适配器共 2.1M 参数（基线 3.2%），每个中心适配器 32K、每个协议适配器 28K。按仓库 `FeatureAdapter` 的结构逐层数：Conv(1→32,k3) 320 + BN 64 + Conv(32→32,k3) 9248 + BN 64 + Conv(32→1,k3) 289 + $\\alpha$ 1 ≈ 9.99K；仓库注册 6 个中心 + 9 个对比度适配器，合计约 0.15M〔代码推算〕。两者差 14 倍。如果 2.1M 是对的，那它对应的不是这份公开实现（例如 $[C,C/4,C/16,1]$ 的多通道版本、或每级都插适配器的版本），引用参数量时应注明来源是论文还是仓库。"
+    }
+  ],
+  "study": {
+    "glossary": [
+      ["域偏移（domain shift）", "训练与部署时的数据分布不同。这里具体指中心（扫描仪、场强、线圈）、协议（cine/LGE/mapping/灌注）、采集（均匀 8×–24×、k-t 高斯/径向）三个层次的差异。"],
+      ["参数高效适配（parameter-efficient adaptation）", "冻结或轻微微调主干，只训练一小块额外参数来适配新域。本文的适配器约 1 万参数/个，相对 PromptMR-plus 的几十 M 主干确实很小。"],
+      ["变分展开（variational unrolling）", "把梯度下降的若干步写成网络层，每层含数据一致性项与可学习正则项。式 (1) 就是一层。"],
+      ["RSS 幅度图", "各线圈图像取模后平方求和再开方，得到单通道幅度图。本文的适配器就作用在它上面，因此看不到相位。"],
+      ["分层适配（hierarchical adapter）", "两级串联：先按中心选适配器（含通用兜底），再按序列选协议适配器，对应式 (5) 的复合。"],
+      ["随机适配器选择", "训练时以概率 $p$ 用中心专属、$1-p$ 用通用适配器（表 B 给 $p=0.15$），让通用适配器必须跨中心学到共性。"],
+      ["Regular Task 1 / Task 2", "CMRxRecon2025 的两个常规重建任务（多中心 / 多模态口径不同），表 2 的数字是这两个任务的排行榜平均。"],
+      ["MS-SSIM", "在多个下采样尺度上分别算 SSIM 再加权平均；越大尺度权重越低（式 7 的 $1/s$）。"]
+    ]
+  }
+}

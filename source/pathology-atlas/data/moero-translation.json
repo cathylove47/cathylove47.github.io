@@ -1,0 +1,1373 @@
+{
+ "meta": {
+  "title": "Branch Learning in MRI: More Data, More Models, More Training",
+  "titleZh": "MRI 中的分支学习：更多数据、更多模型、更多训练",
+  "subtitleZh": "Branch Learning in MRI: More Data, More Models, More Training",
+  "doi": "arXiv:2512.20330",
+  "pages": 12,
+  "venue": "STACOM 2025（arXiv 摘要页 Comments 标注为 \"STACOM 2025 Challenge paper\"）· arXiv:2512.20330v1（2025-12-23）；正式论文集页与 DOI 未核实",
+  "affiliation": "ShanghaiTech University（上海科技大学）",
+  "authors": [
+   {
+    "name": "Yuyang Li",
+    "zh": "李宇阳（音译，未核实中文名）"
+   },
+   {
+    "name": "Yipin Deng",
+    "zh": "邓一平（音译，未核实中文名）"
+   },
+   {
+    "name": "Zijian Zhou",
+    "zh": "周子健（音译，未核实中文名）"
+   },
+   {
+    "name": "Peng Hu",
+    "zh": "胡鹏（通讯作者；中文名未核实）"
+   }
+  ],
+  "license": "CC BY 4.0",
+  "links": [
+   {
+    "label": "arXiv 摘要页",
+    "href": "https://arxiv.org/abs/2512.20330"
+   },
+   {
+    "label": "arXiv HTML 全文",
+    "href": "https://arxiv.org/html/2512.20330v1"
+   },
+   {
+    "label": "arXiv PDF",
+    "href": "https://arxiv.org/pdf/2512.20330v1"
+   },
+   {
+    "label": "官方代码",
+    "href": "https://github.com/5o1/Moero"
+   },
+   {
+    "label": "CC BY 4.0 许可",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "provenance": "来源与版本：原文为 arXiv:2512.20330v1（eess.IV，2025-12-23 提交，12 页），许可 CC BY 4.0（arXiv 摘要页与 HTML 页均标注）。作者 Yuyang Li、Yipin Deng、Zijian Zhou、Peng Hu（上海科技大学，Peng Hu 为通讯作者）。arXiv 摘要页的 Comments 字段写明 \"STACOM 2025 Challenge paper; Code is available at …\"，源包主文件名为 stacom2025-submission.tex 并使用 LNCS 模板；STACOM 2025 的正式论文集页与 DOI 未核实。本页正文、公式、图注、表格与 24 条参考文献均取自 arXiv 源包（LaTeX 源码）并与 PDF 校对；图片取自源包中的原始 PNG（image_augment.png、k_space_augment.png、graph-v2.png）转 WebP，未重绘。本站只做了逐段中文翻译与注释，未运行代码、未训练模型。"
+ },
+ "stats": {
+  "units": 95,
+  "prose": 56,
+  "headings": 24,
+  "paragraphs": 56,
+  "equations": 10,
+  "figures": 3,
+  "tables": 2,
+  "algorithms": 0,
+  "references": 24,
+  "footnotes": 0,
+  "notes": 10,
+  "figureLabels": 21,
+  "tableRows": 10
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract-p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "We investigated two complementary strategies for multicontrast cardiac MR reconstruction: physics-consistent data-space augmentation (DualSpaceCMR) and parameter-efficient capacity scaling via VQPrompt and Moero. DualSpaceCMR couples image-level transforms with kspace noise and motion simulations while preserving forwardmodel consistency. VQPrompt adds a lightweight bottleneck prompt; Moero embeds a sparse mixture of experts within a deep unrolled network with histogram-based routing.",
+   "zh": "我们研究了两条互补的多对比度心脏 MR 重建路线：物理一致的数据空间增广（DualSpaceCMR），以及通过 VQPrompt 与 Moero 实现的参数高效容量扩展。DualSpaceCMR 把图像级变换与 k 空间噪声、运动模拟耦合起来，同时保持前向模型一致；VQPrompt 增加一个轻量的瓶颈提示；Moero 则在深展开网络内部嵌入稀疏专家混合（MoE），并用基于直方图的路由分配专家。"
+  },
+  {
+   "id": "abstract-p2",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "In the multivendor, multisite CMRxRecon25 benchmark, we evaluate fewshot and out-of-distribution generalization. On small datasets, k-space motion-plus-noise improves reconstruction; on the large benchmark it degrades performance, revealing sensitivity to augmentation ratio and schedule. VQPrompt produces modest and consistent gains with negligible memory overhead. Moero continues to improve after early plateaus and maintains baseline-like fewshot and out-of-distribution behavior despite mild overfitting, but sparse routing lowers PyTorch throughput and makes wall clock time the main bottleneck. These results motivate scale-aware augmentation and suggest prompt-based capacity scaling as a practical path, while efficiency improvements are crucial for sparse expert models.",
+   "zh": "在多厂商、多中心的 CMRxRecon25 基准上，我们评估少样本与分布外（OOD）泛化。在小数据集上，k 空间「运动 + 噪声」增广能改善重建；但在大规模基准上同样的策略反而使指标下降，说明结果对增广比例与调度方式很敏感。VQPrompt 带来幅度不大但稳定的提升，显存开销可以忽略。Moero 在早期平台期之后仍继续缓慢改善，尽管出现轻度过拟合，其少样本与分布外表现仍与基线相当；但稀疏路由降低了 PyTorch 吞吐，使实际耗时（wall clock）成为主要瓶颈。这些结果说明应当采用「与数据规模匹配」的增广策略，并把基于提示的容量扩展视为一条现实路径，同时对稀疏专家模型而言，效率改进是必要的。"
+  },
+  {
+   "id": "keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: Cardiac MRI · Accelerated MRI Reconstruction · Prompt · Data Augmentation · Deep unrolled models · Mixture of Experts · Vector quantization",
+   "zh": "关键词：心脏 MRI · 加速 MRI 重建 · 提示（Prompt）· 数据增广 · 深度展开模型 · 专家混合（MoE）· 向量量化"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1-p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Cardiac magnetic resonance (CMR) imaging is a vital non-invasive tool for assessing cardiac structure and function, offering exceptional soft tissue contrast and radiation-free imaging. Multi-contrast CMR sequences, such as Cine for heart motion, Aorta for vascular assessment, Mapping for tissue characterization, and Tagging for strain analysis, are essential for accurate cardiovascular diagnosis. However, its extended scan times, often over 30 minutes, increase patient discomfort, risk of motion artifacts, and reduce clinical efficiency. Accelerated CMR reconstruction, which recovers high-quality images from undersampled k-space data, has become critical [7] [24] [2]. Data-driven methods outperform traditional compressed sensing by enabling higher acceleration rates while preserving contrast-specific details and the spatiotemporal dynamics of cardiac imaging [9] [1] [8].",
+   "zh": "心脏磁共振（CMR）成像是评估心脏结构与功能的重要无创手段，软组织对比度极佳且无需电离辐射。多对比度 CMR 序列——如观察心脏运动的电影（Cine）、评估血管的主动脉序列、刻画组织特性的 Mapping、分析应变的 Tagging——是准确心血管诊断的基础。但其扫描时间常常超过 30 分钟，增加患者不适与运动伪影风险，也降低临床效率。因此，从欠采样 k 空间数据恢复高质量图像的加速 CMR 重建变得关键 [7] [24] [2]。数据驱动方法相比传统压缩感知能支持更高的加速倍数，同时保留对比度特异的细节与心脏成像的时空动态 [9] [1] [8]。"
+  },
+  {
+   "id": "S1-p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Despite the success of data-driven approaches in CMR reconstruction, several key challenges remain, as outlined below.",
+   "zh": "尽管数据驱动方法在 CMR 重建上取得了成功，仍有几个关键挑战，列举如下。"
+  },
+  {
+   "id": "S1-p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Multi-task learning: Negative transfer [21] and task interference [6] often degrade performance relative to single-task models.",
+   "zh": "多任务学习：负迁移 [21] 与任务干扰 [6] 常常使多任务模型的表现不如单任务模型。"
+  },
+  {
+   "id": "S1-p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Out-of-distribution (OOD) generalization: Vendor/protocol/demographic shifts (artifacts, contrast) cause poor performance on unseen centers and rare pathologies [16, 10, 12].",
+   "zh": "分布外（OOD）泛化：厂商、协议与人群差异（伪影、对比度）会导致模型在未见过的中心和罕见病变上性能明显下降 [16, 10, 12]。"
+  },
+  {
+   "id": "S1-p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Compute and memory: Large convolutional or deep unrolled models (DUM) [13] with unrolled data-consistency require high training time and GPU memory—especially for multi-coil and 3D/temporal data—hindering development and deployment.",
+   "zh": "算力与显存：带展开数据一致性的大型卷积网络或深度展开模型（DUM）[13] 需要很长的训练时间和大量 GPU 显存，多线圈与三维/时序数据尤其如此，这阻碍了模型开发与部署。"
+  },
+  {
+   "id": "S1-p6",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We explored several methods that enhance a model's representational capacity in multi-task settings without significantly increasing training cost. We also evaluated their feasibility on multi-domain datasets and on out-of-distribution (OOD) datasets.",
+   "zh": "我们探索了几种方法：在多任务设定下提升模型的表示容量，同时不显著增加训练成本；并在多域数据集与分布外（OOD）数据集上评估它们的可行性。"
+  },
+  {
+   "id": "S1-p7",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Our work includes the following components:",
+   "zh": "本文的工作包含以下组成部分："
+  },
+  {
+   "id": "S1-p8",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We propose Mixture-of-Experts for Deep Unrolled Model (Moero). Moero includes a minimal MoE implementation and specializes to heterogeneous distributions with minimal memory, multiplying parameters via parallel experts without increasing training-time GPU usage.",
+   "zh": "我们提出面向深度展开模型的专家混合方法 Moero。Moero 包含一个最小化的 MoE 实现，能以极小的显存代价适配异质分布：通过并行专家成倍增加参数量，却不增加训练时的 GPU 显存占用。"
+  },
+  {
+   "id": "S1-p9",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We attempt to use a more robust dual-domain augmentation approach, DualSpace-CMR, is proposed for MRI reconstruction. Physics-driven k-space augmentations simulate noise and undersampling [4], while image-domain augmentations preserve cardiac anatomy and motion [5]. (original wording)",
+   "zh": "我们尝试采用一种更稳健的双域增广方法：为 MRI 重建提出 DualSpace-CMR。物理驱动的 k 空间增广模拟噪声与欠采样 [4]，图像域增广则保留心脏解剖结构与运动 [5]。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Related Work",
+   "zh": "2 相关工作"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1 MRI image reconstruction",
+   "zh": "2.1 MRI 图像重建"
+  },
+  {
+   "id": "S2.1-p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "In accelerated MRI, data are undersampled in k-space, leading to the inverse problem:",
+   "zh": "在加速 MRI 中，数据在 k 空间被欠采样，于是形成如下逆问题："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "S2.1",
+   "latex": "\\mathcal{F}_{\\Omega}\\,x = y_{\\Omega}",
+   "en": "$\\mathcal{F}_{\\Omega}\\,x = y_{\\Omega}$ (1)",
+   "zh": "式中 $x$ 是未知图像，$\\mathcal{F}_{\\Omega}$ 是部分傅里叶变换（只取采样位置 $\\Omega$），$y_{\\Omega}$ 是实际测得的样本。",
+   "aliases": [
+    "eq1"
+   ],
+   "note": "$\\Omega$ 是被采集的 k 空间位置集合；$x$ 与 $y_{\\Omega}$ 之间只差一个「采样 + 傅里叶」的线性算子。"
+  },
+  {
+   "id": "S2.1-p2",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "where x is the unknown image, ℱΩ the partial Fourier transform, and yΩ the sampled measurements. To reduce aliasing artifacts, a regularized reconstruction is used:",
+   "zh": "其中 $x$ 是未知图像，$\\mathcal{F}_{\\Omega}$ 是部分傅里叶变换，$y_{\\Omega}$ 是采样得到的测量值。为抑制混叠伪影，通常采用正则化重建："
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "num": 2,
+   "section": "S2.1",
+   "latex": "\\hat{x} = \\mathop{\\mathrm{arg\\,min}}_{x \\in \\mathbb{C}^N} \\frac{1}{2}\\left\\|\\mathcal{F}_{\\Omega}x - y_{\\Omega}\\right\\|_{2}^{2} + \\lambda R(x)",
+   "en": "$\\hat{x} = \\mathop{\\mathrm{arg\\,min}}_{x \\in \\mathbf{C}^N} \\frac{1}{2}||\\mathcal{F}_{\\Omega}x - y_{\\Omega}||_{2}^{2} + \\lambda R(x)$ (2)",
+   "zh": "第一项要求重建结果在已采集位置上与测量一致，第二项 $\\lambda R(x)$ 编码先验（稀疏性、低秩、或学到的网络），$\\lambda$ 控制两者权重。",
+   "aliases": [
+    "eq2"
+   ],
+   "note": "$R(x)$ 是正则项。深度学习里最常见的做法是把 $R$ 的「近端算子」换成一个 CNN，展开网络就是这一思路的迭代版本。"
+  },
+  {
+   "id": "S2.1-p3",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "where R(x) encodes prior knowledge, often implemented via a CNN 𝒟θ.",
+   "zh": "其中 $R(x)$ 编码先验知识，通常由一个 CNN $\\mathcal{D}_{\\theta}$ 实现。"
+  },
+  {
+   "id": "S2.1-p4",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "Deep unrolled methods (DUM) [13] excel in MRI reconstruction, particularly for compressive sensing problems, due to their performance and interpretability [19, 18]. These methods alternate between gradient descent and proximal mapping steps and are also effective in other inverse problems like image restoration and general reconstruction tasks.",
+   "zh": "深度展开方法（DUM）[13] 在 MRI 重建、尤其是压缩感知类问题上表现出色，兼具性能与可解释性 [19, 18]。这类方法在梯度下降步与近端映射步之间交替，在图像复原等其它逆问题上同样有效。"
+  },
+  {
+   "id": "S2.1-p5",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "Based on DUM [13], Bingyu Xin et al. [18, 17] proposed PromptMR, which achieves an efficient end-to-end reconstruction method and introduces image-domain prompt into MRI reconstruction networks. The prompt is used to capture the global semantic information of the image.",
+   "zh": "在 DUM [13] 的基础上，Bingyu Xin 等人 [18, 17] 提出 PromptMR：它实现了高效的端到端重建，并把图像域提示（prompt）引入 MRI 重建网络。该提示用于捕获图像的全局语义信息。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2 Vector Quantization",
+   "zh": "2.2 向量量化"
+  },
+  {
+   "id": "S2.2-p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "VQ (Vector Quantization) [14] maps continuous features to a finite set of representative codewords drawn from a learned codebook 𝒞={𝐞k}k=1K with 𝐞k∈𝐑d. It reduces representational complexity by replacing each input vector 𝐱∈𝐑d with its nearest codeword, while preserving salient structure.",
+   "zh": "向量量化（VQ）[14] 把连续特征映射到有限个代表码字上，码字取自可学习的码本 $\\mathcal{C}=\\{\\mathbf{e}_{k}\\}_{k=1}^{K}$，$\\mathbf{e}_{k}\\in\\mathbf{R}^{d}$。它用最近的码字替换每个输入向量 $\\mathbf{x}\\in\\mathbf{R}^{d}$，在保留显著结构的同时降低表示复杂度。"
+  },
+  {
+   "id": "S2.2.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.2",
+   "en": "Nearest-neighbor Quantization",
+   "zh": "最近邻量化"
+  },
+  {
+   "id": "S2.2.1-p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "Given 𝒞 and 𝐱:",
+   "zh": "给定码本 $\\mathcal{C}$ 与输入 $\\mathbf{x}$："
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "num": 3,
+   "section": "S2.2",
+   "latex": "k^{*}=\\mathop{\\mathrm{arg\\,min}}_{k\\in\\{1,\\dots,K\\}}\\left\\|\\mathbf{x}-\\mathbf{e}_{k}\\right\\|_{2}^{2},\\qquad \\hat{\\mathbf{x}}=\\mathbf{e}_{k^{*}}",
+   "en": "$k^{*}=\\mathop{\\mathrm{arg\\,min}}_{k\\in\\{1,\\dots,K\\}}\\left\\|\\mathbf{x}-\\mathbf{e}_k\\right\\|_2^2,\\qquad \\hat{\\mathbf{x}}=\\mathbf{e}_{k^{*}}$ (3)",
+   "zh": "在码本里找与 $\\mathbf{x}$ 欧氏距离最近的码字下标 $k^{\\ast}$，把 $\\mathbf{x}$ 替换成该码字 $\\mathbf{e}_{k^{\\ast}}$。",
+   "aliases": [
+    "eq3"
+   ],
+   "note": "这一步是「查字典」：量化后的输出只能取码本中的值，因此信息被压成有限符号。"
+  },
+  {
+   "id": "S2.2.1-p2",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "During training, VQ jointly learns the codebook and handles the non-differentiable assignment using the stop-gradient operator sg[·] (or EMA-based updates). A typical objective combines a codebook (embedding) loss, a commitment loss, and an optional alignment term:",
+   "zh": "训练时，VQ 联合学习码本，并用停止梯度算子 $\\mathrm{sg}[\\cdot]$（或基于 EMA 的更新）处理不可导的最近邻赋值。典型的目标函数由码本（嵌入）损失、承诺损失与可选的余弦对齐项组成："
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "num": 4,
+   "section": "S2.2",
+   "latex": "\\mathcal{L}_{\\mathrm{VQ}} = \\underbrace{\\left\\|\\mathrm{sg}[z_e(x)] - e\\right\\|_2^2}_{\\text{Codebook (embedding) loss}} + \\beta \\underbrace{\\left\\|z_e(x) - \\mathrm{sg}[e]\\right\\|_2^2}_{\\text{Commitment loss}} + \\gamma \\underbrace{\\left\\|z_e(x) - e\\right\\|_2^2}_{\\text{Alignment}}.",
+   "en": "$\\mathcal{L}_{\\mathrm{VQ}} = \\| \\mathrm{sg}[z_e(x)] - e \\|_2^2$（码本损失）$+ \\beta\\| z_e(x) - \\mathrm{sg}[e] \\|_2^2$（承诺损失）$+ \\gamma\\| z_e(x) - e \\|_2^2$（对齐项）（4）",
+   "zh": "第一项只更新码本（编码器输出被停止梯度），第二项只更新编码器（码字被停止梯度），第三项是可选的、两边都更新的对齐项；$\\beta$、$\\gamma$ 是权重。",
+   "aliases": [
+    "eq4"
+   ],
+   "note": "停止梯度的作用是：码本损失不把梯度传回编码器，承诺损失不把梯度传回码本，避免两边互相追逐。"
+  },
+  {
+   "id": "S2.2.1-p3",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "where ze(x) is the encoder output and e=𝐞k*.",
+   "zh": "其中 $z_{e}(x)$ 是编码器输出，$e=\\mathbf{e}_{k^{\\ast}}$。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "2.3 Mixture of Experts",
+   "zh": "2.3 专家混合"
+  },
+  {
+   "id": "S2.3-p1",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "MoE (Mixture of Experts) [20, 23] uses a gating network to route inputs to specialized experts and fuse their outputs, enabling diverse sub-distributions (e.g., undersampling, noise, motion, anatomy) to be handled by appropriate experts while scaling parameters with controlled compute and memory.",
+   "zh": "专家混合（MoE）[20, 23] 用一个门控网络把输入路由到专门化的专家，并融合它们的输出，使不同子分布（如欠采样模式、噪声、运动、解剖）由合适的专家处理，从而在受控的算力与显存下扩展参数量。"
+  },
+  {
+   "id": "S2.3-p2",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "In recent years, MoE has been applied to MRI image super-resolution [15], denoising [3], and segmentation [22], and it shows strong potential as a foundation-model paradigm for MRI.",
+   "zh": "近年来，MoE 已被用于 MRI 图像超分 [15]、去噪 [3] 与分割 [22]，显示出作为 MRI 基础模型范式的潜力。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Methods",
+   "zh": "3 方法"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "3.1 DualSpace-CMR",
+   "zh": "3.1 DualSpace-CMR：双域数据增广"
+  },
+  {
+   "id": "S3.1.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S3.1.1",
+   "en": "Image-based Augmentations",
+   "zh": "图像域增广"
+  },
+  {
+   "id": "S3.1.1-p1",
+   "kind": "paragraph",
+   "section": "S3.1.1",
+   "en": "For reconstruction, image-domain augmentations must be propagated to k-space and coil sensitivities. We reconstruct the image from undersampled k-space using the sensitivity maps, apply the augmentation, then reapply the forward operator A to generate augmented k-space. Our image-level augmentations include:",
+   "zh": "用于重建任务时，图像域增广必须同步传播到 k 空间与线圈敏感度上。做法是：先用敏感度图从欠采样 k 空间重建图像，施加增广，再用前向算子 $A$ 生成增广后的 k 空间。我们的图像级增广包括："
+  },
+  {
+   "id": "S3.1.1-p2",
+   "kind": "paragraph",
+   "section": "S3.1.1",
+   "en": "Geometric transforms: flips, integer shifts, 90°/180°/270° or arbitrary rotations, isotropic/anisotropic scaling.",
+   "zh": "几何变换：翻转、整数位移、$90^{\\circ}$/$180^{\\circ}$/$270^{\\circ}$ 或任意角度旋转、各向同性/各向异性缩放。"
+  },
+  {
+   "id": "S3.1.1-p3",
+   "kind": "paragraph",
+   "section": "S3.1.1",
+   "en": "Elastic deformations.",
+   "zh": "弹性形变。"
+  },
+  {
+   "id": "S3.1.1-p4",
+   "kind": "paragraph",
+   "section": "S3.1.1",
+   "en": "Convolutions are translation-equivariant but not rotation/scale invariant, so augmentation diversifies samples and reduces overfitting. Each geometric transform is applied jointly to image x and the coil-sensitivity maps to maintain forward-model consistency (Fig. 1).",
+   "zh": "卷积具有平移等变性，但对旋转与缩放并不不变，因此增广可以丰富样本、减轻过拟合。每个几何变换都同时作用于图像 $x$ 与线圈敏感度图，以保持前向模型一致（图 1）。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S3.1.1",
+   "en": "Examples of image-based augmentations applied to a fully-sampled image.",
+   "zh": "图 1：施加在全采样图像上的图像域增广示例。"
+  },
+  {
+   "id": "S3.1.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S3.1.2",
+   "en": "k-space Augmentations",
+   "zh": "k 空间增广"
+  },
+  {
+   "id": "S3.1.2-p1",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "Instead of altering images, we inject controlled k-space artifacts to mimic realistic acquisition effects, focusing on thermal noise and rigid-body motion.",
+   "zh": "我们不修改图像，而是向 k 空间注入受控的伪影来模拟真实采集效应，重点关注热噪声与刚体运动。"
+  },
+  {
+   "id": "S3.1.2-h-noise",
+   "kind": "heading",
+   "level": 5,
+   "section": "S3.1.2",
+   "en": "Thermal Noise",
+   "zh": "热噪声"
+  },
+  {
+   "id": "S3.1.2-p2",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "Complex-valued thermal noise in MRI is well-approximated by additive white Gaussian noise on the k-space samples. Let y denote the fully-sampled k-space data. We generate a noise matrix ℰ∼𝒞𝒩(0,σ2𝐈) and inject it into k-space:",
+   "zh": "MRI 中的复值热噪声可以很好地近似为 k 空间样本上的加性高斯白噪声。设 $y$ 为全采样 k 空间数据，生成噪声矩阵 $\\mathcal{E}\\sim\\mathcal{CN}(0,\\sigma^{2}\\mathbf{I})$ 并注入 k 空间："
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "num": 5,
+   "section": "S3.1.2",
+   "latex": "y_{\\mathrm{noise}} = y + \\mathcal{E}",
+   "en": "$y_{\\mathrm{noise}} = y + \\mathcal{E}$ (5)",
+   "zh": "把复高斯噪声矩阵 $\\mathcal{E}$ 直接加到全采样 k 空间上，得到加噪版本。",
+   "aliases": [
+    "eq5"
+   ],
+   "note": "$\\mathcal{CN}(0,\\sigma^{2}\\mathbf{I})$ 表示实部与虚部独立、同方差 $\\sigma^{2}/2$ 的复高斯分布。"
+  },
+  {
+   "id": "S3.1.2-p3",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "The standard deviation σ is chosen from a discrete set σlight, σheavy that has been calibrated by a board-certified radiologist to reflect clinically observed SNR variations. After augmentation, the k-space is re-normalised so that each scan undergoes the same relative SNR change.",
+   "zh": "标准差 $\\sigma$ 从一个离散集合 $\\sigma_{\\mathrm{light}}$、$\\sigma_{\\mathrm{heavy}}$ 中取值，这两个值由具备资质的放射科医师校准，以反映临床观察到的 SNR 变化。增广之后会对 k 空间重新归一化，使每个扫描经历相同的相对 SNR 变化。"
+  },
+  {
+   "id": "S3.1.2-h-motion",
+   "kind": "heading",
+   "level": 5,
+   "section": "S3.1.2",
+   "en": "Rigid-body Motion",
+   "zh": "刚体运动"
+  },
+  {
+   "id": "S3.1.2-p4",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "Multi-shot sequences acquire different k-space lines in separate excitations. Rigid motion between shots introduces a 1-D translational displacement that manifests as a phase modulation along the phase-encoding direction. Let k=0,1,…,N-1 index the phase-encoding lines. For each shot we draw two independent uniform random variables ϕodd,ϕeven∼𝒰(-π,π) and apply the corresponding phase error:",
+   "zh": "多激发（multi-shot）序列在不同激励中采集不同的 k 空间行。激发之间的刚体运动相当于一维平移位移，表现为沿相位编码方向的相位调制。令 $k=0,1,\\dots,N-1$ 索引相位编码行；每个 shot 抽取两个独立的均匀随机变量 $\\phi_{\\mathrm{odd}},\\phi_{\\mathrm{even}}\\sim\\mathcal{U}(-\\pi,\\pi)$，施加对应的相位误差："
+  },
+  {
+   "id": "eq6",
+   "kind": "equation",
+   "num": 6,
+   "section": "S3.1.2",
+   "latex": "\\psi(k)=\\begin{cases} e^{\\,j\\phi_{\\mathrm{odd}}}, & k\\ \\text{odd},\\\\[6pt] e^{\\,j\\phi_{\\mathrm{even}}}, & k\\ \\text{even}. \\end{cases}",
+   "en": "$\\psi(k)=\\begin{cases} e^{\\,j\\phi_{\\mathrm{odd}}}, & k \\text{ odd},\\\\ e^{\\,j\\phi_{\\mathrm{even}}}, & k \\text{ even}.\\end{cases}$ (6)",
+   "zh": "奇数行统一乘一个相位 $e^{j\\phi_{\\mathrm{odd}}}$，偶数行统一乘另一个相位 $e^{j\\phi_{\\mathrm{even}}}$——这正是「奇偶行不一致」型鬼影的最小模型。",
+   "aliases": [
+    "eq6"
+   ],
+   "note": "真实多激发运动产生的位移随 shot 变化；这个模型把每行只分成奇/偶两类，是对 ghosting 的简化近似。"
+  },
+  {
+   "id": "S3.1.2-p5",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "The motion-corrupted k-space is then",
+   "zh": "受运动污染的 k 空间为"
+  },
+  {
+   "id": "eq7",
+   "kind": "equation",
+   "num": 7,
+   "section": "S3.1.2",
+   "latex": "y_{\\mathrm{motion}}(k,c)=\\psi(k)\\,y(k,c)\\quad\\forall c=1,\\dots,C",
+   "en": "$y_{\\mathrm{motion}}(k,c)=\\psi(k)\\,y(k,c)\\quad\\forall c=1,\\dots,C$ (7)",
+   "zh": "对每个线圈 $c=1,\\dots,C$ 与每条相位编码行 $k$，都乘上同一个相位因子 $\\psi(k)$；运动误差与线圈无关，因此所有线圈共享同一相位。",
+   "aliases": [
+    "eq7"
+   ],
+   "note": "乘性相位不会改变 k 空间幅度，只改变相位——但在多线圈并行成像中足以破坏线圈间的相干性，产生鬼影。"
+  },
+  {
+   "id": "S3.1.2-p6",
+   "kind": "paragraph",
+   "section": "S3.1.2",
+   "en": "This closed-form model allows us to generate realistic ghosting artefacts without the need for navigator echoes or prolonged scan times. We also provide an example of a k-space-augmented scan in Fig. 2.",
+   "zh": "这个闭式模型无需导航回波（navigator echo）或额外扫描时间，就能生成接近真实的鬼影伪影。图 2 给出了一个 k 空间增广后的示例。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S3.1.2",
+   "en": "Examples of k-space augmentations applied to a fully-sampled image.",
+   "zh": "图 2：施加在全采样图像上的 k 空间增广示例。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "3.2 VQ-Prompt",
+   "zh": "3.2 VQ-Prompt：瓶颈处的量化提示"
+  },
+  {
+   "id": "S3.2-p1",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "We introduce VQ-PromptBlock (Fig. 3d), a minimal VQ-VAE [11] submodule designed to preserve high-quality features learned from the training data. Following PromptBlock [17], we pass the vector-quantized codes through a lightweight multi-layer convolutional decoder and fuse them with the input via a residual connection. Since VQ-VAE [11] can introduce blur in generative tasks, we place VQ-PromptBlock only at the U-Net bottleneck.",
+   "zh": "我们提出 VQ-PromptBlock（图 3d），一个最小化的 VQ-VAE [11] 子模块，目的是保留从训练数据中学到的高质量特征。沿用 PromptBlock [17] 的做法，把向量量化后的编码送进一个轻量的多层卷积解码器，再通过残差连接与输入融合。由于 VQ-VAE [11] 在生成任务中容易引入模糊，我们只把 VQ-PromptBlock 放在 U-Net 的瓶颈处。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "3.3 Moero",
+   "zh": "3.3 Moero：分支网格与路由"
+  },
+  {
+   "id": "S3.3-p1",
+   "kind": "paragraph",
+   "section": "S3.3",
+   "en": "Inspired by MoE, we propose Moero, a multi-branch unrolled model where global representations guide branch routing, boosting expressivity with negligible training-time memory overhead. Moero comprises two components: Branch Grids and BranchNav.",
+   "zh": "受 MoE 启发，我们提出 Moero：一个多分支展开模型，由全局表示引导分支路由，以几乎可忽略的训练显存开销提升表达能力。Moero 由两部分组成：分支网格（Branch Grids）与分支导航（BranchNav）。"
+  },
+  {
+   "id": "S3.3.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S3.3.1",
+   "en": "Branch Grids",
+   "zh": "分支网格"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S3.3.1",
+   "en": "Overview of Moero. We extend VarNet to a 2D Branch Grid (a) with axes N_cascade and N_branch. Each cascade (b) contains a Grid Unit Network (c) and shares one embedding module (Shared VQ Prompt); the previous cascade's embedding routes the next. The Grid Unit U-Net is augmented with Shared VQ Prompt (d), a bottleneck (e), and a Figure Prompt (following PromptMR [18, 17]). Shared VQ Prompt uses pixel-level features, whereas Figure Prompt operates in image space.",
+   "zh": "图 3：Moero 总览。我们把 VarNet 扩展成以 $N_{\\mathrm{cascade}}$ 与 $N_{\\mathrm{branch}}$ 为两轴的二维分支网格（a）。每一级（b）包含一个网格单元网络（c），并在级内共享一个嵌入模块（Shared VQ Prompt）；上一级的嵌入结果用于路由下一级。网格单元的 U-Net 被加上 Shared VQ Prompt（d）、一个瓶颈模块（e）以及 Figure Prompt（沿用 PromptMR [18, 17]）。Shared VQ Prompt 使用像素级特征，而 Figure Prompt 工作在图像空间。"
+  },
+  {
+   "id": "S3.3.1-p1",
+   "kind": "paragraph",
+   "section": "S3.3.1",
+   "en": "Branch Grids adopt a Mixture-of-Experts (MoE) design: BranchNav performs sparse routing, activating a single path per forward pass, so parameters scale while compute/memory remain nearly constant. Each path specializes to a distribution mode, and each Grid Unit retains only the parameters needed for its assigned center, yielding compact, task-focused experts.",
+   "zh": "分支网格采用专家混合（MoE）设计：BranchNav 执行稀疏路由，每次前向只激活一条路径，因此参数量可以扩展而计算/显存几乎不变。每条路径专门适配一种分布模式，每个网格单元只保留其所属中心所需的参数，从而形成紧凑、聚焦于特定任务的专家。"
+  },
+  {
+   "id": "S3.3.1-p2",
+   "kind": "paragraph",
+   "section": "S3.3.1",
+   "en": "Each Grid Unit uses the Shared VQ Prompt embedding module to encode the image into a fixed-length token-frequency vector wordfreq∈𝐑Lword. wordfreq counts the occurrences of each VQ codebook token (a normalized histogram) and serves as the expert-clustering feature. This vector routes the next cascade; for the first cascade, routing is determined by the wordfreq produced by the sensitivity-map network.",
+   "zh": "每个网格单元用 Shared VQ Prompt 嵌入模块把图像编码成定长的词频向量 $\\mathrm{word\\ frequency}\\in\\mathbf{R}^{L_{\\mathrm{word}}}$。$\\mathrm{word\\ frequency}$ 统计每个 VQ 码本符号出现的次数（归一化直方图），充当专家聚类的特征。该向量用于路由下一级；对第一级而言，路由由敏感度图网络产生的 $\\mathrm{word\\ frequency}$ 决定。"
+  },
+  {
+   "id": "S3.3.1-p3",
+   "kind": "paragraph",
+   "section": "S3.3.1",
+   "en": "The calculation of wordfreq is as follows:",
+   "zh": "$\\mathrm{word\\ frequency}$ 的计算方式如下："
+  },
+  {
+   "id": "eq8",
+   "kind": "equation",
+   "num": 8,
+   "section": "S3.3.1",
+   "latex": "\\mathrm{word\\ frequency} = \\frac{\\mathrm{bincount}\\left(\\mathrm{VectorQuantize}(\\mathbf{x}).\\mathrm{index}\\right)}{N_{\\mathrm{pix}}}",
+   "en": "$\\mathrm{word\\ frequency} = \\frac{\\mathrm{bincount}\\left(\\mathrm{VectorQuantize}(\\mathbf{x}).\\mathrm{index}\\right)}{N_{\\mathrm{pix}}}$ (8)",
+   "zh": "先用 VQ 把每个像素量化成码字下标，再统计每个下标出现次数（bincount），除以像素总数 $N_{\\mathrm{pix}}$ 做归一化。",
+   "aliases": [
+    "eq8"
+   ],
+   "note": "得到的向量长度等于码本大小（本文 1024），因此每个分支的「指纹」只有 1024 维。"
+  },
+  {
+   "id": "S3.3.1-p4",
+   "kind": "paragraph",
+   "section": "S3.3.1",
+   "en": "where Npix is the number of pixels in x.",
+   "zh": "其中 $N_{\\mathrm{pix}}$ 是 $x$ 中的像素数。"
+  },
+  {
+   "id": "S3.3.1-h-share",
+   "kind": "heading",
+   "level": 5,
+   "section": "S3.3.1",
+   "en": "Weights Sharing",
+   "zh": "权重共享"
+  },
+  {
+   "id": "S3.3.1-p5",
+   "kind": "paragraph",
+   "section": "S3.3.1",
+   "en": "To ensure a consistent clustering feature space across branches, all experts within each cascade (each column in Fig. 3a) share the same VQ-PromptBlock and a common codebook. All other parameters are expert-specific and not shared.",
+   "zh": "为保证跨分支的聚类特征空间一致，每一级内的所有专家（图 3a 中的每一列）共享同一个 VQ-PromptBlock 与同一份码本。除此之外的参数都由各专家独占、不共享。"
+  },
+  {
+   "id": "S3.3.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S3.3.2",
+   "en": "BranchNav",
+   "zh": "BranchNav：路由与均衡"
+  },
+  {
+   "id": "S3.3.2-p1",
+   "kind": "paragraph",
+   "section": "S3.3.2",
+   "en": "BranchNav serves as the sparse Mixture of Experts (MoE) router. It outputs a binary mask of length Nbranch, indicating which branch ibranch is activated. To initialize the Cluster Kernel, BranchNav buffers up to Nbuffer word frequency vectors of length Lword and estimates the cluster centers. It also tracks the per-center routing counts Crouting. Once centers are initialized, BranchNav routes using the Cluster Kernel's assignments; otherwise, it selects the least-used branch via argmin(Crouting). The computational rules are as follows:",
+   "zh": "BranchNav 是稀疏专家混合（MoE）的路由器。它输出长度为 $N_{\\mathrm{branch}}$ 的二值掩码，指示激活哪一条分支 $i_{\\mathrm{branch}}$。为初始化聚类核，BranchNav 缓冲最多 $N_{\\mathrm{buffer}}$ 个长度为 $L_{\\mathrm{word}}$ 的词频向量并估计聚类中心；同时记录每个中心被路由的次数 $C_{\\mathrm{routing}}$。中心初始化完成后，BranchNav 按聚类核的分配结果路由；否则用 $\\arg\\min(C_{\\mathrm{routing}})$ 选择被使用最少的分支。计算规则如下："
+  },
+  {
+   "id": "eq9",
+   "kind": "equation",
+   "num": 9,
+   "section": "S3.3.2",
+   "latex": "\\mathrm{route}(\\mathrm{word\\ frequency})=\\begin{cases}\\mathop{\\mathrm{arg\\,min}}(C_{\\mathrm{routing}}), & \\text{if } \\frac{\\max(C_{\\mathrm{routing}})}{\\min(C_{\\mathrm{routing}})}>3 \\text{ or kernel is not initialized},\\\\[6pt] \\mathrm{Kernel}(\\mathrm{word\\ frequency}), & \\text{otherwise}.\\end{cases}",
+   "en": "$\\mathrm{route}(\\mathrm{word\\ frequency})=\\begin{cases}\\mathop{\\mathrm{arg\\,min}}(C_{\\mathrm{routing}}), & \\text{if } \\frac{\\max(C_{\\mathrm{routing}})}{\\min(C_{\\mathrm{routing}})}>3 \\text{ or kernel not initialized},\\\\ \\mathrm{Kernel}(\\mathrm{word\\ frequency}), & \\text{otherwise}.\\end{cases}$ (9)",
+   "zh": "当某个专家被路由的次数不到最常用专家的三分之一（比值 $>3$），或聚类核尚未初始化时，强制把样本派给使用最少的分支；否则按聚类核的判定结果走。",
+   "aliases": [
+    "eq9"
+   ],
+   "note": "这是一个「先保均衡、再谈专精」的规则：阈值 3 是硬编码的，不是学出来的。"
+  },
+  {
+   "id": "S3.3.2-p2",
+   "kind": "paragraph",
+   "section": "S3.3.2",
+   "en": "BranchNav prioritizes balanced routing: if an expert has abnormally few routed samples, it is selected first; otherwise, BranchNav follows the clustering assignment. To ensure that the expert assignments for the same sample remain stable, BranchNav does not buffer any samples during the first epoch.",
+   "zh": "BranchNav 优先保证路由均衡：若某专家被分到的样本异常少，就优先选它；否则按聚类结果分配。为保证同一样本的专家分配稳定，BranchNav 在第一个 epoch 内不缓冲任何样本。"
+  },
+  {
+   "id": "S3.3.2-p3",
+   "kind": "paragraph",
+   "section": "S3.3.2",
+   "en": "To simplify training, we adopt a non-learned clustering core using k-means. To mitigate sparsity in high-dimensional spaces, we employ Cosine Similarity as the distance metric.",
+   "zh": "为简化训练，聚类核心采用不学习的 k-means。为缓解高维空间的稀疏性问题，使用余弦相似度作为距离度量。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Experiments",
+   "zh": "4 实验"
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.1",
+   "en": "4.1 Data",
+   "zh": "4.1 数据"
+  },
+  {
+   "id": "S4.1-p1",
+   "kind": "paragraph",
+   "section": "S4.1",
+   "en": "We use CMRxRecon25: 1,384 k-space volumes spanning cine, T1/T2 mapping, LGE, phase-contrast, T1w/T2w, perfusion, and dark-blood. Data were acquired on Siemens/GE/UIH scanners at six sites with harmonized protocols, covering 2/3/4-chamber LAX, SAX stacks, LVOT, and aortic views. Training uses fully sampled data; inference uses undersampled data from two additional centers with pathologies to assess generalization to unseen hardware and anomalie.",
+   "zh": "我们使用 CMRxRecon25：共 1,384 个 k 空间体数据，覆盖电影、T1/T2 mapping、LGE、相位对比、T1w/T2w、灌注与黑血序列。数据来自六个中心的 Siemens/GE/UIH 扫描仪，协议已统一，覆盖 2/3/4 腔长轴、短轴堆栈、LVOT 与主动脉视图。训练使用全采样数据；推理使用另外两个中心带有病变的欠采样数据，以评估对未见硬件与异常的泛化能力〔原文结尾 \"anomalie\" 为笔误〕。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.2",
+   "en": "4.2 Training Details",
+   "zh": "4.2 训练细节"
+  },
+  {
+   "id": "S4.2-p1",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "We resample the dataset using an adaptive sample-balancing sampler. The draw count for each sample is determined by the following weight:",
+   "zh": "我们用自适应样本均衡采样器重采样数据集。每个样本被抽取的次数由下面的权重决定："
+  },
+  {
+   "id": "eq10",
+   "kind": "equation",
+   "num": 10,
+   "section": "S4.2",
+   "latex": "\\mathrm{weight}\\leftarrow \\mathrm{weight}\\cdot\\left[\\,1+\\left(\\frac{N/n_r}{c_r\\!\\left(f_r(i)\\right)}-1\\right)\\cdot 0.8\\,\\right]",
+   "en": "$\\mathrm{weight}\\leftarrow \\mathrm{weight}\\cdot\\Big[\\,1+\\Big(\\frac{N/n_r}{c_r\\!\\big(f_r(i)\\big)}-1\\Big)\\cdot 0.8\\,\\Big]$ (10)",
+   "zh": "$N$ 是样本总数，$n_{r}$ 是类别 $r$ 下的组数，$f_{r}(i)$ 是样本 $i$ 所属的组，$c_{r}(g)$ 是组 $g$ 的大小。括号内是「平均组大小 / 该组实际大小」，再乘 0.8 削弱放大倍数。",
+   "aliases": [
+    "eq10"
+   ],
+   "note": "直观理解：组越小，权重越大；0.8 的系数避免稀有组被过度重复，从而在均衡与过拟合之间折中。"
+  },
+  {
+   "id": "S4.2-p2",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "where N is the total number of samples, nr is the number of groups under category r, fr(i) denotes the group of sample i, and cr(g) denotes the size (count) of group g.",
+   "zh": "其中 $N$ 是样本总数，$n_{r}$ 是类别 $r$ 下的组数，$f_{r}(i)$ 表示样本 $i$ 所属的组，$c_{r}(g)$ 表示组 $g$ 的大小（计数）。"
+  },
+  {
+   "id": "S4.2-p3",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "During each training iteration, one undersampling mask {Uniform, kt-Gaussian, kt-Radial} is randomly generated with acceleration {4, 8, 10, 12, 16, 20, 24}. All masks use 20 autocalibration (ACS) lines.",
+   "zh": "每个训练迭代随机生成一种欠采样掩码 {Uniform, kt-Gaussian, kt-Radial}，加速倍数为 {4, 8, 10, 12, 16, 20, 24}。所有掩码都保留 20 条自校准（ACS）行。"
+  },
+  {
+   "id": "S4.2-p4",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "We conduct ablation experiments. The baseline and augmentation settings strictly follow the original PromptMR-plus [18]. We evaluate two variants, baseline with VQPromptBlock, and Moero, against the baseline. To control variables, all models use a 3 levels U-Net with channels [72, 96, 120] and 12 cascades, matching the baseline. The VQ-Prompt codebook size is set to the smallest value that avoids large VQ-loss oscillations during training; here, it is 1024.",
+   "zh": "我们进行消融实验。基线设置与增广设置严格沿用原版 PromptMR-plus [18]。我们比较两个变体——基线 + VQPromptBlock、以及 Moero——与基线的差异。为控制变量，所有模型都使用 3 层 U-Net、通道数 [72, 96, 120]、12 级展开，与基线保持一致。VQ-Prompt 的码本大小取「训练中 VQ 损失不再剧烈震荡」的最小值，这里为 1024。"
+  },
+  {
+   "id": "S4.2-p5",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "All experiments were run on 8 NVIDIA-A100 GPUs. Data-augmentation experiments were trained for 12 epochs. Model-augmentation experiments were trained for 12, 18, and 24 epochs to assess performance at different stages of overfitting. Due to limited resources, we stopped extending experiments once pronounced overfitting was observed.",
+   "zh": "所有实验都在 8 块 NVIDIA A100 上运行。数据增广实验训练 12 个 epoch；模型增广实验训练 12、18、24 个 epoch，以观察不同过拟合阶段的表现。受资源限制，一旦观察到明显过拟合就不再继续延长训练。"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.3",
+   "en": "4.3 Results and Discussions",
+   "zh": "4.3 结果与讨论"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S4.3",
+   "en": "Results of data enhancement experiments",
+   "zh": "表 1：数据增广实验结果。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "num": 2,
+   "section": "S4.3",
+   "en": "Results of model-variant experiments (SSIM, memory, and iteration rate). rare denotes classes with few samples, and fresh denotes sample categories that were not used during training.",
+   "zh": "表 2：模型变体实验结果（SSIM、显存与迭代速率）。rare 表示样本很少的类别，fresh 表示训练中未使用过的样本类别。"
+  },
+  {
+   "id": "S4.3-p1",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "In small dataset testing, the combined augmentation of motion and noise on k-space datasets achieves better results than single noise augmentation, single motion augmentation, or image augmentation. However, on the large-scale benchmark (Tab. 1) the same strategy degrades the metrics. Additionally, we observed that the data-augmentation ratio strongly influences test performance: if set too low, gains are negligible; if set too high, severe distortion degrades training quality. Careful tuning of this parameter is therefore critical.",
+   "zh": "在小数据集测试中，k 空间上「运动 + 噪声」的组合增广优于单独加噪声、单独加运动或图像域增广。但在大规模基准上（表 1），同一策略反而使指标下降。此外我们观察到，增广比例强烈影响测试性能：设得太低收益可忽略，设得太高则严重失真、拖累训练质量。因此这个参数需要仔细调。"
+  },
+  {
+   "id": "S4.3-p2",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "We plan to conduct some research on data generation in the future, generating data with cross-center characteristics, and then using this data in subsequent deep learning model training. The trained model is theoretically expected to have a certain cross-center inference capability.",
+   "zh": "我们计划未来研究数据生成：生成带有跨中心特征的数据，再把这类数据用于后续的深度学习训练。理论上，这样训练出的模型应当具备一定的跨中心推理能力。"
+  },
+  {
+   "id": "S4.3-p3",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "In the model-augmentation experiments (Tab. 2), both the baseline and the VQPrompt-augmented variant plateau after epoch 12, with virtually no further reduction in loss. In contrast, Moero continues to exhibit a steady, albeit slow, decline. Given its prohibitive runtime (over 4 days) and limited experimental resources, we stopped the experiment at epoch 24.",
+   "zh": "在模型增广实验（表 2）中，基线与加入 VQPrompt 的变体都在第 12 个 epoch 之后进入平台期，损失几乎不再下降；相反，Moero 仍呈现稳定但缓慢的下降。考虑到其难以承受的运行时间（超过 4 天）与有限的实验资源，我们在第 24 个 epoch 停止了实验。"
+  },
+  {
+   "id": "S4.3-p4",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Additionally, in our experiments (Tab. 2), the overfitting caused by MoE did not materially degrade generalization on few-shot or out-of-distribution samples, and performance remained in line with the baseline trend rather than deviating from it.",
+   "zh": "此外，在我们的实验（表 2）中，MoE 带来的过拟合并未实质性地降低少样本或分布外样本上的泛化能力，其表现与基线趋势一致，而没有偏离。"
+  },
+  {
+   "id": "S4.3-p5",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Introducing the VQPromptBlock yields a slight performance improvement, suggesting that vector quantization is promising for MRI reconstruction. However, the current evidence is limited; additional ablation studies and cross-validation are needed to rule out noise and confounding effects.",
+   "zh": "引入 VQPromptBlock 带来轻微的性能提升，说明向量量化对 MRI 重建有潜力。但目前证据有限，还需要更多消融与交叉验证来排除噪声与混杂因素。"
+  },
+  {
+   "id": "S4.3-p6",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Because Moero uses a sparse MoE strategy and training-time memory in image generation is dominated by the autograd graph, its GPU memory usage increases only modestly relative to the baseline. However, training sparse networks in PyTorch requires detecting unused parameters on every iteration, and the resulting gradient synchronization overhead reduces iteration throughput, even for experts that are not activated by the current batch. Additionally, with 2 experts, Moero requires roughly 1.5x as many iterations as the baseline; with 4 experts, about 2x. While it is encouraging that iteration count does not scale linearly with the number of experts, the wall-clock time remains difficult to justify under our current constraints. Therefore, improving the efficiency of MoE training is a promising direction for Moero.",
+   "zh": "由于 Moero 采用稀疏 MoE 策略，而图像生成类训练中的显存主要由自动求导图决定，其 GPU 显存相对基线只是小幅增加。但在 PyTorch 中训练稀疏网络需要在每次迭代时检测未使用参数，由此带来的梯度同步开销会降低迭代吞吐——即使某些专家在当前批次中并未被激活。此外，2 个专家时 Moero 需要的迭代数约为基线的 1.5 倍，4 个专家时约为 2 倍。迭代数没有随专家数线性增长是好事，但在当前的资源约束下，实际耗时仍难以合理化。因此，提升 MoE 训练效率是 Moero 一个有前景的方向。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5 Conclusion",
+   "zh": "5 结论"
+  },
+  {
+   "id": "S5-p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We explored two complementary directions for multi-contrast CMR reconstruction: data-space augmentation (DualSpace-CMR) and model-capacity scaling (VQ-Prompt, Moero). On small datasets, k-space motion+noise helped; on the large benchmark it hurt, underscoring sensitivity to augmentation ratio and schedule. VQ-Prompt delivered small, consistent gains with negligible memory; Moero improved steadily after epoch 12 and retained baseline-like few-shot/OOD generalization despite mild overfitting. Memory overhead was modest, but sparse routing slowed PyTorch throughput, making wall-clock time the bottleneck.",
+   "zh": "我们探索了多对比度 CMR 重建的两个互补方向：数据空间增广（DualSpace-CMR）与模型容量扩展（VQ-Prompt、Moero）。在小数据集上，k 空间的运动 + 噪声增广有效；在大规模基准上则有害，凸显出对增广比例与调度的敏感性。VQ-Prompt 以可忽略的显存带来小幅、稳定的提升；Moero 在第 12 个 epoch 之后仍稳步改善，并在轻度过拟合的情况下保持了与基线相当的少样本/分布外泛化。显存开销不大，但稀疏路由拖慢了 PyTorch 吞吐，使实际耗时成为瓶颈。"
+  },
+  {
+   "id": "bib-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "bib",
+   "en": "References",
+   "zh": "参考文献"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "图像域增广：同一张全采样心脏图上的七种几何变换",
+   "caption": "图 1：施加在全采样图像上的图像域增广示例（Base 为原图）。",
+   "labels": [
+    {
+     "en": "Base",
+     "zh": "原图"
+    },
+    {
+     "en": "Translation",
+     "zh": "平移"
+    },
+    {
+     "en": "Rotation",
+     "zh": "旋转"
+    },
+    {
+     "en": "Scaling",
+     "zh": "缩放"
+    },
+    {
+     "en": "Shearing",
+     "zh": "剪切"
+    },
+    {
+     "en": "Fliph",
+     "zh": "水平翻转"
+    },
+    {
+     "en": "Flipv",
+     "zh": "垂直翻转"
+    },
+    {
+     "en": "Rot90",
+     "zh": "旋转 90°"
+    }
+   ],
+   "section": "S3.1.1",
+   "source": "image_augment.png（arXiv 源包原图）",
+   "image": "moero-assets/figure-01.webp",
+   "original": "moero-assets/figure-01.webp",
+   "read": [
+    "八张子图来自同一条全采样 cine 切片，只有几何变换不同，因此能直接看出「哪类变换会改变心脏的朝向与比例」。",
+    "旋转与翻转把四腔/两腔切面变成不在训练分布里的视图——这正是作者想要的样本多样化。",
+    "缩放与剪切会让心腔面积与壁厚发生整体变化，这类变化在真实采集里对应不同患者的心脏尺寸与定位偏差。",
+    "图里没有展示弹性形变，虽然正文把它列为第二类图像域增广。"
+   ],
+   "takeaway": "这张图的用处不是证明增广有效，而是说明增广覆盖了哪些「与诊断无关、但会改变像素统计」的变换。",
+   "boundary": "单张示例图不能说明变换的强度分布；正文也没有给出每种变换的采样概率。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "k 空间增广：运动相位与热噪声注入后的重建图",
+   "caption": "图 2：施加在全采样图像上的 k 空间增广示例（Baseline 为原图）。",
+   "labels": [
+    {
+     "en": "Baseline",
+     "zh": "基线（无增广）"
+    },
+    {
+     "en": "Motion",
+     "zh": "运动相位"
+    },
+    {
+     "en": "Noise",
+     "zh": "热噪声"
+    }
+   ],
+   "section": "S3.1.2",
+   "source": "k_space_augment.png（arXiv 源包原图）",
+   "image": "moero-assets/figure-02.webp",
+   "original": "moero-assets/figure-02.webp",
+   "read": [
+    "三幅图都经过同一套重建流程，差别只在注入 k 空间的扰动类型。",
+    "Motion 一栏的差异很轻——按式 (6)(7)，奇偶行相位差只产生低对比度的鬼影，不会像严重运动那样整幅模糊。",
+    "Noise 一栏整体变暗、颗粒感增强；这是因为加噪后重新归一化，等效 SNR 被压低。",
+    "仅凭这三幅图无法量化扰动强度（$\\sigma$ 的两个档位、相位分布都未在图中标出）。"
+   ],
+   "takeaway": "k 空间增广的价值在于「不动解剖结构，只改采集端的物理量」，因此增广后的数据仍然满足前向模型。",
+   "boundary": "式 (6) 把运动简化成奇/偶两类相位，真实的多激发运动更接近逐 shot 的随机相位；这张图不能当作运动伪影的真实分布。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "Moero 总览：二维分支网格 + 级内共享 VQ 提示 + 路由",
+   "caption": "图 3：Moero 总览。（a）以 $N_{\\mathrm{cascade}}$ 与 $N_{\\mathrm{branch}}$ 为轴的二维分支网格；（b）一级展开；（c）网格单元网络；（d）Shared VQ Prompt；（e）瓶颈模块。",
+   "labels": [
+    {
+     "en": "Branch Grids",
+     "zh": "分支网格"
+    },
+    {
+     "en": "Cascade",
+     "zh": "展开级"
+    },
+    {
+     "en": "Grid Unit",
+     "zh": "网格单元"
+    },
+    {
+     "en": "Shared VQ Prompt",
+     "zh": "共享 VQ 提示"
+    },
+    {
+     "en": "Bottle Neck",
+     "zh": "瓶颈模块"
+    },
+    {
+     "en": "Figure Prompt",
+     "zh": "图形提示"
+    },
+    {
+     "en": "word freq",
+     "zh": "词频向量"
+    },
+    {
+     "en": "BranchNav",
+     "zh": "分支导航（路由）"
+    },
+    {
+     "en": "add",
+     "zh": "相加"
+    },
+    {
+     "en": "repeat",
+     "zh": "重复"
+    }
+   ],
+   "section": "S3.3.1",
+   "source": "graph-v2.png（arXiv 源包原图）",
+   "image": "moero-assets/figure-03.webp",
+   "original": "moero-assets/figure-03.webp",
+   "read": [
+    "（a）每一行是一个展开级，每一列是一个专家；同一列里的 A/B/C/D 是四个不同的专家，箭头标出的是一条被激活的路径。",
+    "（b）一级内部：上一级的图像状态先经过 BranchNav（圆圈里一横的符号）决定走哪个 Grid Unit，两个分支的输出再相加后进入下一级。",
+    "（c）网格单元是一个时序 U-Net：Down → conv → Up，瓶颈处接 Shared VQ Prompt，Up 的输出再与 Figure Prompt 相加。",
+    "（d）Shared VQ Prompt 的结构是 conv → 向量量化 → conv，量化前后的差以残差形式回传（grad 弧线），并把 word freq 输出给路由器。",
+    "（e）瓶颈模块把输入与 VQ 特征 concat，经 Linear 与 conv 后输出；这一设计是为控制参数量的。",
+    "虚线表示 no-grad 连接：word freq 只用于路由，不通过它回传梯度。"
+   ],
+   "takeaway": "整张图的核心是「级内共享嵌入、级间稀疏路由」：参数随分支数增长，但每次前向只走一条路径。",
+   "boundary": "图里画了 4 个分支，正文实验同时给了 branch=2 与 branch=4；图没有标出实际激活的是哪个分支，也没有画出 k-means 路由器内部的缓冲与聚类过程。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "数据增广：大规模基准上三种设置的指标",
+   "caption": "表 1：数据增广实验结果（CMRxRecon25 大规模基准）。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "方法",
+      "SSIM",
+      "PSNR",
+      "NMSE"
+     ],
+     "rows": [
+      [
+       "PromptMR+（基线）",
+       "0.836",
+       "30.413",
+       "0.028"
+      ],
+      [
+       "PromptMR+ + k-space 增广",
+       "0.824",
+       "29.803",
+       "0.030"
+      ],
+      [
+       "PromptMR+ + 图像域增广",
+       "0.816",
+       "29.795",
+       "0.043"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "两行增广都不如基线：k-space 增广掉 0.012 SSIM / 0.61 dB，图像域增广掉 0.020 SSIM / 0.62 dB。",
+    "NMSE 的恶化更明显：图像域增广从 0.028 升到 0.043，接近基线的 1.5 倍。",
+    "三种设置都是 12 个 epoch，因此差异不能归因于训练时长。",
+    "表里没有标准差、没有多种子，也没有报告加速倍数分层结果。"
+   ],
+   "takeaway": "在 1,384 个体量的大基准上，增广没有带来收益；这与正文「小数据集上有效」的说法并列，构成全文最有价值的一条负结果。",
+   "note": "原表标题为 Results of data enhancement experiments；指标为单一数值，未给方差。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "模型变体：SSIM、显存与迭代速率",
+   "caption": "表 2：模型变体实验结果（SSIM、显存与迭代速率）。rare 表示样本很少的类别，fresh 表示训练中未使用过的样本类别。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "方法",
+      "SSIM-total",
+      "SSIM-rare",
+      "SSIM-fresh",
+      "显存 均值+峰值（训练）",
+      "迭代/秒"
+     ],
+     "rows": [
+      [
+       "PromptMR+（基线，epoch 12）",
+       "0.836",
+       "0.739",
+       "0.786",
+       "33.67+1.95 (GB)",
+       "1.27"
+      ],
+      [
+       "基线 + VQPrompt（epoch 12）",
+       "0.8442",
+       "0.7565",
+       "0.7989",
+       "33.95+2.42 (GB)",
+       "1.18"
+      ],
+      [
+       "基线 + VQPrompt（epoch 18）",
+       "0.8445",
+       "0.7595",
+       "0.801",
+       "~",
+       "~"
+      ],
+      [
+       "Moero（2 分支，epoch 12）",
+       "0.828",
+       "0.733",
+       "0.78",
+       "34.18+2.57 (GB)",
+       "0.98"
+      ],
+      [
+       "Moero（4 分支，epoch 12）",
+       "0.806",
+       "0.71",
+       "0.753",
+       "36.62+3.26 (GB)",
+       "0.86"
+      ],
+      [
+       "Moero（4 分支，epoch 18）",
+       "0.826",
+       "0.737",
+       "0.779",
+       "~",
+       "~"
+      ],
+      [
+       "Moero（4 分支，epoch 24）",
+       "0.834",
+       "0.744",
+       "0.786",
+       "~",
+       "~"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "VQPrompt 是表里唯一全面优于基线的变体：total 0.8445 vs 0.836，rare 0.7595 vs 0.739，fresh 0.801 vs 0.786，而显存只多 0.28 GB 均值、0.47 GB 峰值。",
+    "Moero 4 分支在 epoch 12 明显掉点（0.806），到 epoch 24 才追到 0.834，仍低于基线 0.836，更低于 VQPrompt 的 0.8445。",
+    "Moero 4 分支的训练显存均值 36.62 GB、峰值 3.26 GB，相对基线（33.67+1.95）分别 +8.8% 与 +67%。",
+    "迭代速率从 1.27 降到 0.86 iter/s（0.68 倍）；作者又说 4 分支需要约 2 倍迭代数，两者相乘约为基线的 3 倍实际耗时。",
+    "~ 表示作者没有重复报告；epoch 18/24 的显存与速率没有给出。"
+   ],
+   "takeaway": "这张表给出的结论与标题相反：在同等训练轮数下，容量更大的 MoE 并没有赢过「只加一个 VQ 提示」的轻量方案，而且把训练时间推到了 4 天以上。",
+   "note": "原表把方法名拆成两行（方法/设置），此处合并为一个单元格；其余数值逐字保留。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "MoDL: model-based deep learning architecture for inverse problems",
+   "en": "H. K. Aggarwal, M. P. Mani, and M. Jacob (2018) MoDL: model-based deep learning architecture for inverse problems. IEEE Transactions on Medical Imaging 38(2), pp. 394–405.",
+   "zhTitle": "MoDL：面向逆问题的模型驱动深度学习架构"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "A transfer-learning approach for accelerated MRI using deep neural networks",
+   "en": "S. U. H. Dar, M. Özbey, A. B. Çatlı, and T. Çukur (2020) A transfer-learning approach for accelerated MRI using deep neural networks. Magnetic Resonance in Medicine 84(2), pp. 663–685.",
+   "zhTitle": "用深度神经网络做加速 MRI 的迁移学习方法"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "Sparse mixture-of-experts for non-uniform noise reduction in MRI images",
+   "en": "Z. Deng and J. Campbell (2025) Sparse mixture-of-experts for non-uniform noise reduction in MRI images. In 2025 IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW), pp. 260–268.",
+   "zhTitle": "面向 MRI 图像非均匀降噪的稀疏专家混合"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "Vortex: physics-driven data augmentations using consistency training for robust accelerated MRI reconstruction",
+   "en": "A. D. Desai, B. Gunel, B. M. Ozturkler, H. Beg, S. Vasanawala, B. A. Hargreaves, C. Ré, J. M. Pauly, and A. S. Chaudhari (2021) Vortex: physics-driven data augmentations using consistency training for robust accelerated MRI reconstruction. arXiv preprint arXiv:2111.02549.",
+   "zhTitle": "Vortex：用一致性训练的物理驱动数据增广实现稳健的加速 MRI 重建"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "Data augmentation for deep learning based accelerated MRI reconstruction with limited data",
+   "en": "Z. Fabian, R. Heckel, and M. Soltanolkotabi (2021) Data augmentation for deep learning based accelerated MRI reconstruction with limited data. In International Conference on Machine Learning, pp. 3057–3067.",
+   "zhTitle": "小数据下基于深度学习的加速 MRI 重建的数据增广"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "LLM task interference: an initial study on the impact of task-switch in conversational history",
+   "en": "A. Gupta, I. Sheth, V. Raina, M. Gales, and M. Fritz (2024) LLM task interference: an initial study on the impact of task-switch in conversational history. arXiv:2402.18216.",
+   "zhTitle": "大语言模型的任务干扰：对话历史中任务切换影响的初步研究"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "Compressed-sensing MRI with random encoding",
+   "en": "J. P. Haldar, D. Hernando, and Z. Liang (2010) Compressed-sensing MRI with random encoding. IEEE Transactions on Medical Imaging 30(4), pp. 893–903.",
+   "zhTitle": "随机编码的压缩感知 MRI"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "Self-supervised MRI reconstruction with unrolled diffusion models",
+   "en": "Y. Korkmaz, T. Cukur, and V. M. Patel (2023) Self-supervised MRI reconstruction with unrolled diffusion models. In International Conference on Medical Image Computing and Computer-Assisted Intervention, pp. 491–501.",
+   "zhTitle": "用展开扩散模型做自监督 MRI 重建"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "Deep generative adversarial neural networks for compressive sensing MRI",
+   "en": "M. Mardani, E. Gong, J. Y. Cheng, S. S. Vasanawala, G. Zaharchuk, L. Xing, and J. M. Pauly (2018) Deep generative adversarial neural networks for compressive sensing MRI. IEEE Transactions on Medical Imaging 38(1), pp. 167–179.",
+   "zhTitle": "用于压缩感知 MRI 的深度生成对抗网络"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "Generalizable deep MRI reconstruction with cross-site data synthesis",
+   "en": "V. A. Nezhad, G. Elmas, F. Arslan, B. Kabaş, and T. Çukur (2024) Generalizable deep MRI reconstruction with cross-site data synthesis. In 2024 32nd Signal Processing and Communications Applications Conference (SIU), pp. 1–4.",
+   "zhTitle": "用跨站点数据合成实现可泛化的深度 MRI 重建"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "Generating diverse high-fidelity images with VQ-VAE-2",
+   "en": "A. Razavi, A. van den Oord, and O. Vinyals (2019) Generating diverse high-fidelity images with VQ-VAE-2. arXiv:1906.00446.",
+   "zhTitle": "用 VQ-VAE-2 生成多样化的高保真图像"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "A survey on image data augmentation for deep learning",
+   "en": "C. Shorten and T. M. Khoshgoftaar (2019) A survey on image data augmentation for deep learning. Journal of Big Data 6(1), pp. 1–48.",
+   "zhTitle": "深度学习图像数据增广综述"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "End-to-end variational networks for accelerated MRI reconstruction",
+   "en": "A. Sriram, J. Zbontar, T. Murrell, A. Defazio, C. L. Zitnick, N. Yakubova, F. Knoll, and P. Johnson (2020) End-to-end variational networks for accelerated MRI reconstruction. arXiv:2004.06688.",
+   "zhTitle": "面向加速 MRI 重建的端到端变分网络"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "Neural discrete representation learning",
+   "en": "A. van den Oord, O. Vinyals, and K. Kavukcuoglu (2018) Neural discrete representation learning. arXiv:1711.00937.",
+   "zhTitle": "神经离散表示学习"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "MoEDiff-sr: mixture of experts-guided diffusion model for region-adaptive MRI super-resolution",
+   "en": "Z. Wang, Y. Ru, A. Chetouani, F. Chen, F. Bauer, L. Zhang, D. Hans, R. Jennane, M. Jarraya, and Y. H. Chen (2025) MoEDiff-sr: mixture of experts-guided diffusion model for region-adaptive MRI super-resolution. arXiv:2504.07308.",
+   "zhTitle": "MoEDiff-sr：专家混合引导的扩散模型用于区域自适应 MRI 超分"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "One for multiple: physics-informed synthetic data boosts generalizable deep learning for fast MRI reconstruction",
+   "en": "Z. Wang, X. Yu, C. Wang, W. Chen, J. Wang, Y. Chu, H. Sun, R. Li, P. Li, F. Yang, et al. (2025) One for multiple: physics-informed synthetic data boosts generalizable deep learning for fast MRI reconstruction. Medical Image Analysis, pp. 103616.",
+   "zhTitle": "一管多：物理信息合成数据提升快速 MRI 重建的可泛化深度学习"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "Fill the k-space and refine the image: prompting for dynamic and multi-contrast MRI reconstruction",
+   "en": "B. Xin, M. Ye, L. Axel, and D. N. Metaxas (2023) Fill the k-space and refine the image: prompting for dynamic and multi-contrast MRI reconstruction. arXiv:2309.13839.",
+   "zhTitle": "填 k 空间、精修图像：面向动态与多对比 MRI 重建的提示方法"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "Rethinking deep unrolled model for accelerated MRI reconstruction",
+   "en": "B. Xin, M. Ye, L. Axel, and D. N. Metaxas (2024) Rethinking deep unrolled model for accelerated MRI reconstruction. In European Conference on Computer Vision, pp. 164–181.",
+   "zhTitle": "重新思考加速 MRI 重建中的深度展开模型"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "Deep ADMM-Net for compressive sensing MRI",
+   "en": "Y. Yang, J. Sun, H. Li, and Z. Xu (2016) Deep ADMM-Net for compressive sensing MRI. In Advances in Neural Information Processing Systems, Vol. 29.",
+   "zhTitle": "用于压缩感知 MRI 的深度 ADMM 网络"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "Twenty years of mixture of experts",
+   "en": "S. E. Yuksel, J. N. Wilson, and P. D. Gader (2012) Twenty years of mixture of experts. IEEE Transactions on Neural Networks and Learning Systems 23(8), pp. 1177–1193.",
+   "zhTitle": "专家混合二十年"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "A survey on negative transfer",
+   "en": "W. Zhang, L. Deng, L. Zhang, and D. Wu (2023) A survey on negative transfer. IEEE/CAA Journal of Automatica Sinica 10(2), pp. 305–329.",
+   "zhTitle": "负迁移综述"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "A foundation model for brain lesion segmentation with mixture of modality experts",
+   "en": "X. Zhang, N. Ou, B. D. Basaran, M. Visentin, M. Qiao, R. Gu, C. Ouyang, Y. Liu, P. M. Matthew, C. Ye, and W. Bai (2024) A foundation model for brain lesion segmentation with mixture of modality experts. arXiv:2405.10246.",
+   "zhTitle": "基于模态专家混合的脑病灶分割基础模型"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "Mixture-of-experts with expert choice routing",
+   "en": "Y. Zhou, T. Lei, H. Liu, N. Du, Y. Huang, V. Zhao, A. M. Dai, Q. V. Le, J. Laudon, et al. (2022) Mixture-of-experts with expert choice routing. Advances in Neural Information Processing Systems 35, pp. 7103–7114.",
+   "zhTitle": "采用专家选择式路由的专家混合"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "Image reconstruction by domain-transform manifold learning",
+   "en": "B. Zhu, J. Z. Liu, S. F. Cauley, B. R. Rosen, and M. S. Rosen (2018) Image reconstruction by domain-transform manifold learning. Nature 555(7697), pp. 487–492.",
+   "zhTitle": "用域变换流形学习做图像重建"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract-p2",
+   "title": "一句话结论与证据强度",
+   "text": "这篇不是「新模型打败 SOTA」，而是两条路线的**对照实验报告**：数据增广（DualSpace-CMR）与容量扩展（VQPrompt、Moero）。真正有数字支撑的只有两张表——增广在大基准上掉点，VQPrompt 小幅稳定提升，Moero 训练 3 倍时间后仍略低于基线。证据强度属于「单基准、单种子、8×A100」的小规模消融，作者自己在结论里也承认实际耗时是瓶颈〔论文 §4.3、§5〕。"
+  },
+  {
+   "after": "abstract-p1",
+   "title": "三个缩写先对齐",
+   "text": "DualSpace-CMR 是增广方法（图像域变换 + k 空间噪声/运动），VQPrompt（正文写作 VQ-Prompt/VQPromptBlock）是加在 U-Net 瓶颈处的向量量化提示模块，Moero 是把每个展开级复制成多个专家、用 k-means 路由的稀疏 MoE。三者可以独立组合，论文也确实是分别消融的。"
+  },
+  {
+   "after": "S1-p5",
+   "title": "这三个挑战和本文的对应关系",
+   "text": "多任务学习对应「一个模型同时做多对比度」，本文用 MoE 让不同分布走不同专家；OOD 泛化对应增广与 fresh 类测试；算力/显存对应「参数加、显存不加」的设计目标。三条里只有第三条被实验直接验证（表 2 的显存列），前两条都只有间接证据。"
+  },
+  {
+   "after": "eq4",
+   "title": "VQ 损失里三个停止梯度分别在挡什么",
+   "text": "第一项 $\\|\\mathrm{sg}[z_e(x)]-e\\|^2$：编码器输出被 sg 截断，梯度只流向码字 $e$，因此这一项只把码本拉向数据；第二项 $\\|z_e(x)-\\mathrm{sg}[e]\\|^2$：码字被截断，梯度只流向编码器，迫使编码器输出靠近已选码字；第三项对齐项两边都更新，是可选项。缺了前两项的任一项，码本会塌缩或编码器会「躲避」码本。"
+  },
+  {
+   "after": "S3.1.2-p3",
+   "title": "「重新归一化」意味着什么",
+   "text": "加噪之后若直接使用，不同扫描的绝对 SNR 会随数据本身变化；作者改为按固定相对幅度重新归一化，使每张图经历的 SNR 变化是**同一个比例**，而不是同一个绝对噪声水平。这样增广强度与扫描本身的信号强度解耦。"
+  },
+  {
+   "after": "eq9",
+   "title": "路由规则的实现细节",
+   "text": "代码里 $C_{\\mathrm{routing}}$ 是在**每个 batch 调用**上累加的，而不是按样本累加；阈值 3 与「第一个 epoch 不缓冲」对应代码里的 buffer_nskip=8000（按样本数计），与论文的「epoch」措辞不完全一致〔代码事实，models/modules/nav.py、plm/configs/model/moero-12x4.yaml〕。复现时以代码为准。"
+  },
+  {
+   "after": "S3.3.1-p5",
+   "title": "共享的是什么、不共享的是什么",
+   "text": "每一级内部的四个分支共享同一个 VQ-PromptBlock 与同一份码本（sync_vq_module_share_state 会把第 2–4 个分支的 VQ 模块替换成第 1 个的对象），其余参数（U-Net 主干、Figure Prompt、瓶颈）各自独立。这样词频向量在所有分支里含义一致，路由才可比。"
+  },
+  {
+   "after": "T2",
+   "title": "把表 2 读成三条曲线",
+   "text": "第一条：VQPrompt 在 epoch 12→18 只涨 0.0003 SSIM，基本饱和；第二条：Moero 4 分支在 12→24 涨 0.028，说明它确实没到平台期；第三条：Moero 2 分支在 epoch 12 就 0.828，4 分支只有 0.806——**分支越多、早期越差**，这与「专家越多越好」的直觉相反。三点合起来说明瓶颈在优化与调度，而不是容量。"
+  },
+  {
+   "after": "S4.3-p1",
+   "title": "「小数据集上有效」没有数字",
+   "text": "正文说小数据集上运动+噪声增广优于单独增广或图像增广，但全文没有给出该实验的表格、样本量或指标。表 1 只报告了大规模基准。引用这句话时应视为**未量化的观察**，不能当作已验证的结论。"
+  },
+  {
+   "after": "S4.2-p4",
+   "title": "基线到底是哪个版本",
+   "text": "论文写 PromptMR-plus [18]，但 [18] 是 ECCV 2024 的 Rethinking deep unrolled model，[17] 是 2023 年的 Fill the k-space and refine the image。仓库 README 同时引用 PromptMR+ 与 fastMRI 的实现。复现时应以仓库 models/varnet.py + plm/configs/model/varnet-vq-12.yaml 为准，而不是按论文的简称去猜。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "深度展开模型（Deep Unrolled Model, DUM）",
+    "把迭代重建的每一步映射成网络的一层，层间交替做数据一致性与先验（CNN）更新；VarNet 就是典型代表。"
+   ],
+   [
+    "级（cascade）",
+    "展开网络的一层。本文基线与所有变体都用 12 级。"
+   ],
+   [
+    "k 空间（k-space）",
+    "MRI 的原始频域测量。欠采样就是在 k 空间只采一部分位置，重建要把缺失补回来。"
+   ],
+   [
+    "ACS 行",
+    "自校准信号（autocalibration signal）行，位于 k 空间中心，用于估计线圈敏感度；本文所有掩码保留 20 行。"
+   ],
+   [
+    "专家混合（Mixture of Experts, MoE）",
+    "把模型复制成多个「专家」，由路由器为每个输入选择其中一个（稀疏）或加权组合（稠密）。"
+   ],
+   [
+    "稀疏路由",
+    "每次前向只激活少数专家（本文为 1 个），因此计算量不随专家数增长，但参数量随专家数增长。"
+   ],
+   [
+    "向量量化（Vector Quantization, VQ）",
+    "把连续特征替换成码本中最近的码字，得到离散符号；本文用它把图像压成 1024 维的词频直方图。"
+   ],
+   [
+    "词频向量（word frequency）",
+    "统计每个 VQ 码字在图像中出现的次数再归一化，长度等于码本大小；本文把它当作路由器的输入特征。"
+   ],
+   [
+    "SSIM-rare / SSIM-fresh",
+    "按类别分组的 SSIM：rare 是样本很少的类别，fresh 是训练集里没出现过的类别（用于看泛化）。"
+   ],
+   [
+    "实际耗时（wall-clock time）",
+    "训练/推理在真实时钟下的耗时，区别于「迭代数」或「FLOPs」；本文的瓶颈就出在这里。"
+   ]
+  ]
+ }
+}

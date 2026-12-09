@@ -1,0 +1,679 @@
+{
+  "meta": {
+    "title": "k-t CLAIR: Self-Consistency Guided Multi-Prior Learning for Dynamic Parallel MR Image Reconstruction",
+    "titleZh": "k-t CLAIR：自一致引导的多先验学习，用于动态并行 MR 图像重建",
+    "subtitleZh": "k-t CLAIR: Self-Consistency Guided Multi-Prior Learning for Dynamic Parallel MR Image Reconstruction",
+    "arxiv": "2310.11050v2",
+    "arxivDate": "2024-01-31",
+    "pages": 12,
+    "venue": "STACOM 2023（MICCAI 2023 workshop）· Springer LNCS pp. 314–325",
+    "affiliation": "CUHK Lab of AI in Radiology (CLAIR)，香港中文大学影像与介入放射学系",
+    "authors": [
+      { "name": "Liping Zhang", "zh": "张丽萍（Liping Zhang）" },
+      { "name": "Weitian Chen", "zh": "陈伟添（Weitian Chen）" }
+    ],
+    "license": "arXiv 非独占分发许可（arXiv.org perpetual, non-exclusive license）",
+    "links": [
+      { "label": "arXiv 摘要", "href": "https://arxiv.org/abs/2310.11050" },
+      { "label": "原文 PDF（v2）", "href": "https://arxiv.org/pdf/2310.11050v2" },
+      { "label": "Springer DOI", "href": "https://doi.org/10.1007/978-3-031-52448-6_30" },
+      { "label": "STACOM 2023 论文列表", "href": "https://stacom.github.io/stacom2023/papers/" },
+      { "label": "作者代码", "href": "https://github.com/lpzhang/ktCLAIR" }
+    ],
+    "provenance": "来源与版本：原文为 arXiv:2310.11050v2（2024-01-31，12 页，作者标注“12 pages, 3 figures, 4 tables”，实际排版为 5 张图与 2 张表），作者 Liping Zhang、Weitian Chen（CUHK Lab of AI in Radiology）；正式版为 STACOM 2023（MICCAI 2023 workshop）会议论文，Springer LNCS pp. 314–325，DOI 10.1007/978-3-031-52448-6_30，Crossref 记为 2024 年出版。arXiv 许可为 arXiv 非独占分发许可（非 CC）。本页对原文做了以下改动：逐段中文翻译（英文原文可逐段展开）；公式按作者 LaTeX 源码用 KaTeX 渲染，编号 (1)–(7) 与原文一致；图片取自作者 arXiv 源码包中的 vector PDF（figures/ktclair.pdf 等），转成 WebP（质量 88），图中英文标注与图像内容未改动，因此“看原图”与中文版是同一张图；表 1 的合并单元格拆成两张网格（逐加速率明细 + 平均行）以便阅读，数值未改；参考文献 29 条按原文顺序编号，中文只译标题。"
+  },
+  "stats": {
+    "units": 57,
+    "headings": 18,
+    "paragraphs": 25,
+    "equations": 7,
+    "figures": 5,
+    "tables": 2,
+    "algorithms": 0,
+    "references": 29,
+    "footnotes": 2,
+    "notes": 4
+  },
+  "study": {
+    "glossary": [
+      ["ACS（自动校准信号）", "扫描时额外完整采到的中心低频行，本数据集为 24 行。它既用来估线圈灵敏度，也被本文当成“真实 k 空间长什么样”的监督样本：$calib\\text{-CNN}$ 每级都从它出发预测一遍，再与实测比对。"],
+      ["展开网络（unrolled / cascade）", "把迭代优化算法的 $T$ 步展开成 $T$ 个网络块，每块学一个近端算子、外接解析的数据保真项。本文 $T=12$，级间不共享参数。"],
+      ["$x$-$f$ 域", "沿时间做一维傅里叶后的表示（$x$-$y$-$f$）。周期心脏运动在这个域里被压成少数几个尖峰，所以“稀疏”是最自然的先验。"],
+      ["线圈灵敏度与 RSS 合并", "每个接收线圈看到的是同一张图乘上自己的复数灵敏度图。重建后用 $\\sqrt{\\sum_c|m_c|^2}$（均方根）合并成单张幅度图，本文的指标都在这张图上算。"],
+      ["数据保真项（DC）", "对 $\\tfrac12\\|\\mathcal{A}\\mathbf{m}-\\tilde{\\mathbf{v}}\\|_2^2$ 做一步梯度下降，把重建拉回与实测一致。本文每级做一次，权重 $\\lambda^n$ 在代码里可学。"],
+      ["掩膜 $\\mathcal{M}$ 与加速率", "逐行选择哪些相位编码被采到。加速 4/8/10 分别保留 1/4、1/8、1/10 的行，外加固定 24 行 ACS；掩膜外的行就是网络要补的部分。"]
+    ]
+  },
+  "units": [
+    { "id": "abstract-heading", "kind": "heading", "level": 2, "section": "abstract", "en": "Abstract", "zh": "摘要" },
+    {
+      "id": "abstract.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "abstract",
+      "en": "Cardiac magnetic resonance imaging (CMR) has been widely used in clinical practice for the medical diagnosis of cardiac diseases. However, the long acquisition time hinders its development in real-time applications. Here, we propose a novel self-consistency guided multi-prior learning framework named k-t CLAIR to exploit spatiotemporal correlations from highly undersampled data for accelerated dynamic parallel MRI reconstruction. The k-t CLAIR progressively reconstructs faithful images by leveraging multiple complementary priors learned in the x-t, x-f, and k-t domains in an iterative fashion, as dynamic MRI exhibits high spatiotemporal redundancy. Additionally, k-t CLAIR incorporates calibration information for prior learning, resulting in a more consistent reconstruction. Experimental results on cardiac cine and T1W/T2W images demonstrate that k-t CLAIR achieves high-quality dynamic MR reconstruction in terms of both quantitative and qualitative performance.",
+      "zh": "心脏磁共振成像（cardiac magnetic resonance imaging, CMR）已广泛用于心脏疾病的临床诊断。然而，其漫长的采集时间阻碍了它在实时应用中的发展。本文提出一种新的自一致引导多先验学习框架，命名为 k-t CLAIR，用于从高度欠采样数据中挖掘时空相关性，以加速动态并行 MRI 重建。由于动态 MRI 具有高度时空冗余，k-t CLAIR 以迭代方式利用在 x-t、x-f 与 k-t 三个域中学到的多个互补先验，逐步重建出忠实图像。此外，k-t CLAIR 把校准信息纳入先验学习，从而得到更一致的重建。在心脏 cine 与 T1W/T2W 图像上的实验表明，k-t CLAIR 在定量与定性两个方面都实现了高质量动态 MR 重建。"
+    },
+
+    { "id": "S1-heading", "kind": "heading", "level": 2, "section": "S1", "en": "1 Introduction", "zh": "1 引言" },
+    {
+      "id": "S1.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S1",
+      "en": "Cardiac magnetic resonance imaging (CMR) has gained widespread adoption in the diagnosis of cardiac diseases, owing to its exceptional soft-tissue contrast, non-invasive nature, and high spatial resolution. However, the acquisition procedure is inherently time-consuming due to the requirement of repeated acquisition of multiple heartbeat cycles. The prolonged duration can lead to potential patient discomfort and introduce motion artifacts in the resulting images.",
+      "zh": "心脏磁共振成像（CMR）凭借出色的软组织对比、无创性与高空间分辨率，在心脏疾病诊断中被广泛采用。然而，由于需要重复采集多个心动周期，其采集过程本身就很耗时。漫长的采集时间会给患者带来不适，并在结果图像中引入运动伪影。"
+    },
+    {
+      "id": "S1.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S1",
+      "en": "Undersampling k-space is effective for accelerating the process, but direct reconstruction using incomplete data results in poor signal-to-noise ratio (SNR) and severe artifacts due to the violation of the Nyquist sampling theorem. Parallel imaging (PI) techniques [14,5] have been widely adopted to achieve acceleration in MR acquisition. However, their speedup rates are often constrained by hardware limitations. The combination of compressed sensing (CS) techniques with PI methods [11,12,8,10,13] has shown promise in enabling rapid imaging at high acceleration rates and improving the quality of image reconstruction for accelerated dynamic MRI. However, CS-based methods often rely on the assumption that the desired image has a sparse representation and incoherent undersampling artifacts in a known transform domain.",
+      "zh": "对 k 空间做欠采样是加速采集的有效手段，但直接用不完整数据重建，会因违反 Nyquist 采样定理而导致信噪比（SNR）低下与严重伪影。并行成像（parallel imaging, PI）技术 [14,5] 已被广泛用于 MR 采集加速，但其加速倍数往往受硬件限制。把压缩感知（compressed sensing, CS）与 PI 方法结合 [11,12,8,10,13]，已被证明有望在高加速倍数下实现快速成像，并改善动态 MRI 的重建质量。不过，基于 CS 的方法通常依赖一个假设：目标图像在某个已知变换域中具有稀疏表示，且欠采样伪影在该域中不相干。"
+    },
+    {
+      "id": "S1.p3",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S1",
+      "en": "Deep learning (DL)-based reconstruction approaches have gained significant popularity in recent years, surpassing the limitations of traditional CS techniques. These methods utilize neural networks, either directly or iteratively, to address the inverse problem in either the image domain [21,6,1,27] or the k-space domain [7,2]. However, a common issue with these approaches is the excessive smoothing of reconstructed images. To tackle this challenge, recent advancements have focused on cross-domain models [3,18,26,4,29], which leverage multiple sources of prior knowledge to achieve high-quality image reconstruction while preserving sharp details. However, most existing methods in the literature primarily focus on static MRI and do not adequately address the challenges of accelerated dynamic MRI reconstruction, which requires capturing crucial spatial-temporal information. Some recent approaches [21,16,17] have emerged to exploit temporal correlations between dynamic MR frames in the spatiotemporal domain. However, these methods have mainly focused on single-coil cardiac MR reconstruction, with only a limited number of methods available for multi-coil cardiac MR reconstruction [9,15]. As a result, there is a pressing need for more efficient and effective deep learning models to further advance fast cardiac MR.",
+      "zh": "基于深度学习（DL）的重建方法近年来大受欢迎，突破了传统 CS 技术的局限。这类方法用神经网络（直接地或迭代地）在图像域 [21,6,1,27] 或 k 空间域 [7,2] 求解逆问题。然而它们的通病是重建图像被过度平滑。为应对这一挑战，近期研究转向跨域模型 [3,18,26,4,29]：利用多源先验知识在保持锐利细节的同时获得高质量重建。但文献中多数现有方法主要面向静态 MRI，并未充分处理加速动态 MRI 重建的难题——后者需要捕获关键的时空信息。近期出现了一些方法 [21,16,17]，在时空域中挖掘动态 MR 帧之间的时间相关性；不过它们主要关注单线圈心脏 MR 重建，面向多线圈心脏 MR 重建的方法数量很有限 [9,15]。因此，迫切需要更高效、更有效的深度学习模型，来进一步推进快速心脏 MR。"
+    },
+
+    { "id": "S2-heading", "kind": "heading", "level": 2, "section": "S2", "en": "2 Methods", "zh": "2 方法" },
+    { "id": "S2.1-heading", "kind": "heading", "level": 3, "section": "S2.1", "en": "2.1 Dynamic Parallel MRI Problem Formulation", "zh": "2.1 动态并行 MRI 的问题表述" },
+    {
+      "id": "S2.1.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.1",
+      "en": "In Parallel MRI, a complex-valued MR image sequence denoted as $\\mathbf{m} \\in \\mathbb{C}^N$ in the $x$-$y$-$t$ space is simultaneously encoded by $N_c$ receiver coils. The acquired k-space measurement, represented as $\\tilde{\\mathbf{v}} \\in \\mathbb{C}^{N_cN}$ in the $k_x$-$k_y$-$t$ space, can be expressed as:",
+      "zh": "在并行 MRI 中，$x$-$y$-$t$ 空间中一个复值 MR 图像序列记为 $\\mathbf{m} \\in \\mathbb{C}^N$，由 $N_c$ 个接收线圈同时编码。$k_x$-$k_y$-$t$ 空间中采集到的 k 空间测量记为 $\\tilde{\\mathbf{v}} \\in \\mathbb{C}^{N_cN}$，可写成："
+    },
+    {
+      "id": "E1",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.1",
+      "en": "$\\tilde{\\mathbf{v}} = \\mathcal{M} \\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}$ (1)",
+      "zh": "前向模型：测量等于「线圈灵敏度投影 → 空间二维傅里叶 → 欠采样掩膜」依次作用的结果。",
+      "latex": "\\tilde{\\mathbf{v}} = \\mathcal{M} \\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}",
+      "num": 1,
+      "aliases": ["eq1"],
+      "note": "$\\mathcal{S}$ 把单张图像按各线圈灵敏度展开成 $N_c$ 份，$\\mathcal{F}_\\text{s}$ 是空间二维傅里叶变换，$\\mathcal{M}$ 是按采样掩膜挑出实测行。三者复合记为 $\\mathcal{A}=\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}$，后文所有数据保真项都基于它。"
+    },
+    {
+      "id": "S2.1.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.1",
+      "en": "where the forward process involves sequential operators of coil sensitivity map projection $\\mathcal{S}$, spatial Fourier transform $\\mathcal{F}_\\text{s}$, and sampling pattern $\\mathcal{M}$. The reconstruction of $\\mathbf{m}$ from $\\tilde{\\mathbf{v}}$ is an ill-posed inverse problem. While conventional CS-MRI methods [11] utilize predefined prior knowledge to solve the inverse problem, we formulate it as a learnable multi-prior optimization problem:",
+      "zh": "其中前向过程依次包含线圈灵敏度图投影 $\\mathcal{S}$、空间傅里叶变换 $\\mathcal{F}_\\text{s}$ 与采样模式 $\\mathcal{M}$ 三个算子。从 $\\tilde{\\mathbf{v}}$ 重建 $\\mathbf{m}$ 是一个不适定的逆问题。常规 CS-MRI 方法 [11] 用预先给定的先验知识求解该逆问题，而本文把它写成可学习的多先验优化问题："
+    },
+    {
+      "id": "E2",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.1",
+      "en": "$\\min_{\\mathbf{m}} \\|\\mathcal{A}\\mathbf{m}-\\tilde{\\mathbf{v}}\\|_2^2 + \\lambda_\\text{xt}\\mathcal{R}_\\text{xt}(\\mathbf{m};\\theta_\\text{xt}) + \\lambda_\\text{xf}\\mathcal{R}_\\text{xf}(\\mathcal{F}_\\text{t}\\mathbf{m};\\theta_\\text{xf}) + \\lambda_\\text{kt}\\mathcal{R}_\\text{kt}(\\mathcal{F}_\\text{s}\\mathbf{m};\\theta_\\text{kt})$ (2)",
+      "zh": "多先验目标函数：数据保真 + 三个域（$x$-$t$、$x$-$f$、$k$-$t$）各自的学习正则。",
+      "latex": "\\mathop{\\min}\\limits_{\\mathbf{m}}\\left\\{\\|\\mathcal{A}\\mathbf{m}-\\tilde{\\mathbf{v}}\\|_2^2 + \\lambda_\\text{xt}\\mathcal{R}_\\text{xt}(\\mathbf{m};\\theta_\\text{xt}) + \\lambda_\\text{xf}\\mathcal{R}_\\text{xf}(\\mathcal{F}_\\text{t}\\mathbf{m};\\theta_\\text{xf}) + \\lambda_\\text{kt}\\mathcal{R}_\\text{kt}(\\mathcal{F}_\\text{s}\\mathbf{m};\\theta_\\text{kt})\\right\\}",
+      "num": 2,
+      "aliases": ["eq2"],
+      "note": "三个 $\\mathcal{R}$ 的输入分别是 $\\mathbf{m}$、$\\mathcal{F}_\\text{t}\\mathbf{m}$（沿时间做傅里叶后）与 $\\mathcal{F}_\\text{s}\\mathbf{m}$（空间傅里叶后），等于「同一个物体在三种坐标系里各看一次」。$\\lambda$ 控制各项权重。论文没有推导它的闭式解，也没有用 ADMM，而是拆成级联的交替近端。"
+    },
+    {
+      "id": "S2.1.p3",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.1",
+      "en": "where $\\mathcal{R}_\\text{xt}(\\mathbf{m};\\theta_\\text{xt})$, $\\mathcal{R}_\\text{xf}(\\mathcal{F}_\\text{t}\\mathbf{m};\\theta_\\text{xf})$, and $\\mathcal{R}_\\text{kt}(\\mathcal{F}_\\text{s}\\mathbf{m};\\theta_\\text{kt})$ are data-adaptive priors with learnable parameters $\\theta_\\text{xt}$, $\\theta_\\text{xf}$, and $\\theta_\\text{kt}$ to regularize the data in the $x$-$t$, $x$-$f$, and $k$-$t$ spaces, respectively. $\\mathcal{F}_\\text{t}$ and $\\mathcal{F}_\\text{s}$ represent the Fourier transform operators along the temporal ($t$) and spatial ($x$-$y$) dimensions of the image sequence $\\mathbf{m}$, respectively. The parameters $\\lambda_\\text{xt}$, $\\lambda_\\text{xf}$, and $\\lambda_\\text{kt}$ control the balance between the impact of the imposed prior regularization and the fidelity to the acquired data.",
+      "zh": "其中 $\\mathcal{R}_\\text{xt}(\\mathbf{m};\\theta_\\text{xt})$、$\\mathcal{R}_\\text{xf}(\\mathcal{F}_\\text{t}\\mathbf{m};\\theta_\\text{xf})$、$\\mathcal{R}_\\text{kt}(\\mathcal{F}_\\text{s}\\mathbf{m};\\theta_\\text{kt})$ 是带可学参数 $\\theta_\\text{xt}$、$\\theta_\\text{xf}$、$\\theta_\\text{kt}$ 的数据自适应先验，分别对 $x$-$t$、$x$-$f$、$k$-$t$ 空间中的数据做正则。$\\mathcal{F}_\\text{t}$ 与 $\\mathcal{F}_\\text{s}$ 分别表示沿图像序列 $\\mathbf{m}$ 的时间（$t$）维与空间（$x$-$y$）维的傅里叶变换算子。参数 $\\lambda_\\text{xt}$、$\\lambda_\\text{xf}$、$\\lambda_\\text{kt}$ 控制所施加先验正则的影响与对采集数据的保真之间的平衡。"
+    },
+
+    { "id": "S2.2-heading", "kind": "heading", "level": 3, "section": "S2.2", "en": "2.2 k-t CLAIR for Dynamic Parallel MRI Reconstruction", "zh": "2.2 用于动态并行 MRI 重建的 k-t CLAIR" },
+    {
+      "id": "S2.2.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2",
+      "en": "We propose k-t CLAIR, as shown in Fig. 1, to tackle the optimization problem with multiple priors in Eq. (2) through an iterative approach. k-t CLAIR exploits spatiotemporal correlations by iteratively learning complementary priors in the x-t, (x-f), and k-t domains while enforcing self-consistency learning in the k-t domain. Specifically, the proposed approach consists of four steps of prior learning within each iteration: (1) an image enhancement prior learning step removes aliasing artifacts in the x-t domain using a xt-CNN; (2) a dynamic temporal prior learning step captures dynamic details in the x-f domain through a xf-CNN; (3) a k-space restoration prior learning step restores high-frequency information in the k-t domain using a kt-CNN; and (4) a self-consistency prior learning step enforces calibration data consistency in the k-t domain via a calib-CNN. Furthermore, we introduce a frequency fusion block to merge and coordinate the feature learning processes of all the priors. Notably, in our approach, we also incorporate the joint learning of coil sensitivity maps using a sen-CNN, inspired by the work [28]. This joint learning of coil sensitivity maps complements the multi-prior learning framework of k-t CLAIR and enhances the overall reconstruction process for dynamic parallel MRI.",
+      "zh": "我们提出 k-t CLAIR（如图 1 所示），以迭代方式求解式 (2) 中的多先验优化问题。k-t CLAIR 在 $x$-$t$、$x$-$f$ 与 $k$-$t$ 三个域中迭代地学习互补先验，同时在 $k$-$t$ 域中施加自一致学习，从而挖掘时空相关性。具体而言，该方法在每一轮迭代内包含四步先验学习：(1) 图像增强先验学习步，用 xt-CNN 在 $x$-$t$ 域去除卷褶伪影；(2) 动态时间先验学习步，用 xf-CNN 在 $x$-$f$ 域捕获动态细节；(3) k 空间恢复先验学习步，用 kt-CNN 在 $k$-$t$ 域恢复高频信息；(4) 自一致先验学习步，用 calib-CNN 在 $k$-$t$ 域强制校准数据一致性。此外，我们引入一个频率融合块来合并并协调所有先验的特征学习过程。值得注意的是，受工作 [28] 启发，我们还把线圈灵敏度图的联合学习（sen-CNN）纳入框架；这种联合学习与 k-t CLAIR 的多先验框架互补，增强了动态并行 MRI 的整体重建效果。"
+    },
+    {
+      "id": "F1",
+      "kind": "figure",
+      "level": null,
+      "section": "S2.2",
+      "en": "Fig. 1. Illustration of the overall architecture of the proposed k-t CLAIR.",
+      "zh": "图 1：所提出 k-t CLAIR 的整体架构示意。"
+    },
+    { "id": "S2.2.1-heading", "kind": "heading", "level": 4, "section": "S2.2.1", "en": "Image enhancement prior in the x-t domain", "zh": "$x$-$t$ 域的图像增强先验" },
+    {
+      "id": "S2.2.1.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.1",
+      "en": "We begin by leveraging the spatiotemporal correlations present in the coil-combined image sequence in the x-t domain during each iteration. This is achieved by learning a data-adaptive image prior from the training data using a xt-CNN. Our objective is to generate artifact-free images and restore the overall anatomical structure from highly degraded images, enabling us to provide complete k-space signals for subsequent dynamic feature extraction and high-frequency restoration. Specifically, within each iteration, the xt-CNN employs a step of the unrolled gradient descent (GD) algorithm to guarantee fidelity to the acquired data and enforce image constraints on the coil-combined images. At the n-th iteration, the x-t domain reconstruction can be expressed as follows:",
+      "zh": "每一轮迭代都从 $x$-$t$ 域出发，利用线圈合并图像序列中已有的时空相关性。具体做法是用 xt-CNN 从训练数据中学到一个数据自适应的图像先验。我们的目标是从严重退化的图像中生成无伪影图像、恢复整体解剖结构，从而为后续的动态特征提取与高频恢复提供完整的 k 空间信号。具体而言，每一轮迭代中 xt-CNN 都执行一步展开的梯度下降（GD）算法，以保证对采集数据的保真，并对线圈合并图像施加图像约束。第 $n$ 轮迭代时，$x$-$t$ 域的重建可写为："
+    },
+    {
+      "id": "E3",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.2.1",
+      "en": "$\\mathbf{m}^{n+1} = \\mathbf{m}^{n} - \\eta^{n}\\big(xt\\text{-CNN}^n(\\mathbf{m}^n) + \\lambda^n \\mathcal{S}^H\\mathcal{F}^H_\\text{s}(\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}^{n} - \\tilde{\\mathbf{v}})\\big)$ (3)",
+      "zh": "图像域更新：U-Net 的近端项 + 梯度下降形式的数据保真项。",
+      "latex": "\\mathbf{m}^{n+1} = \\mathbf{m}^{n} - \\eta^{n} \\big( xt\\text{-CNN}^n(\\mathbf{m}^n) + \\lambda^n \\mathcal{S}^H\\mathcal{F}^H_\\text{s}(\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}^{n} - \\tilde{\\mathbf{v}}) \\big)",
+      "num": 3,
+      "aliases": ["eq3"],
+      "note": "$\\eta^n$ 是整体系数（步长），$\\lambda^n$ 单独控制数据项强弱。括号里第一项是网络学到的「往哪走」，第二项是解析的「测量说哪里错了」。形式与 E2E-VarNet 的梯度下降级联一致，近端换成了 3D U-Net。实现中 $\\lambda^n$ 是每级一个可学标量 `dc_weight`（初值 1）。"
+    },
+    {
+      "id": "S2.2.1.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.1",
+      "en": "where $\\eta^{n}$ denotes the learning rate at the n-th iteration. Similar to the approach in [22], we utilize U-Net [19] to learn a highly nonlinear image prior.",
+      "zh": "其中 $\\eta^{n}$ 表示第 $n$ 轮迭代的学习率。与工作 [22] 的做法类似，我们用 U-Net [19] 学习一个高度非线性的图像先验。"
+    },
+
+    { "id": "S2.2.2-heading", "kind": "heading", "level": 4, "section": "S2.2.2", "en": "Dynamic temporal prior in the x-f domain", "zh": "$x$-$f$ 域的动态时间先验" },
+    {
+      "id": "S2.2.2.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.2",
+      "en": "To further capture dynamic features, we propose to learn a temporal prior in the x-f domain. This approach takes advantage of the sparsity property exhibited by the signal in the temporal Fourier domain, arising from the periodic cardiac motion observed in dynamic imaging. Our xf-CNN, similar to the xt-CNN, utilizes the GD algorithm for data fidelity and capturing temporal dynamic frequency. Compared to methods in [8,15], our direct restoration of temporal dynamic frequencies proves more effective in restoring dynamic motion patterns within our framework. At the n-th iteration, the x-f domain reconstruction can be formulated as follows:",
+      "zh": "为进一步捕获动态特征，我们提出在 $x$-$f$ 域学习一个时间先验。这一做法利用了信号在时间傅里叶域中表现出的稀疏性——动态成像中观测到的周期心脏运动正是这种稀疏性的来源。我们的 xf-CNN 与 xt-CNN 类似，同样用 GD 算法保证数据保真并捕获时间动态频率。与 [8,15] 中的方法相比，在本框架内直接恢复时间动态频率被证明能更有效地恢复动态运动模式。第 $n$ 轮迭代时，$x$-$f$ 域的重建可表述如下："
+    },
+    {
+      "id": "E4",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.2.2",
+      "en": "$\\boldsymbol{\\rho}^{n+1} = \\boldsymbol{\\rho}^{n} - \\zeta^{n}\\big(xf\\text{-CNN}^n(\\boldsymbol{\\rho}^n) + \\lambda^n \\mathcal{F}_\\text{t}\\mathcal{S}^H\\mathcal{F}^H_\\text{s}(\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathcal{F}^H_\\text{t}\\boldsymbol{\\rho}^{n} - \\tilde{\\mathbf{v}})\\big)$ (4)",
+      "zh": "时间频率域更新：先把 $\\boldsymbol{\\rho}$ 变回图像域算残差，再变回 $x$-$f$ 域。",
+      "latex": "\\boldsymbol{\\rho}^{n+1} = \\boldsymbol{\\rho}^{n} - \\zeta^{n} \\big( xf\\text{-CNN}^n(\\boldsymbol{\\rho}^n) + \\lambda^n \\mathcal{F}_\\text{t}\\mathcal{S}^H\\mathcal{F}^H_\\text{s}(\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathcal{F}^H_\\text{t}\\boldsymbol{\\rho}^{n} - \\tilde{\\mathbf{v}}) \\big)",
+      "num": 4,
+      "aliases": ["eq4"],
+      "note": "$\\boldsymbol{\\rho}$ 是 $x$-$f$ 域表示；$\\mathcal{F}^H_\\text{t}$ 把它变回图像域，走同样的前向算子算残差，再经 $\\mathcal{F}_\\text{t}\\mathcal{S}^H\\mathcal{F}^H_\\text{s}$ 变回 $x$-$f$ 域。$\\zeta^n$ 是步长。"
+    },
+    {
+      "id": "S2.2.2.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.2",
+      "en": "where $\\zeta^{n}$ denotes the learning rate. In our approach, we leverage U-Net [19] to learn a highly nonlinear dynamic temporal prior.",
+      "zh": "其中 $\\zeta^{n}$ 表示学习率。本文用 U-Net [19] 学习一个高度非线性的动态时间先验。"
+    },
+
+    { "id": "S2.2.3-heading", "kind": "heading", "level": 4, "section": "S2.2.3", "en": "Self-Consistency guided prior in the k-t domain", "zh": "$k$-$t$ 域的自一致引导先验" },
+    {
+      "id": "S2.2.3.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.3",
+      "en": "Previous approaches [23,20,29] have shown that leveraging k-space correlations preserves high-frequency information and enhances image quality. We extend this idea by employing a kt-CNN model in the k-t domain to learn spatio-temporal k-space priors from multi-coil data for high-frequency restoration. The kt-CNN consists of four convolutional layers that estimate missing signals based on neighboring data.",
+      "zh": "已有工作 [23,20,29] 表明，利用 k 空间相关性可以保留高频信息并提升图像质量。我们推广这一思路，在 $k$-$t$ 域用 kt-CNN 从多线圈数据中学习时空 k 空间先验，用于高频恢复。kt-CNN 由四层卷积组成，依据相邻数据估计缺失信号。"
+    },
+    {
+      "id": "S2.2.3.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.3",
+      "en": "To ensure more accurate and consistent signal restoration in the k-t domain, we incorporate calibration information using a calib-CNN. The calib-CNN shares the same architecture as the kt-CNN and learns scan-specific feature embeddings from auto-calibration signals (ACS). By sharing network parameters between the calib-CNN and kt-CNN models, we enable the learning of scan-specific features that improve the prediction of missing high-frequency k-space data. This integration of calibration information enhances reconstruction accuracy and fidelity in the k-t domain. The update formula for the n-th iteration can be expressed as follows:",
+      "zh": "为保证 $k$-$t$ 域中信号恢复更准确、更一致，我们用 calib-CNN 引入校准信息。calib-CNN 与 kt-CNN 结构相同，从自动校准信号（auto-calibration signals, ACS）中学习扫描专属的特征嵌入。通过在 calib-CNN 与 kt-CNN 之间共享网络参数，我们得以学到扫描专属特征，从而改善对缺失高频 k 空间数据的预测。这种校准信息的整合提升了 $k$-$t$ 域重建的准确度与保真度。第 $n$ 轮迭代的更新公式可表述为："
+    },
+    {
+      "id": "E5",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.2.3",
+      "en": "$\\mathbf{v}^{n+1}_\\text{acs} = calib\\text{-CNN}^{n}(\\mathbf{v}_\\text{acs}), \\quad \\mathbf{v}^{n+1} = kt\\text{-CNN}^{n}(\\mathbf{v}^{n})$ (5)",
+      "zh": "同一组参数跑两次：一次对实测 ACS 预测其「应为」，一次对当前 k 空间补缺失高频。",
+      "latex": "\\mathbf{v}^{n+1}_\\text{acs} = calib\\text{-CNN}^{n}(\\mathbf{v}_\\text{acs}), \\quad \\mathbf{v}^{n+1} = kt\\text{-CNN}^{n}(\\mathbf{v}^{n})",
+      "num": 5,
+      "aliases": ["eq5"],
+      "note": "$\\mathbf{v}_\\text{acs}$ 是实测 ACS，它不随迭代变化（每级都从同一份数据出发），只有网络参数在级间变化。这个「共享参数 + 双输入」的设计是论文最值得采纳的一部分：ACS 不是估完灵敏度就丢，而是持续当成监督信号。"
+    },
+    {
+      "id": "S2.2.3.p3",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.3",
+      "en": "where $\\mathbf{v}_\\text{acs}$ refers to the ACS data.",
+      "zh": "其中 $\\mathbf{v}_\\text{acs}$ 指 ACS 数据。"
+    },
+
+    { "id": "S2.2.4-heading", "kind": "heading", "level": 4, "section": "S2.2.4", "en": "Frequency fusion block", "zh": "频率融合块" },
+    {
+      "id": "S2.2.4.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.4",
+      "en": "To leverage the benefits of different priors, a frequency fusion layer is introduced to coordinate the feature learning processes in the x-t, x-f, and k-t domains. The formulation of this block is as follows:",
+      "zh": "为兼顾不同先验的长处，我们引入一个频率融合层来协调 $x$-$t$、$x$-$f$ 与 $k$-$t$ 三个域的特征学习过程。该块的公式如下："
+    },
+    {
+      "id": "E6",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.2.4",
+      "en": "$\\mathbf{v}^{n+1} = \\alpha\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}^{n} + \\beta\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathcal{F}_\\text{t}^H\\boldsymbol{\\rho}^{n} + \\gamma(1-\\mathcal{M})\\mathbf{v}^{n}$ (6)",
+      "zh": "按掩膜分两半：测量行取两个图像域先验的组合，缺失行用 k 空间预测。",
+      "latex": "\\mathbf{v}^{n+1} = \\alpha\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathbf{m}^{n} + \\beta\\mathcal{M}\\mathcal{F}_\\text{s}\\mathcal{S}\\mathcal{F}_\\text{t}^H\\boldsymbol{\\rho}^{n} + \\gamma(1-\\mathcal{M})\\mathbf{v}^{n}",
+      "num": 6,
+      "aliases": ["eq6"],
+      "note": "$\\mathcal{M}$ 选出实测行，$(1-\\mathcal{M})$ 选出缺失行。论文设 $\\alpha=0.5$、$\\beta=0.5$、$\\gamma=1$：测量行是两个图像域结果的等权平均，缺失行完全交给 k 空间预测。发布代码里这一步是 `torch.where` 的硬替换，系数并未实现为可学习参数。"
+    },
+    {
+      "id": "S2.2.4.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.2.4",
+      "en": "where the coefficients $\\alpha$, $\\beta$, and $\\gamma$ control the influence of each prior in the fusion process. By adjusting these coefficients, the network can balance the contributions from different priors based on their respective strengths and leverage their complementary information for more accurate and faithful dynamic MRI reconstruction. For simplicity during training, the values of $\\alpha$, $\\beta$, and $\\gamma$ were initially set to 0.5, 0.5, and 1, respectively. However, further exploration can be conducted by treating these values as learnable parameters.",
+      "zh": "其中系数 $\\alpha$、$\\beta$、$\\gamma$ 控制融合过程中各先验的影响。通过调节这些系数，网络可以依据各先验自身的强弱来平衡它们的贡献，并利用其互补信息实现更准确、更忠实的动态 MRI 重建。为训练简便，$\\alpha$、$\\beta$、$\\gamma$ 初值分别设 0.5、0.5、1。不过把它们当作可学习参数还能进一步探索。"
+    },
+
+    { "id": "S2.3-heading", "kind": "heading", "level": 3, "section": "S2.3", "en": "2.3 Objective Function and Evaluation Metric", "zh": "2.3 目标函数与评价指标" },
+    {
+      "id": "S2.3.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.3",
+      "en": "For quantitative evaluation, we employ three commonly used reconstruction metrics: Structural Similarity Index (SSIM), Normalized Mean Squared Error (NMSE), and Peak Signal-to-Noise Ratio (PSNR). These metrics allow us to assess the quality and fidelity of the reconstructed data. During the training process, we utilize two loss functions: $L_1$ loss and SSIM loss. These loss functions are employed to minimize the difference between the reconstructed images and the ground truth, thereby ensuring accurate reconstruction. Additionally, we apply an $L_1$ loss to constrain the calib-CNN model throughout training. This constraint helps maintain consistent embedding of acquisition features in each iteration, thereby preserving the integrity of the acquired data during the reconstruction process. The total losses can be expressed as follows:",
+      "zh": "定量评价采用三个常用重建指标：结构相似度（SSIM）、归一化均方误差（NMSE）与峰值信噪比（PSNR），用来衡量重建数据的质量与保真度。训练时使用两个损失函数：$L_1$ 损失与 SSIM 损失，它们把重建图像与真值之间的差异压到最小，从而保证重建准确。此外，我们在整个训练过程中额外施加一个 $L_1$ 损失来约束 calib-CNN；这一约束有助于在每轮迭代中保持一致采集特征嵌入，从而在重建过程中保住采集数据的完整性。总损失可写为："
+    },
+    {
+      "id": "E7",
+      "kind": "equation",
+      "level": null,
+      "section": "S2.3",
+      "en": "$\\mathcal{L} = \\lambda_1\\mathcal{L}_{L_1}(m^\\ast, m^G) + \\lambda_2\\mathcal{L}_{SSIM}(m^\\ast,m^G) + \\lambda_3\\sum^{T}_{n=1}\\mathcal{L}_{1}(v^{n}_\\text{acs},v_\\text{acs})$ (7)",
+      "zh": "总损失：像素 L1 + SSIM + 每一级 ACS 预测与实测的 L1。",
+      "latex": "\\mathcal{L} = \\lambda_1\\mathcal{L}_{L_1}(m^\\ast, m^G) + \\lambda_2\\mathcal{L}_{SSIM}(m^\\ast,m^G) + \\lambda_3\\sum^{T}_{n=1}\\mathcal{L}_{1}(v^{n}_\\text{acs},v_\\text{acs})",
+      "num": 7,
+      "aliases": ["eq7"],
+      "note": "$m^\\ast$ 是 RSS 线圈合并重建，$m^G$ 是参考图；第三项对**每一级**的 ACS 预测求和，是「自一致」在损失层面的落点。三个权重在训练中全取 1。"
+    },
+    {
+      "id": "S2.3.p2",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S2.3",
+      "en": "where $m^\\ast$ and $m^G$ are the Root Sum of Squares (RSS) reconstruction and reference image, respectively. $v^{n}_\\text{acs}$ represents the predicted ACS data from the $(n-1)$-th calib-CNN using the acquired ACS data $v_\\text{acs}$ as input. $\\lambda_1$, $\\lambda_2$, and $\\lambda_3$ are trade-off parameters set to 1 during training.",
+      "zh": "其中 $m^\\ast$ 与 $m^G$ 分别是均方根（RSS）重建与参考图像。$v^{n}_\\text{acs}$ 表示以实测 ACS 数据 $v_\\text{acs}$ 为输入、由第 $(n-1)$ 个 calib-CNN 预测出的 ACS 数据。$\\lambda_1$、$\\lambda_2$、$\\lambda_3$ 为折中参数，训练时均设为 1。"
+    },
+
+    { "id": "S3-heading", "kind": "heading", "level": 2, "section": "S3", "en": "3 Experiment and Results", "zh": "3 实验与结果" },
+    { "id": "S3.1-heading", "kind": "heading", "level": 3, "section": "S3.1", "en": "3.1 Data and Implementation Details", "zh": "3.1 数据与实现细节" },
+    {
+      "id": "S3.1.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S3.1",
+      "en": "We conducted experiments on two Cardiac MRI Reconstruction tasks: accelerated cine and T1/T2 mapping, as part of the CMRxRecon Challenge. The dataset included 300 healthy volunteers from a single center, with 120 training data, 60 validation data, and 120 test data. The training data consisted of fully sampled k-space raw data, while the validation and test data consisted of undersampled k-space data with acceleration factors of 4, 8, and 10, along with a sampling mask and ACS of 24 lines. The ground truth images for the validation set were withheld, and the test data was not accessible to the participants. For more detailed information, please refer to [24,25] and the challenge website.",
+      "zh": "我们在 CMRxRecon 挑战赛的两个心脏 MRI 重建任务上做实验：加速 cine 与 T1/T2 mapping。数据集包含来自单中心的 300 名健康志愿者，其中训练 120 例、验证 60 例、测试 120 例。训练数据为全采样 k 空间原始数据；验证与测试数据为欠采样 k 空间数据，加速倍数为 4、8、10，并附采样掩膜与 24 行 ACS。验证集的真值图像不公开，测试数据对参赛者不可见。更详细的信息请参考 [24,25] 与挑战赛官网。",
+      "footnoteRefs": [1]
+    },
+    { "id": "S3.2-heading", "kind": "heading", "level": 3, "section": "S3.2", "en": "3.2 Implementation Details", "zh": "3.2 实现细节" },
+    {
+      "id": "S3.2.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S3.2",
+      "en": "We divided the training data into two subsets: 80% for model training and the remaining 20% for model validation. All models were optimized using the Adam optimizer with parameters $\\beta_1 = 0.9$ and $\\beta_2 = 0.999$, an initial learning rate of $3e^{-4}$, and a batch size of 1. The number of iterations (T) was set to 12 for all rolling-based models. The network architecture remained consistent for both the xt-CNN and xf-CNN models. For the mapping task, the initial feature dimension was set to 64, and for the cine task, it was set to 32. These dimensions were then doubled after each pooling stage to enhance the network's ability to capture critical features. Regarding the kt-CNN and calib-CNN models, the feature dimension was specifically set to match the number of coils in each respective task. Networks were trained for 30 epochs for the cine reconstruction task and 50 epochs for the T1/T2 mapping reconstruction task. After 20 and 40 epochs, the learning rates were reduced by a factor of 10. Models were trained using PyTorch Lightning on 2 NVIDIA RTX A6000 GPUs for T1/T2 mapping and 4 Tesla A100 GPUs for the Cine task. Detailed model information for both tasks can be found in the Supplementary Materials.",
+      "zh": "我们把训练数据分成两部分：80% 用于模型训练，其余 20% 用于模型验证。所有模型都用 Adam 优化器（$\\beta_1 = 0.9$、$\\beta_2 = 0.999$），初始学习率 $3e^{-4}$，批大小 1。所有展开类模型的迭代次数（T）都设为 12。xt-CNN 与 xf-CNN 的网络结构保持一致：mapping 任务初始特征维设为 64，cine 任务设为 32；这些维度在每个池化阶段后翻倍，以增强网络捕获关键特征的能力。kt-CNN 与 calib-CNN 的特征维则按各自任务的线圈数设定。cine 重建任务训练 30 个 epoch，T1/T2 mapping 任务训练 50 个 epoch；分别在第 20 与第 40 个 epoch 后把学习率降为原来的十分之一。模型用 PyTorch Lightning 训练：T1/T2 mapping 用 2 张 NVIDIA RTX A6000，Cine 任务用 4 张 Tesla A100。两个任务的详细模型信息见补充材料。"
+    },
+    { "id": "S3.3-heading", "kind": "heading", "level": 3, "section": "S3.3", "en": "3.3 Experiments and Results", "zh": "3.3 实验与结果" },
+    { "id": "S3.3.1-heading", "kind": "heading", "level": 4, "section": "S3.3.1", "en": "Reconstruction of Accelerated T1/T2 Acquisitions for T1/T2 mapping", "zh": "用于 T1/T2 mapping 的加速 T1/T2 采集重建" },
+    {
+      "id": "F2",
+      "kind": "figure",
+      "level": null,
+      "section": "S3.3.1",
+      "en": "Fig. 2. Reconstruction of 10× accelerated T1W/T2W images and masked error maps.",
+      "zh": "图 2：10× 加速 T1W/T2W 图像的重建结果与掩膜误差图。"
+    },
+    {
+      "id": "F3",
+      "kind": "figure",
+      "level": null,
+      "section": "S3.3.1",
+      "en": "Fig. 3. Performance for T1W/T2W reconstruction on the unseen training data.",
+      "zh": "图 3：在未见过的训练数据上 T1W/T2W 重建的性能分布。"
+    },
+    {
+      "id": "S3.3.1.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S3.3.1",
+      "en": "We conduct a comparative analysis of different methods for reconstruction of accelerated acquisitions of T1- and T2-weighted images in T1 and T2 mapping, respectively. The evaluated methods include Zero-filled, FastMRI U-Net [28], and E2EVarNet [22]. Additionally, we extend the works in [28,22] by incorporating 3D Convolution to capture temporal correlations. Notably, E2EVarNet [22] utilizes a deep learning unrolling network structure for iterative reconstruction in the image domain, while our proposed method is based on an unrolling framework that incorporates multiple prior knowledge in each reconstruction iteration. We demonstrate the effectiveness of our proposed method by presenting reconstruction results for highly accelerated T1 and T2-weighted images, as shown in Fig. 2. Our method yields reconstructions with enhanced fidelity, accurately capturing rich and intricate structures compared to alternative methods. The reconstruction error maps consistently highlight the superior performance of our approach in restoring highly undersampled images in the ventricle and ventricular myocardium regions. Detailed comparison results on the 20% hold-out training data are presented in Table 1, demonstrating the superiority of our method over other approaches for both T1 and T2-weighted images across all acceleration rates and evaluation metrics. Fig. 3 further illustrates the effectiveness of the proposed method. Additionally, k-t CLAIR demonstrates strong generalization capabilities and achieves promising reconstructions on validation data. This is supported by the detailed quantitative scores obtained from the Challenge Leaderboard for cardiac T1 and T2-weighted reconstruction on the validation set, as shown in Table 2.",
+      "zh": "我们对 T1 加权与 T2 加权加速采集（分别用于 T1 与 T2 mapping）的重建做方法对比。参与比较的方法包括 Zero-filled、FastMRI U-Net [28] 与 E2EVarNet [22]；此外，我们把 [28,22] 的工作加入 3D 卷积以捕获时间相关性。值得注意的是，E2EVarNet [22] 用深度展开网络结构在图像域做迭代重建，而本文方法基于一个在每轮重建迭代中纳入多种先验知识的展开框架。我们给出高度加速 T1、T2 加权图像的重建结果（图 2）来展示所提方法的有效性：与其他方法相比，我们的重建保真度更高，能准确捕获丰富而精细的结构；重建误差图一致表明，在心室与心室心肌区域恢复高度欠采样图像时，本方法表现更优。在 20% hold-out 训练数据上的详细对比见 Table 1，说明在所有加速倍数与评价指标下，本方法对 T1、T2 加权图像都优于其他方法。图 3 进一步印证了所提方法的有效性。此外，k-t CLAIR 表现出较强的泛化能力，在验证数据上取得有希望的重建结果——这由挑战赛榜单上心脏 T1、T2 加权验证集重建的详细定量分数支持，见 Table 2。",
+      "footnoteRefs": [2]
+    },
+    {
+      "id": "T1",
+      "kind": "table",
+      "level": null,
+      "section": "S3.3.1",
+      "en": "Table 1. Quantitative evaluation for cardiac CINE (LAX and SAX) and T1W/T2W images reconstruction on the unseen training data. Note that the results were reported after cropping the middle 1/6 of the original image.",
+      "zh": "表 1：在未见过的训练数据上，心脏 CINE（LAX 与 SAX）与 T1W/T2W 图像重建的定量评价。注意这些结果是在裁掉原图中间 1/6 之后报告的。"
+    },
+    {
+      "id": "T2",
+      "kind": "table",
+      "level": null,
+      "section": "S3.3.1",
+      "en": "Table 2. Quantitative evaluation of the proposed k-t CLAIR for cardiac CINE (LAX and SAX) and T1W/T2W images reconstruction on the Validation Set.",
+      "zh": "表 2：所提 k-t CLAIR 在验证集上对心脏 CINE（LAX 与 SAX）与 T1W/T2W 图像重建的定量评价。"
+    },
+    { "id": "S3.3.2-heading", "kind": "heading", "level": 4, "section": "S3.3.2", "en": "Accelerated Cine Images Reconstruction", "zh": "加速 cine 图像重建" },
+    {
+      "id": "F4",
+      "kind": "figure",
+      "level": null,
+      "section": "S3.3.2",
+      "en": "Fig. 4. Reconstruction of 10× accelerated CINE and masked error maps.",
+      "zh": "图 4：10× 加速 CINE 的重建结果与掩膜误差图。"
+    },
+    {
+      "id": "F5",
+      "kind": "figure",
+      "level": null,
+      "section": "S3.3.2",
+      "en": "Fig. 5. Performance for CINE reconstruction on the unseen training data.",
+      "zh": "图 5：在未见过的训练数据上 CINE 重建的性能分布。"
+    },
+    {
+      "id": "S3.3.2.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S3.3.2",
+      "en": "For the cine task evaluation, we compare our method with Zero-filled, FastMRI U-Net [28], and E2EVarNet [22]. Additionally, we compare our method with U-Net3D and E2EVarNet3D, similar to the mapping task. The reconstruction results for 10× acceleration are shown in Fig. 4, illustrating the faithful reconstructions produced by our method across all views, in comparison to other methods. The reconstruction error maps within the myocardium and chambers consistently demonstrate the superior accuracy of our method in rapid CMR reconstruction. Quantitative results on the 20% hold-out training data are presented in Table 1, indicating the outstanding reconstruction quality and improvement achieved by our proposed method across all evaluation metrics and views. The effectiveness of the proposed method is consistently illustrated by the violin plot, as shown in Fig. 5. The performance on the Sax view generally surpasses that of the Lax views at the same acceleration rate, possibly due to the larger amount of available data for the Sax view. Furthermore, our method also performs well in generating reconstructions for cine data in the validation set, as detailed in Table 2.",
+      "zh": "在 cine 任务上，我们把本方法与 Zero-filled、FastMRI U-Net [28] 与 E2EVarNet [22] 比较，并和 mapping 任务一样，进一步与 U-Net3D、E2EVarNet3D 比较。10× 加速的重建结果见图 4：与其它方法相比，本方法在所有视图上都给出忠实重建；心肌与心腔内的重建误差图一致表明，本方法在快速 CMR 重建中精度更优。20% hold-out 训练数据上的定量结果见 Table 1，说明本方法在所有评价指标与所有视图上都取得了突出的重建质量与提升。图 5 的 violin 图进一步体现所提方法的有效性。同一加速倍数下，Sax 视图的性能总体优于 Lax，可能是因为 Sax 可用的数据量更大。此外，本方法在验证集 cine 数据上同样表现良好，详见 Table 2。"
+    },
+
+    { "id": "S4-heading", "kind": "heading", "level": 2, "section": "S4", "en": "4 Conclusions", "zh": "4 结论" },
+    {
+      "id": "S4.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "S4",
+      "en": "In this paper, we introduced k-t CLAIR, a self-consistency guided multi-prior learning framework for faithful dynamic MRI reconstruction. By leveraging multiple priors and incorporating calibration information, k-t CLAIR improved the quality and accuracy of dynamic MRI reconstructions. Experimental results demonstrated its effectiveness in achieving high-quality reconstructions for cardiac cine and T1W/T2W images in T1/T2 mapping. In future work, we plan to extend the application of this method to other anatomical structures in dynamic MRI and validate its application in clinical routines.",
+      "zh": "本文提出了 k-t CLAIR，一个面向忠实动态 MRI 重建的自一致引导多先验学习框架。通过利用多个先验并结合校准信息，k-t CLAIR 提升了动态 MRI 重建的质量与准确度。实验结果证明了它在心脏 cine 与 T1/T2 mapping 的 T1W/T2W 图像上取得高质量重建的有效性。未来工作方面，我们计划把该方法扩展到动态 MRI 的其他解剖结构，并在临床流程中验证其应用。"
+    },
+    { "id": "ack-heading", "kind": "heading", "level": 3, "section": "ack", "en": "Acknowledgements", "zh": "致谢" },
+    {
+      "id": "ack.p1",
+      "kind": "paragraph",
+      "level": null,
+      "section": "ack",
+      "en": "This work was supported by a grant from Innovation and Technology Commission of the Hong Kong SAR (MRP/046/20X); and by a Faculty Innovation Award from the Faculty of Medicine of The Chinese University of Hong Kong.",
+      "zh": "本工作由香港特别行政区创新科技署资助项目（MRP/046/20X）以及香港中文大学医学院的 Faculty Innovation Award 支持。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "num": 1,
+      "title": "k-t CLAIR 整体架构：sen-CNN + 三条先验支路 + 自一致反馈",
+      "caption": "图 1：所提出 k-t CLAIR 的整体架构示意。",
+      "labels": [
+        { "en": "sen-CNN", "zh": "灵敏度估计网络" },
+        { "en": "xt-CNN", "zh": "图像域（x-t）先验网络" },
+        { "en": "xf-CNN", "zh": "时间频率域（x-f）先验网络" },
+        { "en": "kt-CNN", "zh": "k 空间（k-t）补全网络" },
+        { "en": "calib-CNN (Share)", "zh": "校准分支，与 kt-CNN 共享参数" },
+        { "en": "Frequency Fusion", "zh": "频率融合块（式 6）" },
+        { "en": "Self-Consistency", "zh": "自一致约束（ACS 损失）" },
+        { "en": "RSS", "zh": "均方根线圈合并" }
+      ],
+      "read": [
+        "左侧 $\\mathcal{S}$ 与 sen-CNN 从中心 k 空间估灵敏度，$\\mathcal{F}_\\text{s}\\mathcal{S}$ 把图像变到 k 空间，这是所有支路共用的坐标系。",
+        "中间三个网络并行画在同一级：xt-CNN 吃线圈合并图像 $\\mathbf{m}^n$，xf-CNN 吃时间傅里叶后的 $\\boldsymbol{\\rho}^n$，kt-CNN 吃 k 空间 $\\mathbf{v}^n$；三条支路的输出在 Frequency Fusion 处按掩膜合并成 $\\mathbf{v}^{n+1}$。",
+        "右侧标 Share 的 calib-CNN 与 kt-CNN 是同一组权重，吃的是 $\\mathbf{v}_\\text{acs}$（实测 ACS），输出 $\\mathbf{v}^{n+1}_\\text{acs}$ 参与自一致损失。",
+        "最右侧 $\\mathcal{M}$ 与 $\\gamma$、$\\alpha$、$\\beta$ 对应式 6：测量行取图像域结果，缺失行取 k 空间预测；末级 RSS 合并出图 $\\mathbf{m}^\\ast$。"
+      ],
+      "takeaway": "一级迭代里三个域各跑一次、再加一次 ACS 校准前向；域间靠正/反傅里叶对接，没有任何跨域注意力 [推断]。",
+      "boundary": "示意图省略了所有张量形状与级间参数是否共享的细节；发布代码里 xf 支路实际与 xt 合并成同一个 U-Net，见精读 §5。",
+      "section": "S2.2",
+      "source": "figures/ktclair.pdf",
+      "image": "kt-clair-assets/figure-01.webp",
+      "original": "kt-clair-assets/figure-01.webp"
+    },
+    {
+      "id": "F2",
+      "num": 2,
+      "title": "10× 加速 T1W/T2W 重建对比与误差图",
+      "caption": "图 2：10× 加速 T1W/T2W 图像的重建结果与掩膜误差图。",
+      "labels": [
+        { "en": "zero_filled", "zh": "零填充" },
+        { "en": "U-Net / U-Net3D", "zh": "单域 U-Net 基线" },
+        { "en": "E2EVarNet / E2EVarNet3D", "zh": "展开网络基线" },
+        { "en": "k-t CLAIR", "zh": "本文方法" },
+        { "en": "GT", "zh": "真值" },
+        { "en": "Error", "zh": "误差图（右下角为色标）" }
+      ],
+      "read": [
+        "每行一种方法，上面是 T1W、下面是 T2W；最右列是真值与误差色标（0.010–0.020）。",
+        "零填充几乎看不出心肌边界，U-Net 系列把心腔抹平，E2EVarNet 系列边缘开始清晰但心室内壁仍有阶梯感。",
+        "k-t CLAIR 一列的心肌内外膜最锐利，误差图在心肌区域的亮斑最少——但注意误差图的下限色标较低，视觉对比会被放大 [推断]。"
+      ],
+      "takeaway": "本文方法在 10× 这种高加速下仍保住心肌边界，主要收益来自 k 空间高频补全（kt-CNN），而非图像域去噪 [推断，论文未消融]。",
+      "boundary": "只展示单个病例、单个加速倍数；没有给出逐例误差统计或显著性检验。",
+      "section": "S3.3.1",
+      "source": "figures/mapping.pdf",
+      "image": "kt-clair-assets/figure-02.webp",
+      "original": "kt-clair-assets/figure-02.webp"
+    },
+    {
+      "id": "F3",
+      "num": 3,
+      "title": "T1W/T2W 重建的 violin + box 分布",
+      "caption": "图 3：在未见过的训练数据上 T1W/T2W 重建的性能分布。",
+      "labels": [
+        { "en": "SSIM / PSNR / NMSE", "zh": "三个指标分栏" },
+        { "en": "4× / 8× / 10×", "zh": "三个加速倍数分组" }
+      ],
+      "read": [
+        "每个小提琴是一批病例的分数分布，箱体给出中位数与四分位，能看出「均值上升是不是靠个别病例」。",
+        "k-t CLAIR 的分布整体右移（SSIM/PSNR）或下移（NMSE），且箱体更窄，说明提升不是个别例外。",
+        "T2W 的分布普遍高于 T1W，与 Table 1 中 T2W 的 PSNR 更低（33.5–39.5 dB 区间）看似矛盾——因为这张图的纵轴是各自归一化后的相对值，不能跨任务直接读数 [推断]。"
+      ],
+      "takeaway": "分布图补上了均值表看不出的一致性证据；但它只覆盖 20% hold-out，属于同分布评估。",
+      "boundary": "没有标注样本量，也没有对方法间做配对检验。",
+      "section": "S3.3.1",
+      "source": "figures/mapping-violinbox.pdf",
+      "image": "kt-clair-assets/figure-03.webp",
+      "original": "kt-clair-assets/figure-03.webp"
+    },
+    {
+      "id": "F4",
+      "num": 4,
+      "title": "10× 加速 cine 重建对比与误差图",
+      "caption": "图 4：10× 加速 CINE 的重建结果与掩膜误差图。",
+      "labels": [
+        { "en": "LAX (long axis)", "zh": "长轴视图" },
+        { "en": "SAX (short axis)", "zh": "短轴视图" },
+        { "en": "Error", "zh": "误差图" }
+      ],
+      "read": [
+        "行是方法、列是时相与视图；LAX 与 SAX 各占一块，能同时看空间细节与时间一致性。",
+        "零填充的卷褶重叠严重；U-Net 平滑掉乳头肌与心内膜细节；E2EVarNet 系列已经接近真值，主要差别在快速运动时相的边缘。",
+        "k-t CLAIR 在舒张末与收缩末两个时相的心内膜边界最连贯，误差图在血池区域几乎没有结构残留。"
+      ],
+      "takeaway": "cine 上三个域的收益最直观：x-f 支路负责时相间的运动连贯，k-t 支路负责边缘高频。",
+      "boundary": "静态截图无法体现帧间闪烁（temporal flickering），而这是动态重建最容易被指标忽略的失效模式。",
+      "section": "S3.3.2",
+      "source": "figures/cine.pdf",
+      "image": "kt-clair-assets/figure-04.webp",
+      "original": "kt-clair-assets/figure-04.webp"
+    },
+    {
+      "id": "F5",
+      "num": 5,
+      "title": "CINE 重建的 violin + box 分布",
+      "caption": "图 5：在未见过的训练数据上 CINE 重建的性能分布。",
+      "labels": [
+        { "en": "Lax", "zh": "长轴" },
+        { "en": "Sax", "zh": "短轴" }
+      ],
+      "read": [
+        "与图 3 同构：每个小提琴对应一个方法在一个视图上的病例分布。",
+        "SAX 的分布整体高于 LAX，作者归因于 SAX 训练数据更多——这与 Table 1 中 SAX 的 PSNR 高于 LAX 一致。",
+        "看分布尾部：k-t CLAIR 的低分尾部最短，意味着最差病例也较少崩坏。"
+      ],
+      "takeaway": "cine 的提升在分布层面也成立，且 SAX 的优势主要来自数据量而非方法本身 [推断]。",
+      "boundary": "同为同分布 hold-out 评估；未报告推理时间，无法判断这份稳定性是否以算力换来的。",
+      "section": "S3.3.2",
+      "source": "figures/cine-violinbox.pdf",
+      "image": "kt-clair-assets/figure-05.webp",
+      "original": "kt-clair-assets/figure-05.webp"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "num": 1,
+      "title": "20% hold-out 上逐加速率的完整指标",
+      "caption": "表 1：在未见过的训练数据上，心脏 CINE（LAX 与 SAX）与 T1W/T2W 图像重建的定量评价。注意这些结果是在裁掉原图中间 1/6 之后报告的。",
+      "grids": [
+        {
+          "title": "逐加速率明细（SSIM / NMSE / PSNR，四个数据列依次为 LAX、SAX、T1W、T2W）",
+          "headers": ["方法", "加速", "SSIM LAX", "SSIM SAX", "SSIM T1W", "SSIM T2W", "NMSE LAX", "NMSE SAX", "NMSE T1W", "NMSE T2W", "PSNR LAX", "PSNR SAX", "PSNR T1W", "PSNR T2W"],
+          "rows": [
+            ["Zero-filled", "4×", "0.6975", "0.7601", "0.7301", "0.7991", "0.0677", "0.0599", "0.0769", "0.0417", "26.06", "27.22", "25.92", "25.79"],
+            ["Zero-filled", "8×", "0.6902", "0.7328", "0.7022", "0.7771", "0.0756", "0.0738", "0.0910", "0.0507", "25.82", "26.40", "25.17", "24.95"],
+            ["Zero-filled", "10×", "0.6864", "0.7284", "0.7023", "0.7901", "0.0788", "0.0780", "0.0963", "0.0509", "25.65", "26.16", "24.93", "24.96"],
+            ["U-Net", "4×", "0.8503", "0.8983", "0.9109", "0.9247", "0.0197", "0.0123", "0.0106", "0.0064", "31.24", "34.17", "35.05", "33.74"],
+            ["U-Net", "8×", "0.8262", "0.8701", "0.8876", "0.9053", "0.0299", "0.0202", "0.0151", "0.0098", "29.62", "31.97", "33.13", "31.66"],
+            ["U-Net", "10×", "0.8152", "0.8635", "0.8809", "0.9055", "0.0338", "0.0229", "0.0186", "0.0111", "29.04", "31.39", "32.08", "31.11"],
+            ["U-Net3D", "4×", "0.8604", "0.9076", "0.9078", "0.9216", "0.0175", "0.0106", "0.0097", "0.0065", "31.64", "34.72", "34.92", "33.49"],
+            ["U-Net3D", "8×", "0.8365", "0.8798", "0.8845", "0.9017", "0.0266", "0.0179", "0.0147", "0.0100", "29.99", "32.44", "32.94", "31.45"],
+            ["U-Net3D", "10×", "0.8262", "0.8728", "0.8770", "0.9024", "0.0305", "0.0207", "0.0183", "0.0112", "29.40", "31.80", "31.95", "30.99"],
+            ["E2EVarNet", "4×", "0.9569", "0.9714", "0.9738", "0.9661", "0.0039", "0.0027", "0.0035", "0.0024", "38.16", "41.14", "41.26", "37.94"],
+            ["E2EVarNet", "8×", "0.9016", "0.9324", "0.9466", "0.9423", "0.0130", "0.0083", "0.0071", "0.0052", "32.96", "35.87", "36.73", "34.43"],
+            ["E2EVarNet", "10×", "0.8849", "0.9183", "0.9342", "0.9378", "0.0166", "0.0109", "0.0103", "0.0064", "31.92", "34.67", "34.97", "33.52"],
+            ["E2EVarNet3D", "4×", "0.9640", "0.9759", "0.9771", "0.9692", "0.0031", "0.0022", "0.0030", "0.0020", "39.11", "42.01", "42.34", "38.61"],
+            ["E2EVarNet3D", "8×", "0.9156", "0.9429", "0.9538", "0.9485", "0.0106", "0.0067", "0.0059", "0.0042", "33.88", "36.83", "37.78", "35.26"],
+            ["E2EVarNet3D", "10×", "0.9003", "0.9297", "0.9434", "0.9446", "0.0138", "0.0090", "0.0085", "0.0052", "32.77", "35.54", "36.00", "34.37"],
+            ["k-t CLAIR", "4×", "0.9673", "0.9777", "0.9806", "0.9728", "0.0027", "0.0020", "0.0021", "0.0015", "39.74", "42.49", "43.57", "39.48"],
+            ["k-t CLAIR", "8×", "0.9238", "0.9493", "0.9609", "0.9544", "0.0090", "0.0056", "0.0043", "0.0032", "34.57", "37.64", "38.90", "36.14"],
+            ["k-t CLAIR", "10×", "0.9099", "0.9372", "0.9531", "0.9507", "0.0118", "0.0075", "0.0060", "0.0040", "33.47", "36.30", "37.31", "35.19"]
+          ]
+        },
+        {
+          "title": "平均行（原文按 LAX+SAX 与 T1W+T2W 两两合并）",
+          "headers": ["方法", "SSIM（Cine）", "SSIM（T1W/T2W）", "NMSE（Cine）", "NMSE（T1W/T2W）", "PSNR（Cine）", "PSNR（T1W/T2W）"],
+          "rows": [
+            ["Zero-filled", "0.7188", "0.7501", "0.0721", "0.0679", "26.26", "25.29"],
+            ["U-Net", "0.8566", "0.9025", "0.0226", "0.0119", "31.39", "32.79"],
+            ["U-Net3D", "0.8665", "0.8992", "0.0202", "0.0117", "31.82", "32.63"],
+            ["E2EVarNet", "0.9291", "0.9501", "0.0090", "0.0058", "35.95", "36.48"],
+            ["E2EVarNet3D", "0.9394", "0.9561", "0.0074", "0.0048", "36.86", "37.39"],
+            ["k-t CLAIR", "0.9454", "0.9621", "0.0063", "0.0035", "37.54", "38.43"]
+          ]
+        }
+      ],
+      "read": [
+        "每一格是「LAX / SAX / T1W / T2W」四个数据列之一，SSIM 与 PSNR 越高越好、NMSE 越低越好。",
+        "零填充到 U-Net 是最大的一次跃升（PSNR +5～10 dB），U-Net 到 E2E-VarNet 又是一次（+4.5～5 dB），说明「展开 + 数据保真」是关键；本文相对 E2EVarNet3D 只再进 +0.68～1.04 dB，属于在强基线之上的增量。",
+        "加速率越高，所有方法的 PSNR 都单调下降；本文在 4× 的领先幅度最大（T1W +1.23 dB），10× 收窄到 +0.7 dB 左右。"
+      ],
+      "takeaway": "最强基线是作者自己实现的 E2EVarNet3D 而非原始 E2EVarNet；本文相对它的增益是 cine +0.68 dB、T1W/T2W +1.04 dB（按 Avg. 行相减）[本站计算]。",
+      "note": "原文的表把「平均行」与「逐加速率行」画在同一张表里并用合并单元格表示 LAX+SAX、T1W+T2W 的平均；这里拆成两张网格以便逐列读数，数值与原文一致。原文并用粗体标出本文的 Avg. 值为各行最优。"
+    },
+    {
+      "id": "T2",
+      "num": 2,
+      "title": "验证集（Challenge Leaderboard）指标",
+      "caption": "表 2：所提 k-t CLAIR 在验证集上对心脏 CINE（LAX 与 SAX）与 T1W/T2W 图像重建的定量评价。",
+      "grids": [
+        {
+          "title": "逐加速率",
+          "headers": ["加速", "SSIM LAX", "SSIM SAX", "SSIM T1W", "SSIM T2W", "NMSE LAX", "NMSE SAX", "NMSE T1W", "NMSE T2W", "PSNR LAX", "PSNR SAX", "PSNR T1W", "PSNR T2W"],
+          "rows": [
+            ["4×", "0.963", "0.976", "0.983", "0.970", "0.003", "0.003", "0.003", "0.003", "38.838", "41.656", "43.801", "38.849"],
+            ["8×", "0.914", "0.945", "0.961", "0.950", "0.011", "0.007", "0.006", "0.006", "33.508", "36.853", "38.961", "35.621"],
+            ["10×", "0.901", "0.932", "0.954", "0.947", "0.014", "0.009", "0.008", "0.007", "32.49", "35.602", "37.225", "34.721"]
+          ]
+        },
+        {
+          "title": "平均行",
+          "headers": ["", "SSIM（Cine）", "SSIM（T1W/T2W）", "NMSE（Cine）", "NMSE（T1W/T2W）", "PSNR（Cine）", "PSNR（T1W/T2W）"],
+          "rows": [
+            ["Avg.", "0.939", "0.961", "0.008", "0.005", "36.491", "38.196"]
+          ]
+        }
+      ],
+      "read": [
+        "这张表只有本文一个方法，数字取自官方 Challenge Leaderboard，属于「提交成绩」而非「本地复算」。",
+        "与 Table 1 相比，验证集 PSNR 略低（例如 4× T1W 43.801 vs hold-out 43.57——两者互有高低，但整体量级一致），差异来自验证集与训练集的分布差。",
+        "8× 到 10× 的下降幅度（约 1.0–1.2 dB）明显小于 4× 到 8×（约 5 dB），说明高加速区间性能衰减变缓 [推断，按表算]。"
+      ],
+      "takeaway": "验证集分数支持「方法在同分布与官方验证集上都不崩」，但不能当作跨中心泛化证据——验证集仍是同一中心、同一批健康志愿者。",
+      "note": "NMSE 在原文只保留三位小数，4× 行四个数都是 0.003，分辨率不足；比较时应以 PSNR 为主。"
+    }
+  ],
+  "algorithms": [],
+  "references": [
+    { "id": "bib.r1", "num": 1, "en": "Aggarwal, H.K., Mani, M.P., Jacob, M.: MoDL: Model-based deep learning architecture for inverse problems. IEEE Transactions on Medical Imaging 38(2), 394–405 (2018)", "zhTitle": "MoDL：用于逆问题的基于模型的深度学习架构" },
+    { "id": "bib.r2", "num": 2, "en": "Akçakaya, M., Moeller, S., Weingärtner, S., Uğurbil, K.: Scan-specific robust artificial-neural-networks for k-space interpolation (RAKI) reconstruction: Database-free deep learning for fast imaging. Magnetic Resonance in Medicine 81(1), 439–453 (2019)", "zhTitle": "面向扫描的稳健人工神经网络 k 空间插值（RAKI）重建：无需数据库的快速成像深度学习" },
+    { "id": "bib.r3", "num": 3, "en": "Eo, T., Jun, Y., Kim, T., Jang, J., Lee, H.J., Hwang, D.: KIKI-net: Cross-domain convolutional neural networks for reconstructing undersampled magnetic resonance images. Magnetic Resonance in Medicine 80(5), 2188–2201 (2018)", "zhTitle": "KIKI-net：用于重建欠采样磁共振图像的跨域卷积神经网络" },
+    { "id": "bib.r4", "num": 4, "en": "Fabian, Z., Tinaz, B., Soltanolkotabi, M.: HUMUS-net: Hybrid unrolled multi-scale network architecture for accelerated MRI reconstruction. Advances in Neural Information Processing Systems 35, 25306–25319 (2022)", "zhTitle": "HUMUS-net：用于加速 MRI 重建的混合展开多尺度网络架构" },
+    { "id": "bib.r5", "num": 5, "en": "Griswold, M.A., Jakob, P.M., Heidemann, R.M., Nittka, M., Jellus, V., Wang, J., Kiefer, B., Haase, A.: Generalized autocalibrating partially parallel acquisitions (GRAPPA). Magnetic Resonance in Medicine 47(6), 1202–1210 (2002)", "zhTitle": "广义自动校准部分并行采集（GRAPPA）" },
+    { "id": "bib.r6", "num": 6, "en": "Hammernik, K., Klatzer, T., Kobler, E., Recht, M.P., Sodickson, D.K., Pock, T., Knoll, F.: Learning a variational network for reconstruction of accelerated MRI data. Magnetic Resonance in Medicine 79(6), 3055–3071 (2018)", "zhTitle": "学习变分网络以重建加速 MRI 数据" },
+    { "id": "bib.r7", "num": 7, "en": "Han, Y., Sunwoo, L., Ye, J.C.: k-space deep learning for accelerated MRI. IEEE Transactions on Medical Imaging 39(2), 377–386 (2020)", "zhTitle": "面向加速 MRI 的 k 空间深度学习" },
+    { "id": "bib.r8", "num": 8, "en": "Jung, H., Sung, K., Nayak, K.S., Kim, E.Y., Ye, J.C.: k-t FOCUSS: A general compressed sensing framework for high resolution dynamic MRI. Magnetic Resonance in Medicine 61(1), 103–116 (2009)", "zhTitle": "k-t FOCUSS：用于高分辨率动态 MRI 的通用压缩感知框架" },
+    { "id": "bib.r9", "num": 9, "en": "Küstner, T., Fuin, N., Hammernik, K., Bustin, A., Qi, H., Hajhosseiny, R., Masci, P.G., Neji, R., Rueckert, D., Botnar, R.M., et al.: CineNet: Deep learning-based 3D cardiac cine MRI reconstruction with multi-coil complex-valued 4D spatio-temporal convolutions. Scientific Reports 10(1), 13710 (2020)", "zhTitle": "CineNet：基于深度学习、采用多线圈复值 4D 时空卷积的心脏 cine MRI 三维重建" },
+    { "id": "bib.r10", "num": 10, "en": "Lingala, S.G., Hu, Y., DiBella, E., Jacob, M.: Accelerated dynamic MRI exploiting sparsity and low-rank structure: k-t SLR. IEEE Transactions on Medical Imaging 30(5), 1042–1054 (2011)", "zhTitle": "利用稀疏性与低秩结构的加速动态 MRI：k-t SLR" },
+    { "id": "bib.r11", "num": 11, "en": "Lustig, M., Donoho, D., Pauly, J.M.: Sparse MRI: The application of compressed sensing for rapid MR imaging. Magnetic Resonance in Medicine 58(6), 1182–1195 (2007)", "zhTitle": "稀疏 MRI：压缩感知在快速 MR 成像中的应用" },
+    { "id": "bib.r12", "num": 12, "en": "Lustig, M., Pauly, J.M.: SPIRiT: Iterative self-consistent parallel imaging reconstruction from arbitrary k-space. Magnetic Resonance in Medicine 64(2), 457–471 (2010)", "zhTitle": "SPIRiT：从任意 k 空间出发的迭代自一致并行成像重建" },
+    { "id": "bib.r13", "num": 13, "en": "Otazo, R., Candès, E., Sodickson, D.K.: Low-rank plus sparse matrix decomposition for accelerated dynamic MRI with separation of background and dynamic components. Magnetic Resonance in Medicine 73(3), 1125–1136 (2015)", "zhTitle": "低秩加稀疏矩阵分解：分离背景与动态成分的加速动态 MRI" },
+    { "id": "bib.r14", "num": 14, "en": "Pruessmann, K.P., Weiger, M., Scheidegger, M.B., Boesiger, P.: SENSE: Sensitivity encoding for fast MRI. Magnetic Resonance in Medicine 42(5), 952–962 (1999)", "zhTitle": "SENSE：面向快速 MRI 的灵敏度编码" },
+    { "id": "bib.r15", "num": 15, "en": "Qin, C., Duan, J., Hammernik, K., Schlemper, J., Küstner, T., Botnar, R., Prieto, C., Price, A.N., Hajnal, J.V., Rueckert, D.: Complementary time-frequency domain networks for dynamic parallel MR image reconstruction. Magnetic Resonance in Medicine 86(6), 3274–3291 (2021)", "zhTitle": "用于动态并行 MR 图像重建的互补时频域网络" },
+    { "id": "bib.r16", "num": 16, "en": "Qin, C., Schlemper, J., Caballero, J., Price, A.N., Hajnal, J.V., Rueckert, D.: Convolutional recurrent neural networks for dynamic MR image reconstruction. IEEE Transactions on Medical Imaging 38(1), 280–290 (2018)", "zhTitle": "用于动态 MR 图像重建的卷积循环神经网络" },
+    { "id": "bib.r17", "num": 17, "en": "Qin, C., Schlemper, J., Duan, J., Seegoolam, G., Price, A., Hajnal, J., Rueckert, D.: k-t NEXT: Dynamic MR image reconstruction exploiting spatio-temporal correlations. In: MICCAI 2019, Part II, pp. 505–513. Springer (2019)", "zhTitle": "k-t NEXT：利用时空相关性的动态 MR 图像重建" },
+    { "id": "bib.r18", "num": 18, "en": "Ran, M., Xia, W., Huang, Y., Lu, Z., Bao, P., Liu, Y., Sun, H., Zhou, J., Zhang, Y.: MD-Recon-Net: A parallel dual-domain convolutional neural network for compressed sensing MRI. IEEE Transactions on Radiation and Plasma Medical Sciences 5(1), 120–135 (2020)", "zhTitle": "MD-Recon-Net：用于压缩感知 MRI 的并行双域卷积神经网络" },
+    { "id": "bib.r19", "num": 19, "en": "Ronneberger, O., Fischer, P., Brox, T.: U-Net: Convolutional networks for biomedical image segmentation. In: MICCAI 2015, Part III, pp. 234–241. Springer (2015)", "zhTitle": "U-Net：用于生物医学图像分割的卷积网络" },
+    { "id": "bib.r20", "num": 20, "en": "Ryu, K., Alkan, C., Choi, C., Jang, I., Vasanawala, S.: K-space refinement in deep learning MR reconstruction via regularizing scan specific SPIRiT-based self consistency. In: Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 4008–4017 (2021)", "zhTitle": "通过正则化扫描专属的 SPIRiT 自一致，在深度学习 MR 重建中精修 k 空间" },
+    { "id": "bib.r21", "num": 21, "en": "Schlemper, J., Caballero, J., Hajnal, J.V., Price, A.N., Rueckert, D.: A deep cascade of convolutional neural networks for dynamic MR image reconstruction. IEEE Transactions on Medical Imaging 37(2), 491–503 (2017)", "zhTitle": "用于动态 MR 图像重建的深度级联卷积神经网络" },
+    { "id": "bib.r22", "num": 22, "en": "Sriram, A., Zbontar, J., Murrell, T., Defazio, A., Zitnick, C.L., Yakubova, N., Knoll, F., Johnson, P.: End-to-end variational networks for accelerated MRI reconstruction. In: MICCAI 2020, Part II, pp. 64–73. Springer (2020)", "zhTitle": "用于加速 MRI 重建的端到端变分网络" },
+    { "id": "bib.r23", "num": 23, "en": "Sriram, A., Zbontar, J., Murrell, T., Zitnick, C.L., Defazio, A., Sodickson, D.K.: GrappaNet: Combining parallel imaging with deep learning for multi-coil MRI reconstruction. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 14315–14322 (2020)", "zhTitle": "GrappaNet：把并行成像与深度学习结合的多线圈 MRI 重建" },
+    { "id": "bib.r24", "num": 24, "en": "Wang, C., Li, Y., Lv, J., Jin, J., Hu, X., Kuang, X., Chen, W., Wang, H.: Recommendation for cardiac magnetic resonance imaging-based phenotypic study: imaging part. Phenomics 1, 151–170 (2021)", "zhTitle": "基于心脏磁共振成像的表型研究建议：成像部分" },
+    { "id": "bib.r25", "num": 25, "en": "Wang, C., Lyu, J., Wang, S., Qin, C., Guo, K., Zhang, X., Yu, X., Li, Y., Wang, F., Jin, J., et al.: CMRxRecon: An open cardiac MRI dataset for the competition of accelerated image reconstruction. arXiv preprint arXiv:2309.10836 (2023)", "zhTitle": "CMRxRecon：用于加速图像重建竞赛的开放心脏 MRI 数据集" },
+    { "id": "bib.r26", "num": 26, "en": "Wang, S., Ke, Z., Cheng, H., Jia, S., Ying, L., Zheng, H., Liang, D.: DIMENSION: Dynamic MR imaging with both k-space and spatial prior knowledge obtained via multi-supervised network training. NMR in Biomedicine 35(4), e4131 (2022)", "zhTitle": "DIMENSION：通过多监督网络训练同时获取 k 空间与空间先验知识的动态 MR 成像" },
+    { "id": "bib.r27", "num": 27, "en": "Yang, G., Yu, S., Dong, H., Slabaugh, G., Dragotti, P.L., Ye, X., Liu, F., Arridge, S., Keegan, J., Guo, Y., et al.: DAGAN: Deep de-aliasing generative adversarial networks for fast compressed sensing MRI reconstruction. IEEE Transactions on Medical Imaging 37(6), 1310–1321 (2017)", "zhTitle": "DAGAN：用于快速压缩感知 MRI 重建的深度去卷褶生成对抗网络" },
+    { "id": "bib.r28", "num": 28, "en": "Zbontar, J., Knoll, F., Sriram, A., Murrell, T., Huang, Z., Muckley, M.J., Defazio, A., Stern, R., Johnson, P., Bruno, M., et al.: fastMRI: An open dataset and benchmarks for accelerated MRI. arXiv preprint arXiv:1811.08839 (2018)", "zhTitle": "fastMRI：加速 MRI 的开放数据集与基准" },
+    { "id": "bib.r29", "num": 29, "en": "Zhang, L., Li, X., Chen, W.: CAMP-Net: Consistency-aware multi-prior network for accelerated MRI reconstruction. arXiv preprint arXiv:2306.11238 (2023)", "zhTitle": "CAMP-Net：用于加速 MRI 重建的一致性感知多先验网络" }
+  ],
+  "footnotes": [
+    { "en": "Challenge website: https://cmrxrecon.github.io", "zh": "挑战赛官网：https://cmrxrecon.github.io" },
+    { "en": "Leaderboard: https://www.synapse.org/#!Synapse:syn51471091/wiki/622548", "zh": "榜单链接：https://www.synapse.org/#!Synapse:syn51471091/wiki/622548" }
+  ],
+  "notes": [
+    {
+      "after": "E2",
+      "title": "式 2 只是「写法」，真正的算法在式 3–6",
+      "text": "式 2 把三个域的先验并列写进一个目标函数，但没有给出求解器、没有推导收敛、也没有给 $\\lambda$ 的更新规则。论文随后直接跳到「每级按 x-t → k-t → x-f 顺序各做一次近端 + GD」，这其实是一种交替优化，并不保证收敛到式 2 的驻点。读这篇时，把式 2 当成「设计意图」，把式 3–6 当成「实际算法」。"
+    },
+    {
+      "after": "E5",
+      "title": "ACS 分支为什么能起作用（本站解释）",
+      "text": "ACS 是每次扫描都完整采到的中心低频行。它不提供新信息，但它提供「同一扫描里真实 k 空间长什么样」的样本：网络在 24 行上学到一个把邻域映射到中心的算子，这个算子恰好可迁移到缺失的高频行。共享参数等于强制「补高频」和「拟合 ACS」用同一套规则，从而抑制凭空生成。代价是 24 行的样本量很小，过拟合风险靠 $L_1$ 约束（式 7 第三项）压。"
+    },
+    {
+      "after": "E6",
+      "title": "融合式与代码不一致",
+      "text": "论文式 6 是加权组合（$\\alpha=\\beta=0.5$、$\\gamma=1$），实现里是 `torch.where(mask, kspace_pred, kt_pred)` 的硬替换，即测量行完全保留、缺失行完全取 k-t 预测，不存在 0.5 的平均。而图像域那两个 0.5 的平均（xt 与 xf）在 `XTBlockModule` 里以 `(xt + xf) / 2.` 的形式存在。引用式 6 时应注明这是「论文写法」。"
+    },
+    {
+      "after": "S3.2.p1",
+      "title": "σ 与算力：论文没说的部分",
+      "text": "论文给了 GPU 型号与数量（mapping 2×A6000、cine 4×A100）与 epoch 数，但没有给单 epoch 时长、总 GPU 小时、参数量与推理时间。按发布配置粗估：xt/xf 共用 3D U-Net（cine 32 通道、4 池化层），kt/kf 是 4 层复值卷积，12 级级联且级间不共享参数，参数量应在千万级 [推断，未实测]。若要判断它是否适合临床部署，这些数字必须自己测。"
+    }
+  ]
+}

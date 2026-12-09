@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "title": "Fully Unsupervised Dynamic MRI Reconstruction via Diffeo-Temporal Equivariance",
+    "titleZh": "DDEI：基于微分同胚—时间等变性的全无监督动态 MRI 重建",
+    "subtitleZh": "Fully Unsupervised Dynamic MRI Reconstruction via Diffeo-Temporal Equivariance",
+    "doi": "10.1109/ISBI60581.2025.10980940",
+    "arxiv": "2410.08646v2",
+    "arxivDate": "2024-10-11 首发，2025-02-13 修订至 v2",
+    "pages": 4,
+    "venue": "IEEE ISBI 2025（2025 IEEE 22nd International Symposium on Biomedical Imaging），第 1–4 页，2025-04-14",
+    "affiliation": "爱丁堡大学工程学院成像、数据与通信研究所",
+    "authors": [
+      {
+        "name": "Andrew Wang",
+        "zh": "Andrew Wang"
+      },
+      {
+        "name": "Mike Davies",
+        "zh": "Mike Davies"
+      }
+    ],
+    "license": "CC BY-NC-SA 4.0",
+    "links": [
+      {
+        "label": "arXiv 摘要（2410.08646v2）",
+        "href": "https://arxiv.org/abs/2410.08646v2"
+      },
+      {
+        "label": "arXiv PDF",
+        "href": "https://arxiv.org/pdf/2410.08646v2"
+      },
+      {
+        "label": "DOI（IEEE ISBI 2025 正式版）",
+        "href": "https://doi.org/10.1109/ISBI60581.2025.10980940"
+      },
+      {
+        "label": "官方代码",
+        "href": "https://github.com/Andrewwango/ddei"
+      },
+      {
+        "label": "作者项目页",
+        "href": "https://andrewwango.github.io/ddei"
+      },
+      {
+        "label": "CC BY-NC-SA 4.0 许可",
+        "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    ],
+    "provenance": "来源与版本：原文为 IEEE ISBI 2025 会议论文（2025-04-14，第 1–4 页），DOI 10.1109/ISBI60581.2025.10980940，作者 Andrew Wang 与 Mike Davies，单位为爱丁堡大学成像、数据与通信研究所。本页阅读与翻译所用的是 arXiv:2410.08646v2（2024-10-11 首发，2025-02-13 修订，4 页），与正式版页码一致；ISBI 录用与 DOI 经 arXiv 页面「Related DOI」与 Crossref 记录双向核对。文章许可为 CC BY-NC-SA 4.0（arXiv 摘要页核对）；按同一许可，本页逐段中文译文以 CC BY-NC-SA 4.0 提供，转载需署名、非商业、相同方式共享。本页改动：逐段中文翻译（英文原文可逐段展开）；公式 (1)–(3) 按 PDF 排版重排为 LaTeX，编号与原文一致；图 1–3 取自 arXiv v2 PDF 的原图（图 1 为 400 dpi 页面渲染裁剪，图 2、3 为 PDF 内嵌位图），仅转成 WebP，未重绘、未改动内容，图中英文标签保留原样；表格按原文表 1、表 2 重排，数值未改。",
+    "linksNote": ""
+  },
+  "stats": {
+    "units": 49,
+    "prose": 30,
+    "headings": 11,
+    "paragraphs": 30,
+    "equations": 3,
+    "figures": 3,
+    "tables": 2,
+    "algorithms": 0,
+    "references": 17,
+    "footnotes": 2,
+    "notes": 8,
+    "figureLabels": 23,
+    "tableRows": 14
+  },
+  "units": [
+    {
+      "id": "abstract-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "abstract",
+      "en": "Abstract",
+      "zh": "摘要"
+    },
+    {
+      "id": "abstract.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Reconstructing dynamic MRI image sequences from undersampled accelerated measurements is crucial for faster and higher spatiotemporal resolution real-time imaging of cardiac motion, free breathing motion and many other applications. Classical paradigms, such as gated cine MRI, assume periodicity, disallowing imaging of true motion. Supervised deep learning methods are fundamentally flawed as, in dynamic imaging, ground truth fully-sampled videos are impossible to truly obtain. We propose an unsupervised framework to learn to reconstruct dynamic MRI sequences from undersampled measurements alone by leveraging natural geometric spatiotemporal equivariances of MRI. Dynamic Diffeomorphic Equivariant Imaging (DDEI) significantly outperforms state-of-the-art unsupervised methods such as SSDU on highly accelerated dynamic cardiac imaging. Our method is agnostic to the underlying neural network architecture and can be used to adapt the latest models and post-processing approaches. Our code and video demos are at https://github.com/Andrewwango/ddei.",
+      "zh": "从欠采样加速测量中重建动态 MRI 图像序列，对于更快、更高时空分辨率地实时成像心脏运动、自由呼吸运动以及许多其他应用至关重要。门控电影 MRI 等经典范式假设周期性，因而无法对真实运动成像。监督深度学习方法存在根本缺陷：在动态成像中，真实的全采样视频不可能获得。我们提出一个无监督框架，仅凭欠采样测量、利用 MRI 天然具有的几何时空等变性来学习重建动态 MRI 序列。动态微分同胚等变成像（Dynamic Diffeomorphic Equivariant Imaging，DDEI）在高度加速的动态心脏成像上显著优于 SSDU 等最先进的无监督方法。我们的方法与底层神经网络架构无关，可用于适配最新的模型与后处理方法。代码与视频演示见 https://github.com/Andrewwango/ddei。"
+    },
+    {
+      "id": "index-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "abstract",
+      "en": "Index Terms",
+      "zh": "索引词"
+    },
+    {
+      "id": "index.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "dynamic magnetic resonance image reconstruction, unsupervised learning, equivariant imaging",
+      "zh": "动态磁共振图像重建、无监督学习、等变成像"
+    },
+    {
+      "id": "S1-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S1",
+      "en": "1. Introduction",
+      "zh": "1 引言"
+    },
+    {
+      "id": "S1.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Dynamic MRI reconstruction is crucial to noninvasively capture physiological processes that are only visible in real-time video, such as heart motion [1], free-breathing motion [2], vocal-tract imaging [3] and blood-flow but often results in artifact-contaminated images. This is due to acquisition of heavily undersampled k-t-space measurements, resulting in a highly ill-posed inverse problem.",
+      "zh": "动态 MRI 重建对于无创捕捉只能在实时视频中看到的生理过程至关重要，例如心脏运动 [1]、自由呼吸运动 [2]、声道成像 [3] 与血流；但它常常得到伪影污染的图像。原因是要采集高度欠采样的 k-t 空间测量，从而构成一个高度病态的逆问题。"
+    },
+    {
+      "id": "S1.p2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Classical methods such as cine imaging assume that the cardiac cycle repeats with each heartbeat, allowing images to be acquired over multiple beats (gating) but ignores any aperiodic dynamics. Current compressed sensing (CS) methods require hand-crafted priors, lengthy and expensive inference-time optimisation and acceleration rates may be limited [1].",
+      "zh": "电影成像等经典方法假设心动周期随每次心跳重复，因而允许跨多个心动周期采集图像（门控），但忽略了任何非周期性动力学。当前的压缩感知（CS）方法需要手工设计的先验、漫长且昂贵的推理期优化，且加速倍率可能受限 [1]。"
+    },
+    {
+      "id": "S1.p3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Deep learning (DL) offers promising results. However, it is not only difficult, but impossible to obtain ground truth (GT) sequences since it is impossible to capture fully-sampled images at the same sufficient frame rate. Therefore, all proposed supervised models, such as transformer and diffusion models [1], use fully-sampled pseudo-GT obtained from classical methods such as gating. However, this constitutes a data crime [4] - models trained on such data will never be able to learn true physiological motion and its irregularities, which are often of interest in medical imaging.",
+      "zh": "深度学习（DL）给出了有希望的结果。然而，要获得真实标签（GT）序列不仅困难，而且不可能，因为无法在同样足够的帧率下采集全采样图像。因此，所有已提出的监督模型（例如 transformer 与扩散模型 [1]）都使用由门控等经典方法得到的全采样伪 GT。但这构成一种「数据犯罪」[4]——在这种数据上训练的模型永远学不到真实的生理运动及其不规则性，而这些恰恰是医学成像常常关心的。"
+    },
+    {
+      "id": "S1.p4",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Therefore, in order to make dynamic MR images faster and cheaper to obtain, cleaner, and able to image true motion, unsupervised methods are required that can learn to image from noisy undersampled raw non-gated measurements alone, particularly since these are easily collected in the wild.",
+      "zh": "因此，为了让动态 MR 图像获取得更快、更便宜、更干净，并能对真实运动成像，就需要无监督方法：仅凭含噪的欠采样原始非门控测量就能学会成像，尤其是因为这类测量在实际场景中很容易采集。"
+    },
+    {
+      "id": "S1.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S1.1",
+      "en": "1.1. Contributions",
+      "zh": "1.1 贡献"
+    },
+    {
+      "id": "S1.1.p1",
+      "kind": "paragraph",
+      "section": "S1.1",
+      "en": "A new unsupervised framework for undersampled video reconstruction applied to dynamic MRI (also easily applicable to other dynamic medical imaging scenarios);",
+      "zh": "一个用于欠采样视频重建的新无监督框架，应用于动态 MRI（也容易适用于其他动态医学成像场景）；"
+    },
+    {
+      "id": "S1.1.p2",
+      "kind": "paragraph",
+      "section": "S1.1",
+      "en": "An extension to equivariant imaging (EI) that simultaneously exploits temporal and diffeomorphic invariances;",
+      "zh": "对等变成像（EI）的扩展，同时利用时间不变性与微分同胚不变性；"
+    },
+    {
+      "id": "S1.1.p3",
+      "kind": "paragraph",
+      "section": "S1.1",
+      "en": "Demonstration of state-of-the-art unsupervised imaging performance for dynamic MR imaging of cardiac motion.",
+      "zh": "在心脏运动的动态 MR 成像上展示了最先进的无监督成像性能。"
+    },
+    {
+      "id": "S2-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S2",
+      "en": "2. Method",
+      "zh": "2 方法"
+    },
+    {
+      "id": "S2.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2.1",
+      "en": "2.1. Dynamic MRI background",
+      "zh": "2.1 动态 MRI 背景"
+    },
+    {
+      "id": "S2.1.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Let ${\\mathbf{y}}=\\{{\\mathbf{y}}_{t}\\}_{t=1}^{t=T}\\in\\mathbb{C}^{H_{k}\\times W_{k}\\times T}$ be a sequence of time-binned single-coil complex k-t-space samples, where each ${\\mathbf{y}}_{t}$ is of a set of $\\tau$ k-t-space samples, e.g. lines in Cartesian sampling or radial spokes, where $\\tau$ is chosen such that the frame-rate is high enough that the motion is sufficiently captured. Let ${\\mathbf{x}}^{(i)}=\\{{\\mathbf{x}}_{t}\\}_{t=1}^{t=T}\\in\\mathbb{C}^{H\\times W\\times T}$ be the $i$th unknown GT image sequence that we wish to estimate from a dataset $i\\in I$. Then, with suitable vectorisation, these are related by",
+      "zh": "设 ${\\mathbf{y}}=\\{{\\mathbf{y}}_{t}\\}_{t=1}^{t=T}\\in\\mathbb{C}^{H_{k}\\times W_{k}\\times T}$ 是一段时间分箱的单线圈复数 k-t 空间样本序列，其中每个 ${\\mathbf{y}}_{t}$ 是一组 $\\tau$ 个 k-t 空间样本，例如笛卡尔采样中的若干条线或径向辐条，$\\tau$ 的选取使得帧率足够高、能充分捕捉运动。设 ${\\mathbf{x}}^{(i)}=\\{{\\mathbf{x}}_{t}\\}_{t=1}^{t=T}\\in\\mathbb{C}^{H\\times W\\times T}$ 是我们希望从数据集 $i\\in I$ 中估计的第 $i$ 条未知 GT 图像序列。那么，在适当的向量化下，它们满足"
+    },
+    {
+      "id": "eq1",
+      "kind": "equation",
+      "num": 1,
+      "section": "S2.1",
+      "latex": "{\\mathbf{y}}^{(i)}_{t}={\\mathbf{A}}^{(i)}_{t}{\\mathbf{x}}^{(i)}_{t}+\\boldsymbol{\\epsilon},\\qquad {\\mathbf{A}}^{(i)}_{t}={\\mathbf{M}}^{(i)}_{t}\\mathbf{F}",
+      "en": "${\\mathbf{y}}^{(i)}_{t}={\\mathbf{A}}^{(i)}_{t}{\\mathbf{x}}^{(i)}_{t}+\\boldsymbol{\\epsilon}$, ${\\mathbf{A}}^{(i)}_{t}={\\mathbf{M}}^{(i)}_{t}\\mathbf{F}$ (1)",
+      "zh": "第 $t$ 帧测量等于逐帧算子 $\\mathbf{A}_t$ 作用于该帧图像再加噪声；逐帧算子由采样掩模与二维傅里叶变换组成。",
+      "note": "$\\mathbf{A}_t=\\mathbf{M}_t\\mathbf{F}$：$\\mathbf{M}_t$ 只保留被采集的 k-t 位置，$\\mathbf{F}$ 是二维傅里叶算子，$\\boldsymbol{\\epsilon}$ 是独立同分布加性噪声。逐帧算子意味着时间维本身没有被建模，动态信息只能来自数据与先验。",
+      "aliases": [
+        "eq1"
+      ]
+    },
+    {
+      "id": "S2.1.p2",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "where ${\\mathbf{M}}=\\{{\\mathbf{M}}_{t}\\}_{t=1}^{t=T}\\sim\\mathcal{M}$ is a time-varying mask representing the locations of the k-t-space samples (depending on masking strategy) randomly drawn from a distribution, $\\mathbf{F}$ is the 2D Fourier operator and $\\boldsymbol{\\epsilon}$ is additive i.i.d noise. Note this framework easily generalises to multi-coil (with appropriate inclusion of coil sensitivities) and 3D+t imaging scenarios.",
+      "zh": "其中 ${\\mathbf{M}}=\\{{\\mathbf{M}}_{t}\\}_{t=1}^{t=T}\\sim\\mathcal{M}$ 是随时间变化的掩模，表示 k-t 空间样本的位置（取决于掩模策略），从某个分布中随机抽取；$\\mathbf{F}$ 是二维傅里叶算子，$\\boldsymbol{\\epsilon}$ 是加性独立同分布噪声。注意该框架很容易推广到多线圈（适当加入线圈敏感度）与 3D+t 成像场景。"
+    },
+    {
+      "id": "S2.1.p3",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "In the ill-posed inverse problem, the goal is to train a neural network (NN) $f_{\\theta}$ to reconstruct $\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y})$ (or $f_{\\theta}(\\mathbf{y},\\mathbf{A})$ when knowledge of $\\mathbf{A}$ is to be included in the network), but the number of k-t-space measurements $m=H_{k}W_{k}T$ is much smaller than the size of the images $n=HWT$ ($(i)$ omitted for brevity). The supervised method trains with a loss $\\mathcal{L}_{\\text{sup}}=\\mathcal{L}(f_{\\theta}(\\mathbf{y}),\\mathbf{x}_{\\text{GT}})$ which requires GT, where $\\mathcal{L}$ is any common loss such as the L2, L1 or perceptual losses. The naive unsupervised method trains a baseline using measurement consistency (MC) $\\mathcal{L}_{\\text{MC}}=\\mathcal{L}(\\mathbf{A}f_{\\theta}(\\mathbf{y}),\\mathbf{y})$ which cannot recover any information from the nullspace of $\\mathbf{A}$ ($\\mathbf{x}:\\mathbf{A}\\mathbf{x}=\\mathbf{0}$).",
+      "zh": "在这个病态逆问题中，目标是训练一个神经网络（NN）$f_{\\theta}$ 来重建 $\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y})$（当要把 $\\mathbf{A}$ 的知识纳入网络时则为 $f_{\\theta}(\\mathbf{y},\\mathbf{A})$），但 k-t 空间测量数 $m=H_{k}W_{k}T$ 远小于图像规模 $n=HWT$（为简洁省略 $(i)$）。监督方法用损失 $\\mathcal{L}_{\\text{sup}}=\\mathcal{L}(f_{\\theta}(\\mathbf{y}),\\mathbf{x}_{\\text{GT}})$ 训练，这需要 GT；其中 $\\mathcal{L}$ 是任意常见损失，如 L2、L1 或感知损失。朴素的无监督方法用测量一致性（MC）$\\mathcal{L}_{\\text{MC}}=\\mathcal{L}(\\mathbf{A}f_{\\theta}(\\mathbf{y}),\\mathbf{y})$ 训练一个基线，但它无法从 $\\mathbf{A}$ 的零空间（$\\mathbf{x}:\\mathbf{A}\\mathbf{x}=\\mathbf{0}$）恢复任何信息。"
+    },
+    {
+      "id": "S2.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2.2",
+      "en": "2.2. Diffeo-temporal group equivariance",
+      "zh": "2.2 微分同胚—时间群等变"
+    },
+    {
+      "id": "S2.2.p1",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "We posit that the unknown set of all MRI 2D+t image sequences $\\mathcal{X}$ is invariant to geometric spatiotemporal transformations defined by a group $G$ i.e. $g\\cdot x\\in\\mathcal{X}\\;\\forall g\\in G,x\\in\\mathcal{X}$. We define the temporal group as time-shifts and reflections i.e. the dihedral group of order $T$ $\\mathcal{T}=\\text{Dih}_{T}$. Since we have soft deformable tissue [5], the set should also be invariant to the $C^{1}$-diffeomorphism group $\\mathcal{D}$. Finally, we take the direct product of the above $G=\\mathcal{T}\\bigotimes\\mathcal{D}$ and construct the group action $\\mathbb{T}:G\\times\\mathcal{X}\\rightarrow\\mathcal{X}$, see Fig. 2 for examples of $\\mathcal{T}$ and $\\mathcal{D}$.",
+      "zh": "我们假设所有 MRI 2D+t 图像序列构成的未知集合 $\\mathcal{X}$，对由群 $G$ 定义的几何时空变换不变，即 $g\\cdot x\\in\\mathcal{X}$ 对所有 $g\\in G$、$x\\in\\mathcal{X}$ 成立。我们把时间群定义为时间平移与时间翻转，即 $T$ 阶二面体群 $\\mathcal{T}=\\text{Dih}_{T}$。由于软组织是可形变的 [5]，该集合还应对 $C^{1}$-微分同胚群 $\\mathcal{D}$ 不变。最后，取上述两者的直积 $G=\\mathcal{T}\\bigotimes\\mathcal{D}$，并构造群作用 $\\mathbb{T}:G\\times\\mathcal{X}\\rightarrow\\mathcal{X}$；$\\mathcal{T}$ 与 $\\mathcal{D}$ 的示意见图 2。"
+    },
+    {
+      "id": "S2.2.p2",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "During training, we draw $g\\in G$ and the nonlinear action $\\mathbb{T}(g,x)=\\mathbb{T}_{g}(x)$. Then $\\mathbf{y}=\\mathbf{A}\\mathbf{x}=\\mathbf{A}\\cdot\\mathbb{T}_{g^{-1}}\\cdot\\mathbb{T}_{g}(\\mathbf{x})=\\mathbf{A}_{g}(\\mathbf{x}^{\\prime})$ where $\\mathbf{A}_{g}=\\mathbf{A}\\cdot\\mathbb{T}_{g^{-1}}$ is now a nonlinear mapping with $\\mathbf{x}^{\\prime}=\\mathbb{T}_{g}(\\mathbf{x})\\in\\mathcal{X}$. Thus the simple assumption that the signal set $\\mathcal{X}$ is $G$-invariant allows us to image $\\mathcal{X}$ via multiple transformed nonlinear operators $\\mathbf{A}_{g}(\\cdot)$ and “see into” the nullspace. From [6], this leads to $G$-equivariance of the imaging system. We can constrain this by constructing the DDEI GT-free loss inspired by [6], which incorporates the non-linear diffeo-temporal group action $\\mathbb{T}_{g}$:",
+      "zh": "训练时，我们抽取 $g\\in G$ 与非线性作用 $\\mathbb{T}(g,x)=\\mathbb{T}_{g}(x)$。于是 $\\mathbf{y}=\\mathbf{A}\\mathbf{x}=\\mathbf{A}\\cdot\\mathbb{T}_{g^{-1}}\\cdot\\mathbb{T}_{g}(\\mathbf{x})=\\mathbf{A}_{g}(\\mathbf{x}^{\\prime})$，其中 $\\mathbf{A}_{g}=\\mathbf{A}\\cdot\\mathbb{T}_{g^{-1}}$ 现在是一个非线性映射，$\\mathbf{x}^{\\prime}=\\mathbb{T}_{g}(\\mathbf{x})\\in\\mathcal{X}$。因此，只需假设信号集合 $\\mathcal{X}$ 在 $G$ 下不变，就能通过多个变换后的非线性算子 $\\mathbf{A}_{g}(\\cdot)$ 对 $\\mathcal{X}$ 成像，「看进」零空间。根据 [6]，这导致成像系统具有 $G$-等变性。我们可以按 [6] 的启发构造 DDEI 的无 GT 损失来约束它，该损失融入了非线性微分同胚—时间群作用 $\\mathbb{T}_{g}$："
+    },
+    {
+      "id": "eq2",
+      "kind": "equation",
+      "num": 2,
+      "section": "S2.2",
+      "latex": "\\mathcal{L}_{\\text{DDEI}}(\\theta;\\mathbf{y})=\\mathcal{L}_{\\text{MC}}+\\alpha\\mathcal{L}\\left(\\mathbb{T}_{g}\\cdot f_{\\theta}(\\mathbf{y}),{f_{\\theta}}(\\mathbf{A}\\cdot\\mathbb{T}_{g}\\cdot f_{\\theta}(\\mathbf{y}))\\right)",
+      "en": "$\\mathcal{L}_{\\text{DDEI}}(\\theta;\\mathbf{y})=\\mathcal{L}_{\\text{MC}}+\\alpha\\mathcal{L}(\\mathbb{T}_{g}\\cdot f_{\\theta}(\\mathbf{y}),{f_{\\theta}}(\\mathbf{A}\\cdot\\mathbb{T}_{g}\\cdot f_{\\theta}(\\mathbf{y})))$ (2)",
+      "zh": "总损失 = 测量一致性 + 等变项。等变项要求「先重建、再变换、再重测、再重建」的结果等于「变换后的重建」。",
+      "note": "第一项 $\\mathcal{L}_{\\text{MC}}$ 让重建在采样位置上贴合测量；第二项把第一次重建变换到 $\\mathbb{T}_g$ 后用同一算子 $\\mathbf{A}$ 重新测量，再让网络重建，并要求结果等于变换后的重建。$f_\\theta$ 在一次损失里被调用两次。",
+      "aliases": [
+        "eq2"
+      ]
+    },
+    {
+      "id": "S2.2.p3",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "where $\\alpha$ is a constant that we set to 1, and $\\mathcal{L}_{\\text{MC}}$ is the measurement consistency loss. See Fig. 1 for a graphical overview.",
+      "zh": "其中 $\\alpha$ 是一个常数，我们设为 1；$\\mathcal{L}_{\\text{MC}}$ 是测量一致性损失。图示概览见图 1。"
+    },
+    {
+      "id": "S2.2.p4",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Noisy adaptation In the presence of Gaussian noise $\\boldsymbol{\\epsilon}$ on the measurements, we replace $\\mathcal{L}_{\\text{MC}}$ with the SURE loss from [7] which is an unbiased estimator of the supervised MSE.",
+      "zh": "噪声适配　当测量上存在高斯噪声 $\\boldsymbol{\\epsilon}$ 时，我们把 $\\mathcal{L}_{\\text{MC}}$ 替换为 [7] 中的 SURE 损失，它是监督 MSE 的无偏估计。"
+    },
+    {
+      "id": "F1",
+      "kind": "figure",
+      "num": 1,
+      "section": "S2.2",
+      "en": "Our DDEI ground truth-free loss function. $\\mathbf{A}$ is an undersampled Fourier operator, $f_{\\theta}$ is any neural net backbone, and $\\mathbb{T}_{g}$ is a random diffeo-temporal transform (Fig. 2). At inference, we simply compute $\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y})$.",
+      "zh": "图 1"
+    },
+    {
+      "id": "F2",
+      "kind": "figure",
+      "num": 2,
+      "section": "S2.2",
+      "en": "Demo of our group transforms. Note these are just visualisations: we never have access to the GT images $\\mathbf{x}$. Left: sample MR image and two random diffeomorphisms $\\in\\mathcal{D}$. Right: demo x-t sequence and two random time-shifts $\\in\\mathcal{T}$.",
+      "zh": "图 2"
+    },
+    {
+      "id": "S3-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S3",
+      "en": "3. Related work",
+      "zh": "3 相关工作"
+    },
+    {
+      "id": "S3.p1",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "We consider other fully unsupervised DL methods that attempt to learn from measurements alone, so we discount pretrained diffusion methods, paired measurements, and classical CS methods. Note that our work is distinct to motion-correction methods: we reconstruct full image sequences.",
+      "zh": "我们只考虑其他试图仅从测量中学习的全无监督 DL 方法，因此不考虑预训练扩散模型、成对测量与经典 CS 方法。注意我们的工作与运动校正方法不同：我们重建完整的图像序列。"
+    },
+    {
+      "id": "S3.p2",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Measurement splitting A popular set of state-of-the-art approaches includes SSDU [8], Phase2Phase [9] and Artifact2Artifact (used in [5]). They randomly split (in various ways) the k-t-space into two sets at each iteration. One is used as the input and the other to construct the loss at the output:",
+      "zh": "测量分裂　一类流行且处于最前沿的方法包括 SSDU [8]、Phase2Phase [9] 与 Artifact2Artifact（用于 [5]）。它们在每次迭代时以各种方式把 k-t 空间随机分成两组：一组作为输入，另一组在输出端构造损失："
+    },
+    {
+      "id": "eq3",
+      "kind": "equation",
+      "num": 3,
+      "section": "S3",
+      "latex": "\\mathcal{L}_{\\text{split}}=\\mathcal{L}(\\mathbf{M}_{2}\\mathbf{A}f_{\\theta}(\\mathbf{M}_{1}\\mathbf{y}),\\mathbf{M}_{2}\\mathbf{y}),\\;\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y},\\mathbf{A})",
+      "en": "$\\mathcal{L}_{\\text{split}}=\\mathcal{L}(\\mathbf{M}_{2}\\mathbf{A}f_{\\theta}(\\mathbf{M}_{1}\\mathbf{y}),\\mathbf{M}_{2}\\mathbf{y})$, $\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y},\\mathbf{A})$ (3)",
+      "zh": "用掩模 $\\mathbf{M}_1$ 取一部分测量送入网络，再要求它解释被 $\\mathbf{M}_2$ 保留的另一部分测量。",
+      "note": "$\\mathbf{M}_1$ 与 $\\mathbf{M}_2$ 是互补的两组采样位置；网络只看 $\\mathbf{M}_1\\mathbf{y}$，损失只作用在 $\\mathbf{M}_2$ 位置上。推理时改用全部测量 $f_\\theta(\\mathbf{y},\\mathbf{A})$，与训练时的输入分布不一致。",
+      "aliases": [
+        "eq3"
+      ]
+    },
+    {
+      "id": "S3.p3",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Equivariant imaging EI [6] is a state-of-the-art method that constrains the set of solutions using group invariance, currently using a limited set of spatial invariances such as rotation $\\mathcal{R}=\\text{SO}(2)$, applied to static MRI in [7], and homography [10]. Here we extend EI using temporal invariances and further geometric invariance using diffeomorphisms.",
+      "zh": "等变成像　EI [6] 是一类最先进方法，它用群不变性约束解集合；目前使用的是有限的一组空间不变性，例如平面旋转 $\\mathcal{R}=\\text{SO}(2)$，已在静态 MRI [7] 与单应变换 [10] 上应用。我们在这里用时间不变性扩展 EI，并用微分同胚进一步扩展几何不变性。"
+    },
+    {
+      "id": "S3.p4",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Other unsupervised Several methods perform test-time optimisation on an untrained NN, inspired by Deep Image Prior and Implicit Neural Representations [11, 12]. However, these result in lengthy inference, which is undesirable in practice, and cannot take advantage of large training datasets. Deep Restoration Prior [13] performs optimisation on top of a well-trained model so can be used alongside our work. We therefore do not compare our method to these.",
+      "zh": "其他无监督方法　一些方法在未训练网络上做测试时优化，受 Deep Image Prior 与隐式神经表示 [11, 12] 启发。但这些方法推理漫长，实践中不理想，也无法利用大规模训练数据。Deep Restoration Prior [13] 在训练良好的模型之上做优化，因此可以与我们的工作并用。所以我们不把自己的方法与这些方法比较。"
+    },
+    {
+      "id": "F3",
+      "kind": "figure",
+      "num": 3,
+      "section": "S4",
+      "en": "Test set example cardiac long axis views (above 2 rows) and short axis slice (below) reconstruction results on 8x accelerated dynamic MRI at time-step $t=0$. For full videos see code link$^{1}$. Best performing methods are compared.",
+      "zh": "图 3"
+    },
+    {
+      "id": "S4-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S4",
+      "en": "4. Experiment and result",
+      "zh": "4 实验与结果"
+    },
+    {
+      "id": "S4.p1",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Dataset We demonstrate our method on a real-world cardiac cine MRI dataset from the 2023 CMRxRecon challenge [1] training set, so that we have gated GT to evaluate our method. The gatedness of the dataset does not affect comparisons between unsupervised methods, as they do not assume periodicity. We emphasise we do not require GT during training and our method can equally be applied to ungated in-vivo k-t-space measurements. The data consists of 120 patients (split 80% train-test), each providing 1 short-axis slice, to speed up training, and at most 3 long-axis views (2, 3, 4 chamber) to a total of 417 2D+t sequences. The data was provided as fully-sampled single-coil cine k-t-space sequences, with each cropped to $512\\times256\\times12$ frames. Pseudo-GT is obtained by inverse FFT and standardisation following fastMRI [14]. Then, we simulate an undersampled 2D+t measurement operator using random Cartesian Gaussian time-i.i.d masking, at 8x acceleration (acc.) with fixed central ACS lines.",
+      "zh": "数据集　我们在 2023 年 CMRxRecon 挑战赛 [1] 训练集的真实心脏电影 MRI 数据上演示方法，这样我们有门控 GT 可用于评估。数据集的门控性质不影响无监督方法之间的比较，因为这些方法并不假设周期性。我们强调训练时不需要 GT，本方法同样可以用于非门控的在体 k-t 空间测量。数据包含 120 名患者（按 80% 训练、20% 测试划分），为加速训练，每人提供 1 个短轴切片，以及最多 3 个长轴视图（2、3、4 腔），共 417 条 2D+t 序列。数据以全采样单线圈电影 k-t 空间序列提供，每条裁剪为 $512\\times256\\times12$ 帧。伪 GT 按 fastMRI [14] 做逆 FFT 与标准化得到。随后，我们用随机笛卡尔高斯时间独立同分布掩模模拟欠采样 2D+t 测量算子，加速 8 倍，并固定中心 ACS 线。"
+    },
+    {
+      "id": "S4.p2",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Implementation details We implement our method and competitors in our code using the DeepInverse library. For our loss, since diffeomorphisms are very general, we relax the constraint and enforce approximate equivariance by taking a subset of diffeomorphisms $\\mathcal{D}^{\\prime}$ as defined by the continuous piecewise-affine-based transforms (CPAB) [15] for small distortions (see Fig. 2). These are equivalent to a subset that lie on a Riemannian manifold and also benefit from an efficient GPU implementation. We also reconsider the 2D rotation subgroup from [6] $\\mathcal{R}=\\text{SO}(2)$ such that $\\mathcal{D}=\\mathcal{D}^{\\prime}\\bigotimes\\mathcal{R}$.",
+      "zh": "实现细节　我们用 DeepInverse 库在自己的代码 中实现本方法与各对比方法。对于我们的损失，由于微分同胚非常一般，我们放松约束、强制近似等变：只取由连续分段仿射变换（CPAB）[15] 定义的微分同胚子集 $\\mathcal{D}^{\\prime}$，且只用于小形变（见图 2）。这些变换等价于位于黎曼流形上的一个子集，还能受益于高效的 GPU 实现。我们还重新引入 [6] 中的二维旋转子群 $\\mathcal{R}=\\text{SO}(2)$，使得 $\\mathcal{D}=\\mathcal{D}^{\\prime}\\bigotimes\\mathcal{R}$。",
+      "footnoteRefs": [
+        1
+      ]
+    },
+    {
+      "id": "S4.p3",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "For $f_{\\theta}$ we use a very small convolutional recurrent neural network [16], a lightweight unrolled network with 2 unrolled iterations and 1154 parameters. We emphasise that our framework is NN-agnostic and any state-of-the-art NN can be used as the backbone. We report metrics as defined in [14].",
+      "zh": "对于 $f_{\\theta}$，我们使用一个非常小的卷积循环神经网络 [16]——一个轻量的展开网络，只有 2 次展开迭代、1154 个参数。我们强调本框架与 NN 无关，任何最先进的 NN 都可以作为骨干。指标按 [14] 的定义报告。",
+      "footnoteRefs": [
+        2
+      ]
+    },
+    {
+      "id": "S4.p4",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Baselines We compare DDEI to unsupervised baselines: zero-filled (ZF) reconstruction using the inverse FFT $\\hat{\\mathbf{x}}=\\mathbf{A}^{H}\\mathbf{y}$, measurement consistency (MC) $\\mathcal{L}_{\\text{MC}}$, and popular existing methods: the measurement splitting method t-SSDU [8] (i.e. Artifact2Artifact [5]) with 60% Gaussian masking, t-SSDU* which is a modification of t-SSDU that performs $\\hat{\\mathbf{x}}=\\frac{1}{N}\\Sigma_{i=1}^{n}{f_{\\theta}}(\\mathbf{M}_{i}\\mathbf{y},\\mathbf{M}_{i}\\mathbf{A})$ at test-time as inspired by [17], Phase2Phase [9], and standard EI with rotation only from [6].",
+      "zh": "基线　我们把 DDEI 与以下无监督基线比较：用逆 FFT $\\hat{\\mathbf{x}}=\\mathbf{A}^{H}\\mathbf{y}$ 的零填充（ZF）重建；测量一致性（MC）$\\mathcal{L}_{\\text{MC}}$；以及几个流行的现有方法：测量分裂方法 t-SSDU [8]（即 Artifact2Artifact [5]），使用 60% 高斯掩模；t-SSDU* 是 t-SSDU 的变体，受 [17] 启发在测试时执行 $\\hat{\\mathbf{x}}=\\frac{1}{N}\\Sigma_{i=1}^{n}{f_{\\theta}}(\\mathbf{M}_{i}\\mathbf{y},\\mathbf{M}_{i}\\mathbf{A})$；Phase2Phase [9]；以及 [6] 中只用旋转的标准 EI。"
+    },
+    {
+      "id": "S4.p5",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Results Quantitative results from 8x acc. are shown in Table 1 and sample reconstruction frames are shown in Fig. 3. Our method, DDEI, improves on existing methods by a significant margin, and approaches “oracle” supervised performance $\\mathcal{L}_{\\text{sup}}$. Its reconstructions are much cleaner with fewer artifacts, sharper edges, and smoother in time, due to our joint spatial diffeo-temporal equivariance. We vastly improve on all methods involving splitting including SSDU [8] and Phase2Phase [9], showing that splitting cannot remain competitive in higher undersampling. Our method also generalises across per-sample masks and multiple cardiac views.",
+      "zh": "结果　8 倍加速的定量结果见表 1，重建帧样例见图 3。我们的方法 DDEI 以显著幅度优于现有方法，并逼近「oracle」监督性能 $\\mathcal{L}_{\\text{sup}}$。由于联合的空间微分同胚—时间等变性，它的重建干净得多，伪影更少、边缘更锐利、时间上更平滑。我们大幅优于此前提到的所有分裂类方法，包括 SSDU [8] 与 Phase2Phase [9]，说明在更高欠采样下分裂方法不再有竞争力。本方法还能跨逐样本掩模与多种心脏视图泛化。"
+    },
+    {
+      "id": "S4.p6",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Note that, since we are comparing frameworks and not the NN backbones, the methods can easily be scaled and improved by using larger NN architectures such as transformers.",
+      "zh": "注意，由于我们比较的是框架而不是 NN 骨干，这些方法可以很容易地通过使用更大的 NN 架构（例如 transformer）来扩展与改进。"
+    },
+    {
+      "id": "S4.p7",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "We also report results in the Gaussian noise ($\\sigma=3$) scenario in Table 2, and see that simply adding SURE to DDEI denoises the input resulting in a robust performance without GT that remains competitive with supervised learning.",
+      "zh": "我们还在表 2 中报告高斯噪声（$\\sigma=3$）场景的结果，可以看到只需把 SURE 加入 DDEI 就能对输入去噪，从而在无 GT 条件下获得稳健性能，并仍与监督学习具有竞争力。"
+    },
+    {
+      "id": "T1",
+      "kind": "table",
+      "num": 1,
+      "section": "S4",
+      "en": "Test set results for 8x accelerated dynamic MRI. Best unsupervised method in bold.",
+      "zh": "表 1"
+    },
+    {
+      "id": "T2",
+      "kind": "table",
+      "num": 2,
+      "section": "S4",
+      "en": "Test set results for noisy 8x acc. dynamic MRI.",
+      "zh": "表 2"
+    },
+    {
+      "id": "S5-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S5",
+      "en": "5. Conclusion",
+      "zh": "5 结论"
+    },
+    {
+      "id": "S5.p1",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "In this paper we propose DDEI, a simple unsupervised framework for practical future MRI systems to reconstruct high-quality true body motion sequences, where ground truth is impossible to obtain. This is crucial as supervised methods require gated pseudo-GT, which can never learn true motion. DDEI learns from undersampled measurements alone using a NN-agnostic loss, by constraining the signal set with temporal and diffeomorphic group invariance, to recover more information lost in the undersampling. We show that, on accelerated cardiac imaging, DDEI approaches supervised learning and highly outperforms existing methods.",
+      "zh": "本文提出 DDEI，一个简单的无监督框架，面向未来的实用 MRI 系统，用于重建高质量的真实身体运动序列——在这些场景中真实标签不可能获得。这一点至关重要，因为监督方法需要门控伪 GT，永远学不到真实运动。DDEI 仅从欠采样测量学习，使用与 NN 无关的损失，通过时间与微分同胚群不变性约束信号集合，以恢复更多在欠采样中丢失的信息。我们证明，在加速心脏成像上，DDEI 逼近监督学习并大幅优于现有方法。"
+    },
+    {
+      "id": "S5.p2",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "In future, since using simulated measurements from pseudo-GT are not true k-t-space, we should train from raw k-t-space data and use radiologist scoring as evaluation.",
+      "zh": "未来，由于从伪 GT 模拟出的测量并非真实 k-t 空间，我们应当直接从原始 k-t 空间数据训练，并用放射科医生评分作为评估。"
+    },
+    {
+      "id": "S5.p3",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "Acknowledgments This study was conducted retrospectively using human subject data made available in open access by [1]. Ethical approval was not required as confirmed by the license attached with the open access data. The authors have no relevant financial or non-financial interests to disclose.",
+      "zh": "致谢　本研究回顾性地使用了 [1] 以开放获取方式提供的人体受试者数据。如开放获取数据所附许可所确认，本研究无需伦理批准。作者没有需要披露的相关财务或非财务利益。"
+    },
+    {
+      "id": "S6-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S6",
+      "en": "6. References",
+      "zh": "6 参考文献"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "num": 1,
+      "title": "DDEI 的无 GT 损失函数",
+      "caption": "我们的 DDEI 无真实标签损失函数。$\\mathbf{A}$ 是欠采样傅里叶算子，$f_{\\theta}$ 是任意神经网络骨干，$\\mathbb{T}_{g}$ 是随机微分同胚—时间变换（图 2）。推理时只需计算 $\\hat{\\mathbf{x}}=f_{\\theta}(\\mathbf{y})$。",
+      "image": "ddei-assets/figure-01.webp",
+      "original": "ddei-assets/figure-01.webp",
+      "labels": [
+        {
+          "en": "k-t-space",
+          "zh": "k-t 空间"
+        },
+        {
+          "en": "y  →  f_θ  →  x̂",
+          "zh": "测量经网络得到重建"
+        },
+        {
+          "en": "A",
+          "zh": "欠采样傅里叶算子"
+        },
+        {
+          "en": "ŷ = A x̂",
+          "zh": "重建的重新测量"
+        },
+        {
+          "en": "L_MC",
+          "zh": "测量一致性损失"
+        },
+        {
+          "en": "T_g",
+          "zh": "随机微分同胚—时间变换"
+        },
+        {
+          "en": "x̂′",
+          "zh": "变换后的重建"
+        },
+        {
+          "en": "A ·  f_θ  →  x̂′",
+          "zh": "变换后重测再重建"
+        },
+        {
+          "en": "L_EI",
+          "zh": "等变项损失"
+        },
+        {
+          "en": "L_DDEI",
+          "zh": "两项相加"
+        }
+      ],
+      "read": [
+        "上分支是测量一致性：测量 $\\mathbf{y}$ 经网络得到 $\\hat{\\mathbf{x}}$，再用同一算子 $\\mathbf{A}$ 重测得 $\\hat{\\mathbf{y}}$，与真实测量 $\\mathbf{y}$ 比。",
+        "下分支是等变项：把 $\\hat{\\mathbf{x}}$ 用 $\\mathbb{T}_g$ 变换成 $\\hat{\\mathbf{x}}'$，再用 $\\mathbf{A}$ 重测、送入**同一个** $f_\\theta$ 重建，最后与 $\\hat{\\mathbf{x}}'$ 比。",
+        "两个损失相加得到 $\\mathcal{L}_{\\text{DDEI}}$，反传更新同一套 $\\theta$；图中没有出现任何真实图像 $\\mathbf{x}$，这正是「无 GT」的含义。"
+      ],
+      "takeaway": "整篇方法就画在这一张图上：两个分支共用同一个欠采样算子与同一个网络，唯一的额外零件是一个随机变换 $\\mathbb{T}_g$。",
+      "boundary": "图中 $\\mathbf{A}$ 在等变分支里作用在变换后的图像上，严格说已不是原算子，而是 $\\mathbf{A}\\cdot\\mathbb{T}_g$；论文正文用 $\\mathbf{A}_g$ 表示这个非线性组合。"
+    },
+    {
+      "id": "F2",
+      "num": 2,
+      "title": "群变换示例：形变与时间平移",
+      "caption": "我们的群变换示例。注意这些只是可视化：我们从不接触 GT 图像 $\\mathbf{x}$。左：一张 MR 样例图像与两个随机微分同胚 $\\in\\mathcal{D}$。右：一条 x-t 序列与两个随机时间平移 $\\in\\mathcal{T}$。",
+      "image": "ddei-assets/figure-02.webp",
+      "original": "ddei-assets/figure-02.webp",
+      "labels": [
+        {
+          "en": "x",
+          "zh": "原图（叠加网格便于看形变）"
+        },
+        {
+          "en": "T_g · x (diffeomorphism)",
+          "zh": "微分同胚形变后的图像"
+        },
+        {
+          "en": "T_g · x (diffeomorphism)",
+          "zh": "另一个微分同胚形变"
+        },
+        {
+          "en": "x-t column",
+          "zh": "某像素沿时间的一维剖面"
+        },
+        {
+          "en": "T_g · x (time shift)",
+          "zh": "时间平移后的剖面"
+        },
+        {
+          "en": "T_g · x (time shift)",
+          "zh": "另一次时间平移"
+        }
+      ],
+      "read": [
+        "左侧三张图是同一张心脏短轴图：第一张叠加规则网格，后两张是分别用两个随机 CPAB 形变作用后的结果，网格随之弯曲——形变是空间上平滑且可逆的小变形。",
+        "右侧三条竖条不是图像，而是把 x-t 序列按列展开后的时间剖面：中间两条是整体上移/下移若干帧的结果，对应 $\\mathrm{Dih}_T$ 中的时间平移（含循环边界）。",
+        "论文用这张图强调两件事：变换只作用于**网络输出**，从不作用于真实图像；形变幅度被刻意限制在「小」的范围，否则不满足近似等变。"
+      ],
+      "takeaway": "两种变换的物理含义不同：形变对应软组织在空间中的位移，时间平移/翻转对应心动周期的相位对齐。DDEI 把两者同时当作「图像集合的对称性」。",
+      "boundary": "时间翻转（reflection）在图中没有单独展示；对非周期运动（如自由呼吸），时间翻转不再是合理的对称性，这是本方法外推的主要风险。"
+    },
+    {
+      "id": "F3",
+      "num": 3,
+      "title": "8 倍加速测试集的重建帧对比",
+      "caption": "测试集示例：心脏长轴视图（上两行）与短轴切片（下一行）在 8 倍加速动态 MRI 上 $t=0$ 时刻的重建结果。完整视频见代码链接$^{1}$。图中比较了表现最好的方法。",
+      "image": "ddei-assets/figure-03.webp",
+      "original": "ddei-assets/figure-03.webp",
+      "labels": [
+        {
+          "en": "Ground truth",
+          "zh": "全采样参考"
+        },
+        {
+          "en": "ZF recon",
+          "zh": "零填充重建"
+        },
+        {
+          "en": "k-t mask",
+          "zh": "k-t 掩模"
+        },
+        {
+          "en": "t-SSDU*",
+          "zh": "t-SSDU*"
+        },
+        {
+          "en": "EI-Rotate",
+          "zh": "仅旋转的等变成像"
+        },
+        {
+          "en": "DDEI (ours)",
+          "zh": "本文方法"
+        },
+        {
+          "en": "Oracle sup",
+          "zh": "oracle 监督上限"
+        }
+      ],
+      "read": [
+        "列的顺序就是基线强度：ZF 与 t-SSDU* 的残余混叠很明显，EI-Rotate 已明显变干净，DDEI 的心脏边界与乳头肌细节更接近最左的全采样参考。",
+        "看第三行的短轴切片：ZF 的心腔边界几乎糊在一起，DDEI 能分辨出心内膜轮廓，但仍比 oracle 监督略软——这正是 33.3 vs 36.4 dB 差距的视觉来源。",
+        "k-t 掩模列（第三列）是逐帧采样图案的示意，能看出中心 ACS 线固定、其余位置随机抽稀，这就是「随机笛卡尔高斯时间独立同分布掩模」。"
+      ],
+      "takeaway": "视觉证据与表 1 一致：DDEI 相对 EI-Rotate 的提升是可见的（尤其长轴视图的边缘），而相对 oracle 监督仍有可辨的模糊。",
+      "boundary": "这是单帧（$t=0$）的静帧对比，无法体现时间平滑性；论文声称的「时间上更平滑」只能在项目页的视频里看，静态图不能作为证据。"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "num": 1,
+      "title": "8 倍加速动态 MRI 的测试集结果",
+      "caption": "表 1：8 倍加速动态 MRI 的测试集结果。最佳无监督方法加粗。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "损失 / 方法",
+            "PSNR ↑",
+            "SSIM ↑",
+            "NMSE ↓"
+          ],
+          "rows": [
+            [
+              "ZF",
+              "27.1±1.6",
+              ".686±.047",
+              ".366±.064"
+            ],
+            [
+              "MC",
+              "27.1±1.6",
+              ".686±.047",
+              ".366±.064"
+            ],
+            [
+              "t-SSDU [8]",
+              "17.1±2.3",
+              ".520±.053",
+              "3.89±1.26"
+            ],
+            [
+              "t-SSDU*",
+              "29.4±2.5",
+              ".710±.059",
+              ".235±.100"
+            ],
+            [
+              "Phase2Phase [9]",
+              "27.4±2.1",
+              ".768±.045",
+              ".368±.150"
+            ],
+            [
+              "EI-Rotate [6]",
+              "30.1±1.5",
+              ".798±.039",
+              ".193±.063"
+            ],
+            [
+              "DDEI（本文）",
+              "**33.3±1.7**",
+              "**.864±.034**",
+              "**.096±.043**"
+            ],
+            [
+              "（Oracle 监督）",
+              "36.4±1.4",
+              ".887±.029",
+              ".045±.015"
+            ],
+            [
+              "EI-R-T（消融）",
+              "33.0±1.7",
+              ".860±.034",
+              ".102±.046"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "PSNR 单位为 dB，SSIM 与 NMSE 为小数，$±$ 后的值按论文写法原样保留。",
+        "MC 与 ZF 两行完全相同，不是排版错误：对笛卡尔掩模，零填充满足 $\\mathbf{A}\\mathbf{A}^{H}\\mathbf{y}=\\mathbf{y}$，MC 损失为零，所以零填充是 MC 目标的解之一。",
+        "t-SSDU 在 8 倍加速下只有 17.1 dB，比零填充低 10 dB；它的变体 t-SSDU* 在测试时对 5 个掩模取平均才回到 29.4 dB。",
+        "最后一行是唯一消融：去掉 CPAB 形变、只留旋转与时间，PSNR 从 33.3 降到 33.0。也就是说形变项只贡献约 0.3 dB，而时间项相对纯旋转贡献约 2.9 dB。"
+      ],
+      "takeaway": "DDEI 离 oracle 监督还差 3.1 dB；它的优势主要来自时间不变性，而不是标题强调的微分同胚。",
+      "note": "原文表注只写「最佳无监督方法加粗」（Best unsupervised method in bold）。表中未报告显著性检验，$±$ 的统计单位（跨切片或跨患者）原文未说明。"
+    },
+    {
+      "id": "T2",
+      "num": 2,
+      "title": "含噪 8 倍加速动态 MRI 的测试集结果",
+      "caption": "表 2：含噪 8 倍加速动态 MRI 的测试集结果。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "损失 / 方法",
+            "PSNR ↑",
+            "SSIM ↑",
+            "NMSE ↓"
+          ],
+          "rows": [
+            [
+              "ZF",
+              "22.9±1.6",
+              ".141±.034",
+              ".957±.069"
+            ],
+            [
+              "t-SSDU*",
+              "24.0±2.1",
+              ".205±.043",
+              ".767±.248"
+            ],
+            [
+              "DDEI（本文）",
+              "26.8±1.5",
+              ".274±.046",
+              ".392±.048"
+            ],
+            [
+              "DDEI-SURE（本文）",
+              "30.7±1.5",
+              ".817±.035",
+              ".168±.056"
+            ],
+            [
+              "（Oracle 监督）",
+              "33.6±1.5",
+              ".845±.032",
+              ".086±.026"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "噪声水平 $\\sigma=3$；表中没有列出无噪声的 oracle，这一列仍是在含噪输入下训练的监督基线。",
+        "DDEI 只用 MC 时 SSIM 只有 .274，几乎与零填充同一量级；换成 SURE 后跳到 .817，PSNR 提升 3.9 dB。",
+        "DDEI-SURE 与 oracle 监督的差距（30.7 vs 33.6 dB）比无噪声场景（33.3 vs 36.4 dB）略小，说明 SURE 对无 GT 训练特别关键。"
+      ],
+      "takeaway": "含噪场景下，「无监督」能否成立几乎完全取决于是否用 SURE 替换 MC；作者把它当作可选组件，但数据说明它是必需组件。",
+      "note": "原文表 2 未列 MC 与 Phase2Phase，也未说明噪声是加在测量上还是图像上；按 §2.2 的写法应为测量上的加性高斯噪声。"
+    }
+  ],
+  "references": [
+    {
+      "id": "bib.r1",
+      "num": 1,
+      "title": "The state-of-the-art in Cardiac MRI Reconstruction: Results of the CMRxRecon Challenge in MICCAI 2023",
+      "en": "J. Lyu, C. Qin et al., “The state-of-the-art in Cardiac MRI Reconstruction: Results of the CMRxRecon Challenge in MICCAI 2023,” Apr. 2024.",
+      "zhTitle": "心脏 MRI 重建的最先进水平：MICCAI 2023 CMRxRecon 挑战赛结果"
+    },
+    {
+      "id": "bib.r2",
+      "num": 2,
+      "title": "RARE: Image Reconstruction Using Deep Priors Learned Without Groundtruth",
+      "en": "J. Liu, Y. Sun et al., “RARE: Image Reconstruction Using Deep Priors Learned Without Groundtruth,” IEEE Journal of Selected Topics in Signal Processing, vol. 14, no. 6, pp. 1088–1099, Oct. 2020.",
+      "zhTitle": "RARE：无需真实标签学习深度先验的图像重建"
+    },
+    {
+      "id": "bib.r3",
+      "num": 3,
+      "title": "3D dynamic MRI of the vocal tract during natural speech",
+      "en": "Y. Lim, Y. Zhu et al., “3D dynamic MRI of the vocal tract during natural speech,” Magnetic Resonance in Medicine, vol. 81, no. 3, pp. 1511–1520, 2019.",
+      "zhTitle": "自然语音过程中声道的三维动态 MRI"
+    },
+    {
+      "id": "bib.r4",
+      "num": 4,
+      "title": "Implicit data crimes: Machine learning bias arising from misuse of public data",
+      "en": "E. Shimron, J. I. Tamir et al., “Implicit data crimes: Machine learning bias arising from misuse of public data,” Proceedings of the National Academy of Sciences, vol. 119, no. 13, Mar. 2022.",
+      "zhTitle": "隐性数据犯罪：误用公开数据导致的机器学习偏差"
+    },
+    {
+      "id": "bib.r5",
+      "num": 5,
+      "title": "Deformation-Compensated Learning for Image Reconstruction Without Ground Truth",
+      "en": "W. Gan, Y. Sun et al., “Deformation-Compensated Learning for Image Reconstruction Without Ground Truth,” IEEE Transactions on Medical Imaging, vol. 41, no. 9, pp. 2371–2384, Sept. 2022.",
+      "zhTitle": "面向无真实标签图像重建的形变补偿学习"
+    },
+    {
+      "id": "bib.r6",
+      "num": 6,
+      "title": "Equivariant Imaging: Learning Beyond the Range Space",
+      "en": "D. Chen, J. Tachella et al., “Equivariant Imaging: Learning Beyond the Range Space,” in 2021 IEEE/CVF International Conference on Computer Vision (ICCV), Oct. 2021.",
+      "zhTitle": "等变成像：学习超越值域空间"
+    },
+    {
+      "id": "bib.r7",
+      "num": 7,
+      "title": "Robust Equivariant Imaging: a fully unsupervised framework for learning to image from noisy and partial measurements",
+      "en": "D. Chen, J. Tachella et al., “Robust Equivariant Imaging: a fully unsupervised framework for learning to image from noisy and partial measurements,” in 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June 2022.",
+      "zhTitle": "稳健等变成像：从含噪部分测量学习成像的全无监督框架"
+    },
+    {
+      "id": "bib.r8",
+      "num": 8,
+      "title": "Self-supervised Dynamic MRI Reconstruction",
+      "en": "M. Acar, T. Çukur et al., “Self-supervised Dynamic MRI Reconstruction,” in Machine Learning for Medical Image Reconstruction. 2021, pp. 35–44, Springer International Publishing.",
+      "zhTitle": "自监督动态 MRI 重建"
+    },
+    {
+      "id": "bib.r9",
+      "num": 9,
+      "title": "Phase2Phase: Respiratory Motion-Resolved Reconstruction of Free-Breathing Magnetic Resonance Imaging Using Deep Learning Without a Ground Truth for Improved Liver Imaging",
+      "en": "C. Eldeniz, W. Gan et al., “Phase2Phase: Respiratory Motion-Resolved Reconstruction of Free-Breathing Magnetic Resonance Imaging Using Deep Learning Without a Ground Truth for Improved Liver Imaging,” Investigative Radiology, vol. 56, no. 12, Dec. 2021.",
+      "zhTitle": "Phase2Phase：无真实标签深度学习实现自由呼吸 MRI 的呼吸运动分辨重建以改善肝脏成像"
+    },
+    {
+      "id": "bib.r10",
+      "num": 10,
+      "title": "Perspective-Equivariance for Unsupervised Imaging with Camera Geometry",
+      "en": "A. Wang and M. Davies, “Perspective-Equivariance for Unsupervised Imaging with Camera Geometry,” Mar. 2024, arXiv:2403.09327 [cs, eess].",
+      "zhTitle": "面向相机几何无监督成像的透视等变性"
+    },
+    {
+      "id": "bib.r11",
+      "num": 11,
+      "title": "Deep Image prior with StruCtUred Sparsity (DISCUS) for dynamic MRI reconstruction",
+      "en": "M. A. Sultan, C. Chen et al., “Deep Image prior with StruCtUred Sparsity (DISCUS) for dynamic MRI reconstruction,” May 2024, arXiv:2312.00953.",
+      "zhTitle": "面向动态 MRI 重建的深度图像先验与结构稀疏（DISCUS）"
+    },
+    {
+      "id": "bib.r12",
+      "num": 12,
+      "title": "Implicit Neural Networks with Fourier-Feature Inputs for Free-breathing Cardiac MRI Reconstruction",
+      "en": "J. F. Kunz, S. Ruschke et al., “Implicit Neural Networks with Fourier-Feature Inputs for Free-breathing Cardiac MRI Reconstruction,” Jan. 2024, arXiv:2305.06822.",
+      "zhTitle": "以傅里叶特征为输入的隐式神经网络用于自由呼吸心脏 MRI 重建"
+    },
+    {
+      "id": "bib.r13",
+      "num": 13,
+      "title": "A Restoration Network as an Implicit Prior",
+      "en": "Y. Hu, M. Delbracio et al., “A Restoration Network as an Implicit Prior,” Oct. 2023, arXiv:2310.01391 [eess].",
+      "zhTitle": "把复原网络作为隐式先验"
+    },
+    {
+      "id": "bib.r14",
+      "num": 14,
+      "title": "fastMRI: An Open Dataset and Benchmarks for Accelerated MRI",
+      "en": "J. Zbontar, F. Knoll et al., “fastMRI: An Open Dataset and Benchmarks for Accelerated MRI,” Nov. 2018.",
+      "zhTitle": "fastMRI：加速 MRI 的开放数据集与基准"
+    },
+    {
+      "id": "bib.r15",
+      "num": 15,
+      "title": "Transformations Based on Continuous Piecewise-Affine Velocity Fields",
+      "en": "O. Freifeld, S. Hauberg et al., “Transformations Based on Continuous Piecewise-Affine Velocity Fields,” IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 12, pp. 2496–2509, Dec. 2017.",
+      "zhTitle": "基于连续分段仿射速度场的变换"
+    },
+    {
+      "id": "bib.r16",
+      "num": 16,
+      "title": "Convolutional Recurrent Neural Networks for Dynamic MR Image Reconstruction",
+      "en": "C. Qin, J. Schlemper et al., “Convolutional Recurrent Neural Networks for Dynamic MR Image Reconstruction,” IEEE Transactions on Medical Imaging, vol. 38, no. 1, pp. 280–290, Jan. 2019.",
+      "zhTitle": "用于动态 MR 图像重建的卷积循环神经网络"
+    },
+    {
+      "id": "bib.r17",
+      "num": 17,
+      "title": "Noise2Inverse: Self-Supervised Deep Convolutional Denoising for Tomography",
+      "en": "A. A. Hendriksen, D. M. Pelt et al., “Noise2Inverse: Self-Supervised Deep Convolutional Denoising for Tomography,” IEEE Transactions on Computational Imaging, vol. 6, pp. 1320–1335, 2020.",
+      "zhTitle": "Noise2Inverse：面向层析成像的自监督深度卷积去噪"
+    }
+  ],
+  "footnotes": [
+    {
+      "en": "The code is available at https://github.com/Andrewwango/ddei.",
+      "zh": "代码见 https://github.com/Andrewwango/ddei。"
+    },
+    {
+      "en": "https://deepinv.github.io",
+      "zh": "https://deepinv.github.io"
+    }
+  ],
+  "notes": [
+    {
+      "after": "abstract.p1",
+      "title": "一句话结论与证据强弱",
+      "text": "问题：动态 MRI 没有真正的全采样 GT，监督学习只能学门控伪 GT。作者的回答：把图像集合在「时间二面体群 × 微分同胚群」下不变当先验，用无 GT 的等变损失训练，在 8 倍加速心脏 cine 上把无监督 PSNR 从 30.1 dB（EI-Rotate）推到 33.3 dB，监督 oracle 为 36.4 dB〔论文表 1〕。证据强度中等偏弱：单一数据集、单线圈、2D+t、固定 8 倍加速、12 帧，没有多线圈/3D/跨中心实验，也没有显著性检验与推理成本报告。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S2.2.p2",
+      "title": "为什么「等变」能看进零空间",
+      "text": "设重建为 $\\mathbf{x}+\\mathbf{n}$ 且 $\\mathbf{A}\\mathbf{n}=0$，测量一致性对这一误差完全无感。把图像做一次形变 $\\mathbb{T}_g$ 后，$\\mathbf{A}\\mathbb{T}_g\\mathbf{n}$ 一般不再为零——形变把零空间分量搅拌到了可测方向，于是第二次重建必须解释它。这就是 EI 项的几何直觉：它不提供新的测量，而是提供「同一个测量在不同姿态下的版本」。论文把这个想法从静态平面旋转扩到时间与软组织形变。",
+      "kind": "section-note"
+    },
+    {
+      "after": "eq2",
+      "title": "损失里 f_θ 被调用了两次",
+      "text": "式 (2) 的等变项写作 $f_\\theta(\\mathbf{A}\\cdot\\mathbb{T}_g\\cdot f_\\theta(\\mathbf{y}))$：内层先用网络重建、再变换、再重测，外层再重建一次。这意味着一次前向里网络跑两遍，梯度同时穿过两遍，显存约是普通监督的两倍，训练吞吐则下降。论文没有报告这一成本，也没有讨论是否在内层停止梯度。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S3.p2",
+      "title": "分裂方法与等变方法的分歧点",
+      "text": "SSDU 类方法把真实测量分成输入与监督两组，监督信号仍然来自测量本身，因此在高欠采样下监督那组也极度稀疏。DDEI 不分割测量，而是用「图像集合的对称性」制造额外的约束方向——这是两者在 8 倍加速下差 4–16 dB 的机制原因〔论文表 1〕。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S4.p1",
+      "title": "数据划分的两个细节",
+      "text": "「120 名患者按 80% 训练、20% 测试」与「417 条序列」并不对应简单比例：每人提供的切片数不同（短轴 1 个 + 长轴最多 3 个），且训练时只取短轴第 1 个切片以提速。代码里 `patient_random_split` 默认 `sax_slices_per_vol=-1`（只取第一个短轴切片）、`lax_slices_per_vol=3`（全部长轴），与论文一致〔代码事实〕。划分按患者而不是按切片，这一点是对的。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S4.p2",
+      "title": "为什么只取小形变",
+      "text": "精确的微分同胚群是无限维的，无法在 GPU 上采样；CPAB 把它限制为「连续分段仿射速度场」生成的有限维子群，且只取幅度小的形变。代价是：损失只强制**近似**等变，真实运动幅度大时这一近似会失效。论文承认这一点（“relax the constraint”），但没有量化近似误差。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S4.p5",
+      "title": "表 1 里被低估的消融",
+      "text": "表 1 只有一行消融 `EI-R-T`（33.0 dB），按命名应是「旋转 + 时间、去掉 CPAB 形变」〔推断〕。它说明形变项只带来约 0.3 dB。真正的大跳发生在 EI-Rotate 的 30.1 → 33.0，即加入时间群。作者在正文把收益归给「joint spatial diffeo-temporal equivariance」，但数据更支持「时间不变性是主因」。",
+      "kind": "section-note"
+    },
+    {
+      "after": "S4.p7",
+      "title": "SURE 不是可选项",
+      "text": "无噪声训练时 DDEI 在含噪输入上 SSIM 只有 .274，几乎与零填充同量级；把 MC 换成 SURE 后跳到 .817。原因很直接：MC 会强迫网络去拟合噪声，而 SURE 是监督 MSE 的无偏估计，不会把噪声当信号。如果要在真实扫描上部署，SURE 或其它噪声感知损失是必需组件，而不是论文正文暗示的「适配项」。",
+      "kind": "section-note"
+    }
+  ],
+  "study": {
+    "glossary": [
+      [
+        "欠采样算子 $\\mathbf{A}=\\mathbf{M}\\mathbf{F}$",
+        "先做二维傅里叶变换，再按掩模只保留被采集的 k-t 位置。它把 $H\\times W\\times T$ 的图像映到远小于此的测量空间，因此不可逆。"
+      ],
+      [
+        "零空间（nullspace）",
+        "满足 $\\mathbf{A}\\mathbf{x}=\\mathbf{0}$ 的图像集合。测量一致性损失对这些分量完全不敏感，所以仅靠 MC 无法确定它们。"
+      ],
+      [
+        "等变成像（EI）",
+        "若图像集合对群 $G$ 不变，则「变换 → 重测 → 重建」应等于「变换后的重建」。这个要求只用测量，不需要 GT，却能约束零空间分量。"
+      ],
+      [
+        "时间二面体群 $\\mathrm{Dih}_T$",
+        "对 $T$ 帧序列做循环平移与翻转得到的有限群，共 $2T$ 个元素。论文用它表达「心动周期的相位可以任意对齐」。"
+      ],
+      [
+        "微分同胚（diffeomorphism）",
+        "光滑且可逆、逆也光滑的空间形变。软组织运动近似满足，但完整群是无限维的，必须用有限维子群近似。"
+      ],
+      [
+        "CPAB",
+        "Continuous Piecewise-Affine Based transforms：用分段仿射速度场生成形变，是微分同胚群的一个有限维子集，有高效 GPU 实现。"
+      ],
+      [
+        "测量一致性 $\\mathcal{L}_{\\text{MC}}$",
+        "要求重建结果在采样位置上与测量一致。对笛卡尔掩模，零填充图像就使该损失为零，因此 MC 单独训练不会比零填充更好。"
+      ],
+      [
+        "SURE 损失",
+        "Stein 无偏风险估计，是监督 MSE 的无偏估计，只需要测量与网络输出、不需要 GT，用于含噪场景替代 MC。"
+      ],
+      [
+        "oracle 监督",
+        "用伪 GT 做监督训练得到的上限参考。它不是真实上限，因为伪 GT 本身来自门控重建。"
+      ],
+      [
+        "PSNR / SSIM / NMSE",
+        "PSNR 衡量像素误差（dB，越高越好）；SSIM 衡量结构相似度（0–1，越高越好）；NMSE 是归一化均方误差（越低越好）。论文按 fastMRI 定义计算。"
+      ]
+    ],
+    "derivation": {
+      "latex": "\\mathcal{L}_{\\text{EI}}=\\left\\lVert\\,f_{\\theta}\\big(\\mathbf{A}\\,\\mathbb{T}_{g}\\,f_{\\theta}(\\mathbf{y})\\big)-\\mathbb{T}_{g}\\,f_{\\theta}(\\mathbf{y})\\right\\rVert^{2}",
+      "steps": [
+        "起点：测量一致性只约束 $\\mathbf{A}$ 的值域，零空间分量完全自由。",
+        "假设：真实图像集合 $\\mathcal{X}$ 在群 $G$ 下不变，即 $\\mathbb{T}_g\\mathbf{x}\\in\\mathcal{X}$。",
+        "构造：把网络输出 $\\hat{\\mathbf{x}}=f_\\theta(\\mathbf{y})$ 变换为 $\\mathbb{T}_g\\hat{\\mathbf{x}}$，它仍是合法图像，因此可以用同一算子重新测量 $\\mathbf{A}\\mathbb{T}_g\\hat{\\mathbf{x}}$。",
+        "闭环：把这个新测量再送入网络，输出应当就是 $\\mathbb{T}_g\\hat{\\mathbf{x}}$；两者之差即等变损失。",
+        "合成：$\\mathcal{L}_{\\text{DDEI}}=\\mathcal{L}_{\\text{MC}}+\\alpha\\mathcal{L}_{\\text{EI}}$，$\\alpha=1$。"
+      ],
+      "caution": "这条推导假设 $\\mathbb{T}_g\\hat{\\mathbf{x}}$ 真在 $\\mathcal{X}$ 内。论文用 CPAB 只取小形变来近似这一假设；形变幅度过大时，「目标」本身就不合法，损失会把网络拉向错误解。"
+    }
+  },
+  "algorithms": []
+}

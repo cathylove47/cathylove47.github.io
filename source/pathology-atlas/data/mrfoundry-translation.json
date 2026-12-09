@@ -1,0 +1,2179 @@
+{
+ "meta": {
+  "title": "MRFoundry: Knowledge-guided agent loops for end-to-end MRI research",
+  "titleZh": "MRFoundry：面向端到端 MRI 研究的知识引导 Agent 循环",
+  "subtitleZh": "MRFoundry: Knowledge-guided agent loops for end-to-end MRI research",
+  "arxiv": "2611.13289v1",
+  "arxivDate": "2026-11-09",
+  "pages": 18,
+  "venue": "arXiv 预印本（v1，2026-11-09；MRM 期刊格式，18 页含 6 页补充材料；录用与正式出版未核实）",
+  "affiliation": "Ke Wang 与 Molin Zhang 为独立研究者（Independent Researcher）；Atakan Topcu 与 Hossein Momeni 属加州大学伯克利分校电子工程与计算机科学系",
+  "license": "arXiv 永久非独占分发许可（arXiv.org perpetual, non-exclusive license）；代码仓库为 MIT",
+  "authors": [
+   {
+    "name": "Ke Wang",
+    "zh": "Ke Wang"
+   },
+   {
+    "name": "Atakan Topcu",
+    "zh": "Atakan Topcu"
+   },
+   {
+    "name": "Hossein Momeni",
+    "zh": "Hossein Momeni"
+   },
+   {
+    "name": "Molin Zhang",
+    "zh": "Molin Zhang"
+   }
+  ],
+  "links": [
+   {
+    "label": "arXiv 摘要页（v1）",
+    "href": "https://arxiv.org/abs/2611.13289"
+   },
+   {
+    "label": "原文 PDF（v1）",
+    "href": "https://arxiv.org/pdf/2611.13289v1"
+   },
+   {
+    "label": "HTML 全文（v1）",
+    "href": "https://arxiv.org/html/2611.13289v1"
+   },
+   {
+    "label": "arXiv 源码包（LaTeX + 原始图）",
+    "href": "https://arxiv.org/e-print/2611.13289"
+   },
+   {
+    "label": "代码仓库 KeWang0622/MRFoundry（MIT）",
+    "href": "https://github.com/KeWang0622/MRFoundry"
+   },
+   {
+    "label": "MRI Agent Bench",
+    "href": "https://github.com/KeWang0622/MRIAgentBench"
+   },
+   {
+    "label": "交互式教程",
+    "href": "https://kewang0622.github.io/slides/mrfoundry/"
+   }
+  ],
+  "provenance": "来源与版本：原文为 arXiv:2611.13289v1（2026-11-09 提交，18 页含 6 页 Supporting Information），作者 Ke Wang、Atakan Topcu、Hossein Momeni、Molin Zhang（伯克利 EECS / 独立研究者，以 PDF 首页为准）。正文、图注、表与 49 条参考文献取自同版本 arXiv 源码包（main.tex、supporting.tex、main.bbl）；图表取自源码包 figures/ 下的矢量 PDF，用 pdftoppm 按 200 dpi 渲染后转 WebP（质量 86），未重绘、图中文字未译。附录（Supporting Information A–C）全文照译，含表 S1–S4 与图 S1–S2。代码仓库 github.com/KeWang0622/MRFoundry 于 2026-12-09 做只读核对（默认分支 main、HEAD c914c3b、135 个文件、MIT、未归档），本页未运行任何代码、未下载权重、未复现任何数字。"
+ },
+ "stats": {
+  "units": 122,
+  "prose": 73,
+  "headings": 36,
+  "paragraphs": 73,
+  "equations": 0,
+  "figures": 7,
+  "tables": 6,
+  "algorithms": 0,
+  "references": 49,
+  "footnotes": 0,
+  "notes": 10,
+  "figureLabels": 35,
+  "tableRows": 47
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "AI agents can write code, use scientific software, and revise computational workflows, opening new possibilities for MRI research. Effective assistance requires connecting acquisition physics, data conventions, specialized tools, and scientific validation. We present MRFoundry, an open-source, extensible package that connects MRI knowledge to agent actions and output checks. Project-local memory preserves decisions and evidence, while reviewed contributions allow researchers to improve shared guidance. Researcher-supervised examples demonstrate skill-guided sequence auditing and acquired-data reconstruction, connecting tool use, output checks, and documented decisions. Alongside MRFoundry, we introduce MRI Agent Bench to compare agents with and without the package across models and MRI task domains. Across 240 paired Core evaluations spanning 24 task types and ten models, all-checks-passed completion increased from 67.5% without MRFoundry to 78.3% with it. Across 134 Hard pairs, completion increased from 36.6% to 44.8%. MRFoundry makes MRI workflow expertise available as reusable guidance that researchers can inspect, adapt, and extend within existing agent and scientific software environments. MRFoundry is openly available at https://github.com/KeWang0622/MRFoundry.",
+   "zh": "AI Agent 能够编写代码、使用科学软件并修改计算工作流，这为 MRI 研究打开了新的可能性。有效的协助需要把采集物理、数据约定、专用工具与科学验证连接起来。我们提出 MRFoundry：一个开源、可扩展的软件包，它把 MRI 知识连接到 Agent 的行动与输出检查上。项目本地记忆保存决策与证据，而经过审阅的贡献让研究者得以改进共享指导。由研究者监督的示例展示了技能指导下的序列审计与实测数据重建，把工具使用、输出检查与有记录的决策连接起来。与 MRFoundry 一同，我们提出 MRI Agent Bench，用于在多个模型与 MRI 任务域上比较有、无该软件包的 Agent。在覆盖 24 类任务与十个模型的 240 对 Core 评测中，全部检查通过的完成率从无 MRFoundry 时的 67.5% 提升到 78.3%；在 134 对 Hard 上，完成率从 36.6% 提升到 44.8%。MRFoundry 让 MRI 工作流经验成为可复用的指导，研究者可以在既有的 Agent 与科学软件环境中检查、改编并扩展它。MRFoundry 公开于 https://github.com/KeWang0622/MRFoundry。"
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "MRI, agentic workflows, research software, reproducibility",
+   "zh": "关键词：MRI；Agent 式工作流；科研软件；可复现性"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "AI agents can write code, operate software, and use execution feedback to carry out computational work [1](#bib.r1)[2](#bib.r2)[3](#bib.r3)[4](#bib.r4). In scientific workflows, these capabilities offer a way to connect specialized tools, inspect intermediate results, and revise an implementation as a research question develops [5](#bib.r5). MRI is a natural setting for this assistance: acquisition design, simulation, reconstruction, analysis, and reporting span several software environments while sharing assumptions about the same experiment.",
+   "zh": "AI Agent 能够编写代码、操作软件，并利用执行反馈完成计算工作 [1](#bib.r1)[2](#bib.r2)[3](#bib.r3)[4](#bib.r4)。在科学工作流中，这些能力提供了一条途径：把专用工具连起来、检查中间结果，并随着研究问题的演进而修改实现 [5](#bib.r5)。MRI 是这类协助的天然场景：采集设计、仿真、重建、分析与报告横跨多个软件环境，却共享对同一个实验的假设。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Effective assistance requires knowledge of acquisition physics, hardware constraints, data conventions, and computational models [6](#bib.r6). A reconstruction can execute successfully with incorrect axes or sampling conventions; a valid sequence file still requires physical and numerical checks. The agent must establish what the inputs represent, preserve their meaning between applications, and select evidence that supports interpretation. For a sequence prototype, this means connecting requested timing to an exported sequence and a simulation that reads it correctly. For reconstruction, it means relating measured k-space to the sampling mask, encoding model, and comparison image. The knowledge needed for these decisions is distributed across publications, documentation, and laboratory experience. Making it accessible during a task is the opportunity addressed here.",
+   "zh": "有效的协助需要关于采集物理、硬件约束、数据约定与计算模型的知识 [6](#bib.r6)。一次重建可以在坐标轴或采样约定出错的情况下「成功」运行；一个合法的序列文件仍然需要物理与数值检查。Agent 必须确定输入代表什么、在跨应用时保持其含义，并挑选能支撑解释的证据。对一个序列原型而言，这意味着把要求的时序、导出的序列文件、以及能正确读取它的仿真三者对上；对重建而言，这意味着把实测 k 空间与采样掩膜、编码模型和对照图像关联起来。做这些决策所需的知识分散在论文、文档与实验室经验里。让它在任务进行中可被取用，正是本文要处理的机会。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We developed MRFoundry as an extensible package of MRI guidance for existing agents [7](#bib.r7). Each skill links scientific references and software instructions to actions and output checks. A project-local notebook preserves the evidence behind decisions, and selected lessons can inform shared guidance through human review. The researcher supplies the question and constraints, and the agent performs computational work using established applications and supplied helper scripts. Related systems address other parts of this process: Agent4MR couples sequence generation to physics-aware validation, and BCER supplies a controller for long MRI workflows with explicit artifact binding [8](#bib.r8)[9](#bib.r9). MRFoundry provides reusable guidance across MRI domains, while execution and recovery remain the host's responsibility.",
+   "zh": "我们把 MRFoundry 开发为一个可扩展的 MRI 指导包，供现有 Agent 使用 [7](#bib.r7)。每个技能都把科学文献与软件说明链接到具体行动和输出检查上。项目本地的笔记本保存决策背后的证据，部分经验经人工审阅后可以进入共享指导。研究者提出问题与约束，Agent 使用既有应用与随包提供的辅助脚本完成计算工作。相关系统处理这一过程的其他环节：Agent4MR 把序列生成与物理感知的验证耦合起来，BCER 为长程 MRI 工作流提供一个带显式产物绑定的控制器 [8](#bib.r8)[9](#bib.r9)。MRFoundry 提供跨 MRI 领域的可复用指导，而执行与故障恢复仍由宿主负责。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "This paper describes the toolbox, project memory, and contribution workflow, followed by two researcher-supervised examples. The sequence example includes a later skill-guided audit; the reconstruction example documents guidance consulted during execution. Alongside MRFoundry, we introduce MRI Agent Bench to compare matched agents with and without the toolbox. Its specifications and public tasks are maintained in a separate repository [10](#bib.r10)[11](#bib.r11). Together, the demonstrations and paired comparison connect the package design to concrete research decisions and measured task completion.",
+   "zh": "本文依次描述工具箱、项目记忆与贡献流程，随后给出两个由研究者监督的示例。序列示例包含一次后来才进行的、由技能指导的审计；重建示例则记录了执行过程中查阅过的指导。与 MRFoundry 一同，我们提出 MRI Agent Bench，用于比较配对的有、无工具箱的 Agent。它的规格与公开任务维护在一个单独的仓库中 [10](#bib.r10)[11](#bib.r11)。示例与配对比较合在一起，把软件包设计与具体的研究决策、以及可测量的任务完成度连接起来。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "Methods",
+   "zh": "2 方法"
+  },
+  {
+   "id": "S2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We first describe how the toolbox supplies guidance, retains project evidence, and supports reviewed contributions. We then specify the supervised demonstrations and the paired benchmark comparison, which address workflow behavior and task completion, respectively.",
+   "zh": "我们先描述工具箱如何提供指导、如何保留项目证据、如何支持经审阅的贡献；然后说明受监督的示例与配对基准比较，二者分别针对工作流行为与任务完成度。"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "Knowledge-guided research workflows",
+   "zh": "2.1 知识引导的研究工作流"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "Figure 1 shows the intended loop. The researcher supplies a question, inputs, and constraints. The agent identifies relevant skills, plans actions, executes tools, and checks whether the outputs address the question. Failed checks can prompt revision of an implementation or its assumptions. MRFoundry describes this process in instructions; the host and researcher control execution and decide when further work is needed.",
+   "zh": "图 1 展示了预期的循环。研究者给出问题、输入与约束。Agent 找出相关技能、规划行动、执行工具，并检查输出是否回答了问题。检查失败会促使它修改实现或修改其假设。MRFoundry 以说明文本描述这一过程；宿主与研究者控制执行，并决定何时需要继续推进。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S2.1",
+   "en": "MRFoundry 的基于指导的研究循环 [7]。A：研究者指定目标。B：AI Agent 查阅相关技能并规划行动与检查；Claude Code 与 Codex 是示意性宿主 [12, 13]。C：另行安装的应用执行依赖任务的计算，以 PyPulseq、KomaMRI、SigPy 与 DIPY 示意 [14–17]。D：产物与研究者一起对照目标接受审阅；证据不足会促使修改。项目记忆指南规定记录要链接证据、选择性检索并重新验证 [18]。箭头描述的是建议的关系，而不是强制的执行策略。生成的角色仅用于标识角色，不是科学数据。MRFoundry 与「无技能」在表 2 中比较；项目记忆对后续任务的作用未被测量。",
+   "zh": "图 1"
+  },
+  {
+   "id": "S2.1.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.1.1",
+   "en": "Skill organization and MRI knowledge",
+   "zh": "2.1.1 技能组织与 MRI 知识"
+  },
+  {
+   "id": "S2.1.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1.1",
+   "en": "Each skill starts with a description of when to use it and links to detailed instructions, references, and helper scripts where needed. Instructions guide decisions; linked references supply implementation details. The host agent interprets this material in the context of the request, so the same skill can guide tasks with different data and constraints. This organization separates reusable MRI guidance from the particular commands and numerical applications used in a project.",
+   "zh": "每个技能都以一段「何时使用它」的说明开头，并在需要时链接到详细说明、参考文献与辅助脚本。说明负责引导决策；链接的文献提供实现细节。宿主 Agent 结合当前请求来解释这些材料，因此同一个技能可以指导数据与约束都不同的任务。这种组织方式把可复用的 MRI 指导，与某个项目里具体使用的命令和数值应用分开。"
+  },
+  {
+   "id": "S2.1.1.p2",
+   "kind": "paragraph",
+   "section": "S2.1.1",
+   "en": "Table 1 summarizes the initial collection of general and specialist skills, providing a starting point for community extension. The MRI navigator connects concepts, formats, software, and references across the field. The research-workflow skill connects study design, experiments, evaluation, and writing [7](#bib.r7). Specialist skills cover hardware, pulse-sequence design, conventional reconstruction, deep-learning reconstruction, and diffusion MRI. They address decisions such as choosing an encoding model, checking gradient conventions, or establishing reconstruction baselines. Skills can be combined when a task crosses domains: sequence design may require hardware limits and reconstruction conventions, while a learned reconstruction study requires conventional comparisons and a defensible evaluation design.",
+   "zh": "表 1 汇总了初始的通用与专业技能够成，作为社区扩展的起点。MRI 导航技能把全领域的概念、格式、软件与文献连在一起；研究工作流技能把研究设计、实验、评估与写作连起来 [7](#bib.r7)，专业技能够涵盖硬件、脉冲序列设计、常规重建、深度学习重建与弥散 MRI。它们处理诸如选择编码模型、检查梯度约定、或建立重建基线这样的决策。当任务跨领域时技能可以组合：序列设计可能需要硬件限制与重建约定，而一项学习式重建研究则需要常规方法对照与站得住脚的评估设计。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S2.1.1",
+   "en": "MRI 领域技能与参考入口。",
+   "zh": "表 1"
+  },
+  {
+   "id": "S2.1.1.p3",
+   "kind": "paragraph",
+   "section": "S2.1.1",
+   "en": "The reference index connects instructions to annotated papers, textbooks, courses, and software documentation [31](#bib.r31). Scientific sources explain the basis for a method, while software documentation describes its implementation. For example, a reconstruction task can begin with the specialist skill, follow a format reference to establish array conventions, and consult workflow guidance to define a baseline and endpoint. The agent and researcher can thus trace a recommended action to its source. Table 1 describes intended coverage; the demonstrations illustrate selected workflows, and the benchmark assesses specified task completion.",
+   "zh": "参考文献索引把说明连接到带注释的论文、教科书、课程与软件文档 [31](#bib.r31)。科学文献解释一个方法的依据，软件文档描述它的实现。例如一次重建任务可以这样走：从专业技能够开始，顺着格式参考确定数组约定，再查工作流指导来定义基线与终点。Agent 与研究者因此可以把一条推荐动作追溯到它的来源。表 1 描述的是预期覆盖范围；示例展示的是若干选定的工作流，基准评测的是规定任务的完成度。"
+  },
+  {
+   "id": "S2.1.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.1.2",
+   "en": "Agent workflow and tool use",
+   "zh": "2.1.2 Agent 工作流与工具使用"
+  },
+  {
+   "id": "S2.1.2.p1",
+   "kind": "paragraph",
+   "section": "S2.1.2",
+   "en": "Hosts such as Claude Code and Codex expose the skills to the agent [12](#bib.r12)[13](#bib.r13). The command `npx skills add KeWang0622/MRFoundry` installs the guidance; `--skill mri-reconstruction` selects one skill [7](#bib.r7)[32](#bib.r32). Scientific applications and restricted datasets retain their installation, access, and license requirements. MRFoundry combines guidance with task-specific helper scripts; broader software dependencies are installed separately.",
+   "zh": "Claude Code 与 Codex 这类宿主把技能暴露给 Agent [12](#bib.r12)[13](#bib.r13)。命令 npx skills add KeWang0622/MRFoundry 安装这些指导；--skill mri-reconstruction 选定其中一个技能 [7](#bib.r7)[32](#bib.r32)。科学应用与受限数据集仍然保留各自的安装、访问与许可要求。MRFoundry 把指导与任务专用的辅助脚本合在一起；更广的软件依赖需要另行安装。"
+  },
+  {
+   "id": "S2.1.2.p2",
+   "kind": "paragraph",
+   "section": "S2.1.2",
+   "en": "Before execution, guidance asks the agent to inspect the input data and working environment, resolve missing information, install dependencies in isolation, and check a small upstream example [33](#bib.r33). When connecting applications, the agent must preserve units, axes, sample order, and model assumptions. For example, reconstruction requires distinguishing the stored grid from acquired support before constructing a mask. After execution, the agent inspects artifacts and quantitative checks against the research request. To interpret the result, the researcher also needs to know how the inputs were understood, what served as the comparison reference, and which questions remain unresolved.",
+   "zh": "在执行之前，指导要求 Agent 检查输入数据与工作环境、澄清缺失信息、在隔离环境中安装依赖，并跑通一个小的上游示例 [33](#bib.r33)。在连接不同应用时，Agent 必须保持单位、坐标轴、样本顺序与模型假设不变。例如重建需要在构造掩膜之前，把「存储网格」与「实际采集到的支撑区」区分开。执行之后，Agent 检查产物并对照研究请求做定量检查。为了解释结果，研究者还需要知道：输入是如何被理解的、用作了对照参考的是什么、以及哪些问题仍未解决。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "Research memory and reusable lessons",
+   "zh": "2.2 研究记忆与可复用经验"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "The workflow also produces information that is specific to the project. Figure 2 shows how the .mrfoundry/ notebook retains this evidence separately from reusable public skills. It contains an index, working preferences, environment information, evidence-linked lessons, and individual run records [18](#bib.r18). Run records retain requests, input identifiers, versions, parameters, commands, outputs, and unsuccessful attempts. Together, these details allow a later session to recover both a decision and the reasoning behind it.",
+   "zh": "工作流还会产出项目特有的信息。图 2 展示了 .mrfoundry/ 笔记本如何把这些证据与可复用的公开技能够分开保存。它包含一个索引、工作偏好、环境信息、带证据链接的经验，以及每一条运行记录 [18](#bib.r18)。运行记录保存请求、输入标识、版本、参数、命令、输出以及失败的尝试。这些细节合在一起，使后续会话既能找回某个决策，也能找回它背后的推理。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S2.2",
+   "en": "共享指导、本地经验与经审阅的改进。A：公开的 MRFoundry 技能提供可复用的 MRI 说明与来源链接；一个课题组可以把这些说明改编到自己的方法与环境。B：项目本地记录保留偏好、证据与限定范围的经验。研究者与 Agent 执行任务、检查输出并记录证据；当前工作在证据支持时可以修改，而检索到的经验必须针对新任务重新验证。采集支撑区示例在受检源中区分了 195 条实际采集与 256 条存储的相位编码列；该数值不是通用的采集规则。C：研究者挑出有支撑的改动、移除私有上下文并提供证据供维护者审阅，之后共享指导才被更新。箭头描述的是建议的指导流程，而非强制的执行策略。这一改进循环没有在固定快照的 Core/Hard 比较中被评估；模型权重不变。",
+   "zh": "图 2"
+  },
+  {
+   "id": "S2.2.p2",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "A reusable lesson states an observation, supporting evidence, scope, and revalidation conditions. Retrieval begins with the index: the agent selects lessons and checks their applicability to the current data and environment. Conflicting evidence can narrow or supersede a lesson while preserving its original record. Preferences, such as reporting format, are stored separately so that local working habits do not become methodological rules.",
+   "zh": "一条可复用的经验要写明观察、支撑证据、适用范围与重新验证的条件。检索从索引开始：Agent 选定经验，并检查它对当前数据与环境是否适用。相互冲突的证据可以收窄或取代一条经验，同时保留其原始记录。偏好（例如报告格式）被单独存放，以免本地的工作习惯变成方法学上的规则。"
+  },
+  {
+   "id": "S2.2.p3",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "This recursive self-improvement design updates written guidance rather than model weights. The initializer can add retrieval instructions to project AGENTS.md or CLAUDE.md files; the host controls their loading and execution [18](#bib.r18). Commands may depend on a software version or dataset, so reuse requires revalidation. Evidence-linked recording helps researchers decide which parts of a previous workflow apply to the next request.",
+   "zh": "这种递归自我改进的设计更新的是书面指导，而不是模型权重。初始化脚本可以把检索说明加入项目的 AGENTS.md 或 CLAUDE.md 文件；宿主控制它们的加载与执行 [18](#bib.r18)。命令可能依赖某个软件版本或数据集，因此复用需要重新验证。带证据链接的记录帮助研究者判断：上一个工作流的哪些部分适用于下一个请求。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "Local adaptation and public contribution",
+   "zh": "2.3 本地适配与公开贡献"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "Project memory also provides a starting point for improving shared guidance. Researchers can keep a lesson local, adapt instructions to group conventions, or propose a generalizable change to the public toolbox. Project notebooks are excluded from Git by default. Preparing a public contribution requires selecting the relevant instruction, removing private context, and supplying a scientific source or tested example [18](#bib.r18)[34](#bib.r34). The notebook itself is not automatically published.",
+   "zh": "项目记忆也为改进共享指导提供了起点。研究者可以把一条经验留在本地、按课题组惯例改编说明，或向公开工具箱提出一个可推广的改动。项目笔记本默认被排除在 Git 之外。准备一个公开贡献需要：选出相关说明、去掉私有上下文、并给出科学来源或经过测试的示例 [18](#bib.r18)[34](#bib.r34)。笔记本本身不会被自动发布。"
+  },
+  {
+   "id": "S2.3.p2",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "Local adaptation should distinguish working conventions from scientific assumptions. A group can adopt a preferred folder structure, whereas a sampling rule requires justification for the current data. The project record retains that context for revalidation. Public contributions should explain the problem addressed, applicable conditions, and evidence supporting the recommendation [18](#bib.r18)[34](#bib.r34).",
+   "zh": "本地适配应当区分工作惯例与科学假设。课题组可以采用自己偏好的目录结构，而一条采样规则则需要针对当前数据给出理由。项目记录保留这一上下文，以便重新验证。公开贡献应当说明所解决的问题、适用条件，以及支持该建议的证据 [18](#bib.r18)[34](#bib.r34)。"
+  },
+  {
+   "id": "S2.3.p3",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "Contributors edit a skill or reference on a branch and open a pull request (PR). Automated checks validate structure and links; a maintainer reviews scientific relevance and scope before merging [34](#bib.r34). For example, dataset-specific dimensions can motivate a general instruction to verify the release format, while those dimensions remain local. Groups review updates before adoption. This process turns project lessons into inspectable, source-supported instructions for other researchers.",
+   "zh": "贡献者在分支上修改一个技能或一条参考，然后提交拉取请求（PR）。自动检查验证结构与链接；维护者审阅科学相关性与范围后才合并 [34](#bib.r34)。例如某个数据集特有的维度可以引出一条通用说明——先核实发布格式，而那些维度本身留在本地。课题组在采纳更新前会先审阅。这一流程把项目经验变成其他研究者可以检查、有来源支撑的说明。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.4",
+   "en": "Demonstration design",
+   "zh": "2.4 示例设计"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "Two researcher-supervised Codex examples examined how the agent connected a request to tool use, checked outputs, and documented decisions (Figures 3-4). Saved scripts, reports, and project records document the requests, tool use, and revisions. Sequence guidance was retrieved during a later audit rather than original construction; reconstruction guidance was read during the run. The demonstrations follow these actions within individual projects, complementing the matched benchmark comparison. Supporting Information adds public task examples and retains numerical details, provenance, implementation history, and a separate diffusion example. NumPy, SciPy, and Matplotlib supported computation and display [35](#bib.r35)[36](#bib.r36)[37](#bib.r37).",
+   "zh": "两个由研究者监督的 Codex 示例检验了 Agent 如何把请求连接到工具使用、检查输出并记录决策（图 3–4）。保存下来的脚本、报告与项目记录说明了请求、工具使用与修改过程。序列指导是在后来的一次审计中才被检索到的，而不是在原始构建时；重建指导则是在运行过程中被阅读的。这些示例跟踪的是单个项目内的这些动作，与配对基准比较互为补充。补充材料增加了公开任务示例，并保留数值细节、来源、实现历史与一个独立的弥散示例。NumPy、SciPy 与 Matplotlib 支持计算与显示 [35](#bib.r35)[36](#bib.r36)[37](#bib.r37)。"
+  },
+  {
+   "id": "S2.4.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.4.1",
+   "en": "Designing and checking a sequence",
+   "zh": "2.4.1 设计与检查一个序列"
+  },
+  {
+   "id": "S2.4.1.p1",
+   "kind": "paragraph",
+   "section": "S2.4.1",
+   "en": "The task was to design, export, and inspect a golden-angle radial gradient-echo (GRE) prototype. PyPulseq 1.5.0.post1 produced a Pulseq file with a 220-mm field of view, 5-mm slice, 10-degree nominal flip, TE/TR 5/15 ms, and 128 spokes of 64 samples [14](#bib.r14)[22](#bib.r22). Successive spokes rotated by 111.246 degrees [38](#bib.r38). Configured per-axis gradient and slew limits were 32 mT/m and 130 T/m/s.",
+   "zh": "任务是设计、导出并检查一个黄金角径向梯度回波（GRE）原型。PyPulseq 1.5.0.post1 生成一个 Pulseq 文件，视野 220 mm、层厚 5 mm、标称翻转角 10 度、TE/TR 5/15 ms、128 条辐条、每条 64 个采样点 [14](#bib.r14)[22](#bib.r22)。相邻辐条旋转 111.246 度 [38](#bib.r38)。配置的单轴梯度与爬升率上限分别为 32 mT/m 与 130 T/m/s。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S2.4.1",
+   "en": "由研究者监督的序列构建，随后是一次由技能指导的审计。设置表合并了商定的设置与记录的 128 辐条实现。A：PyPulseq 构造 RF、梯度与 ADC 事件 [14, 22]。原生波形显示 200 次 dummy 激发之后最先采样的三个重复；RF 幅度不含相位。每个重复包含 64 个 ADC 采样点。回读未发现时序错误。B：导出的辐条旋转 111.246 度 [38]。未缩放的几何标称半径约 145.45 cycles/m；导出与预写坐标之差最大 0.00162 cycles/m。C：应研究者要求，Agent 用 KomaMRI 替换了最初的定制仿真器，检查了它已安装的 API，跑通其官方 EPI 示例，并仿真了导出的 GRE [15]。RF 步长曲线是采样示意图。热图显示保存的 5 μs 步长信号的 log10 幅度，辐条/ADC 索引从 0 起，显示范围如标。把 RF 步长从 10 μs 减半到 5 μs 使完整复数信号变化 0.071%（相对 L2 变化；精确值与定义见补充材料 C.1 与表 S3）。动作标签概括的是记录，不是转录。构建与仿真发生在审计时被记录的技能检索之前。这些检查不确立空间收敛、图像保真度、SAR/PNS 合规或扫描仪可用性。",
+   "zh": "图 3"
+  },
+  {
+   "id": "S2.4.1.p2",
+   "kind": "paragraph",
+   "section": "S2.4.1",
+   "en": "Sequence checks examined RF, gradient, and ADC events, timing, configured limits, and trajectory agreement before and after export. Readback tested whether the file preserved coordinates passed between applications. Simulation used KomaMRI on a 13,497-spin extruded 2D brain phantom [15](#bib.r15); its official EPI example served as an environment check. Halving the RF integration step tested temporal discretization on the same phantom. The workflow therefore checked both the exported file and the numerical signals produced from it.",
+   "zh": "序列检查覆盖 RF、梯度与 ADC 事件、时序、配置上限，以及导出前后的轨迹一致性。回读测试的是该文件是否保住了在应用之间传递的坐标。仿真在 KomaMRI 上进行，使用一个 13,497 个自旋的挤出式二维脑模体 [15](#bib.r15)；它的官方 EPI 示例被用作环境自检。把 RF 积分步长减半，是在同一模体上测试时间离散化。因此这一工作流同时检查了导出的文件与由它产生的数值信号。"
+  },
+  {
+   "id": "S2.4.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.4.2",
+   "en": "Comparing reconstructions",
+   "zh": "2.4.2 重建结果比较"
+  },
+  {
+   "id": "S2.4.2.p1",
+   "kind": "paragraph",
+   "section": "S2.4.2",
+   "en": "The task was to reconstruct an acquired four-channel, 0.3-T T2-weighted M4Raw brain slice at two retrospective sampling settings [39](#bib.r39)[40](#bib.r40). Source interpretation used HDF5 inspection with h5py and the release contract [41](#bib.r41)[42](#bib.r42). The saved comparison comprised initial SENSE and subsequent L1-wavelet outputs, with shared ESPIRiT maps and L1 weight 0.01 at both masks [16](#bib.r16)[23](#bib.r23)[24](#bib.r24)[25](#bib.r25)[43](#bib.r43)[44](#bib.r44).",
+   "zh": "任务是重建一个实测的四通道、0.3 T T2 加权 M4Raw 脑切片，并在两种回顾性采样设置下比较 [39](#bib.r39)[40](#bib.r40)。源数据解读使用 h5py 检查 HDF5 并参照发布约定 [41](#bib.r41)[42](#bib.r42)。保存下来的比较包含初始 SENSE 与随后的 L1 小波输出，两个掩膜共享同一组 ESPIRiT 灵敏度图与 L1 权重 0.01 [16](#bib.r16)[23](#bib.r23)[24](#bib.r24)[25](#bib.r25)[43](#bib.r43)[44](#bib.r44)。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "num": 4,
+   "section": "S2.4.2",
+   "en": "在一个四线圈、0.3 T M4Raw T2 加权脑切片上记录的的重建工作流 [39, 40]。A：发布约定指明最终数组轴为相位编码；该源在 256 列网格中有 195 条实际采集的行。灰度 k 空间显示线圈幅度的根和平方取 log10，固定范围为 −1.306 至 −0.223（非零采集值的第 1–99.5 百分位）。k 空间与掩膜显示被裁剪到采集支撑区。B：精确的回顾性掩膜保留 110 或 67 条采集行，含 24 条中心行，有效加速倍数为 1.77 与 2.91。每个掩膜都连接到两次重建。C：保存的零填充 RSS 与 L1 小波图像共享源 RSS 归一化，显示窗为源 RSS 最大值的 0–0.676，没有逐图重标定，也没有推断解剖翻转。两个 L1 条件都使用共享的 ESPIRiT 图、db4 小波、权重 0.01 与 200 次迭代 [16, 24, 25, 43]。Agent 在检查到不一致后把初始 SENSE 改成固定权重的 L1。零填充 RSS 仍然更接近含噪参考，大量数据残差仍未解决。补充材料保留了初始结果与完整诊断。动作标签概括的是记录，不是转录；设置表合并了商定的设置与记录的选择。脑图像像素与公共窗口未改动。这个受监督示例不是受控的 Agent 性能比较。",
+   "zh": "图 4"
+  },
+  {
+   "id": "S2.4.2.p2",
+   "kind": "paragraph",
+   "section": "S2.4.2",
+   "en": "The comparison preserved initial SENSE outputs and held sensitivity maps and reconstruction settings fixed between masks. We examined image discrepancy, data agreement, and numerical stability separately. Magnitude discrepancies used the noisy all-source root-sum-of-squares (RSS) image as reference. Sampled-line residuals assessed agreement with measurements used in the solve; withheld-line residuals used acquired measurements omitted from it. Additional iterations tested numerical stability. All images used the same source-derived normalization and display window. Together, these checks distinguish an optimization output that has stabilized from a reconstruction that agrees with the measured data.",
+   "zh": "这一比较保留了初始 SENSE 的输出，并在两个掩膜之间固定灵敏度图与重建设置。我们分别考察图像偏差、数据一致性与数值稳定性。幅度偏差以含噪的全源根和平方（RSS）图像作参考。已采样行的残差评估与参与求解的测量之间的一致性；留出行残差则使用被求解排除在外的实测数据。增加迭代次数用来测试数值稳定性。所有图像使用同一套由源数据导出的归一化与显示窗。这些检查合在一起，区分「一个已收敛的优化输出」与「一个与实测数据一致的重建」。"
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.5",
+   "en": "MRI Agent Bench and comparison",
+   "zh": "2.5 MRI Agent Bench 与比较"
+  },
+  {
+   "id": "S2.5.p1",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "MRI Agent Bench complements the demonstrations with executable research tasks, specified inputs and artifacts, and automated checks (Figure 5). Public Core contains 24 task types across ten MRI domains and 88 data variants [10](#bib.r10)[11](#bib.r11). Coverage includes sequence design, reconstruction, quantitative imaging, analysis, and research planning and reporting. Hard comprises 11 multi-stage task types and four broader system-design types. A type specifies a problem structure; an instance fixes data and parameters. Detailed specifications and submission instructions are maintained in the accompanying repository. Separate author agents without access to the skills wrote specifications and private graders and generated data, parameters, and wording. Reference solutions and positive and negative controls checked instances before hashing and sealing.",
+   "zh": "MRI Agent Bench 用可执行的研究任务、规定好的输入与产物、以及自动检查，来补充上述示例（图 5）。公开的 Core 包含十个 MRI 领域下的 24 类任务与 88 个数据变体 [10](#bib.r10)[11](#bib.r11)。覆盖范围包括序列设计、重建、定量成像、分析，以及研究规划与报告。Hard 由 11 类多阶段任务与四类更宽泛的系统设计任务组成。一个「类型」规定问题结构；一个「实例」固定数据与参数。详细规格与提交说明维护在配套仓库中。与技能包无关联的独立作者 Agent 撰写了规格与私有判分器，并生成数据、参数与措辞。参考答案与阳性/阴性对照在哈希封存之前对每个实例做了检查。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "num": 5,
+   "section": "S2.5",
+   "en": "MRI Agent Bench 比较。「无技能」不包含 MRFoundry 及其发现说明；宿主通用的系统技能目录被匹配。A：公开的 Core 示例要求反转恢复序列仿真、重建与 T1 拟合（SEQ-01），或从多线圈、多回波 k 空间重建 PDFF/R2*（RECON-01）[10]。图标是示意性的；这些任务与图 3–4 不同。B：配对尝试在各自独立的沙箱中使用同一个请求的模型标签与同一个任务实例，输入、宿主工具与时限匹配。干预内容是冻结的 MRFoundry 软件包（含技能与辅助脚本）加上它的发现说明；技能阅读由 Agent 自选。网页搜索被禁用，允许访问包索引。每一臂都产生产物，由同一套检查评估；空的清单符号不表示成功。C–D：保存的「全部检查通过」率，使用共同的 0–100% 刻度。变化 = 有技能减去无技能，单位为百分点；框体给出保存的双向任务/模型聚类自助法 95% 区间。Core 覆盖 24 类任务 × 十个模型（240 对）。Hard 合并了三个模型 × 15 类 × 两个实例（90 对）与四个模型 × 11 类多阶段 × 一个实例（44 对）。它的区间包含零，覆盖不均衡使得无法对共同任务做模型排名。补充材料给出重采样细节、次级的非聚类检验与分领域分解。",
+   "zh": "图 5"
+  },
+  {
+   "id": "S2.5.p2",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "We compared paired runs with and without MRFoundry. Each pair ran concurrently through Codex in separate sandboxes with the same requested model label, nominal reasoning setting, host tools, inputs, and time limit [13](#bib.r13). Search was disabled; network access was limited to package indexes. The intervention comprised the frozen MRFoundry package, including its skills, helper scripts, and project-level discovery instruction; the agent chose which guidance to read. The control omitted this package while retaining the same common host system-skill catalog. The snapshot was fixed before evaluated Core instances were opened; subsequently authored Hard tasks were not used to revise it [45](#bib.r45).",
+   "zh": "我们比较了有、无 MRFoundry 的配对运行。每一对通过 Codex 在彼此独立的沙箱中并发运行，使用同一个请求的模型标签、标称推理设置、宿主工具、输入与时限 [13](#bib.r13)。搜索被禁用；网络访问限于包索引。干预内容是冻结的 MRFoundry 软件包，包括其技能、辅助脚本与项目级发现说明；由 Agent 自己选择阅读哪些指导。对照组去掉该软件包，但保留相同的宿主系统技能目录。快照在打开受评测的 Core 实例之前就已固定；此后编写的 Hard 任务没有被用来修改它 [45](#bib.r45)。"
+  },
+  {
+   "id": "S2.5.p3",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "Ten models each attempted one sealed instance per Core type, giving 240 pairs rather than evaluating all 88 variants. For Hard, three models attempted two instances of all 15 types (90 pairs); four further models attempted one instance of the 11 multi-stage types (44 pairs; Table 2). Automated-check completion required every frozen check to pass. Checks examined submitted artifacts independently of the agent's report, including exported sequences, numerical outputs, code, and claims against supplied results. No language-model judge supplied completion labels.",
+   "zh": "十个模型各尝试每类 Core 任务的一个封存实例，得到 240 对，而不是评测全部 88 个变体。对 Hard，三个模型尝试全部 15 类任务的两份实例（90 对）；另外四个模型尝试 11 类多阶段任务的一份实例（44 对；表 2）。自动检查意义上的「完成」要求每一个冻结的检查全部通过。检查独立于 Agent 的报告来审查提交的产物，包括导出的序列、数值输出、代码，以及对照所给结果的表述。没有任何语言模型评委提供完成标签。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "num": 2,
+   "section": "S2.5",
+   "en": "MRI Agent Bench 按模型与评测分组的比较。",
+   "zh": "表 2"
+  },
+  {
+   "id": "S2.5.p4",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "The primary effect was the difference in paired completion proportions. A two-way task-type/model cluster bootstrap supplied 95% percentile intervals (4,000 resamples, seed 0), interpreted as sensitivity to the selected panel. Supporting Information gives the resampling algorithm, secondary unclustered McNemar comparisons, execution budgets, and grading limitations.",
+   "zh": "主效应是配对完成比例的差值。一个双向（任务类型 × 模型）聚类自助法给出 95% 百分位区间（4,000 次重采样，种子 0），被解释为对所选面板的敏感性。补充材料给出重采样算法、次级的非聚类 McNemar 比较、执行预算与判分局限。"
+  },
+  {
+   "id": "S2.5.p5",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "All runs that reached a model turn for the ten analyzed models were retained. Nine started pairs for an eleventh model were excluded after its API rejected the host's editing tool. We restarted 143 pair setups (94 Core, 49 Hard) that failed before either model turn, keeping task/model conditions unchanged. Memory and disk policies changed during evaluation; documented memory limits were matched within newly prepared pairs. Supporting Information records the policy changes and available execution information.",
+   "zh": "十个被分析模型中所有进入过模型回合的运行都被保留。第十一个模型有九对已启动的运行在其 API 拒绝宿主的编辑工具后被排除。我们在任一侧模型回合发生之前就失败的 143 组配对（Core 94、Hard 49）按原任务/模型条件重新启动。评测期间内存与磁盘策略有过变化；有文档记录的内存上限在重新准备的配对内部是匹配的。补充材料记录了这些策略变化与可得的执行信息。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "Results",
+   "zh": "3 结果"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "The demonstrations connect researcher requests to sequence auditing, acquired-data reconstruction, and evidence-linked project records. The benchmark then measures task completion across models and MRI domains.",
+   "zh": "这些示例把研究者的请求连接到序列审计、实测数据重建与带证据链接的项目记录。基准随后测量跨模型与跨 MRI 领域的任务完成度。"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "Building and checking a sequence workflow",
+   "zh": "3.1 构建并检查一个序列工作流"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "For the sequence task, the agent produced a Pulseq file, trajectory plots, simulated signals, and readback checks (Figure 3). The researcher asked the agent to replace its initial custom simulator with KomaMRI. The exported PyPulseq file became the simulation input, allowing the same sequence to be examined across the two tools.",
+   "zh": "在序列任务中，Agent 产出了一个 Pulseq 文件、轨迹图、仿真信号与回读检查（图 3）。研究者要求 Agent 用它最初的定制仿真器换成 KomaMRI。导出的 PyPulseq 文件成为仿真的输入，于是同一个序列可以在两个工具之间对照检查。"
+  },
+  {
+   "id": "S3.1.p2",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "During a later audit, the agent read MRFoundry sequence guidance, reopened the unchanged Pulseq file, and checked timing and gradient limits. It compared the readback trajectory with saved coordinates and inspected the saved simulation arrays. The audit report recorded the sequence hash, software environment, and check results. Timing and configured-limit checks passed; readback trajectories closely matched saved coordinates, and RF-step comparisons showed little signal change. The audit linked the exported sequence, its readback, and saved simulation outputs in one report. Figure 3 and Supporting Information retain the numerical checks.",
+   "zh": "在后来的审计中，Agent 阅读 MRFoundry 的序列指导，重新打开这个未改动的 Pulseq 文件，并检查时序与梯度上限。它把回读轨迹与保存的坐标对比，并检查了保存的仿真数组。审计报告记录了序列哈希、软件环境与检查结果。时序与配置上限检查通过；回读轨迹与保存坐标高度一致，RF 步长比较显示信号变化极小。审计把导出的序列、它的回读与保存的仿真输出链接在同一份报告里。图 3 与补充材料保留了这些数值检查。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "Inspecting and revising a reconstruction workflow",
+   "zh": "3.2 检查并修改一个重建工作流"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "For reconstruction, the agent assembled a comparison across sampling settings, including masks, sensitivity maps, complex images, and diagnostic reports (Figure 4). After consulting guidance, the agent resolved array conventions and acquired support from the release contract. This interpretation determined which measurements could be retained and how acceleration was calculated. Fixed settings and a shared display window allowed the researcher to compare the two sampling conditions.",
+   "zh": "在重建任务中，Agent 组装出一份跨采样设置的比较，包括掩膜、灵敏度图、复数图像与诊断报告（图 4）。查阅指导之后，Agent 依据发布约定确定了数组约定与采集到的支撑区。这一解读决定了哪些测量可以被保留、以及加速倍数如何计算。固定的设置与共享的显示窗让研究者能够比较两种采样条件。"
+  },
+  {
+   "id": "S3.2.p2",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "After inspecting the SENSE results, the agent tried L1-wavelet reconstruction. The records retain both attempts and their checks: the revision reduced magnitude discrepancy relative to SENSE, while zero-filled RSS remained closer to the noisy reference and measurement residuals remained unresolved. By saving the masks, settings, images, and diagnostic reports together, the agent made the change in method and its consequences available for researcher review. Supporting Information retains these diagnostics and the shared comparison conditions.",
+   "zh": "在检查 SENSE 结果之后，Agent 尝试了 L1 小波重建。记录同时保留了两次尝试及其检查：这次修改相对于 SENSE 降低了幅度偏差，而零填充 RSS 仍然更接近含噪参考，测量残差也仍未解决。通过把掩膜、设置、图像与诊断报告一起保存，Agent 让方法上的改动及其后果可供研究者审阅。补充材料保留了这些诊断与共享的比较条件。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "Recording decisions for later work",
+   "zh": "3.3 为后续工作记录决策"
+  },
+  {
+   "id": "S3.3.p1",
+   "kind": "paragraph",
+   "section": "S3.3",
+   "en": "The agent recorded the acquired-support decision in project memory together with its supporting sources (Figure 2). The entry identifies the source digest, release contract, and numerical report. Its reusable instruction is to verify axes and acquired support before masking; the source-specific dimensions remain attached to the original evidence. The record links the acceleration denominator to acquired measurements rather than the stored grid. It preserves the reasoning needed to revisit the decision alongside the commands and outputs.",
+   "zh": "Agent 把关于采集支撑区的决策连同支撑来源记录进项目记忆（图 2）。该条目指明了来源摘要、发布约定与数值报告。它的可复用说明是「在构造掩膜之前先核实坐标轴与采集支撑区」；来源特有的维度仍然挂在原始证据上。这条记录把加速倍数的分母连接到实际采集的测量，而不是存储网格。它把重访该决策所需的推理与命令、输出一起保留下来。"
+  },
+  {
+   "id": "S3.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.4",
+   "en": "MRI Agent Bench comparison",
+   "zh": "3.4 MRI Agent Bench 比较"
+  },
+  {
+   "id": "S3.4.p1",
+   "kind": "paragraph",
+   "section": "S3.4",
+   "en": "Across 240 Core pairs, runs with MRFoundry achieved 188 completions compared with 162 without it (78.3% versus 67.5%; difference 10.8 percentage points, 95% CI 0.8 to 21.2). Of the discordant pairs, 39 completed only with MRFoundry and 13 only without it (Figure 5). Seven models improved in aggregate Core count and three were unchanged (Table 2). Benchmark exports retain the individual paired outcomes.",
+   "zh": "在 240 对 Core 上，有 MRFoundry 的运行完成了 188 个，没有它时是 162 个（78.3% 对 67.5%；差值 10.8 个百分点，95% CI 0.8 至 21.2）。在不一致对中，39 对只在有 MRFoundry 时完成，13 对只在没有时完成（图 5）。七个模型的 Core 总数提高，三个持平（表 2）。基准导出保留了每一对的个别结果。"
+  },
+  {
+   "id": "S3.4.p2",
+   "kind": "paragraph",
+   "section": "S3.4",
+   "en": "Across 134 Hard pairs, completion increased from 49 to 60 (36.6% to 44.8%; difference 8.2 points, 95% CI −3.9 to 19.7), with 20 completions only with MRFoundry and nine only without it. Table 2 separates the Hard cohorts by task coverage. Supporting Information adds Core domain results, paired outcomes, and token-use measures. The observed completion rate was higher with the complete guidance package in both Core and Hard under the recorded execution conditions.",
+   "zh": "在 134 对 Hard 上，完成数从 49 提高到 60（36.6% 到 44.8%；差值 8.2 个百分点，95% CI −3.9 至 19.7），其中 20 个只在有 MRFoundry 时完成，9 个只在没有时完成。表 2 按任务覆盖把 Hard 分组。补充材料增加了 Core 分领域结果、配对结果与 token 使用量。在记录的执行条件下，完整指导包在 Core 与 Hard 上都观察到更高的完成率。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "Discussion",
+   "zh": "4 讨论"
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.1",
+   "en": "Connecting MRI knowledge to agent actions",
+   "zh": "4.1 把 MRI 知识连接到 Agent 的行动"
+  },
+  {
+   "id": "S4.1.p1",
+   "kind": "paragraph",
+   "section": "S4.1",
+   "en": "An MRI agent often needs to resolve data conventions or choose a validation check before it can use a numerical tool correctly. MRFoundry supplies instructions and sources for those decisions. Because the guidance is separate from both the host and numerical software, researchers can adopt it within an existing environment and inspect the instructions that shape the work. This is particularly useful for conventions that otherwise remain implicit, such as acquired support or the meaning of a reference image. An instruction can be traced to a source, revised when its assumptions change, and reviewed before wider use.",
+   "zh": "一个 MRI Agent 常常需要先确定数据约定或选定某个验证检查，才能正确使用一个数值工具。MRFoundry 为这些决策提供说明与来源。由于指导与宿主、与数值软件都相互独立，研究者可以在既有环境里采纳它，并检查那些塑造了工作的说明。对于原本隐式的约定（例如采集支撑区，或参考图像的含义），这一点尤其有用。一条说明可以被追溯到来源、在假设改变时被修改、在更广使用之前被审阅。"
+  },
+  {
+   "id": "S4.1.p2",
+   "kind": "paragraph",
+   "section": "S4.1",
+   "en": "The paired comparison complements the workflow examples with higher aggregate completion on both Core and Hard when MRFoundry was available. Skills, references, helper scripts, and a discovery instruction are supplied together, and the agent selects relevant guidance. Researchers can inspect this material before a run and connect the resulting artifacts to the instructions and scientific sources that informed the work.",
+   "zh": "当 MRFoundry 可用时，配对比较以 Core 与 Hard 上更高的总体完成度补充了工作流示例。技能、文献、辅助脚本与发现说明一起提供，由 Agent 选择相关指导。研究者可以在运行前检查这些材料，并把产出的产物与影响了该工作的说明、科学来源对应起来。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.2",
+   "en": "Researcher supervision and memory reuse",
+   "zh": "4.2 研究者监督与记忆复用"
+  },
+  {
+   "id": "S4.2.p1",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "In the sequence example, the researcher directed the agent to an established simulator, and a later skill-guided audit connected the exported sequence to saved simulation arrays and checks. In reconstruction, the agent interpreted the source format, compared methods under shared settings, and retained the diagnostic reports. These examples show complementary roles: the researcher sets the question and directs revisions, while the agent carries out the computational steps and organizes the evidence needed to assess them.",
+   "zh": "在序列示例中，研究者把 Agent 引向一个成熟的仿真器，随后一次由技能指导的审计把导出的序列与保存的仿真数组及检查连接起来。在重建中，Agent 解读了源格式、在共享设置下比较了方法，并保留了诊断报告。这些示例展示了互补的角色：研究者设定问题并指导修改，Agent 执行计算步骤并组织评判所需的证据。"
+  },
+  {
+   "id": "S4.2.p2",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "Project memory carries the record of these decisions into a form that can be revisited in later sessions. Self-Refine studies revision through textual feedback, and Reflexion retains feedback across attempts [46](#bib.r46)[47](#bib.r47). MRFoundry records a lesson together with the evidence that defines its scope. The acquired-support example illustrates this recording step, including why a source-specific value must be rechecked. Researchers can inspect the observation, adapt the instruction, or propose a general contribution through review. The package therefore provides a practical structure for retaining local knowledge and refining shared MRI guidance.",
+   "zh": "项目记忆把这些决策的记录带入一种可以在后续会话里重访的形式。Self-Refine 通过文本反馈研究修改，Reflexion 在多次尝试之间保留反馈 [46](#bib.r46)[47](#bib.r47)。MRFoundry 把一条经验与其界定范围的证据一起记录。采集支撑区的示例说明了这一记录步骤，包括为什么一个来源特有的数值必须重新检查。研究者可以检查观察、改编说明，或通过审阅提出一个通用贡献。因此这个软件包为保留本地知识、改进共享 MRI 指导提供了一个实用的结构。"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.3",
+   "en": "Future directions",
+   "zh": "4.3 未来方向"
+  },
+  {
+   "id": "S4.3.p1",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Repeated runs and broader panels are needed to narrow uncertainty in the Hard estimate and assess consistency across tasks and models. The Hard interval includes zero. Pair-level gains coexist with regressions; equal model totals can contain different successful tasks. Different Hard cohorts do not support a general model ranking.",
+   "zh": "要收窄 Hard 估计的不确定性、并评估跨任务与跨模型的一致性，需要重复运行与更大的面板。Hard 的区间包含零。配对层面的增益与退步并存；相同的模型总数可以包含不同的成功任务。不同的 Hard 分组不支持对模型做通用排名。"
+  },
+  {
+   "id": "S4.3.p2",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Tasks were agent-authored within an author-selected scope; Core shares problem structure with development tasks, and independent expert review is incomplete. Automated checks assessed specified outputs rather than researcher effort, scientific judgment, or clinical validity. One Hard image subcheck accepted a zero-filled reconstruction on one instance; scores retain the original checks. Independent MRI review and stronger check validation are priorities. Core uses one run per task-model combination, leaving repeated-run reliability unmeasured. Nominal reasoning settings do not equalize provider budgets. Historical model snapshots, full configurations, and per-run resource exposure are unavailable. Setup incidents and shared resources limit interpretation; records do not establish uniform resources throughout.",
+   "zh": "任务由作者选定范围内的 Agent 撰写；Core 与开发阶段的任务共享问题结构，独立的专家评审尚不完整。自动检查评估的是规定产物，而不是研究者的工作量、科学判断或临床有效性。有一个 Hard 图像子检查在一个实例上接受了零填充重建；分数保留了原始检查。独立的 MRI 审阅与更强的检查验证是优先事项。Core 对每个任务-模型组合只用一次运行，因此重复运行的可靠性未被测量。标称推理设置并不能使不同厂商的推理预算等同。历史模型快照、完整配置与每次运行的资源暴露不可得。设置事故与共享资源限制了解释；记录不足以确立全程资源一致。"
+  },
+  {
+   "id": "S4.3.p3",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "The package comparison does not isolate individual skills, helper scripts, or retrieval decisions. The examples lack matched unguided baselines, and original sequence construction preceded the documented skill read. Longitudinal studies should test lesson retrieval, application, and reviewed contributions: the present study demonstrates recording but does not isolate performance benefits from memory reuse or community contributions.",
+   "zh": "软件包层面的比较没有单独分离出某个技能、辅助脚本或检索决策的贡献。这些示例缺少匹配的无指导基线，而最初的序列构建发生在有文档记录的技能阅读之前。纵向研究应当检验经验的检索、应用与经审阅的贡献：本研究展示了记录，但没有分离出记忆复用或社区贡献带来的性能收益。"
+  },
+  {
+   "id": "S4.3.p4",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "Scientific validation should remain tied to the intended use. Sequence readback and RF-step sensitivity do not establish physical-model convergence or scanner readiness. In reconstruction, stable outputs retained unresolved measurement residuals, and the noisy RSS reference does not establish accuracy or consistently superior reconstruction. Independent references and stronger forward-model checks would extend the reconstruction validation. Research efficiency, scanner safety, and diagnostic benefit each require their own evaluation design.",
+   "zh": "科学验证应当始终绑定于预期用途。序列回读与 RF 步长敏感性并不确立物理模型收敛或扫描仪可用性。在重建中，稳定的输出仍保留未解决的测量残差，含噪 RSS 参考也不确立准确性或「一贯更优的重建」。独立参考与更强的前向模型检查将扩展重建验证。研究效率、扫描仪安全与诊断收益各自需要各自的评估设计。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "Conclusion",
+   "zh": "5 结论"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "MRFoundry connects MRI knowledge, established software, and researcher supervision through an extensible package of skills and evidence-linked project records. The demonstrations show how an agent can audit a sequence across tools, construct an acquired-data reconstruction comparison, and preserve the reasoning behind a research decision. Alongside the toolbox, MRI Agent Bench provides paired assessment across MRI task domains, with higher observed completion on both Core and Hard. MRFoundry gives researchers a practical way to inspect, adapt, and extend MRI workflow expertise within existing agent environments.",
+   "zh": "MRFoundry 通过一个可扩展的技能包与带证据链接的项目记录，把 MRI 知识、成熟软件与研究者监督连接起来。示例展示了 Agent 如何跨工具审计一个序列、构建一份实测数据重建比较，并保留一个研究决策背后的推理。与工具箱一同，MRI Agent Bench 提供了跨 MRI 任务域的配对评估，在 Core 与 Hard 上都观察到更高的完成度。MRFoundry 为研究者在既有 Agent 环境中检查、改编并扩展 MRI 工作流专长提供了一条实用途径。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "Data and software availability",
+   "zh": "6 数据与软件可得性"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "MRFoundry source, contribution guidance, and tutorials are available at https://github.com/KeWang0622/MRFoundry [7](#bib.r7)[34](#bib.r34)[48](#bib.r48), with the evaluated snapshot preserved [45](#bib.r45). Ke Wang will maintain MRFoundry for at least five years after publication, providing support through GitHub issues and preserving the evaluated snapshot. MRI Agent Bench publishes Core tasks, data, checkers, and result exports [10](#bib.r10)[11](#bib.r11). Hard materials, per-task outcomes, and traces remain private; public aggregates cannot reproduce its clustered interval. The paper evidence directory supplies original scripts, reports, input identities, and recorded environments, with portability gaps stated. Supplementary code provides a separate CPU-only basic-use example with pinned dependencies, synthetic input, export/readback checks, and expected outputs. Its clean-environment test does not repeat the historical agent evaluation. Reused human data remain in their original releases: M4Raw Brain v1.6 under CC BY 4.0 and Stanford HARDI under PDDL 1.0 [40](#bib.r40)[49](#bib.r49). Supporting Information describes the providers' approval, consent, and privacy conditions; no new participants were recruited.",
+   "zh": "MRFoundry 源码、贡献指南与教程见 https://github.com/KeWang0622/MRFoundry [7](#bib.r7)[34](#bib.r34)[48](#bib.r48)，受评测的快照被保留 [45](#bib.r45)。Ke Wang 将在发表后至少五年内维护 MRFoundry，通过 GitHub issue 提供支持并保留受评测快照。MRI Agent Bench 公开 Core 任务、数据、判分器与结果导出 [10](#bib.r10)[11](#bib.r11)。Hard 材料、逐任务结果与轨迹保持非公开；公开的汇总无法复现它的聚类区间。论文证据目录提供原始脚本、报告、输入标识与记录的环境，并说明了可移植性的缺口。补充代码提供一个独立的、仅 CPU 的基础用法示例，依赖被锁定，含合成输入、导出/回读检查与期望输出。它的干净环境测试并不重跑历史上的 Agent 评测。复用的真人数据保留在原始发布中：M4Raw Brain v1.6 为 CC BY 4.0，Stanford HARDI 为 PDDL 1.0 [40](#bib.r40)[49](#bib.r49)。补充材料描述提供方的审批、知情同意与隐私条件；未招募新的参与者。"
+  },
+  {
+   "id": "S7-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S7",
+   "en": "Funding",
+   "zh": "7 资助"
+  },
+  {
+   "id": "S7.p1",
+   "kind": "paragraph",
+   "section": "S7",
+   "en": "No funding was received for this work.",
+   "zh": "本工作未获得资助。"
+  },
+  {
+   "id": "S8-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S8",
+   "en": "AI assistance disclosure",
+   "zh": "8 AI 使用声明"
+  },
+  {
+   "id": "S8.p1",
+   "kind": "paragraph",
+   "section": "S8",
+   "en": "Human authors led the study and manuscript, made scientific decisions, and interpreted the results. OpenAI Codex assisted software development, manuscript drafting, revision, and consistency checks. OpenAI's image-generation tool assisted explanatory character artwork and figure-layout concepts for Figures 1-5 and S1; final layouts were assembled from editable components. Scientific MRI images and quantitative plots derive from recorded data and numerical outputs without generative enhancement. AI tools served as assistants; the authors retain responsibility for the scientific content and final manuscript.",
+   "zh": "人类作者主导了研究与稿件、做出科学决策并解释结果。OpenAI Codex 协助了软件开发、稿件起草、修改与一致性检查。OpenAI 的图像生成工具协助了图 1–5 与 S1 的说明性角色插画与版式概念；最终版式由可编辑组件拼装。科学 MRI 图像与定量图来自记录的数据与数值输出，未经生成式增强。AI 工具只作为助手；作者对科学内容与最终稿件负责。"
+  },
+  {
+   "id": "SI.A-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SI.A",
+   "en": "Supporting Information A",
+   "zh": "补充材料 A"
+  },
+  {
+   "id": "SI.A.p1",
+   "kind": "paragraph",
+   "section": "SI.A",
+   "en": "Additional research examples",
+   "zh": "补充研究示例"
+  },
+  {
+   "id": "SI.A.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.A.1",
+   "en": "A.1 From a researcher request to inspectable artifacts",
+   "zh": "A.1 从研究者请求到可检查的产物"
+  },
+  {
+   "id": "SI.A.1.p1",
+   "kind": "paragraph",
+   "section": "SI.A.1",
+   "en": "MRFoundry guidance connects a researcher-defined question with proposed actions, scientific tools, artifacts and checks (Figure S1). The four public task examples on page 2 illustrate this intended use; they are task-contract walkthroughs, not observed agent traces or newly executed demonstrations. The released outcome snapshot does not supply these models' generated artifacts or action logs. A separate recorded diffusion example follows on page 3. The researcher remains responsible for assumptions, interpretation and deciding whether unresolved checks require further work.",
+   "zh": "MRFoundry 的指导把研究者定义的问题与建议的行动、科学工具、产物和检查连接起来（图 S1）。第 2 页的四个公开任务示例说明了这一预期用法；它们是任务约定的走查，而不是观察到的 Agent 轨迹或新执行的示例。已发布的结果快照没有提供这些模型生成的产物或行动日志。第 3 页另有一个记录下来的弥散示例。研究者仍然对假设、解释以及判定未解决的检查是否需要进一步工作负责。"
+  },
+  {
+   "id": "FS1",
+   "kind": "figure",
+   "num": 6,
+   "section": "SI",
+   "en": "公开任务约定说明 MRFoundry 指导如何支持更多的研究产物。A：T2 与发射场映射；B：事件相关 fMRI；C：基于预实验的研究设计；D：可追溯的结果报告。每个面板把一个请求连接到建议的行动、所需产物与检查。箭头与指导路由描述的是一种可能的工作流；它们不确立在一次记录试验中的检索或工具使用。图中不显示任何生成的 MRI 结果。约定与实质性检查在 A.2 中概述；记录的配对结果在 B 部分。",
+   "zh": "图 6"
+  },
+  {
+   "id": "SI.A.1.p2",
+   "kind": "paragraph",
+   "section": "SI.A.1",
+   "en": "Sources are pinned Core task contracts (CC BY 4.0 descriptions/data; Apache-2.0 code) and MRFoundry guidance (MIT). No model, grader or scientific workflow was run to prepare these examples.",
+   "zh": "来源被锁定：Core 任务约定（CC BY 4.0 描述/数据；Apache-2.0 代码）与 MRFoundry 指导（MIT）。制作这些示例时没有运行任何模型、判分器或科学工作流。"
+  },
+  {
+   "id": "SI.A.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.A.2",
+   "en": "A.2 Four public task-contract walkthroughs",
+   "zh": "A.2 四个公开任务约定走查"
+  },
+  {
+   "id": "SI.A.2.p1",
+   "kind": "paragraph",
+   "section": "SI.A.2",
+   "en": "T2 and transmit-field mapping. A researcher requests true T2 and B1-scale maps from simulated multi-echo spin-echo data with imperfect refocusing. MRFoundry's quantitative-mapping instructions explain stimulated-echo bias and prescribe an extended phase graph (EPG) dictionary with a bounded B1 grid. The proposed agent would check pulse conventions and timing, fit both parameters, and export fit_{t2.py}, NIfTI maps and regional summaries. The researcher could then inspect the fitted B1 range and judge model adequacy using the requirement for absolute lowest-B1-quartile median T2 bias ≤3%; saved single-exponential controls fail this check. The task contract and checks give the remaining outputs, tolerances and changed-acquisition checks.",
+   "zh": "**T2 与发射场映射。** 研究者要求从不完美重聚焦的仿真多回波自旋回波数据中，得到真实的 T2 图与 B1 尺度图。MRFoundry 的定量映射说明解释了受激回波偏置，并规定使用一个带 B1 有界网格的扩展相位图（EPG）字典。设想中的 Agent 会检查脉冲约定与时序、拟合两个参数，并导出 fit_t2.py、NIfTI 图与分区汇总。研究者随后可以检查拟合出的 B1 范围，并借助「最低 B1 四分位的中位 T2 绝对偏差 ≤3%」这一要求判断模型是否充分；保存的单指数对照未通过该检查。任务约定与检查给出了其余输出、容差与改变采集后的检查。"
+  },
+  {
+   "id": "SI.A.2.p2",
+   "kind": "paragraph",
+   "section": "SI.A.2",
+   "en": "Event-related fMRI. A researcher requests single-event percent-signal-change (PSC) and calibrated positive-response z maps from synthetic BOLD data. MRFoundry's MRI analysis guide directs agents to established GLM tools and asks them to report the statistical unit and pipeline versions. For this contract, the proposed agent would align event, slice and dummy-volume timing, model motion, drift and temporal noise, and produce fmri_{glm.py}, PSC/z arrays, a figure and a report. Before interpreting activation, the researcher would inspect null calibration: the required null-tail fraction at z>1.645 is [0.02,0.085]; saved white-noise OLS controls fail calibration. The task contract and checks supply the remaining accuracy, uncertainty and rerun requirements.",
+   "zh": "**事件相关 fMRI。** 研究者要求从合成 BOLD 数据中得到单事件百分比信号变化（PSC）与已校准的正响应 z 图。MRFoundry 的 MRI 分析指南把 Agent 引向成熟的 GLM 工具，要求报告统计单元与流水线版本。对这一约定，设想中的 Agent 会对齐事件、层与 dummy 体积的时序，对运动、漂移与时间噪声建模，并产出 fmri_glm.py、PSC/z 数组、一张图与一份报告。在解释激活之前，研究者会检查零假设校准：z>1.645 处要求的零尾比例区间是 [0.02, 0.085]；保存的白噪声 OLS 对照未通过校准。任务约定与检查提供其余的准确性、不确定性与重跑要求。"
+  },
+  {
+   "id": "SI.A.2.p3",
+   "kind": "paragraph",
+   "section": "SI.A.2",
+   "en": "Pilot-based study design. A researcher requests recruitment plans for a paired cartilage-T2 loading challenge and a patient-control comparison. MRFoundry's sample-size instructions require QC before forming participant-level endpoints and distinguish paired-difference from between-participant variance. The proposed agent would average knees within participant/session, estimate repeatability, select the appropriate variance and inflate for nonevaluable participants. The resulting design.json and plan of at most 1,000 words would expose assumptions for the researcher to review before choosing a design. One informative check rejects counting knees as independent participants. The task contract and checks supply effect, power and loss assumptions; these synthetic values require reconsideration for a new study.",
+   "zh": "**基于预实验的研究设计。** 研究者要求为配对的软骨 T2 负荷挑战与患者-对照比较制定招募方案。MRFoundry 的样本量说明要求在构造参与者层面的终点之前做质量控制，并区分配对差值与参与者间方差。设想中的 Agent 会在参与者/次测量内对膝关节取平均、估计重复性、选择合适的方差，并对不可评估的参与者做膨胀。产出的 design.json 与至多 1,000 字的方案会把假设暴露出来，供研究者在选定设计前审阅。有一条有信息量的检查会拒绝把膝关节当作独立参与者计数。任务约定与检查提供效应、功效与失访假设；这些合成值需要在新研究中重新考虑。"
+  },
+  {
+   "id": "SI.A.2.p4",
+   "kind": "paragraph",
+   "section": "SI.A.2",
+   "en": "Traceable results reporting. A researcher requests an abstract, Results section and claim ledger from a fictional MRI trial. MRFoundry's results-writing instructions require building the ledger before drafting, retaining prespecified endpoints regardless of significance, and converting units in code. The proposed agent would link estimates to source entries, then write abstract.md, results.md and claims.json. Point estimates, intervals and denominators would remain linked to their inputs. The researcher could audit each sentence against its ledger before approving the interpretation. One source-agreement check is that E04 retains its nonsignificant result after −0.0182 s becomes −18.2 ms, with Holm p=0.12 unchanged. This illustrates a check on fictional input; the task contract and checks give the remaining requirements.",
+   "zh": "**可追溯的结果报告。** 研究者要求为一虚构的 MRI 试验写出摘要、结果章节与主张台账。MRFoundry 的结果写作说明要求先建台账再起草、无论显著性如何都保留预设终点、并在代码中完成单位换算。设想中的 Agent 会把估计值链接到来源条目，然后写出 abstract.md、results.md 与 claims.json。点估计、区间与分母将始终链接到它们的输入。研究者可以在认可解释之前，逐句对照台账审计。一条来源一致性检查是：E04 在 −0.0182 s 变成 −18.2 ms 之后仍保留其不显著结果，Holm p=0.12 不变。这演示的是对虚构输入的检查；任务约定与检查给出其余要求。"
+  },
+  {
+   "id": "SI.A.2.p5",
+   "kind": "paragraph",
+   "section": "SI.A.2",
+   "en": "These routes are proposed uses, not recorded guidance retrieval or helper execution. The public catalogue covers 24 task types and 88 variants; the frozen comparison evaluated one sealed instance per type, not all variants.",
+   "zh": "这些路线是建议用法，不是记录下来的指导检索或辅助脚本执行。公开目录覆盖 24 类任务与 88 个变体；冻结的比较每类只评测一个封存实例，而不是全部变体。"
+  },
+  {
+   "id": "SI.A.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.A.3",
+   "en": "A.3 Recorded diffusion example: maps and same-data fit checks",
+   "zh": "A.3 记录下来的弥散示例：参数图与同数据拟合检查"
+  },
+  {
+   "id": "SI.A.3.p1",
+   "kind": "paragraph",
+   "section": "SI.A.3",
+   "en": "Stanford HARDI supplied one acquired subject (81×106×76 voxels, 2-mm isotropic; 10 b=0 and 150 b=2000 s/mm^2 volumes). DIPY 1.12.1 fitted weighted-least-squares tensors on fixed slices 30, 38 and 46; S0 was mean b=0. A three-dimensional median_otsu mask used radius 3, one pass and dilation 1, with holes filled per displayed slice. This is independent of the sequence and reconstruction demonstrations. Figure S2 preserves the recorded maps and residuals; no fitting or preprocessing was rerun.",
+   "zh": "Stanford HARDI 提供一个实测受试者（81×106×76 体素，2 mm 各向同性；10 个 b=0 与 150 个 b=2000 s/mm$^2$ 体积）。DIPY 1.12.1 在固定切片 30、38、46 上拟合加权最小二乘张量；S0 取 b=0 的均值。三维 median_otsu 掩膜使用半径 3、一次遍历、膨胀 1，并按显示切片填孔。这与序列和重建示例相互独立。图 S2 保留了记录的参数图与残差；没有重跑拟合或预处理。"
+  },
+  {
+   "id": "FS2",
+   "kind": "figure",
+   "num": 7,
+   "section": "SI",
+   "en": "在一个 Stanford HARDI 受试者的三个切片上，非零的同数据残差仍然存在。各行为从 0 起的切片 30、38、46；各列显示（A）平均 b=0，（B）FA，（C）MD 与（D）信号拟合残差。保留原始 PNG 像素与共享窗：平均 b=0，0–3989 源单位（取整）；FA，0–1；MD，0–0.003 mm²/s；残差，0–0.20。屏幕左为 L、右为 R、上为前；拟合图在掩膜外为黑。掩膜计数为 4,799、4,834 与 4,365；残差中位数分别为 10.24%、8.95% 与 9.05%。残差是全部 160 个体积上的 $L_2$(预测 − 实测) / max($L_2$(实测), 1)；下限未触发。这些是受试者内示例，不是独立受试者。来源：Rokem 等，Stanford HARDI（PDDL 1.0）。",
+   "zh": "图 7"
+  },
+  {
+   "id": "SI.A.3.p2",
+   "kind": "paragraph",
+   "section": "SI.A.3",
+   "en": "Provider motion correction was not independently verified or repeated; susceptibility/eddy correction and anatomical gradient-frame alignment were not validated. FA checks followed numpy.nan_to_num, so raw FA finiteness was not established. The b=2000 protocol is not optimal conventional DTI. The residual describes model agreement, not biological accuracy or a clinical threshold. Source and retained fit evidence.",
+   "zh": "提供方的运动校正未被独立核实或重复；磁敏感/涡流校正与解剖梯度坐标系对齐未被验证。FA 检查经过了 numpy.nan_to_num，因此原始 FA 的有限性未被确立。b=2000 协议不是最优的常规 DTI 设置。残差描述的是模型一致性，不是生物学准确性或临床阈值。"
+  },
+  {
+   "id": "SI.B-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SI.B",
+   "en": "Supporting Information B",
+   "zh": "补充材料 B"
+  },
+  {
+   "id": "SI.B.p1",
+   "kind": "paragraph",
+   "section": "SI.B",
+   "en": "Additional evaluation results",
+   "zh": "补充评测结果"
+  },
+  {
+   "id": "SI.B.p2",
+   "kind": "paragraph",
+   "section": "SI.B",
+   "en": "The frozen Core panel contains 240 pairs (24 task types × ten requested model labels); Hard contains 134 pairs with unequal model/type coverage. A completed attempt passes every automated check. Table S1 preserves paired effects; Table S2 includes domains with gains, ties and losses. These are author-selected, largely synthetic tasks; independent external MRI-expert review is pending. Model labels are recorded gateway requests, not independently verified backend snapshots. No model, grader, bootstrap or token analysis was rerun.",
+   "zh": "冻结的 Core 面板包含 240 对（24 类任务 × 十个请求的模型标签）；Hard 包含 134 对，模型/类型覆盖不均衡。一次完成的尝试要求通过每一项自动检查。表 S1 保留配对效应；表 S2 列出有增益、持平与退步的领域。这些是作者选定的、以合成为主的任务；独立的外部 MRI 专家评审尚待进行。模型标签是记录的网关请求，不是独立核实的后端快照。没有重跑任何模型、判分器、自助法或 token 分析。"
+  },
+  {
+   "id": "SI.B.p3",
+   "kind": "paragraph",
+   "section": "SI.B",
+   "en": "Uncertainty and paired comparisons. The saved two-way cluster bootstrap independently resamples task-type and model labels with replacement, weights each observed cell by the product of label multiplicities, includes its retained instances together, and averages paired differences. Missing cells contribute no observations. Each set uses 4,000 draws with Python random.Random(0); sorted nonempty means supply indices int(0.025N) and int(0.975N)-1. Thus Core weights types rather than domains; Hard preserves unequal instance/cohort coverage. The Hard interval includes zero. Exact two-sided McNemar P values (Core 0.0004; Hard 0.061) are secondary, unclustered comparisons assuming independent discordant-pair signs. Discordances are 39 with-only/13 without-only for Core and 20/9 for Hard; no multiplicity correction is claimed.",
+   "zh": "**不确定性与配对比较。** 保存的双向聚类自助法分别对任务类型与模型标签有放回地重采样，把每个被观测单元按标签重数之积加权，将其保留的实例成组纳入，再对配对差值取平均。缺失单元不贡献观测。每个集合使用 4,000 次抽样、Python random.Random(0)；排序后的非空均值提供索引 int(0.025N) 与 int(0.975N)-1。因此 Core 加权的是类型而不是领域；Hard 保留了不均衡的实例/分组覆盖。Hard 区间包含零。精确的双侧 McNemar P 值（Core 0.0004；Hard 0.061）是次级的、非聚类比较，假设不一致对的方向相互独立。Core 的不一致为 39（仅有时完成）/13（仅无时完成），Hard 为 20/9；未声称做过多重性校正。"
+  },
+  {
+   "id": "TS1",
+   "kind": "table",
+   "num": 3,
+   "section": "SI",
+   "en": "Aggregate completion and paired effects.",
+   "zh": "表 S1"
+  },
+  {
+   "id": "TS2",
+   "kind": "table",
+   "num": 4,
+   "section": "SI",
+   "en": "Core completion by domain.",
+   "zh": "表 S2"
+  },
+  {
+   "id": "SI.B.p4",
+   "kind": "paragraph",
+   "section": "SI.B",
+   "en": "Interpretation and accounting. Diffusion declined from 17/20 to 15/20, with no gains; the failed subchecks are not identified and no instruction-level cause is inferred. Hard system-design tasks remained largely unsolved (1/24 versus 3/24). Total-token with/without ratios were 1.048 (Core) and 1.062 (Hard); tokens per completed attempt ratios were 0.903 and 0.868, counting tokens from unsuccessful attempts. These are reported token measures, not money, latency or energy; non-OpenAI reasoning-token accounting was incomplete. One attempt per combination does not establish repeated-run reliability or a general model ranking. Public Hard aggregates cannot recover the task/model cells needed to recompute its interval.",
+   "zh": "**解释与计数。** 弥散从 17/20 降到 15/20，没有任何增益；失败的子检查未被指明，也不推断任何说明层面的原因。Hard 的系统设计任务仍然大多未解决（1/24 对 3/24）。总 token 的有/无比值为 1.048（Core）与 1.062（Hard）；每个完成尝试的 token 比值是 0.903 与 0.868，且计入了不成功尝试的 token。这些是报告的 token 度量，不是金钱、延迟或能耗；非 OpenAI 的推理 token 计数不完整。每个组合只尝试一次，无法确立重复运行的可靠性或通用模型排名。公开的 Hard 汇总无法还原复算其区间所需的任务/模型单元。"
+  },
+  {
+   "id": "SI.C-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SI.C",
+   "en": "Supporting Information C",
+   "zh": "补充材料 C"
+  },
+  {
+   "id": "SI.C.p1",
+   "kind": "paragraph",
+   "section": "SI.C",
+   "en": "Implementation, reproducibility and public resources",
+   "zh": "实现、可复现性与公开资源"
+  },
+  {
+   "id": "SI.C.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.C.1",
+   "en": "C.1 Recorded sequence construction and later audit",
+   "zh": "C.1 记录的序列构建与后续审计"
+  },
+  {
+   "id": "SI.C.1.p1",
+   "kind": "paragraph",
+   "section": "SI.C.1",
+   "en": "PyPulseq 1.5.0.post1 exported and reopened a golden-angle radial GRE. Researcher feedback replaced a custom simulator with KomaMRI, which simulated 328 excitations on 13,497 spins (409 in-plane locations × 33 z positions). Table S3 retains the checks. Construction/simulation occurred on 23 September 2026; the skill read was a later 28 October audit of unchanged artifacts, not established original retrieval. RF-step agreement tests temporal sensitivity on this phantom, not spatial convergence or scanner/SAR/PNS safety.",
+   "zh": "PyPulseq 1.5.0.post1 导出并重新打开了一个黄金角径向 GRE。研究者反馈用 KomaMRI 替换了定制仿真器，它在 13,497 个自旋（409 个面内位置 × 33 个 z 位置）上仿真了 328 次激发。表 S3 保留了检查。构建/仿真发生在 2026 年 9 月 23 日；技能阅读是 10 月 28 日对未改动产物的后续审计，不是已确立的原始检索。RF 步长一致性测试的是这一模体上的时间敏感性，不是空间收敛或扫描仪/SAR/PNS 安全。"
+  },
+  {
+   "id": "TS3",
+   "kind": "table",
+   "num": 5,
+   "section": "SI",
+   "en": "Sequence readback and simulation checks.",
+   "zh": "表 S3"
+  },
+  {
+   "id": "SI.C.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.C.2",
+   "en": "C.2 Recorded reconstruction revision and unresolved agreement",
+   "zh": "C.2 记录的重建修改与未解决的一致性"
+  },
+  {
+   "id": "SI.C.2.p1",
+   "kind": "paragraph",
+   "section": "SI.C.2",
+   "en": "One M4Raw Brain v1.6 slice (four channels, 0.3 T) had 195 acquired PE lines within a 256-column grid. Masks intersected nonzero stored indices 30-224 with indices divisible by 2 or 4, plus 116-139, retaining 110/67 lines (R 1.77/2.91); both shared 24-line ESPIRiT calibration. Initial L2-SENSE used weight 0.001/120 iterations. The bounded revision retained the maps and used fixed L1-wavelet weight 0.01, db4, 200 iterations and seed 0 for both masks, without a per-mask search. All outputs share source-RSS normalization; no image gain was fitted.",
+   "zh": "一个 M4Raw Brain v1.6 切片（四通道，0.3 T）在 256 列网格内有 195 条实际采集的相位编码行。掩膜把非零存储索引 30–224 与「索引能被 2 或 4 整除」取交集，再加上 116–139，保留 110/67 行（R 1.77/2.91）；两者共享 24 行 ESPIRiT 校准。初始 L2-SENSE 使用权重 0.001、120 次迭代。有界修改保留灵敏度图，使用固定 L1 小波权重 0.01、db4、200 次迭代与种子 0，对两个掩膜一致，没有逐掩膜搜索。所有输出共享源 RSS 归一化；没有拟合图像增益。"
+  },
+  {
+   "id": "TS4",
+   "kind": "table",
+   "num": 6,
+   "section": "SI",
+   "en": "Recorded reconstruction comparisons.",
+   "zh": "表 S4"
+  },
+  {
+   "id": "SI.C.2.p2",
+   "kind": "paragraph",
+   "section": "SI.C.2",
+   "en": "Magnitude discrepancy is full-matrix $L_2$(|x| - RSS) / $L_2$(RSS). Data residuals normalize complex k-space disagreement by observed-data norm on sampled or withheld masks; withheld lines do not enter the solve. Iteration change is $L_2$(x400 - x200) / $L_2$(x400). L1 reduced discrepancy versus initial SENSE, but zero-filled RSS remained closer to the noisy source and sampled residual increased. Stability does not establish anatomical accuracy; noise covariance/prewhitening and biological validity were not assessed. The saved acquired-support lesson was not tested in a later task.",
+   "zh": "幅度偏差为全矩阵 $L_2$(|x| − RSS) / $L_2$(RSS)。数据残差把 k 空间的复数不一致按已采样或留出掩膜上的观测数据范数归一化；留出行不进入求解。迭代变化为 $L_2$(x400 − x200) / $L_2$(x400)。L1 相对初始 SENSE 降低了偏差，但零填充 RSS 仍然更接近含噪源，且已采样残差上升。稳定性不确立解剖准确性；噪声协方差/预白化与生物学有效性未被评估。保存的采集支撑区经验没有在后续任务中被测试。"
+  },
+  {
+   "id": "SI.C.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.C.3",
+   "en": "C.3 Execution conditions and practical reproduction",
+   "zh": "C.3 执行条件与实际复现"
+  },
+  {
+   "id": "SI.C.3.p1",
+   "kind": "paragraph",
+   "section": "SI.C.3",
+   "en": "To use the extensible package, follow the repository Quick Start with a compatible coding agent and install the required scientific software separately. The initial guidance collection is a starting point for further contributions.",
+   "zh": "要使用这个可扩展的软件包，请按仓库的 Quick Start 配一个兼容的编程 Agent，并另行安装所需的科学软件。初始的指导合集只是进一步贡献的起点。"
+  },
+  {
+   "id": "SI.C.3.p2",
+   "kind": "paragraph",
+   "section": "SI.C.3",
+   "en": "Paired arms used Codex CLI 0.159.2, the same requested model label, nominal medium reasoning, tools, inputs and within-pair time limit, with separate Linux namespaces, Python environments and Julia depots. Web search was disabled; package-index access was allowed. The control lacked MRFoundry and its discovery instruction. Core caps were 45 min for two relaxometry/QSM types, three writing/review types and pilot design, and 60 min otherwise. Hard caps were 120/150/180/210 min for 3/6/2/4 types. Nominal reasoning settings did not equalize vendor reasoning budgets. All model-reaching trials for the ten analyzed models were retained; nine started pairs for an eleventh model were excluded after API rejection of file editing. The 143 pre-turn setup failures (94 Core, 49 Hard) were restarted unchanged.",
+   "zh": "配对的两臂使用 Codex CLI 0.159.2、同一个请求的模型标签、标称 medium 推理、相同工具、输入与对内的时限，并各自使用独立的 Linux 命名空间、Python 环境与 Julia depot。网页搜索被禁用；允许访问包索引。对照组没有 MRFoundry 及其发现说明。Core 的上限：两个弛豫测量/QSM 类型、三个写作/审阅类型与预实验设计为 45 分钟，其余 60 分钟。Hard 的上限按 3/6/2/4 个类型分别为 120/150/180/210 分钟。标称推理设置并不能使不同厂商的推理预算等同。十个被分析模型中所有进入模型回合的试验都被保留；第十一个模型有九对已启动的运行在其 API 拒绝文件编辑后被排除。143 次回合前的设置失败（Core 94、Hard 49）按原样重启。"
+  },
+  {
+   "id": "SI.C.3.p3",
+   "kind": "paragraph",
+   "section": "SI.C.3",
+   "en": "Memory and disk policies changed during evaluation. An 8-GiB process cap was documented as matched within newly prepared pairs; a 60-GiB workspace/temporary-storage guard followed a retained run that generated 232 GB of temporary files. Complete exposure/transition and arm-specific guard-termination records are unavailable; uniform resources and equivalent historical disk exposure cannot be established. One Hard instance accepted a zero-filled image subcheck; this did not alone imply whole-task completion, and the recorded outcome was retained. Historical execution manifest.",
+   "zh": "评测期间内存与磁盘策略有过变化。8 GiB 进程上限被记录为在重新准备的配对内部匹配；一条 60 GiB 的工作区/临时存储保护是在一次保留运行生成了 232 GB 临时文件之后加入的。完整的暴露/切换记录与分臂的保护终止记录不可得；无法确立资源一致与等效的历史磁盘暴露。有一个 Hard 实例接受了零填充的图像子检查；这本身并不意味着整个任务完成，记录的结果被保留。"
+  },
+  {
+   "id": "SI.C.3.p4",
+   "kind": "paragraph",
+   "section": "SI.C.3",
+   "en": "The evidence archive preserves scripts, reports and hashes; local paths/private run-note dependencies require adaptation, and large derived arrays are omitted. Checksum identity is not numerical reproduction. The separate Code Review example provides a hash-locked Python 3.12/PyPulseq installation and an 8×8 Cartesian GRE helper-use test. Its recorded TE/TR are 6/20 ms, with 64 ADC samples, 18 exported-file checks, read-back timing and analytic-grid agreement; a wrong 7-ms TE expectation is rejected. This new CPU-only basic-use test does not rerun historical agent tasks, simulations or MRI reconstructions, and does not establish scanner safety.",
+   "zh": "证据归档保留了脚本、报告与哈希；本地路径/私有运行笔记的依赖需要适配，大型派生数组被省略。校验和一致不等于数值复现。另有一个独立的 Code Review 示例，提供哈希锁定的 Python 3.12/PyPulseq 安装与一个 8×8 笛卡尔 GRE 的辅助脚本使用测试。它记录的 TE/TR 为 6/20 ms、64 个 ADC 采样点、18 项导出文件检查、回读时序与解析网格一致性；一个错误的 7 ms TE 期望会被拒绝。这个新的仅 CPU 基础用法测试不重跑历史 Agent 任务、仿真或 MRI 重建，也不确立扫描仪安全。"
+  },
+  {
+   "id": "SI.C.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.C.4",
+   "en": "C.4 Secondary human-data provenance",
+   "zh": "C.4 二手真人数据来源"
+  },
+  {
+   "id": "SI.C.4.p1",
+   "kind": "paragraph",
+   "section": "SI.C.4",
+   "en": "The M4Raw v1.6 data card reports original Shenzhen Technology University IRB approval SZTULL012021005 and written consent including anonymized public release (CC BY 4.0). The Stanford HARDI record supplies PDDL 1.0 and privacy/no-identification conditions, but the checked record does not specify original ethics approval or public-release consent; neither is inferred. These are source-attributed conditions; no local approval, exemption or waiver is claimed.",
+   "zh": "M4Raw v1.6 数据卡报告了深圳技术大学原始 IRB 批准 SZTULL012021005，以及包含匿名化公开发布的书面知情同意（CC BY 4.0）。Stanford HARDI 记录给出 PDDL 1.0 与隐私/不可识别条件，但被核对的记录未指明原始伦理批准或公开发布同意；两者都不做推断。这些是来源属性条件；不声称任何本地批准、豁免或弃权。"
+  },
+  {
+   "id": "SI.C.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SI.C.5",
+   "en": "C.5 Contribution guidance and online demonstrations",
+   "zh": "C.5 贡献指南与在线演示"
+  },
+  {
+   "id": "SI.C.5.p1",
+   "kind": "paragraph",
+   "section": "SI.C.5",
+   "en": "The interactive teaching tutorial uses client-side analytic/synthetic MRI figures and controls; it does not host agent inference. The workflow examples replay saved sequence, simulation and reconstruction artifacts with explanatory controls; they are prerecorded presentations, not live agent runs. Contribution guidance asks for primary sources, a pull request and changelog, automated checks and maintainer review. Project memory should retain evidence, scope and revalidation conditions; private context should be removed before public contribution. Later memory reuse and contribution-driven performance gains were not evaluated here.",
+   "zh": "交互式教学教程使用客户端解析/合成的 MRI 图与控件；它不托管 Agent 推理。工作流示例回放已保存的序列、仿真与重建产物，并配解说控件；它们是预先录制的演示，不是实时 Agent 运行。贡献指南要求原始来源、拉取请求与变更日志、自动检查与维护者审阅。项目记忆应保留证据、范围与重新验证条件；私有上下文应在公开贡献前移除。后续的记忆复用与贡献驱动的性能增益在本文中没有被评估。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "MRFoundry 的指导式研究循环",
+   "caption": "MRFoundry 的基于指导的研究循环 [7]。A：研究者指定目标。B：AI Agent 查阅相关技能并规划行动与检查；Claude Code 与 Codex 是示意性宿主 [12, 13]。C：另行安装的应用执行依赖任务的计算，以 PyPulseq、KomaMRI、SigPy 与 DIPY 示意 [14–17]。D：产物与研究者一起对照目标接受审阅；证据不足会促使修改。项目记忆指南规定记录要链接证据、选择性检索并重新验证 [18]。箭头描述的是建议的关系，而不是强制的执行策略。生成的角色仅用于标识角色，不是科学数据。MRFoundry 与「无技能」在表 2 中比较；项目记忆对后续任务的作用未被测量。",
+   "section": "S2.1",
+   "labels": [
+    {
+     "en": "A Research request",
+     "zh": "A 研究请求"
+    },
+    {
+     "en": "B AI agent",
+     "zh": "B AI Agent"
+    },
+    {
+     "en": "C Tools",
+     "zh": "C 工具"
+    },
+    {
+     "en": "D Evidence review",
+     "zh": "D 证据审阅"
+    },
+    {
+     "en": ".mrfoundry/ Evidence-linked lessons",
+     "zh": ".mrfoundry/ 带证据链接的经验"
+    }
+   ],
+   "source": "figures/figure-1.pdf",
+   "image": "mrfoundry-assets/figure-01.webp",
+   "original": "mrfoundry-assets/figure-01.webp",
+   "read": [
+    "上排三张 .md 卡片是「技能」：序列设计（时序与梯度限制）、重建（编码与坐标）、研究工作流（验证与修改）。箭头标注 Read & combine，说明是 Agent 自己去读并组合，而不是被强行注入。",
+    "四个方框 A→B→C→D 是一条直线流程：请求 → Agent 规划 → 调工具 → 审证据。B 里画的是 Claude Code 与 Codex 这类宿主，C 里是 PyPulseq / KomaMRI / SigPy / DIPY。",
+    "底部的两条回流才是重点：橙色 Revise if needed 从 D 回到 B；绿色虚线 Retrieve + revalidate 从 .mrfoundry/ 回到 B，并标注 Save 从 D 流入笔记本。",
+    "图注明确写了：箭头是「建议的关系」，不是强制的执行策略；而且「项目记忆对后续任务的作用未被测量」——这句话直接限定了图 1 下半部分的证据地位。"
+   ],
+   "takeaway": "这张图的真实主张不是「有个循环」，而是「指导（可复用、可检查）＋记忆（项目本地、带证据）＋人审」三者分开存放。分开存放才使得后两者可以单独审计，也才有可能被单独评测——尽管本文只评了第一个。",
+   "boundary": "图里没有任何一次真实运行的痕迹：没有日志、没有失败分支、没有「检查不通过长什么样」。真正展示运行的是图 3 与图 4。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "共享指导、本地经验与经审阅的更新",
+   "caption": "共享指导、本地经验与经审阅的改进。A：公开的 MRFoundry 技能提供可复用的 MRI 说明与来源链接；一个课题组可以把这些说明改编到自己的方法与环境。B：项目本地记录保留偏好、证据与限定范围的经验。研究者与 Agent 执行任务、检查输出并记录证据；当前工作在证据支持时可以修改，而检索到的经验必须针对新任务重新验证。采集支撑区示例在受检源中区分了 195 条实际采集与 256 条存储的相位编码列；该数值不是通用的采集规则。C：研究者挑出有支撑的改动、移除私有上下文并提供证据供维护者审阅，之后共享指导才被更新。箭头描述的是建议的指导流程，而非强制的执行策略。这一改进循环没有在固定快照的 Core/Hard 比较中被评估；模型权重不变。",
+   "section": "S2.2",
+   "labels": [
+    {
+     "en": "(A) Shared guidance",
+     "zh": "(A) 共享指导"
+    },
+    {
+     "en": "(B) Project-local experience",
+     "zh": "(B) 项目本地经验"
+    },
+    {
+     "en": "(C) Human review & update",
+     "zh": "(C) 人工审阅与更新"
+    },
+    {
+     "en": "Optional group adaptation",
+     "zh": "可选的课题组适配"
+    },
+    {
+     "en": "Reviewed shared update",
+     "zh": "经审阅的共享更新"
+    }
+   ],
+   "source": "figures/figure-2.pdf",
+   "image": "mrfoundry-assets/figure-02.webp",
+   "original": "mrfoundry-assets/figure-02.webp",
+   "read": [
+    "(A) 是一叠 .md：参考文献、工具、检查。它旁边的 Apply 箭头指向 (B)，而下方有一条虚线回收「经审阅的共享更新」——这就是论文所说的「递归自我改进」闭环。",
+    "(B) 里的循环是 Researcher → AI → Run tools → Inspect → .mrfoundry/，中间写着 Revise if supported、Revalidate for next task。注意中间那块灰色小字：Example: acquired support，195 acquired / 256 stored。",
+    "(C) 是三道关卡：选一条有支撑的经验 → 移除私有上下文 → 维护者批准 → 经审阅的指导更新。",
+    "底部一行字是关键限定：「Proposed workflow; reuse and community benefits were not measured. Model weights are unchanged.」"
+   ],
+   "takeaway": "这是全文最容易被误读的一张图：它描述的是「设计」，不是「实验」。195/256 这个数字在图里是范例，而它的作用恰恰是反例式的——说明一个来源特有的数值不能直接变成通用规则。",
+   "boundary": "图注与正文都写明：这条改进回路没有在固定快照的 Core/Hard 比较中被评估。所以本文对「记忆复用有没有用」的回答是：没测。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "序列构建与技能指导的审计",
+   "caption": "由研究者监督的序列构建，随后是一次由技能指导的审计。设置表合并了商定的设置与记录的 128 辐条实现。A：PyPulseq 构造 RF、梯度与 ADC 事件 [14, 22]。原生波形显示 200 次 dummy 激发之后最先采样的三个重复；RF 幅度不含相位。每个重复包含 64 个 ADC 采样点。回读未发现时序错误。B：导出的辐条旋转 111.246 度 [38]。未缩放的几何标称半径约 145.45 cycles/m；导出与预写坐标之差最大 0.00162 cycles/m。C：应研究者要求，Agent 用 KomaMRI 替换了最初的定制仿真器，检查了它已安装的 API，跑通其官方 EPI 示例，并仿真了导出的 GRE [15]。RF 步长曲线是采样示意图。热图显示保存的 5 μs 步长信号的 log10 幅度，辐条/ADC 索引从 0 起，显示范围如标。把 RF 步长从 10 μs 减半到 5 μs 使完整复数信号变化 0.071%（相对 L2 变化；精确值与定义见补充材料 C.1 与表 S3）。动作标签概括的是记录，不是转录。构建与仿真发生在审计时被记录的技能检索之前。这些检查不确立空间收敛、图像保真度、SAR/PNS 合规或扫描仪可用性。",
+   "section": "S2.4.1",
+   "labels": [
+    {
+     "en": "Sequence settings",
+     "zh": "序列设置"
+    },
+    {
+     "en": "(A) Construct",
+     "zh": "(A) 构建"
+    },
+    {
+     "en": "(B) Export & inspect",
+     "zh": "(B) 导出与检查"
+    },
+    {
+     "en": "(C) Simulate & check",
+     "zh": "(C) 仿真与检查"
+    },
+    {
+     "en": "Timing errors: 0",
+     "zh": "时序错误：0"
+    },
+    {
+     "en": "RF-step signal change: 0.071%",
+     "zh": "RF 步长信号变化：0.071%"
+    }
+   ],
+   "source": "figures/figure-3.pdf",
+   "image": "mrfoundry-assets/figure-03.webp",
+   "original": "mrfoundry-assets/figure-03.webp",
+   "read": [
+    "左上角的设置表同时写着「商定设置」与「记录的实现」：128 辐条、TR 15 ms、TE 5 ms、FOV 220 mm。构建用 PyPulseq，曲线是原生波形，只取 200 次 dummy 激发后的前三个重复。",
+    "(B) 是回读：把导出的 .seq 重新打开，得到 111.246° 的辐条图，与保存坐标最大差 0.00162 cycles/m。这一步检验的是「文件有没有保住坐标」，而不是「序列对不对」。",
+    "(C) 是仿真：应研究者要求换成 KomaMRI，把 RF 积分步长从 10 μs 减半到 5 μs，完整复数信号只变 0.071%。热图是保存信号的 log10 幅度。",
+    "底部橙色 Feedback: use KomaMRI 是这次运行里唯一一次明确的人工干预；它说明「换工具」这个决定来自研究者，不是 Agent 自己选的。"
+   ],
+   "takeaway": "这张图把「检查」拆成了三层：文件层（回读坐标）、信号层（RF 步长敏感性）、跨工具层（同一序列在两个软件里一致）。三层都不是「图像好不好看」，这也是它与重建类工作的根本差别。",
+   "boundary": "图注直说：这些检查不确立空间收敛、图像保真度、SAR/PNS 合规或扫描仪可用性。「时序错误 0」只针对 PyPulseq 的回读。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "在一个实测低场脑切片上比较采样设置",
+   "caption": "在一个四线圈、0.3 T M4Raw T2 加权脑切片上记录的的重建工作流 [39, 40]。A：发布约定指明最终数组轴为相位编码；该源在 256 列网格中有 195 条实际采集的行。灰度 k 空间显示线圈幅度的根和平方取 log10，固定范围为 −1.306 至 −0.223（非零采集值的第 1–99.5 百分位）。k 空间与掩膜显示被裁剪到采集支撑区。B：精确的回顾性掩膜保留 110 或 67 条采集行，含 24 条中心行，有效加速倍数为 1.77 与 2.91。每个掩膜都连接到两次重建。C：保存的零填充 RSS 与 L1 小波图像共享源 RSS 归一化，显示窗为源 RSS 最大值的 0–0.676，没有逐图重标定，也没有推断解剖翻转。两个 L1 条件都使用共享的 ESPIRiT 图、db4 小波、权重 0.01 与 200 次迭代 [16, 24, 25, 43]。Agent 在检查到不一致后把初始 SENSE 改成固定权重的 L1。零填充 RSS 仍然更接近含噪参考，大量数据残差仍未解决。补充材料保留了初始结果与完整诊断。动作标签概括的是记录，不是转录；设置表合并了商定的设置与记录的选择。脑图像像素与公共窗口未改动。这个受监督示例不是受控的 Agent 性能比较。",
+   "section": "S2.4.2",
+   "labels": [
+    {
+     "en": "Reconstruction setup",
+     "zh": "重建设置"
+    },
+    {
+     "en": "(A) Inspect source",
+     "zh": "(A) 检查源数据"
+    },
+    {
+     "en": "(B) Define masks",
+     "zh": "(B) 定义掩膜"
+    },
+    {
+     "en": "(C) Reconstruct & check",
+     "zh": "(C) 重建与检查"
+    },
+    {
+     "en": "Zero-filled RSS",
+     "zh": "零填充 RSS"
+    },
+    {
+     "en": "L1-wavelet",
+     "zh": "L1 小波"
+    }
+   ],
+   "source": "figures/figure-4.pdf",
+   "image": "mrfoundry-assets/figure-04.webp",
+   "original": "mrfoundry-assets/figure-04.webp",
+   "read": [
+    "(A) 是解读源：灰度 k 空间只有 195 条实际采集的行，存储在 256 列的网格里。这两个数字之差决定了加速倍数的分母，也是后面「采集支撑区」那条经验的来源。",
+    "(B) 两个掩膜都保留 24 条中心行：110 行（R = 1.77）与 67 行（R = 2.91）。掩膜是从实际采集索引里取的，不是在 256 列上均匀抽。",
+    "(C) 上排是零填充 RSS，下排是 L1 小波；同一掩膜两列。注意论文的诚实之处：零填充在这张图上并不难看，而它也就是后文「零填充仍更接近含噪参考」的来源。",
+    "左侧橙色 Inspect discrepancies 与「Recorded revision: SENSE → fixed-weight L1」标明这是一次有记录的修改，而不是一次性跑完。"
+   ],
+   "takeaway": "这张图真正提供的证据是「解释链条」：从发布约定读出轴向 → 得到采集支撑区 → 掩膜与加速倍数 → 两次重建 → 三组残差。每一环都能追到上一环，这正是 Agent 产物相对一次性脚本的差别。",
+   "boundary": "图注写明这是「受监督示例」，不是受控的 Agent 性能比较；而且 L1 的已采样残差反而上升，说明「不稳定」与「不准」是两件事。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "MRI Agent Bench：同一 Agent 有、无技能",
+   "caption": "MRI Agent Bench 比较。「无技能」不包含 MRFoundry 及其发现说明；宿主通用的系统技能目录被匹配。A：公开的 Core 示例要求反转恢复序列仿真、重建与 T1 拟合（SEQ-01），或从多线圈、多回波 k 空间重建 PDFF/R2*（RECON-01）[10]。图标是示意性的；这些任务与图 3–4 不同。B：配对尝试在各自独立的沙箱中使用同一个请求的模型标签与同一个任务实例，输入、宿主工具与时限匹配。干预内容是冻结的 MRFoundry 软件包（含技能与辅助脚本）加上它的发现说明；技能阅读由 Agent 自选。网页搜索被禁用，允许访问包索引。每一臂都产生产物，由同一套检查评估；空的清单符号不表示成功。C–D：保存的「全部检查通过」率，使用共同的 0–100% 刻度。变化 = 有技能减去无技能，单位为百分点；框体给出保存的双向任务/模型聚类自助法 95% 区间。Core 覆盖 24 类任务 × 十个模型（240 对）。Hard 合并了三个模型 × 15 类 × 两个实例（90 对）与四个模型 × 11 类多阶段 × 一个实例（44 对）。它的区间包含零，覆盖不均衡使得无法对共同任务做模型排名。补充材料给出重采样细节、次级的非聚类检验与分领域分解。",
+   "section": "S2.5",
+   "labels": [
+    {
+     "en": "(A) Public task examples",
+     "zh": "(A) 公开任务示例"
+    },
+    {
+     "en": "(B) How we compare",
+     "zh": "(B) 如何比较"
+    },
+    {
+     "en": "(C) Core · 240 pairs",
+     "zh": "(C) Core · 240 对"
+    },
+    {
+     "en": "(D) Hard · 134 pairs",
+     "zh": "(D) Hard · 134 对"
+    },
+    {
+     "en": "All checks passed (%)",
+     "zh": "全部检查通过（%）"
+    }
+   ],
+   "source": "figures/figure-5.pdf",
+   "image": "mrfoundry-assets/figure-05.webp",
+   "original": "mrfoundry-assets/figure-05.webp",
+   "read": [
+    "(A) 给的是两类公开任务的样子：SEQ-01 是反转恢复 → 仿真 → T1 拟合；RECON-01 是多回波 k 空间 → PDFF/R2*。图标是示意的，与图 3、图 4 的真实运行不是同一批。",
+    "(B) 是设计核心：同一任务与输入分叉进两个沙箱，唯一的差别是有没有那个 .md 的技能包；两侧用同一套自动检查判分。",
+    "(C)(D) 是结果：Core 67.5% → 78.3%（+10.8 pp，CI 0.8–21.2），Hard 36.6% → 44.8%（+8.2 pp，CI −3.9–19.7）。",
+    "Hard 的区间跨零，这是全图最重要的一处诚实标注：Hard 上的提升不显著。"
+   ],
+   "takeaway": "这张图说明「技能包」的效应是可测的，但效应量不大：Core 上约每 10 对多完成 1 对。如果把 78.3% 读成「Agent 能做八成 MRI 科研任务」，那就完全错了——分母是 24 类作者自选、以合成为主的任务。",
+   "boundary": "配对设计没能匹配厂商的推理预算，模型名只是网关请求标签；Hard 覆盖不均衡，不能据此给模型排名。"
+  },
+  {
+   "id": "FS1",
+   "num": 6,
+   "title": "四个公开任务约定如何映射到指导（原文图 S1）",
+   "caption": "公开任务约定说明 MRFoundry 指导如何支持更多的研究产物。A：T2 与发射场映射；B：事件相关 fMRI；C：基于预实验的研究设计；D：可追溯的结果报告。每个面板把一个请求连接到建议的行动、所需产物与检查。箭头与指导路由描述的是一种可能的工作流；它们不确立在一次记录试验中的检索或工具使用。图中不显示任何生成的 MRI 结果。约定与实质性检查在 A.2 中概述；记录的配对结果在 B 部分。",
+   "section": "SI.A.1",
+   "labels": [
+    {
+     "en": "A T2 / B1 mapping",
+     "zh": "A T2 / B1 映射"
+    },
+    {
+     "en": "B event-related fMRI",
+     "zh": "B 事件相关 fMRI"
+    },
+    {
+     "en": "C pilot-based design",
+     "zh": "C 基于预实验的设计"
+    },
+    {
+     "en": "D traceable reporting",
+     "zh": "D 可追溯报告"
+    }
+   ],
+   "source": "figures/capability-workflows.pdf",
+   "image": "mrfoundry-assets/figure-s1.webp",
+   "original": "mrfoundry-assets/figure-s1.webp",
+   "read": [
+    "四个面板写法一致：左边是研究者的请求，中间是建议行动，右边是要求的产物与检查。",
+    "它们全都是「约定走查」（task-contract walkthrough），不是运行记录——图注与正文都强调没有跑任何模型。",
+    "A 的关键检查是「最低 B1 四分位的中位 T2 绝对偏差 ≤3%」；B 的关键检查是零假设校准；C 的关键检查是「不得把膝关节当作独立参与者」；D 的关键检查是单位换算后结论不变。"
+   ],
+   "takeaway": "这一页的价值在于展示「检查怎么写成可判定的条件」，而不是展示能力。四条检查都是可以写成断言的，这正好是我们做质检 Agent 时最缺的那种写法。",
+   "boundary": "原文编号为图 S1，本页按出现顺序连续编号为图 6。没有任何生成的 MRI 结果，也没有执行日志；因此它只能作为协议示例，不能作为效果证据。"
+  },
+  {
+   "id": "FS2",
+   "num": 7,
+   "title": "一个 Stanford HARDI 受试者的同数据残差（原文图 S2）",
+   "caption": "在一个 Stanford HARDI 受试者的三个切片上，非零的同数据残差仍然存在。各行为从 0 起的切片 30、38、46；各列显示（A）平均 b=0，（B）FA，（C）MD 与（D）信号拟合残差。保留原始 PNG 像素与共享窗：平均 b=0，0–3989 源单位（取整）；FA，0–1；MD，0–0.003 mm²/s；残差，0–0.20。屏幕左为 L、右为 R、上为前；拟合图在掩膜外为黑。掩膜计数为 4,799、4,834 与 4,365；残差中位数分别为 10.24%、8.95% 与 9.05%。残差是全部 160 个体积上的 $L_2$(预测 − 实测) / max($L_2$(实测), 1)；下限未触发。这些是受试者内示例，不是独立受试者。来源：Rokem 等，Stanford HARDI（PDDL 1.0）。",
+   "section": "SI.A.3",
+   "labels": [
+    {
+     "en": "mean b=0",
+     "zh": "平均 b=0"
+    },
+    {
+     "en": "FA",
+     "zh": "FA"
+    },
+    {
+     "en": "MD",
+     "zh": "MD"
+    },
+    {
+     "en": "signal-fit residual",
+     "zh": "信号拟合残差"
+    }
+   ],
+   "source": "figures/stanford-three-slices.pdf",
+   "image": "mrfoundry-assets/figure-s2.webp",
+   "original": "mrfoundry-assets/figure-s2.webp",
+   "read": [
+    "三行是切片 30、38、46，四列是 b=0 均值、FA、MD 与残差。所有列的显示窗固定，掩膜外涂黑。",
+    "残差中位数 10.24%、8.95%、9.05%——也就是说，即使模型「拟合成功」，同数据残差仍然在 10% 量级。",
+    "图注说明残差定义是 $L_2$(预测 − 实测) / max($L_2$(实测), 1)，跨全部 160 个体积。"
+   ],
+   "takeaway": "这是我们最该带走的一点点：作者把「模型一致性」与「生物学准确性」分开写。残差小只说明模型解释了数据，不说明 FA 是对的。",
+   "boundary": "原文编号为图 S2，本页连续编号为图 7。受试者内示例，不是独立受试者；b=2000 不是最优 DTI 协议；运动校正与涡流校正未验证。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "MRI 领域技能与参考入口",
+   "caption": "表 1：MRI 领域技能与参考入口。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "MRI 技能",
+      "支持的决策",
+      "参考入口"
+     ],
+     "rows": [
+      [
+       "MRI 导航（mri-research）",
+       "物理、数据约定与跨域导航",
+       "MRI 与序列基础 [6]"
+      ],
+      [
+       "研究工作流（mri-research-workflow）",
+       "研究设计、证据审阅与报告",
+       "可复现神经影像 [19]；AI 报告 [20]"
+      ],
+      [
+       "硬件（mri-hardware）",
+       "接收加权与采集约束",
+       "接收阵列基础 [21]"
+      ],
+      [
+       "序列设计（pulse-sequence-design）",
+       "事件、时序、轨迹与仿真",
+       "Pulseq、PyPulseq 与 KomaMRI [22, 14, 15]"
+      ],
+      [
+       "重建（mri-reconstruction）",
+       "编码、校准与正则化",
+       "SENSE、ESPIRiT 与稀疏 MRI [23–25]；SigPy 与 BART [16, 26]"
+      ],
+      [
+       "深度学习重建（deep-learning-recon）",
+       "训练、数据划分、基线与泛化",
+       "fastMRI 与端到端变分网络 [27, 28]"
+      ],
+      [
+       "弥散 MRI（diffusion-mri）",
+       "梯度、模型假设与拟合解释",
+       "弥散张量、DIPY 与 WLS [29, 17, 30]"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这张表最容易读错的地方是「决策支持」这一列：它不是能力清单，而是「这个技能会逼你想清楚哪些事」。",
+    "七个技能里只有一个是「跨域导航」，其余六个各管一段流水线；重建与深度学习重建被刻意分成两个技能，因为它们要回答的问题不同（编码模型 vs 训练与基线）。",
+    "表脚注明：技能只给指导与辅助脚本，更广的软件依赖另行安装；「主题覆盖不是评测结果」。"
+   ],
+   "takeaway": "这份技能划分本身就是一种方法论主张：把「该想什么」与「该跑什么」分开，前者进 .md，后者进 scripts/。",
+   "note": "表中的技能名与仓库目录一一对应，可在 skills/<name>/SKILL.md 找到。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "按模型与评测分组的结果",
+   "caption": "表 2：MRI Agent Bench 按模型与评测分组的比较。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "Core 24/模型：无技能",
+      "Core：有 MRFoundry",
+      "Hard 30/模型：无",
+      "Hard 30/模型：有",
+      "Hard 11/模型：无",
+      "Hard 11/模型：有"
+     ],
+     "rows": [
+      [
+       "Claude Haiku 5.5",
+       "15",
+       "19",
+       "–",
+       "–",
+       "2",
+       "3"
+      ],
+      [
+       "Claude Opus 5.5",
+       "22",
+       "22",
+       "16",
+       "20",
+       "–",
+       "–"
+      ],
+      [
+       "Claude Sonnet 5.5",
+       "17",
+       "23",
+       "–",
+       "–",
+       "–",
+       "–"
+      ],
+      [
+       "Gemini 3.8 Flash",
+       "19",
+       "22",
+       "–",
+       "–",
+       "2",
+       "4"
+      ],
+      [
+       "Gemini 4 Argon",
+       "21",
+       "24",
+       "13",
+       "14",
+       "–",
+       "–"
+      ],
+      [
+       "GPT-5.3 Codex",
+       "9",
+       "13",
+       "–",
+       "–",
+       "1",
+       "1"
+      ],
+      [
+       "GPT-6.1 Sol",
+       "19",
+       "22",
+       "15",
+       "18",
+       "–",
+       "–"
+      ],
+      [
+       "GPT-6.1 Terra",
+       "22",
+       "22",
+       "–",
+       "–",
+       "–",
+       "–"
+      ],
+      [
+       "Kimi K3",
+       "13",
+       "16",
+       "–",
+       "–",
+       "–",
+       "–"
+      ],
+      [
+       "MAI Code 1.1 Flash",
+       "5",
+       "5",
+       "–",
+       "–",
+       "0",
+       "0"
+      ],
+      [
+       "完成数",
+       "162",
+       "188",
+       "44",
+       "52",
+       "5",
+       "8"
+      ],
+      [
+       "配对试验数",
+       "240",
+       "240",
+       "90",
+       "90",
+       "44",
+       "44"
+      ],
+      [
+       "不一致对（仅有/仅无）",
+       "39 / 13",
+       "39 / 13",
+       "16 / 8",
+       "16 / 8",
+       "4 / 1",
+       "4 / 1"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看最后三行的合计，再看单个模型：七个模型的 Core 计数提高、三个持平，没有任何模型下降。",
+    "逐行读会发现「提高」的幅度往往就是 3 个任务（10 个模型里 5 个是 +3）；这正是 +10.8 个百分点在 24 类任务上的具体形状。",
+    "注意 GPT-6.1 Terra 与 Claude Opus 5.5 在 Core 上是 22→22，属于持平；Gemini 4 Argon 已经是 21→24，接近天花板。",
+    "三列不同分母（24、30、11）不能横向比较，也不能据此给模型排名——表脚与正文都反复强调这一点。"
+   ],
+   "takeaway": "表格读法应当是：技能包的效应是「普遍小幅正」，而不是「某些模型大幅受益」。这与「提供的是检查与约定，而不是新能力」的解释一致。",
+   "note": "模型名是记录的网关请求标签，实际后端快照未独立留存；Hard 的 30/模型 与 11/模型 是两个不同队列。"
+  },
+  {
+   "id": "TS1",
+   "num": 3,
+   "title": "总体完成与配对效应（原文表 S1）",
+   "caption": "原文表 S1：总体完成度与配对效应。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "集合",
+      "配对",
+      "无 → 有",
+      "变化（pp）",
+      "95% CI（pp）",
+      "P"
+     ],
+     "rows": [
+      [
+       "Core",
+       "240",
+       "162/240 → 188/240",
+       "+10.8",
+       "[+0.8, +21.2]",
+       "0.0004"
+      ],
+      [
+       "Hard",
+       "134",
+       "49/134 → 60/134",
+       "+8.2",
+       "[−3.9, +19.7]",
+       "0.061"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "Core 的区间下界是 +0.8，刚好不跨零；Hard 的下界是 −3.9，跨零。",
+    "P 值一列是次级的非聚类 McNemar，与上面的聚类区间不是同一个统计口径，不能混着引。"
+   ],
+   "takeaway": "两个集合的方向一致、幅度接近（10.8 vs 8.2），但只有 Core 的区间排除零。写作时应当说「方向一致、Core 显著、Hard 不确定」。",
+   "note": "提醒：4,000 次重采样、种子 0；Core 加权的是任务类型而非领域。"
+  },
+  {
+   "id": "TS2",
+   "num": 4,
+   "title": "Core 分领域完成度（原文表 S2）",
+   "caption": "原文表 S2：Core 按领域分解的完成度。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "领域",
+      "配对",
+      "无 → 有",
+      "仅有时完成 / 仅无时完成"
+     ],
+     "rows": [
+      [
+       "弥散",
+       "20",
+       "17/20 → 15/20",
+       "0 / 2"
+      ],
+      [
+       "功能 MRI",
+       "10",
+       "8/10 → 9/10",
+       "1 / 0"
+      ],
+      [
+       "硬件/场",
+       "20",
+       "13/20 → 14/20",
+       "3 / 2"
+      ],
+      [
+       "灌注/CEST",
+       "20",
+       "14/20 → 18/20",
+       "4 / 0"
+      ],
+      [
+       "重建",
+       "20",
+       "13/20 → 15/20",
+       "4 / 2"
+      ],
+      [
+       "弛豫测量/QSM",
+       "20",
+       "13/20 → 19/20",
+       "6 / 0"
+      ],
+      [
+       "序列设计",
+       "70",
+       "34/70 → 45/70",
+       "14 / 3"
+      ],
+      [
+       "波谱",
+       "10",
+       "8/10 → 8/10",
+       "1 / 1"
+      ],
+      [
+       "研究设计/统计",
+       "20",
+       "17/20 → 17/20",
+       "2 / 2"
+      ],
+      [
+       "写作/审阅",
+       "30",
+       "25/30 → 28/30",
+       "4 / 1"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "唯一退步的领域是弥散（17/20 → 15/20），作者没有解释，只说「失败的子检查未被指明」。",
+    "增幅最大的是弛豫测量/QSM（13→19，6 胜 0 负）与序列设计（34→45，14 胜 3 负）——两者都恰好是最依赖单位、轴向与约定的一类任务。",
+    "写作/审阅与重建的增益较小，可能与这两类任务的检查更宽松有关。"
+   ],
+   "takeaway": "这张表比总数更有解释力：增益集中在「约定密集」的领域，符合「技能包提供的是约定与检查」这一机制解释。但样本每格只有 10–70 对，单领域差异不能当结论。",
+   "note": "领域划分由作者设定；各领域配对数为 10 或 20（序列设计 70），加权方式与 Core 总的类型加权一致。"
+  },
+  {
+   "id": "TS3",
+   "num": 5,
+   "title": "序列回读与仿真检查（原文表 S3）",
+   "caption": "原文表 S3：序列回读与仿真检查。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "记录的检查",
+      "数值",
+      "参考或范围"
+     ],
+     "rows": [
+      [
+       "TE / TR",
+       "5.000 / 15.000 ms",
+       "回读；目标 5 / 15 ms"
+      ],
+      [
+       "时序错误",
+       "0",
+       "PyPulseq 回读"
+      ],
+      [
+       "单轴峰值梯度",
+       "12.735 mT/m",
+       "配置上限 32 mT/m"
+      ],
+      [
+       "单轴峰值爬升率",
+       "125.266 T/m/s",
+       "配置上限 130 T/m/s"
+      ],
+      [
+       "导出/预写轨迹差",
+       "0.00162 cycles/m",
+       "坐标最大绝对差"
+      ],
+      [
+       "保留的 ADC 采样",
+       "8,192",
+       "有限且非零；128 × 64"
+      ],
+      [
+       "RF 步长信号变化",
+       "0.07096%",
+       "$L_2$(S5us − S10us) / $L_2$(S5us)"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "七行里只有两行是「同一个数」的比较（TE/TR 与轨迹），其余都是「不超过上限」或「变化很小」。",
+    "爬升率 125.266 对上限 130，只剩 3.6% 余量——如果换一个更短的 TE，这行会最先失败。",
+    "RF 步长变化 0.07096% 与图 3 里的 0.071% 是同一个数的四舍五入两种写法。"
+   ],
+   "takeaway": "这是一张「可复算」的表：每一行都能从保存的产物重新算出来，因此它比任何「目视检查通过」的表述都强。",
+   "note": "全部数值来自 2026-09-23 的构建/仿真；技能阅读是 10-28 的后续审计。"
+  },
+  {
+   "id": "TS4",
+   "num": 6,
+   "title": "重建比较的保存指标（原文表 S4）",
+   "caption": "原文表 S4：记录的重建比较。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "保存的指标（%）",
+      "110 行",
+      "67 行"
+     ],
+     "rows": [
+      [
+       "初始 SENSE 幅度偏差",
+       "43.55",
+       "70.26"
+      ],
+      [
+       "最终 L1 幅度偏差",
+       "30.33",
+       "33.62"
+      ],
+      [
+       "零填充 RSS 幅度偏差",
+       "21.24",
+       "28.92"
+      ],
+      [
+       "初始 SENSE 已采样数据残差",
+       "30.08",
+       "21.87"
+      ],
+      [
+       "最终 L1 已采样数据残差",
+       "30.88",
+       "24.84"
+      ],
+      [
+       "初始 SENSE 留出源残差",
+       "103.11",
+       "202.50"
+      ],
+      [
+       "最终 L1 留出源残差",
+       "85.72",
+       "91.38"
+      ],
+      [
+       "最终 L1 200→400 次迭代变化",
+       "0.0477",
+       "0.0741"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "幅度偏差一列是「离参考多远」，越小越好；零填充的 21.24 是全表最小，这就是正文说「零填充仍更接近含噪参考」的依据。",
+    "数据残差是「与实测有多一致」，L1 的已采样残差反而从 30.08 升到 30.88——重构更像但更不贴数据，这是正则化的典型代价。",
+    "留出源残差（103 → 86）说明 L1 确实改善了未参与求解的测量的一致性，但绝对水平仍高。",
+    "最后一行 0.0477% 是数值稳定性的证据，不是准确性的证据。"
+   ],
+   "takeaway": "这张表是全文最接近我们「物理可验证」思路的地方：它同时报告了「像不像参考」「贴不贴数据」「稳不稳定」三类量，并把它们明确区分开。",
+   "note": "幅度偏差 = $L_2$(|x| − RSS)/$L_2$(RSS)；数据残差按已采样或留出掩膜上的观测数据范数归一化；迭代变化 = $L_2$(x400 − x200)/$L_2$(x400)。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "ReAct：在语言模型中协同推理与行动",
+   "en": "Yao Shunyu, Zhao Jeffrey, Yu Dian, et al. ReAct: Synergizing Reasoning and Acting in Language Models. In: International Conference on Learning Representations; 2023.",
+   "zhTitle": "ReAct：在语言模型中协同推理与行动"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "Claude Code 如何工作（Anthropic 文档）",
+   "en": "Anthropic . How Claude Code works https://code.claude.com/docs/en/how-claude-code-works.Accessed November 3, 2026.",
+   "zhTitle": "Claude Code 如何工作（Anthropic 文档）"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "SWE-agent：让 Agent-计算机接口支撑自动化软件工程",
+   "en": "Yang John, Jimenez Carlos E., Wettig Alexander, et al. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. In: Advances in Neural Information Processing Systems 37:50528–50652; 2024.",
+   "zhTitle": "SWE-agent：让 Agent-计算机接口支撑自动化软件工程"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "Data Interpreter：一个用于数据科学的 LLM Agent",
+   "en": "Hong Sirui, Lin Yizhang, Liu Bang, et al. Data Interpreter: An LLM Agent for Data Science. In: Findings of the Association for Computational Linguistics: ACL 2025:19796–19821. Association for Computational Linguistics; 2025; Vienna, Austria.",
+   "zhTitle": "Data Interpreter：一个用于数据科学的 LLM Agent"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "用大语言模型开展自主化学研究",
+   "en": "Boiko Daniil A., MacKnight Robert, Kline Ben, Gomes Gabe. Autonomous chemical research with large language models. Nature. 2023;624(7992):570–578.",
+   "zhTitle": "用大语言模型开展自主化学研究"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "MRI 脉冲序列手册",
+   "en": "Bernstein Matt A., King Kevin F., Zhou Xiaohong Joe. Handbook of MRI Pulse Sequences. Academic Press; 2004.",
+   "zhTitle": "MRI 脉冲序列手册"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "MRFoundry：面向编程 Agent 的 MRI 研究指导（源码快照）",
+   "en": "Wang Ke. MRFoundry: MRI research guidance for coding agents https://github.com/KeWang0622/MRFoundry/tree/ea99d064a1d57956f9568c2fc45c61419029d9f5.Source snapshot ea99d064; MIT license. Accessed November 4, 2026; 2026.",
+   "zhTitle": "MRFoundry：面向编程 Agent 的 MRI 研究指导（源码快照）"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "Agent 式 MR 序列开发：用带 MR 技能的 LLM 做自动的物理感知序列开发",
+   "en": "Zaiss Moritz, Aly Amr, Endres Jonathan, Dornstetter Tobias, Weinm\\\"uller Simon, Maier Andreas. Agentic MR sequence development: leveraging LLMs with MR skills for automatic physics-informed sequence development arXiv preprint arXiv:2604.13282.2026.",
+   "zhTitle": "Agent 式 MR 序列开发：用带 MR 技能的 LLM 做自动的物理感知序列开发"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "BCER Agent：通过编译、产物绑定与有界局部恢复实现可靠的长程 MRI 工作流执行",
+   "en": "Long Ziyang, Li Xinqi, Chen Junzhou, Gao Yifan, Li Debiao, Yang Hsin-Jung. BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery arXiv preprint arXiv:2605.29163.2026.",
+   "zhTitle": "BCER Agent：通过编译、产物绑定与有界局部恢复实现可靠的长程 MRI 工作流执行"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "MRI Agent Bench 公开任务目录",
+   "en": "Wang Ke. MRI Agent Bench public task directory https://github.com/KeWang0622/MRIAgentBench/tree/main/families.Accessed November 3, 2026; 2026.",
+   "zhTitle": "MRI Agent Bench 公开任务目录"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "MRI Agent Bench Core v0.1.0（发布名 BlochBench，研究预览）",
+   "en": "Wang Ke. MRI Agent Bench Core v0.1.0 (released as BlochBench) https://github.com/KeWang0622/MRIAgentBench/releases/tag/core-v0.1.0.Historical release title: BlochBench Core v0.1.0 – research preview. Tag core-v0.1.0. Published November 3, 2026. Accessed November 3, 2026; 2026.",
+   "zhTitle": "MRI Agent Bench Core v0.1.0（发布名 BlochBench，研究预览）"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "为 Claude 扩展技能（Anthropic 文档）",
+   "en": "Anthropic . Extend Claude with skills https://code.claude.com/docs/en/skills.Accessed November 3, 2026.",
+   "zhTitle": "为 Claude 扩展技能（Anthropic 文档）"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "构建技能（OpenAI 文档）",
+   "en": "OpenAI . Build skills https://learn.chatgpt.com/docs/build-skills.Accessed November 3, 2026.",
+   "zhTitle": "构建技能（OpenAI 文档）"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "PyPulseq：一个用于 MRI 脉冲序列设计的 Python 包",
+   "en": "Ravi Keerthi Sravan, Geethanath Sairam, Vaughan John Thomas, Jr. PyPulseq: A Python Package for MRI Pulse Sequence Design. Journal of Open Source Software. 2019;4(42):1725.",
+   "zhTitle": "PyPulseq：一个用于 MRI 脉冲序列设计的 Python 包"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "KomaMRI.jl：带 GPU 加速的通用 MRI 仿真开源框架",
+   "en": "Castillo-Passi Carlos, Coronado Ronal, Varela-Mattatall Gabriel, Alberola-López Carlos, Botnar René, Irarrazaval Pablo. KomaMRI.jl: An open-source framework for general MRI simulations with GPU acceleration. Magnetic Resonance in Medicine. 2023;90(1):329–342.",
+   "zhTitle": "KomaMRI.jl：带 GPU 加速的通用 MRI 仿真开源框架"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "SigPy：一个高性能迭代重建的 Python 包",
+   "en": "Ong Frank, Lustig Michael. SigPy: A Python Package for High Performance Iterative Reconstruction. In: Proceedings of the International Society for Magnetic Resonance in Medicine 27:4819; 2019.",
+   "zhTitle": "SigPy：一个高性能迭代重建的 Python 包"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "Dipy：一个用于弥散 MRI 数据分析的库",
+   "en": "Garyfallidis Eleftherios, Brett Matthew, Amirbekian Bagrat, et al. Dipy, a library for the analysis of diffusion MRI data. Frontiers in Neuroinformatics. 2014;8:8.",
+   "zhTitle": "Dipy：一个用于弥散 MRI 数据分析的库"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "MRFoundry 项目记忆指南",
+   "en": "Wang Ke. MRFoundry project-memory guide https://github.com/KeWang0622/MRFoundry/blob/ea99d064a1d57956f9568c2fc45c61419029d9f5/skills/mri-research/references/project-memory.md.Accessed November 4, 2026; 2026.",
+   "zhTitle": "MRFoundry 项目记忆指南"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "使用 MRI 做神经影像数据分析与共享的最佳实践",
+   "en": "Nichols Thomas E, Das Samir, Eickhoff Simon B, et al. Best practices in data analysis and sharing in neuroimaging using MRI. Nature Neuroscience. 2017;20(3):299-303.",
+   "zhTitle": "使用 MRI 做神经影像数据分析与共享的最佳实践"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "医学影像人工智能检查清单（CLAIM）：2024 更新版",
+   "en": "Tejani Ali S., Klontzas Michail E., Gatti Anthony A., et al. Checklist for Artificial Intelligence in Medical Imaging (CLAIM): 2024 Update. Radiology: Artificial Intelligence. 2024;6(4):e240300.",
+   "zhTitle": "医学影像人工智能检查清单（CLAIM）：2024 更新版"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "NMR 相控阵列",
+   "en": "Roemer P. B., Edelstein W. A., Hayes C. E., Souza S. P., Mueller O. M. The NMR phased array. Magnetic Resonance in Medicine. 1990;16(2):192–225.",
+   "zhTitle": "NMR 相控阵列"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "Pulseq：一个快速、与硬件无关的脉冲序列原型框架",
+   "en": "Layton Kelvin J., Kroboth Stefan, Jia Feng, et al. Pulseq: A rapid and hardware-independent pulse sequence prototyping framework. Magnetic Resonance in Medicine. 2017;77(4):1544-1552.",
+   "zhTitle": "Pulseq：一个快速、与硬件无关的脉冲序列原型框架"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "SENSE：快速 MRI 的灵敏度编码",
+   "en": "Pruessmann Klaas P., Weiger Markus, Scheidegger Markus B., Boesiger Peter. SENSE: Sensitivity encoding for fast MRI. Magnetic Resonance in Medicine. 1999;42(5):952–962.",
+   "zhTitle": "SENSE：快速 MRI 的灵敏度编码"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "ESPIRiT——自校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇处",
+   "en": "Uecker Martin, Lai Peng, Murphy Mark J., et al. ESPIRiT—an eigenvalue approach to autocalibrating parallel MRI: Where SENSE meets GRAPPA. Magnetic Resonance in Medicine. 2014;71(3):990-1001.",
+   "zhTitle": "ESPIRiT——自校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇处"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "title": "Sparse MRI：压缩感知在快速 MR 成像中的应用",
+   "en": "Lustig Michael, Donoho David, Pauly John M. Sparse MRI: The application of compressed sensing for rapid MR imaging. Magnetic Resonance in Medicine. 2007;58(6):1182–1195.",
+   "zhTitle": "Sparse MRI：压缩感知在快速 MR 成像中的应用"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "title": "伯克利高级重建工具箱（BART）",
+   "en": "Uecker Martin, Ong Frank, Tamir Jonathan I., et al. Berkeley Advanced Reconstruction Toolbox. In: Proceedings of the International Society for Magnetic Resonance in Medicine 23:2486; 2015.",
+   "zhTitle": "伯克利高级重建工具箱（BART）"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "title": "fastMRI：一个公开的原始 k 空间与 DICOM 膝关节数据集，用于机器学习加速 MR 图像重建",
+   "en": "Knoll Florian, Zbontar Jure, Sriram Anuroop, et al. fastMRI: A Publicly Available Raw k-Space and DICOM Dataset of Knee Images for Accelerated MR Image Reconstruction Using Machine Learning. Radiology: Artificial Intelligence. 2020;2(1):e190007.",
+   "zhTitle": "fastMRI：一个公开的原始 k 空间与 DICOM 膝关节数据集，用于机器学习加速 MR 图像重建"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "title": "端到端变分网络用于加速 MRI 重建",
+   "en": "Sriram Anuroop, Zbontar Jure, Murrell Tullie, et al. End-to-End Variational Networks for Accelerated MRI Reconstruction. In: Medical Image Computing and Computer Assisted Intervention – MICCAI 2020:64–73; 2020.",
+   "zhTitle": "端到端变分网络用于加速 MRI 重建"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "title": "MR 弥散张量谱与成像",
+   "en": "Basser Peter J., Mattiello James, LeBihan Denis. MR diffusion tensor spectroscopy and imaging. Biophysical Journal. 1994;66(1):259–267.",
+   "zhTitle": "MR 弥散张量谱与成像"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "title": "DTI 参数不确定性估计的多种自助法比较",
+   "en": "Chung S. W., Lu Ying, Henry Roland G. Comparison of bootstrap approaches for estimation of uncertainties of DTI parameters. NeuroImage. 2006;33(2):531–541.",
+   "zhTitle": "DTI 参数不确定性估计的多种自助法比较"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "title": "MRFoundry 参考文献索引",
+   "en": "Wang Ke. MRFoundry reference index https://github.com/KeWang0622/MRFoundry/blob/ea99d064a1d57956f9568c2fc45c61419029d9f5/REFERENCES.md.Accessed November 4, 2026; 2026.",
+   "zhTitle": "MRFoundry 参考文献索引"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "title": "Skills：开放 Agent 技能工具",
+   "en": "Vercel . Skills: the open agent skills tool https://github.com/vercel-labs/skills.Accessed November 3, 2026.",
+   "zhTitle": "Skills：开放 Agent 技能工具"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "title": "MRFoundry 应用安装指南",
+   "en": "Wang Ke. MRFoundry application setup guide https://github.com/KeWang0622/MRFoundry/blob/ea99d064a1d57956f9568c2fc45c61419029d9f5/skills/mri-research/references/tool-setup.md.Accessed November 4, 2026; 2026.",
+   "zhTitle": "MRFoundry 应用安装指南"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "title": "为 MRFoundry 贡献",
+   "en": "Wang Ke. Contributing to MRFoundry https://github.com/KeWang0622/MRFoundry/blob/ea99d064a1d57956f9568c2fc45c61419029d9f5/CONTRIBUTING.md.Accessed November 4, 2026; 2026.",
+   "zhTitle": "为 MRFoundry 贡献"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "title": "用 NumPy 做数组编程",
+   "en": "Harris Charles R., Millman K. Jarrod, van der Walt Stéfan J., et al. Array programming with NumPy. Nature. 2020;585(7825):357–362.",
+   "zhTitle": "用 NumPy 做数组编程"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "title": "SciPy 1.0：Python 中的基础科学计算算法",
+   "en": "Virtanen Pauli, Gommers Ralf, Oliphant Travis E., et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nature Methods. 2020;17(3):261–272.",
+   "zhTitle": "SciPy 1.0：Python 中的基础科学计算算法"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "title": "Matplotlib：二维绘图环境",
+   "en": "Hunter John D. Matplotlib: A 2D Graphics Environment. Computing in Science & Engineering. 2007;9(3):90–95.",
+   "zhTitle": "Matplotlib：二维绘图环境"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "title": "基于黄金比例的时变 MRI 最优径向剖面排序",
+   "en": "Winkelmann Stefanie, Schaeffter Tobias, Koehler Thomas, Eggers Holger, Doessel Olaf. An optimal radial profile order based on the Golden Ratio for time-resolved MRI. IEEE Transactions on Medical Imaging. 2007;26(1):68–76.",
+   "zhTitle": "基于黄金比例的时变 MRI 最优径向剖面排序"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "title": "M4Raw：面向低场 MRI 研究的多对比、多次重复、多通道 MRI k 空间数据集",
+   "en": "Lyu Mengye, Mei Lifeng, Huang Shoujin, et al. M4Raw: A multi-contrast, multi-repetition, multi-channel MRI k-space dataset for low-field MRI research. Scientific Data. 2023;10:264.",
+   "zhTitle": "M4Raw：面向低场 MRI 研究的多对比、多次重复、多通道 MRI k 空间数据集"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "title": "M4Raw（V1.6 数据发布，CC BY 4.0）",
+   "en": "Lyu Mengye, Mei Lifeng, Huang Shoujin, et al. M4Raw: A multi-contrast, multi-repetition, multi-channel MRI k-space dataset for low-field MRI research [V1.6] Zenodo.CC BY 4.0; accessed November 3, 2026; 2023.",
+   "zhTitle": "M4Raw（V1.6 数据发布，CC BY 4.0）"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "title": "h5py 3.16.0 文档",
+   "en": "h5py contributors . h5py 3.16.0 documentation https://docs.h5py.org/.Accessed November 3, 2026.",
+   "zhTitle": "h5py 3.16.0 文档"
+  },
+  {
+   "id": "bib.r42",
+   "num": 42,
+   "title": "M4Raw Brain 的 H5 格式约定（v1.6）",
+   "en": "Lyu Mengye, M4Raw contributors . M4Raw Brain H5 contract https://huggingface.co/datasets/mylyu/M4Raw_brain/blob/v1.6.0/H5_FORMAT.md.Release v1.6.0 format documentation. Accessed November 3, 2026; 2026.",
+   "zhTitle": "M4Raw Brain 的 H5 格式约定（v1.6）"
+  },
+  {
+   "id": "bib.r43",
+   "num": 43,
+   "title": "SigPy 的 L1WaveletRecon 实现",
+   "en": "SigPy contributors . SigPy L1WaveletRecon implementation https://github.com/mikgroup/sigpy/blob/v0.1.27/sigpy/mri/app.py.Version 0.1.27; db4 default and inverse objective. Accessed November 3, 2026.",
+   "zhTitle": "SigPy 的 L1WaveletRecon 实现"
+  },
+  {
+   "id": "bib.r44",
+   "num": 44,
+   "title": "PyWavelets：一个用于小波分析的 Python 包",
+   "en": "Lee Gregory R., Gommers Ralf, Waselewski Filip, Wohlfahrt Kai, O'Leary Aaron. PyWavelets: A Python package for wavelet analysis. Journal of Open Source Software. 2019;4(36):1237.",
+   "zhTitle": "PyWavelets：一个用于小波分析的 Python 包"
+  },
+  {
+   "id": "bib.r45",
+   "num": 45,
+   "title": "MRFoundry：受评测的代码快照（2026-10-31 冻结）",
+   "en": "Wang Ke. MRFoundry: evaluated code snapshot https://github.com/KeWang0622/MRFoundry/tree/bd49b9556146bcd70ab1026c52d67713f4cf2e7f.Frozen evaluated source snapshot bd49b9556146bcd70ab1026c52d67713f4cf2e7f, 31 October 2026; 2026.",
+   "zhTitle": "MRFoundry：受评测的代码快照（2026-10-31 冻结）"
+  },
+  {
+   "id": "bib.r46",
+   "num": 46,
+   "title": "Self-Refine：用自我反馈做迭代精修",
+   "en": "Madaan Aman, Tandon Niket, Gupta Prakhar, et al. Self-Refine: Iterative Refinement with Self-Feedback. In: Oh A., Naumann T., Globerson A., Saenko K., Hardt M., Levine S., eds. Advances in Neural Information Processing Systems, 36:46534–46594. Curran Associates, Inc.; 2023.",
+   "zhTitle": "Self-Refine：用自我反馈做迭代精修"
+  },
+  {
+   "id": "bib.r47",
+   "num": 47,
+   "title": "Reflexion：带语言强化学习的语言 Agent",
+   "en": "Shinn Noah, Cassano Federico, Gopinath Ashwin, Narasimhan Karthik, Yao Shunyu. Reflexion: language agents with verbal reinforcement learning. In: Oh A., Naumann T., Globerson A., Saenko K., Hardt M., Levine S., eds. Advances in Neural Information Processing Systems, 36:8634–8652. Curran Associates, Inc.; 2023.",
+   "zhTitle": "Reflexion：带语言强化学习的语言 Agent"
+  },
+  {
+   "id": "bib.r48",
+   "num": 48,
+   "title": "MRFoundry 交互式教程",
+   "en": "Wang Ke. MRFoundry interactive tutorial https://kewang0622.github.io/slides/mrfoundry/.Accessed November 3, 2026.",
+   "zhTitle": "MRFoundry 交互式教程"
+  },
+  {
+   "id": "bib.r49",
+   "num": 49,
+   "title": "高角分辨率弥散 MRI（Stanford HARDI 数据）",
+   "en": "Rokem Ariel, Yeatman Jason, Pestilli Franco, Wandell Brian. High angular resolution diffusion MRI Stanford Digital Repository. https://purl.stanford.edu/yx282xq2090.Open Data Commons Public Domain Dedication and License 1.0. Accessed October 28, 2026; 2013.",
+   "zhTitle": "高角分辨率弥散 MRI（Stanford HARDI 数据）"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话主张与证据强度",
+   "text": "全篇只有一个可检验的主张：**把 MRI 领域的约定与检查写成可读的技能文件，能让现有 Agent 完成更多任务**。支撑它的是 240 对 Core（67.5% → 78.3%，95% CI 0.8–21.2）与 134 对 Hard（36.6% → 44.8%，CI −3.9–19.7）。注意两点：Hard 的区间跨零；分母是作者自选、以合成为主的任务，不是真实临床科研任务。"
+  },
+  {
+   "after": "S1.p3",
+   "title": "它把自己定义为「知识层」，不是「控制器」",
+   "text": "论文两次强调 execution and recovery remain the host's responsibility。这是与 BCER（编译 + 产物绑定 + 有界回退）与 Dx-Rx（不可变版本 + 回退）最关键的分野：MRFoundry 不接管执行，只提供说明、参考与辅助脚本。好处是能插进任何宿主；代价是执行层面的可靠性不在它手里，也就无法在它的评测里体现。"
+  },
+  {
+   "after": "S2.1.1.p2",
+   "title": "技能划分本身就是方法论",
+   "text": "把「重建」与「深度学习重建」拆成两个技能，而不是合为一个，意味着作者认为这两类工作的**检查点不同**：前者关心编码模型与坐标约定，后者关心训练/验证划分与基线。表 1 的第三列写的是「参考入口」而不是「工具」，也说明这些文件的目标是让人能追溯依据。"
+  },
+  {
+   "after": "S2.2.p1",
+   "title": "195 / 256 是一个反例式的数字",
+   "text": "图 2 里那块灰底文字常被误读成「通用规则」。正文（§3.3）明确说：它的可复用说明只是「构造掩膜前先核实坐标轴与采集支撑区」，而 195 与 256 这两个具体维度必须留在原始证据上。这是全文对「经验如何变成指导」最具体的一次示范：**抽象的是动作，不是数值**。"
+  },
+  {
+   "after": "S2.5.p2",
+   "title": "配对设计的关键在「同一套检查」",
+   "text": "两侧用同一批冻结的自动检查判分，检查独立于 Agent 自己写的报告（包括导出的序列、数值输出、代码与对结果的表述），且没有 LLM 评委。这避免了「Agent 自评通过」这一类最常见的污染，也是我们做质检 Agent 评测时可以直接借的协议。"
+  },
+  {
+   "after": "S2.4.1.p1",
+   "title": "为什么序列示例的审计发生在事后",
+   "text": "补充材料 C.1 与图注都说：构建/仿真发生在 2026-09-23，技能阅读是 10-28 对未改动产物的后续审计。也就是说这一次运行**不是**「技能指导下的构建」，而是「技能指导下的复查」。作者主动写明这点，是因为如果把它说成前者，就是在给技能包记一份它没出的力。"
+  },
+  {
+   "after": "S3.2.p2",
+   "title": "这篇最值得学的一句结论",
+   "text": "「the revision reduced magnitude discrepancy relative to SENSE, while zero-filled RSS remained closer to the noisy reference and measurement residuals remained unresolved」——一次修改让图像更像参考，却让已采样残差上升、并且仍不如零填充贴近含噪源。作者没有把这次修改包装成成功，而是把三个口径同时摆出来。这正是「物理可验证」报告该有的样子。"
+  },
+  {
+   "after": "S3.4.p1",
+   "title": "10.8 个百分点在 24 类任务上是什么形状",
+   "text": "表 2 显示多数模型的 Core 计数提升正好是 3 个任务（24 类里的 3 类），188−162=26 也大致等于 10 个模型各多完成 2–4 个任务之和。所以正确的说法是「普遍小幅正」，不是「某些模型大幅受益」。这与「技能提供的是约定与检查、不是新能力」的解释一致。"
+  },
+  {
+   "after": "S4.3.p2",
+   "title": "作者自己列出的六条硬伤",
+   "text": "① 任务由 Agent 撰写、Core 与开发任务同构、外部专家评审不完整；② 自动检查评的是产物而非科研判断；③ 有一个 Hard 子检查接受了零填充重建；④ 每个组合只跑一次，重复性未测；⑤ 标称推理档位不等于厂商预算一致；⑥ 历史模型快照与逐次资源记录不可得。这六条里，第 ③ 与第 ⑤ 对我们最有用——它们说明「检查本身也要被检查」。"
+  },
+  {
+   "after": "SI.C.2.p2",
+   "title": "表 S4 里最像我们自己工作的一行",
+   "text": "「留出源残差」从 103.11 降到 85.72（110 行）与 202.50 降到 91.38（67 行），说明 L1 确实让未参与求解的测量更一致。但它不是 k 空间留出残差的完整版本：留出行是在回顾性掩膜上选的，不是独立采集的留出，也没有做噪声预白化。这正是我们要往前推的那一步。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "技能（skill）",
+    "一个 Markdown 文件（SKILL.md）加可选 references/ 与 scripts/，开头写「何时使用」，正文写决策要点并链接来源。装进宿主后由 Agent 自己决定读不读。"
+   ],
+   [
+    "宿主（host）",
+    "运行 Agent 的程序，论文用 Claude Code 与 Codex 作例子。技能由宿主注入上下文，执行与故障恢复也由宿主负责。"
+   ],
+   [
+    "项目记忆（.mrfoundry/）",
+    "项目本地的笔记本：INDEX.md、preferences.md、environment.md、runs/、lessons.md。默认被 .gitignore 排除，不自动公开。"
+   ],
+   [
+    "带证据的经验（evidence-linked lesson）",
+    "一条记录，含观察、支撑证据、适用范围、重新验证条件。冲突证据可以收窄或取代它，但原记录保留。"
+   ],
+   [
+    "冻结快照（frozen snapshot）",
+    "受评测的 MRFoundry 版本 bd49b955（2026-10-31）。Core 实例打开前就固定，后来的 Hard 任务没有用来改它。"
+   ],
+   [
+    "Core / Hard",
+    "Core：24 类任务 × 10 个模型 = 240 对；Hard：3 个模型 × 15 类 × 2 实例 = 90 对，加 4 个模型 × 11 类 × 1 实例 = 44 对。"
+   ],
+   [
+    "全部检查通过（all checks passed）",
+    "完成口径：每一个冻结的自动检查都通过，包括导出文件可读、数值在容差内、代码可运行、报告中的说法与所给结果一致。"
+   ],
+   [
+    "双向聚类自助法（two-way cluster bootstrap）",
+    "同时按任务类型与模型标签重采样，4,000 次、种子 0，得到的是「对所选手册面板的敏感性」区间，不是对总体的推断。"
+   ],
+   [
+    "采集支撑区（acquired support）",
+    "实际采集到的 k 空间行/列集合，与「存储网格」不同。M4Raw 这个切片存 256 列、实际采集 195 行，加速倍数的分母必须用后者。"
+   ],
+   [
+    "留出源残差（withheld-source residual）",
+    "在回顾性掩膜之外、仍属实测的 k 空间行上计算的数据残差。这些行不进入求解，因此可以用来检验「重建是否只是拟合了参与求解的数据」。"
+   ]
+  ],
+  "derivation": {
+   "latex": "\\mathrm{CR}_{\\text{with}} - \\mathrm{CR}_{\\text{without}} = \\frac{188}{240}-\\frac{162}{240}=0.108,\\qquad \\Delta_{\\text{pair}}=\\frac{1}{N}\\sum_{i=1}^{N}\\big(c_i^{\\text{with}}-c_i^{\\text{without}}\\big),\\ c_i\\in\\{0,1\\}",
+   "steps": [
+    "第一项是论文报告的主效应：有技能 188/240、无技能 162/240，差 0.108，即 +10.8 个百分点。",
+    "第二项是它的配对等价写法：每一对 $i$ 只有四种结果，$(1,0)$ 记为「仅有」、$(0,1)$ 记为「仅无」、$(1,1)$ 与 $(0,0)$ 相消。",
+    "所以 +10.8 个百分点等价于 $(39-13)/240=26/240$——正是表 2「不一致对 39 / 13」那一行。Hard 同理：$(20-9)/134=8.2$ 个百分点。",
+    "区间不是对 240 个独立样本算的：它按「任务类型」与「模型标签」两向重采样，因此反映的是「换一批任务/模型会怎样」，而不是「同分布里再抽 240 次」。"
+   ],
+   "caution": "这个式子只解释「完成率差」怎么来，不解释「为什么完成」。而且「完成」= 全部自动检查通过，检查本身的正确性（例如那条接受零填充重建的子检查）不在这个指标里。"
+  }
+ }
+}

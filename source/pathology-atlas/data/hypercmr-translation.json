@@ -1,0 +1,1248 @@
+{
+  "meta": {
+    "title": "HyperCMR: Enhanced Multi-Contrast CMR Reconstruction with Eagle Loss",
+    "titleZh": "HyperCMR：用 Eagle 损失增强多对比度心脏磁共振重建",
+    "subtitleZh": "HyperCMR: Enhanced Multi-Contrast CMR Reconstruction with Eagle Loss",
+    "doi": "10.1007/978-3-031-87756-8_15",
+    "pages": 12,
+    "venue": "STACOM 2024（MICCAI 2024 卫星 workshop），Lecture Notes in Computer Science，2025 年出版，pp. 152–163",
+    "affiliation": "伊斯坦布尔理工大学计算机工程系 / ITU 人工智能与数据工程系 / 特文特大学应用数学系",
+    "authors": [
+      {
+        "name": "Ruru Xu",
+        "zh": "徐如如（Ruru Xu）"
+      },
+      {
+        "name": "Caner Özer",
+        "zh": "Caner Özer"
+      },
+      {
+        "name": "Ilkay Oksuz",
+        "zh": "Ilkay Oksuz"
+      }
+    ],
+    "license": "arXiv.org perpetual non-exclusive license（arXiv v1）",
+    "links": [
+      {
+        "label": "arXiv v1（2410.03624）",
+        "href": "https://arxiv.org/abs/2410.03624"
+      },
+      {
+        "label": "arXiv v1 PDF",
+        "href": "https://arxiv.org/pdf/2410.03624v1"
+      },
+      {
+        "label": "Springer 正式版（DOI）",
+        "href": "https://doi.org/10.1007/978-3-031-87756-8_15"
+      },
+      {
+        "label": "代码 Ruru-Xu/HyperCMR",
+        "href": "https://github.com/Ruru-Xu/HyperCMR"
+      }
+    ],
+    "provenance": "本页逐段对照 arXiv v1 PDF（2024-10-04，12 页含补充材料）与作者 LaTeX 源码；正式版卷期页码来自 Crossref（DOI 10.1007/978-3-031-87756-8_15，LNCS，pp. 152–163）。原文本身没有给公式编号，本页按出现顺序编为式 (1)–(6)，并逐条标明哪些是原文原式、哪些是本站按正文与代码写全的显式形式。"
+  },
+  "stats": {
+    "units": 78,
+    "prose": 44,
+    "headings": 20,
+    "paragraphs": 44,
+    "equations": 6,
+    "figures": 5,
+    "tables": 2,
+    "algorithms": 1,
+    "references": 11,
+    "footnotes": 0,
+    "notes": 7,
+    "figureLabels": 0,
+    "tableRows": 14
+  },
+  "units": [
+    {
+      "id": "abstract-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "abstract",
+      "en": "Abstract",
+      "zh": "摘要"
+    },
+    {
+      "id": "abstract.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Accelerating image acquisition for cardiac magnetic resonance imaging (CMRI) is a critical task. CMRxRecon2024 challenge aims to set the state of the art for multi-contrast CMR reconstruction. This paper presents HyperCMR, a novel framework designed to accelerate the reconstruction of multi-contrast cardiac magnetic resonance (CMR) images. HyperCMR enhances the existing PromptMR model by incorporating advanced loss functions, notably the innovative Eagle Loss, which is specifically designed to recover missing high-frequency information in undersampled k-space. Extensive experiments conducted on the CMRxRecon2024 challenge dataset demonstrate that HyperCMR consistently outperforms the baseline across multiple evaluation metrics, achieving superior SSIM and PSNR scores.",
+      "zh": "加速心脏磁共振成像（CMRI）的图像采集是一项关键任务。CMRxRecon2024 挑战赛旨在确立多对比度 CMR 重建的最先进水平。本文提出 HyperCMR，一个专为加速多对比度心脏磁共振（CMR）图像重建而设计的新框架。HyperCMR 在现有 PromptMR 模型基础上引入更先进的损失函数，尤其是专门用于恢复欠采样 k 空间中所缺失高频信息的创新性 Eagle Loss。在 CMRxRecon2024 挑战赛数据集上进行的大量实验表明，HyperCMR 在多项评价指标上稳定优于基线，取得更高的 SSIM 与 PSNR。"
+    },
+    {
+      "id": "abstract.keywords",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Keywords: Cardiac MRI · Multi-Modality · Reconstruction · Deep Learning.",
+      "zh": "关键词：心脏 MRI · 多模态 · 重建 · 深度学习。"
+    },
+    {
+      "id": "S1-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S1",
+      "en": "1 Introduction",
+      "zh": "1 引言"
+    },
+    {
+      "id": "S1.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Multi-contrast cardiac magnetic resonance (CMR) imaging is a crucial tool for comprehensive cardiac assessment, providing detailed insights into cardiac structure and function across various contrast levels. Each contrast-weighted image—such as Cine, Aorta, Mapping, and Tagging—emphasizes different aspects of cardiac physiology, making them indispensable for accurate diagnosis. However, acquiring these images typically requires extended scan times, increasing patient discomfort and leading to more motion artifacts, complicating the reconstruction process [2]. Reconstructing multi-contrast CMR images from undersampled k-space data is particularly challenging because it requires the preservation of intricate details specific to each contrast, despite their distinct characteristics. For example, Cine imaging captures the dynamic motion of the heart, Aorta imaging focuses on the vascular wall, and Mapping requires a precise depiction of myocardial tissue properties. These varying demands make it difficult to design a universal reconstruction model that performs well across multiple modalities. Traditional methods often compromise on essential details required for certain contrasts or struggle to generalize across different contrast types [1].",
+      "zh": "多对比度心脏磁共振（CMR）成像是全面评估心脏的关键工具，能在不同对比度层面提供关于心脏结构与功能的细致信息。每一幅对比度加权图像——例如 Cine、Aorta、Mapping 与 Tagging——都强调心脏生理的不同侧面，因而对准确诊断不可或缺。然而，采集这些图像通常需要较长的扫描时间，增加患者不适并带来更多运动伪影，使重建过程更复杂 [2]。从欠采样 k 空间数据重建多对比度 CMR 图像尤其困难，因为它要求在各类对比度特性各异的前提下，仍保留每种对比度特有的精细细节。举例来说，Cine 成像捕捉心脏的动态运动，Aorta 成像关注血管壁，Mapping 则需要精确刻画心肌组织特性。这些彼此不同的需求使得设计一个能在多种模态上都表现良好的通用重建模型十分困难。传统方法往往在某些对比度所需的关键细节上做出妥协，或难以泛化到不同对比度类型 [1]。"
+    },
+    {
+      "id": "S1.p2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "To address these limitations, we introduce HyperCMR, a novel framework specifically designed to handle the complexities of multi-contrast CMR reconstruction. HyperCMR builds upon existing deep learning techniques, incorporating substantial innovations to tackle the challenges inherent in multi-contrast imaging. A key enhancement is the integration of a specialized loss function, Eagle Loss [7], engineered to recover the high-frequency information in undersampled k-space.",
+      "zh": "为应对这些局限，我们提出 HyperCMR，一个专为处理多对比度 CMR 重建复杂性而设计的新框架。HyperCMR 建立在已有深度学习技术之上，并引入实质性的改进来应对多对比度成像固有的挑战。一项关键增强是集成了一种专门的损失函数 Eagle Loss [7]，它被设计用来恢复欠采样 k 空间中的高频信息。"
+    },
+    {
+      "id": "S1.p3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Recent advances in deep learning have demonstrated the feasibility of reconstructing CMR images from undersampled k-space data [4][3][10][11]. However, these methods often struggle to balance global structural coherence with preserving local details across different contrast modalities. In contrast, HyperCMR not only achieves this delicate balance but also delivers superior reconstruction performance across multiple modalities, providing a robust and effective solution for multi-contrast CMR reconstruction.",
+      "zh": "深度学习的最新进展已经证明，从欠采样 k 空间数据重建 CMR 图像是可行的 [4][3][10][11]。但这些方法往往难以在不同对比度模态之间同时兼顾全局结构一致性与局部细节保留。相比之下，HyperCMR 不仅实现了这一微妙的平衡，还在多种模态上给出更好的重建性能，为多对比度 CMR 重建提供了一个稳健而有效的方案。"
+    },
+    {
+      "id": "S2-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S2",
+      "en": "2 Datasets",
+      "zh": "2 数据集"
+    },
+    {
+      "id": "S2.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2",
+      "en": "2.1 Data and Task Description",
+      "zh": "2.1 数据与任务描述"
+    },
+    {
+      "id": "S2.1.p1",
+      "kind": "paragraph",
+      "section": "S2",
+      "en": "The CMRxRecon2024 challenge [8] provides the multi-contrast k-space data utilized in this paper. The dataset is divided into training, validation, and test sets, each containing different anatomical views and contrast settings.",
+      "zh": "本文使用的多对比度 k 空间数据由 CMRxRecon2024 挑战赛 [8] 提供。数据集划分为训练集、验证集与测试集，各自包含不同的解剖视图与对比度设置。"
+    },
+    {
+      "id": "S2.1.p2",
+      "kind": "paragraph",
+      "section": "S2",
+      "en": "The training set includes various CMR modalities, such as Cine (196 subjects), Aorta (154 subjects), Mapping (193 subjects), and Tagging (143 subjects), each with distinct imaging characteristics that highlight different aspects of cardiac anatomy and function. Additionally, the validation and test sets introduce two previously unseen contrast modalities: Flow2d and BlackBlood, further increasing the complexity of the reconstruction task. Each modality in the validation and test sets contains data from 60 subjects.",
+      "zh": "训练集包含多种 CMR 模态，例如 Cine（196 名受试者）、Aorta（154 名）、Mapping（193 名）与 Tagging（143 名），每种模态都有鲜明的成像特性，突出心脏解剖与功能的不同侧面。此外，验证集与测试集引入了两种此前未见过的对比度模态：Flow2d 与 BlackBlood，进一步提高了重建任务的复杂度。验证集与测试集中每种模态都包含 60 名受试者的数据。"
+    },
+    {
+      "id": "S2.1.p3",
+      "kind": "paragraph",
+      "section": "S2",
+      "en": "The primary objective of this challenge is to develop a contrast-general model capable of delivering high-quality image reconstruction from highly accelerated, uniformly undersampled k-space data. HyperCMR is specifically designed to address this challenge by improving the reconstruction quality across these different modalities. The inclusion of unseen contrasts in the validation and test sets underscores the importance of generalization in model performance, which is a central focus of the HyperCMR framework.",
+      "zh": "这项挑战赛的主要目标是开发一个对比度通用的模型，能够从高度加速、均匀欠采样的 k 空间数据中给出高质量的图像重建。HyperCMR 正是为此而设计，通过提升在这些不同模态上的重建质量来应对该挑战。验证集与测试集中纳入未见过的对比度，凸显了模型性能泛化能力的重要性，而这正是 HyperCMR 框架的核心关注点。"
+    },
+    {
+      "id": "S2.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2",
+      "en": "2.2 Datasets processing and Training idea",
+      "zh": "2.2 数据处理与训练思路"
+    },
+    {
+      "id": "S2.2.p1",
+      "kind": "paragraph",
+      "section": "S2",
+      "en": "Based on different modalities (aorta_sag, aorta_tra, cine_lax, cine_sax, cine_lvot, T1map, T2map, tagging) and different sizes (cine_lax includes two sizes: [:, :, :, 204, 448] and [:, :, :, 168, 448]. cine_sax includes three sizes: [:, :, :, 246, 512], [:, :, :, 162, 512] and [:, :, :, 204, 512]), we divide the dataset into 11 groups to facilitate us to set different batch sizes for training. The training process is shown in Algorithm 1.",
+      "zh": "按照不同模态（aorta_sag、aorta_tra、cine_lax、cine_sax、cine_lvot、T1map、T2map、tagging）与不同尺寸（cine_lax 含两种尺寸：[:, :, :, 204, 448] 与 [:, :, :, 168, 448]；cine_sax 含三种尺寸：[:, :, :, 246, 512]、[:, :, :, 162, 512] 与 [:, :, :, 204, 512]），我们把数据集划分为 11 个分组，以便为训练设置不同的批大小。训练流程见算法 1。"
+    },
+    {
+      "id": "A1",
+      "kind": "algorithm",
+      "section": "S2",
+      "en": "跨模态分组的训练流程",
+      "zh": "算法 1"
+    },
+    {
+      "id": "S3-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S3",
+      "en": "3 Methods",
+      "zh": "3 方法"
+    },
+    {
+      "id": "S3.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S3",
+      "en": "3.1 Enhancing PromptMR: The Development of HyperCMR",
+      "zh": "3.1 增强 PromptMR：HyperCMR 的构建"
+    },
+    {
+      "id": "F1",
+      "kind": "figure",
+      "section": "S3",
+      "en": "图 1：HyperCMR 框架概览。我们的流程包括生成敏感度图，以及用 PromptUnet 生成修复后的 k 空间。",
+      "zh": "图 1"
+    },
+    {
+      "id": "S3.1.p1",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "The HyperCMR framework builds upon the established PromptMR [9] model. PromptMR is particularly effective in restoring missing information in the low-frequency regions of undersampled k-space, which contributes significantly to the overall structural integrity of the reconstructed images. However, it struggles with the recovery of high-frequency details, which are crucial for preserving the finer structures and textures in CMR images. High-frequency components typically encode critical information such as sharp edges and intricate patterns, which are vital for accurate and detailed cardiac assessment. To address this limitation, HyperCMR introduces several key enhancements, utilizing a combination of loss functions specifically designed to recover high-frequency information from undersampled k-space. By optimizing the model's ability to focus on both low- and high-frequency regions, HyperCMR achieves a more balanced and comprehensive reconstruction performance.",
+      "zh": "HyperCMR 框架建立在已有 PromptMR [9] 模型之上。PromptMR 在恢复欠采样 k 空间低频区域中缺失的信息方面尤为有效，这对重建图像的整体结构完整性贡献很大。然而，它在恢复高频细节方面较为吃力，而这些细节对于保留 CMR 图像中更精细的结构与纹理至关重要。高频分量通常编码着锐利边缘与复杂图案等关键信息，这些对准确而细致的心脏评估不可或缺。为突破这一局限，HyperCMR 引入若干关键增强，利用一组专门为从欠采样 k 空间恢复高频信息而设计的损失函数。通过优化模型同时关注低频与高频区域的能力，HyperCMR 实现了更均衡、更全面的重建性能。"
+    },
+    {
+      "id": "S3.1.p2",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "As illustrated in Figure 1, the HyperCMR framework leverages the temporal similarity of information by connecting slices from two adjacent time frames. With the inclusion of 10 coils, the input data format expands to 50 channels, ultimately producing a single-channel reconstructed image. The process begins by fixing 16 lines of k-space data, which are subsequently used to estimate sensitivity maps through SensNet. An initial reconstruction is performed using the inverse Fast Fourier Transform (iFFT), and the resulting image, combined with the sensitivity maps, undergoes Root Sum of Squares (RSS) calculation to yield an initial image reconstruction. This image is then refined using the PromptUnet model, which is central to both the HyperCMR and PromptMR pipelines.",
+      "zh": "如图 1 所示，HyperCMR 框架通过连接相邻两个时间帧的切片来利用信息的时间相似性。在包含 10 个线圈的情况下，输入数据格式扩展为 50 个通道，最终产生单通道的重建图像。流程首先固定 16 行 k 空间数据，随后用这些数据经 SensNet 估计敏感度图。接着用逆快速傅里叶变换（iFFT）做一次初始重建，所得图像与敏感度图结合后做平方和开根（RSS）计算，得到初始图像重建。该图像随后由 PromptUnet 模型精修，这一模型是 HyperCMR 与 PromptMR 两条流程共同的核心。"
+    },
+    {
+      "id": "S3.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S3",
+      "en": "3.2 Loss Functions",
+      "zh": "3.2 损失函数"
+    },
+    {
+      "id": "S3.2.p1",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Our approach incorporates a set of advanced loss functions, each meticulously selected and weighted to balance the diverse aspects of CMR image reconstruction:",
+      "zh": "我们的方法采用一组更先进的损失函数，每一项都经过细致挑选与加权，以平衡 CMR 图像重建的不同方面："
+    },
+    {
+      "id": "S3.2.p2",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Data Fidelity Loss (k-space domain, α1 = 1.0): This loss ensures that the repaired k-space data closely matches the fully-sampled ground truth, focusing on the accurate recovery of k-space information.",
+      "zh": "数据保真损失（k 空间域，α1 = 1.0）：该损失确保修复后的 k 空间数据与全采样真值紧密吻合，着眼于 k 空间信息的准确恢复。"
+    },
+    {
+      "id": "eq1",
+      "kind": "equation",
+      "num": 1,
+      "section": "S3",
+      "latex": "L_{\\mathrm{fidelity}} = \\left\\lVert k_{\\mathrm{pred}} - k_{\\mathrm{fully}} \\right\\rVert_2^2",
+      "note": "$k_{\\mathrm{pred}}$ 是网络修复出的 k 空间，$k_{\\mathrm{fully}}$ 是全采样真值。原文就是这个式子；但代码里实际比较的是两者归一化后的**幅度**（丢掉相位），见第 5 节。",
+      "en": "L_{fidelity} = ||k_{pred} - k_{fully}||_2^2",
+      "zh": "$k_{\\mathrm{pred}}$ 是网络修复出的 k 空间，$k_{\\mathrm{fully}}$ 是全采样真值。",
+      "aliases": [
+        "eq1"
+      ]
+    },
+    {
+      "id": "S3.2.p3",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "SSIM Loss (image domain, α2 = 1.0): This component promotes structural similarity between the reconstructed image and the ground truth, ensuring perceptual quality and structural integrity.",
+      "zh": "SSIM 损失（图像域，α2 = 1.0）：该分量促进重建图像与真值之间的结构相似性，保证感知质量与结构完整性。"
+    },
+    {
+      "id": "eq2",
+      "kind": "equation",
+      "num": 2,
+      "section": "S3",
+      "latex": "L_{\\mathrm{recons\\_ssim}} = 1 - \\mathrm{SSIM}\\left(\\mathrm{img}_{\\mathrm{recons}},\\ \\mathrm{img}_{\\mathrm{fully}}\\right)",
+      "note": "结构相似度取 1 减，是因为 SSIM 越大越好、损失越小越好。代码用 `pytorch_msssim.ssim`，`data_range=1.0`，输入是逐切片 min-max 归一化后的幅度图。",
+      "en": "L_{recons_ssim} = 1 - SSIM(img_{recons}, img_{fully})",
+      "zh": "结构相似度取 1 减，是因为 SSIM 越大越好、损失越小越好。",
+      "aliases": [
+        "eq2"
+      ]
+    },
+    {
+      "id": "S3.2.p4",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Eagle Loss (image domain, α3 = 0.05): Specifically designed to enhance high-frequency detail recovery, Eagle Loss plays a crucial role in edge preservation and the accurate reconstruction of fine structures in CMR images [7].",
+      "zh": "Eagle 损失（图像域，α3 = 0.05）：专为增强高频细节恢复而设计，Eagle 损失在 CMR 图像的边缘保留与精细结构准确重建中起关键作用 [7]。"
+    },
+    {
+      "id": "eq3",
+      "kind": "equation",
+      "num": 3,
+      "section": "S3",
+      "latex": "L_{\\mathrm{eagle}} = \\sum_{d\\in\\{x,y\\}} \\left\\lVert B \\odot \\left|\\mathcal{F}\\left(V_d^{\\mathrm{pred}}\\right)\\right| - B \\odot \\left|\\mathcal{F}\\left(V_d^{\\mathrm{gt}}\\right)\\right| \\right\\rVert_1",
+      "note": "**这一式是本站按 §3.3 与代码写出的显式形式，原文此处只有一行文字**「FFT-based high-pass filter loss on variance maps」。$V_d$ 是方向 $d$ 的梯度方差图（Scharr 梯度切不重叠块取方差），$\\mathcal{F}$ 是 2D FFT，$|\\cdot|$ 取幅值，$B$ 是巴特沃斯高通权重，$\\odot$ 逐元素相乘。",
+      "en": "L_{eagle} = FFT-based high-pass filter loss on variance maps",
+      "zh": "原文此处只有一行文字描述：在方差图上做基于 FFT 的高通滤波损失。",
+      "aliases": [
+        "eq3"
+      ]
+    },
+    {
+      "id": "S3.2.p5",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "VGG Perceptual Loss (image domain, α4 = 0.1): This loss guides the network to capture higher-level perceptual features, ensuring that the reconstructed image maintains visual fidelity in comparison to the ground truth [5].",
+      "zh": "VGG 感知损失（图像域，α4 = 0.1）：该损失引导网络捕捉更高层次的感知特征，确保重建图像相对真值保持视觉保真度 [5]。"
+    },
+    {
+      "id": "eq4",
+      "kind": "equation",
+      "num": 4,
+      "section": "S3",
+      "latex": "L_{\\mathrm{vgg}} = \\sum_{l} \\left\\lVert \\mathrm{VGG}_l\\left(\\mathrm{img}_{\\mathrm{recons}}\\right) - \\mathrm{VGG}_l\\left(\\mathrm{img}_{\\mathrm{fully}}\\right) \\right\\rVert_2^2",
+      "note": "$\\mathrm{VGG}_l$ 是预训练 VGG19 第 $l$ 层特征。代码里取 `layers=[0, 5, 10, 19, 28]`，输入复制成 3 通道并归一化到 $[0,1]$。",
+      "en": "L_{vgg} = \\sum_l ||VGG_l(img_{recons}) - VGG_l(img_{fully})||_2^2",
+      "zh": "$\\mathrm{VGG}_l$ 是预训练 VGG19 第 $l$ 层的特征。",
+      "aliases": [
+        "eq4"
+      ]
+    },
+    {
+      "id": "S3.2.p6",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Regularization Loss (k-space domain, α5 = 0.01): This loss promotes sparsity and smoothness in the repaired k-space data, helping to prevent overfitting while preserving essential details [6].",
+      "zh": "正则化损失（k 空间域，α5 = 0.01）：该损失促进修复后 k 空间数据的稀疏性与平滑性，有助于防止过拟合，同时保留关键细节 [6]。"
+    },
+    {
+      "id": "eq5",
+      "kind": "equation",
+      "num": 5,
+      "section": "S3",
+      "latex": "L_{\\mathrm{reg}} = \\left\\lVert k_{\\mathrm{recons}} \\right\\rVert_1 + \\beta \\left\\lVert k_{\\mathrm{recons}} \\right\\rVert_2",
+      "note": "原文没给 $\\beta$ 的取值，代码里是 0.05（`loss_reg = torch.norm(...p=1) + 0.05 * torch.norm(...p=2)`）。注意这里两个范数都是对整个张量求和，量级随批次与分辨率变化。",
+      "en": "L_{reg} = ||k_{recons}||_1 + \\beta||k_{recons}||_2",
+      "zh": "原文没给 $\\beta$ 的取值，代码里是 0.05。",
+      "aliases": [
+        "eq5"
+      ]
+    },
+    {
+      "id": "S3.2.p7",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "The overall loss function is a weighted combination of these components:",
+      "zh": "总体损失函数是上述各分量的加权组合："
+    },
+    {
+      "id": "eq6",
+      "kind": "equation",
+      "num": 6,
+      "section": "S3",
+      "latex": "L_{\\mathrm{total}} = \\alpha_1 L_{\\mathrm{fidelity}} + \\alpha_2 L_{\\mathrm{recons\\_ssim}} + \\alpha_3 L_{\\mathrm{eagle}} + \\alpha_4 L_{\\mathrm{vgg}} + \\alpha_5 L_{\\mathrm{reg}}",
+      "note": "五项权重对应 $1.0,\\ 1.0,\\ 0.05,\\ 0.1,\\ 0.01$。代码里 $\\alpha_4$ 实际是 0.01，且 $L_{\\mathrm{eagle}}$ 是 0.6 倍裁剪区 + 0.4 倍全图两个 Eagle 值的加权和。",
+      "en": "L_{total} = \\alpha_1 L_{fidelity} + \\alpha_2 L_{recons\\_ssim} + \\alpha_3 L_{eagle} + \\alpha_4 L_{vgg} + \\alpha_5 L_{reg}",
+      "zh": "五项权重对应 $1.0,\\ 1.0,\\ 0.05,\\ 0.1,\\ 0.01$。",
+      "aliases": [
+        "eq6"
+      ]
+    },
+    {
+      "id": "S3.2.p8",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "The specific weights for each loss component were determined through extensive empirical validation. We set α1 = 1.0 and α2 = 1.0 to prioritize data fidelity and structural similarity, ensuring that the reconstructed image closely resembles the ground truth in both the k-space and image domains. The weight for Eagle Loss, α3 = 0.05, was carefully chosen to focus on high-frequency detail recovery without overshadowing the contributions of other loss components. The VGG Perceptual Loss, weighted at α4 = 0.1, is crucial for maintaining visual fidelity, particularly in capturing finer image details. Finally, the Regularization Loss, set at α5 = 0.01, helps prevent overfitting while preserving key structural details, contributing to a robust and generalizable reconstruction model.",
+      "zh": "各损失分量的具体权重经大量经验验证确定。我们取 α1 = 1.0 与 α2 = 1.0，以优先保证数据保真与结构相似性，使重建图像在 k 空间域与图像域都贴近真值。Eagle 损失的权重 α3 = 0.05 是仔细选定的，目的是聚焦高频细节恢复，同时不压过其它损失分量的作用。VGG 感知损失权重为 α4 = 0.1，对维持视觉保真度至关重要，尤其是在捕捉更细图像细节方面。最后，正则化损失设为 α5 = 0.01，有助于在保留关键结构细节的同时防止过拟合，从而得到一个稳健、可泛化的重建模型。"
+    },
+    {
+      "id": "S3.3-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S3",
+      "en": "3.3 Optimized Eagle Loss",
+      "zh": "3.3 优化后的 Eagle 损失"
+    },
+    {
+      "id": "S3.3.p1",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "In our method, we improved upon the original Eagle Loss technique described in [7] by replacing the Gaussian high-pass filter with a Butterworth high-pass filter, which preserves high-frequency information crucial for multi-contrast CMR image reconstruction. Additionally, we introduced padding and other optimizations to further enhance the performance of the loss function.",
+      "zh": "在我们的方法中，我们改进了 [7] 所描述的原始 Eagle Loss 技术：把高斯高通滤波器换成巴特沃斯高通滤波器，以保留对多对比度 CMR 图像重建至关重要的高频信息。此外，我们引入了 padding 以及其它优化，以进一步提升该损失函数的性能。"
+    },
+    {
+      "id": "F2",
+      "kind": "figure",
+      "section": "S3",
+      "en": "图 2：不同 patch 大小与截止频率对高通滤波器及所得幅值图影响的示意。所选 patch 大小 5 与截止频率 0.35 在捕捉中频与空间细节之间取得平衡，用于 HyperCMR 框架。",
+      "zh": "图 2"
+    },
+    {
+      "id": "S3.3.p2",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "As shown in Fig. 2, the effect of varying patch sizes and cutoff frequencies on the high-pass filter weights and the resulting magnitude maps within the Eagle Loss framework are as follows:",
+      "zh": "如图 2 所示，在 Eagle 损失框架内改变 patch 大小与截止频率，对高通滤波权重以及随之产生的幅值图有如下影响："
+    },
+    {
+      "id": "S3.3.p3",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Patch Size: This parameter determines the scale of features emphasized by the high-pass filter. Smaller patch sizes (e.g., 3) focus on finer details and higher frequencies, enhancing intricate structures but potentially amplifying noise. In contrast, larger patch sizes (e.g., 5) offer a broader context, capturing mid-level frequencies while preserving essential high-frequency information, thereby maintaining structural integrity with minimal noise amplification.",
+      "zh": "patch 大小：该参数决定高通滤波所强调的特征尺度。较小的 patch（例如 3）聚焦更细的细节与更高的频率，增强复杂结构，但可能放大噪声。相反，较大的 patch（例如 5）提供更宽的上下文，捕捉中频成分，同时保留关键高频信息，从而在最小化噪声放大的前提下维持结构完整性。"
+    },
+    {
+      "id": "S3.3.p4",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Cutoff Frequency: The cutoff frequency in the Butterworth filter controls the threshold for emphasizing higher frequencies. A lower cutoff frequency (e.g., 0.3) allows more high-frequency components to pass through, highlighting sharp edges and fine details, but at the cost of increased noise sensitivity. Conversely, a higher cutoff frequency (e.g., 0.4 or 0.5) suppresses very high frequencies, focusing on preserving mid-level details and reducing noise.",
+      "zh": "截止频率：巴特沃斯滤波器中的截止频率控制“强调更高频率”的门槛。较低的截止频率（例如 0.3）允许更多高频分量通过，突出锐利边缘与精细细节，代价是对噪声更敏感。相反，较高的截止频率（例如 0.4 或 0.5）压制极高频，转而侧重保留中频细节并降低噪声。"
+    },
+    {
+      "id": "S3.3.p5",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Selected Parameters: We selected a patch size of 5 and a cutoff frequency of 0.35 for their balanced performance. This combination effectively captures both mid-level and high-frequency details, yielding magnitude maps that closely resemble the ground truth. This balance ensures optimal structural preservation with minimal noise, which is crucial for high-fidelity reconstruction in the HyperCMR framework.",
+      "zh": "所选参数：我们选择 patch 大小 5 与截止频率 0.35，因为它们性能均衡。这一组合有效兼顾中频与高频细节，产生的幅值图与真值十分接近。这种平衡确保了在噪声最小的情况下实现最优的结构保留，而这正是 HyperCMR 框架中高保真重建的关键。"
+    },
+    {
+      "id": "S3.3.p6",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "The Eagle Loss process (Fig. 3), is designed to capture the structural differences between predicted and target images by focusing on their gradient information in both the x and y directions. The process begins with gradient calculation, where the predicted and target images are convolved with predefined gradient filters (Scharr kernel) to compute the horizontal (gradient_x) and vertical (gradient_y) gradients. These gradients highlight edge-like structures, which are critical for accurate image reconstruction.",
+      "zh": "Eagle 损失流程（图 3）旨在通过聚焦预测图像与目标图像在 x、y 两个方向上的梯度信息，捕捉二者的结构差异。流程从梯度计算开始：将预测图像与目标图像分别与预定义的梯度滤波器（Scharr 核）卷积，计算水平方向（gradient_x）与垂直方向（gradient_y）的梯度。这些梯度突出类似边缘的结构，而这对准确重建至关重要。"
+    },
+    {
+      "id": "F3",
+      "kind": "figure",
+      "section": "S3",
+      "en": "图 3：图示 Eagle 损失实现中计算 x 方向梯度时的详细流程。流程先分别计算预测图像与目标图像的梯度，再在互不重叠的 patch 上计算方差；这些方差图经二维 FFT 变换，其幅值用巴特沃斯高通滤波；最后在频域比较滤波后的幅值并计算 L1 损失。y 方向梯度执行相同流程。总 Eagle 损失为 x 与 y 两个方向梯度损失之和。",
+      "zh": "图 3"
+    },
+    {
+      "id": "S3.3.p7",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "Next, for each direction (x and y), the gradient maps are divided into non-overlapping patches, and the variance of each patch is calculated. This variance map reflects the distribution of gradient magnitudes in different regions of the image. These variance maps are then passed through a 2D Fast Fourier Transform (FFT) to obtain their frequency representations. To emphasize the high-frequency components—representing fine details—the Eagle Loss applies a Butterworth high-pass filter to the FFT magnitudes. The filtered FFT magnitudes of the predicted and target images are then compared using the L1 loss function in the frequency domain, capturing the differences in their high-frequency details. The overall Eagle Loss is the sum of the losses computed for both the x and y-direction gradients, ensuring that the model learns to preserve structural details across multiple directions. This approach helps the model focus on recovering fine structures and details that are often lost during undersampling in MRI reconstruction.",
+      "zh": "接下来，对每个方向（x 与 y），把梯度图划分为互不重叠的 patch 并计算每个 patch 的方差。这张方差图反映图像不同区域中梯度幅值的分布。随后对方差图做二维快速傅里叶变换（FFT），得到其频率表示。为强调代表精细细节的高频分量，Eagle 损失对 FFT 幅值施加巴特沃斯高通滤波。然后把预测图像与目标图像滤波后的 FFT 幅值在频域用 L1 损失比较，从而捕捉二者在高频细节上的差异。总的 Eagle 损失是 x 与 y 两个方向梯度对应损失之和，确保模型学会在多个方向上保留结构细节。这一做法帮助模型专注于恢复 MRI 重建中因欠采样而经常丢失的精细结构与细节。"
+    },
+    {
+      "id": "S4-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S4",
+      "en": "4 Experiments and Results",
+      "zh": "4 实验与结果"
+    },
+    {
+      "id": "S4.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S4",
+      "en": "4.1 Experiments",
+      "zh": "4.1 实验设置"
+    },
+    {
+      "id": "S4.1.p1",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "The model was implemented in PyTorch, utilizing the AdamW optimizer with an initial learning rate of 0.00009, a weight decay of 1e-4, and a StepLR learning rate scheduler with a step size of 2 and gamma of 0.95. To manage the large computational demands, gradient accumulation was employed with 8 steps.",
+      "zh": "模型用 PyTorch 实现，采用 AdamW 优化器，初始学习率 0.00009，权重衰减 1e-4，学习率调度器为 StepLR，step size 为 2、gamma 为 0.95。为应对巨大的计算需求，使用了 8 步梯度累积。"
+    },
+    {
+      "id": "S4.1.p2",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "We trained the 4x acc, 8x acc, and 10x acc models on three servers respectively. The details are as follows:",
+      "zh": "我们分别在三台服务器上训练了 4× 加速、8× 加速与 10× 加速三个模型。细节如下："
+    },
+    {
+      "id": "S4.1.p3",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "4x acc: GPU: RTX 3090 24G, one epoch: 15.96 hours. The batch_size of all 11 groups is set to 1.",
+      "zh": "4× 加速：GPU 为 RTX 3090 24G，一个 epoch 耗时 15.96 小时。11 个分组的 batch_size 全部设为 1。"
+    },
+    {
+      "id": "S4.1.p4",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "8x acc: GPU: RTX 6000 24G, one epoch: 26.13 hours. The batch_size of all 11 groups is set to 1.",
+      "zh": "8× 加速：GPU 为 RTX 6000 24G，一个 epoch 耗时 26.13 小时。11 个分组的 batch_size 全部设为 1。"
+    },
+    {
+      "id": "S4.1.p5",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "10x acc: GPU: GV100 32G, one epoch: 20.42 hours. The batch_size of the 11 groups (aorta_sag, aorta_tra, cine_lax204, cine_lax168, cine_sax246, cine_sax162, cine_sax204, cine_lvot, T1map, T2map, tagging) is set to 2, 2, 2, 2, 2, 1, 1, 2, 2, 4, 2 respectively.",
+      "zh": "10× 加速：GPU 为 GV100 32G，一个 epoch 耗时 20.42 小时。11 个分组（aorta_sag、aorta_tra、cine_lax204、cine_lax168、cine_sax246、cine_sax162、cine_sax204、cine_lvot、T1map、T2map、tagging）的 batch_size 分别设为 2、2、2、2、2、1、1、2、2、4、2。"
+    },
+    {
+      "id": "S4.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S4",
+      "en": "4.2 Results Analysis",
+      "zh": "4.2 结果分析"
+    },
+    {
+      "id": "S4.2.p1",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "To further evaluate the robustness of our model, we analyzed its performance across specific acceleration factors, including 4x, 8x, and 10x. Table 1 provides a detailed breakdown of our model's performance across various CMR modalities under these acceleration settings. Notably, our model demonstrates consistent performance across different modalities and acceleration factors, achieving an excellent balance between maintaining structural similarity and reducing noise.",
+      "zh": "为进一步评估模型的稳健性，我们分析了它在 4×、8× 与 10× 等特定加速倍数下的表现。表 1 详细列出了模型在这些加速设置下于各种 CMR 模态上的性能。值得注意的是，模型在不同模态与不同加速倍数下表现稳定，在维持结构相似性与降低噪声之间取得了良好平衡。"
+    },
+    {
+      "id": "T1",
+      "kind": "table",
+      "section": "S4",
+      "en": "表 1：不同 CMR 模态与加速倍数（4×、8×、10×）下按 SSIM、PSNR 与 NMSE 衡量的性能。",
+      "zh": "表 1"
+    },
+    {
+      "id": "S4.2.p2",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Table 2 provides a detailed analysis of the impact of different loss functions on the performance of our model at an 8x acceleration factor across various CMR modalities. Three configurations were evaluated: the results from using the pre-trained PromptMR model with SSIM loss only, our model without Eagle Loss, and our model with Eagle Loss.",
+      "zh": "表 2 详细分析了在 8× 加速倍数下，不同损失函数对模型在各种 CMR 模态上性能的影响。评估了三种配置：仅用 SSIM 损失的预训练 PromptMR 模型的结果、不含 Eagle 损失的我们的模型、以及含 Eagle 损失的我们的模型。"
+    },
+    {
+      "id": "T2",
+      "kind": "table",
+      "section": "S4",
+      "en": "表 2：8× 加速结果。不同损失函数下 SSIM、PSNR 与 NMSE 分数的比较。“PromptMR with SSIM Loss”表示用仅以 SSIM 损失训练的预训练 PromptMR 模型得到的结果；“Ours without Eagle Loss”指用多损失组合但不含 Eagle 损失的我们的模型；“Ours with Eagle Loss”指用同一多损失组合、包含 Eagle 损失的我们的模型结果。",
+      "zh": "表 2"
+    },
+    {
+      "id": "S4.2.p3",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Performance of Pre-trained PromptMR with SSIM Loss: The pre-trained PromptMR model, trained exclusively with SSIM loss, serves as the baseline. This model demonstrates the weakest performance across all metrics. These results indicate that while the pre-trained PromptMR model can achieve a basic level of reconstruction, it struggles with accuracy, which is crucial for precise CMR imaging.",
+      "zh": "仅用 SSIM 损失的预训练 PromptMR 的表现：该预训练 PromptMR 模型只用 SSIM 损失训练，作为基线。它在所有指标上表现最弱。这些结果表明，预训练 PromptMR 虽能实现基础水平的重建，但在准确性上较为吃力，而准确性对精确 CMR 成像至关重要。"
+    },
+    {
+      "id": "S4.2.p4",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Effect of Removing Eagle Loss: Excluding Eagle Loss from our model still leads to a significant performance improvement over the baseline. This suggests that even without Eagle Loss, a combination of multiple loss functions contributes to more accurate reconstructions. However, the slightly higher NMSE values suggest that the model still encounters challenges in fully capturing high-frequency details.",
+      "zh": "去掉 Eagle 损失的效果：从我们的模型中去除 Eagle 损失后，相对基线仍有显著性能提升。这表明即便没有 Eagle 损失，多损失组合也有助于更准确的重建。不过 NMSE 略高，说明模型在完整捕捉高频细节上仍有困难。"
+    },
+    {
+      "id": "S4.2.p5",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "Impact of Including Eagle Loss: Including Eagle Loss in our model yields the best performance across all metrics and modalities. Eagle Loss effectively boosts the model's ability to recover high-frequency details and improves overall reconstruction quality.",
+      "zh": "加入 Eagle 损失的影响：在我们的模型中加入 Eagle 损失后，在所有指标与所有模态上取得最佳表现。Eagle 损失有效提升了模型恢复高频细节的能力，并改善了整体重建质量。"
+    },
+    {
+      "id": "S4.2.p6",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "The ablation study demonstrates that while our model offers substantial improvements over the pre-trained PromptMR, the integration of Eagle Loss is essential for achieving state-of-the-art performance. It significantly enhances the recovery of high-frequency information in undersampled k-space, making our HyperCMR framework superior in producing high-quality, detailed reconstructions across various CMR modalities.",
+      "zh": "消融研究表明，我们的模型相对预训练 PromptMR 有实质提升，而 Eagle 损失的集成对达到最先进性能不可或缺。它显著增强了欠采样 k 空间中高频信息的恢复，使 HyperCMR 框架在各类 CMR 模态上都能产出更高质量、更细致重建。"
+    },
+    {
+      "id": "S4.2.p7",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "In addition to quantitative evaluations, we conducted a qualitative analysis by visually comparing the reconstructions from our proposed HyperCMR method against the baseline PromptMR model. Fig. 4 illustrates the reconstruction quality for three different CMR modalities: aorta_tra, cine_lvot, and cine_sax, under a 10x acceleration factor. This figure demonstrates how our method effectively restores high-frequency information which is crucial for maintaining image fidelity in undersampled k-space scenarios.",
+      "zh": "除定量评估外，我们还做了定性分析，将所提 HyperCMR 方法与基线 PromptMR 模型的重建结果做目视比较。图 4 展示 10× 加速倍数下三种不同 CMR 模态（aorta_tra、cine_lvot 与 cine_sax）的重建质量。该图说明我们的方法如何有效恢复高频信息，而这些信息对在欠采样 k 空间情形下维持图像保真度至关重要。"
+    },
+    {
+      "id": "S4.2.p8",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "In the aorta_tra modality, the highlighted region reveals that our method preserves structural integrity more effectively than the PromptMR baseline. For the cine_lvot modality, our method demonstrates superior preservation of k-space textures, as indicated by the yellow arrow. Additionally, in the cine_sax modality, the superior recovery of high-frequency components further validates the efficacy of our two-stage framework in improving image fidelity and detail preservation.",
+      "zh": "在 aorta_tra 模态中，高亮区域显示我们的方法比 PromptMR 基线更有效地保留了结构完整性。在 cine_lvot 模态中，正如黄色箭头所指，我们的方法对 k 空间纹理的保留更优。此外在 cine_sax 模态中，对高频分量更好的恢复进一步验证了我们的两阶段框架在提升图像保真度与细节保留方面的有效性。"
+    },
+    {
+      "id": "F4",
+      "kind": "figure",
+      "section": "S4",
+      "en": "图 4：10× 加速下三种 CMR 模态（aorta_tra、cine_lvot、cine_sax）重建图像的目视比较。SSIM 数值与局部放大区域凸显我们的模型（HyperCMR）相对 PromptMR 基线的更优表现。该图给出本文方法在保留精细细节、提升整体图像质量方面的清晰示例，尤其是在欠采样 k 空间的高频区域。",
+      "zh": "图 4"
+    },
+    {
+      "id": "S5-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S5",
+      "en": "5 Conclusion",
+      "zh": "5 结论"
+    },
+    {
+      "id": "S5.p1",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "In this paper, we introduce HyperCMR, a novel framework designed to enhance the reconstruction of highly accelerated multi-contrast cardiac magnetic resonance (CMR) images. Our approach builds on the PromptMR model and incorporates advanced loss functions, including a newly optimized Eagle Loss, specifically designed to recover the missing high-frequency information in the undersampled k-space. The success of HyperCMR can be attributed to several key innovations: the introduction of an advanced loss function framework, and the careful selection of patch size and cutoff frequency. These contributions have resulted in a powerful and generalizable model capable of effectively addressing the various challenges posed by multi-contrast CMR imaging.",
+      "zh": "本文提出 HyperCMR，一个旨在增强高度加速多对比度心脏磁共振（CMR）图像重建的新框架。我们的方法建立在 PromptMR 模型之上，并引入更先进的损失函数，其中包括新优化过的 Eagle 损失，专门用于恢复欠采样 k 空间中缺失的高频信息。HyperCMR 的成功可归功于若干关键创新：先进损失函数框架的引入，以及对 patch 大小与截止频率的仔细选择。这些贡献带来了一个强大且可泛化的模型，能够有效应对多对比度 CMR 成像提出的各种挑战。"
+    },
+    {
+      "id": "S5.p2",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "Extensive experiments on the CMRxRecon2024 dataset demonstrate that our method achieves balanced performance across different CMR modalities and acceleration factors, significantly improving SSIM, PSNR, and NMSE scores. The experimental results confirm that our model is capable of preserving high-frequency information in the undersampled k-space, contributing to superior image reconstruction quality.",
+      "zh": "在 CMRxRecon2024 数据集上的大量实验表明，我们的方法在不同 CMR 模态与加速倍数下取得均衡表现，显著提升 SSIM、PSNR 与 NMSE 分数。实验结果证实，我们的模型能够保留欠采样 k 空间中的高频信息，从而带来更高的图像重建质量。"
+    },
+    {
+      "id": "S6-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S6",
+      "en": "Acknowledgements",
+      "zh": "致谢"
+    },
+    {
+      "id": "S6.p1",
+      "kind": "paragraph",
+      "section": "S6",
+      "en": "This paper has been benefitted from the 2232 International Fellowship for Outstanding Researchers Program of TUBITAK (Project No: 118C353). However, the entire responsibility of the thesis belongs to the owner. The financial support received from TUBITAK does not mean that the content of the thesis is approved in a scientific sense by TUBITAK. Computing resources used in this work were provided by the National Center for High Performance Computing of Turkey (UHeM) under grant number 4020052024. The paper also benefited from Istanbul Technical University Scientific Research Projects (ITU BAP) funds, grant numbers FHD-2024-45302 and PMA-2024-44970.",
+      "zh": "本文受益于土耳其科学技术研究理事会（TÜBİTAK）2232 杰出研究者国际奖学金计划（项目号 118C353）。但论文的全部责任归作者本人所有。获得 TÜBİTAK 的资助并不表示论文内容在科学意义上获得 TÜBİTAK 的认可。本工作的计算资源由土耳其国家高性能计算中心（UHeM）提供，资助号 4020052024。本文还受益于伊斯坦布尔理工大学科研项目（İTÜ BAP）经费，资助号 FHD-2024-45302 与 PMA-2024-44970。"
+    },
+    {
+      "id": "S7-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S7",
+      "en": "References",
+      "zh": "参考文献"
+    },
+    {
+      "id": "bib-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S7",
+      "en": "Bibliography",
+      "zh": "文献列表"
+    },
+    {
+      "id": "S8-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S8",
+      "en": "Supplementary Material",
+      "zh": "补充材料"
+    },
+    {
+      "id": "S8.p1",
+      "kind": "paragraph",
+      "section": "S8",
+      "en": "In the A, we will introduce the experimental details of the Random sampling CMR reconstruction task.",
+      "zh": "在附录 A 中，我们将介绍随机采样 CMR 重建任务的实验细节。"
+    },
+    {
+      "id": "S8.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S8",
+      "en": "A TASK 2: Random sampling CMR reconstruction",
+      "zh": "A 任务 2：随机采样 CMR 重建"
+    },
+    {
+      "id": "S8.1.1-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S8",
+      "en": "A.1 Experimental details",
+      "zh": "A.1 实验细节"
+    },
+    {
+      "id": "S8.1.1.p1",
+      "kind": "paragraph",
+      "section": "S8",
+      "en": "We performed distributed training on 4*A100 80G servers, randomly selecting half of datasets for training in each epoch. The batch_size of the 11 groups (aorta_sag, aorta_tra, cine_lax204, cine_lax168, cine_sax246, cine_sax162, cine_sax204, cine_lvot, T1map, T2map, tagging) is set to 6, 6, 4, 6, 4, 4, 2, 6, 6, 10, 4 respectively. One epoch: 23.65 hours",
+      "zh": "我们在 4 张 A100 80G 服务器上做分布式训练，每个 epoch 随机选取一半数据集参与训练。11 个分组（aorta_sag、aorta_tra、cine_lax204、cine_lax168、cine_sax246、cine_sax162、cine_sax204、cine_lvot、T1map、T2map、tagging）的 batch_size 分别设为 6、6、4、6、4、4、2、6、6、10、4。一个 epoch 耗时 23.65 小时。"
+    },
+    {
+      "id": "S8.1.2-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S8",
+      "en": "A.2 Results",
+      "zh": "A.2 结果"
+    },
+    {
+      "id": "F5",
+      "kind": "figure",
+      "section": "S8",
+      "en": "图 5：任务 2 结果。部分示例。",
+      "zh": "图 5"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "num": 1,
+      "title": "HyperCMR 总体流程：敏感度图估计 + PromptUnet 修复 k 空间",
+      "caption": "图 1：HyperCMR 框架概览。我们的流程包括生成敏感度图，以及用 PromptUnet 生成修复后的 k 空间。",
+      "labels": [
+        {
+          "en": "Undersampled k-space",
+          "zh": "欠采样 k 空间"
+        },
+        {
+          "en": "Sensitivity maps",
+          "zh": "敏感度图"
+        },
+        {
+          "en": "iFFT + RSS",
+          "zh": "逆傅里叶 + 平方和开根"
+        },
+        {
+          "en": "PromptUnet",
+          "zh": "PromptUnet 精修"
+        },
+        {
+          "en": "Reconstructed image",
+          "zh": "重建图像"
+        }
+      ],
+      "section": "S3",
+      "source": "img/method-pipline.png（arXiv 源码）",
+      "image": "hypercmr-assets/figure-01.webp",
+      "original": "hypercmr-assets/figure-01.webp",
+      "read": [
+        "左侧是欠采样的多线圈 k 空间；顶部那条支路用固定的 16 条中心行估计线圈敏感度图（SensNet）。",
+        "中间把 iFFT 后的线圈图像按 RSS 合并成一张单通道图，这就是“初始重建”，也是网络的实际输入。",
+        "右侧 PromptUnet 在图像域产生修复量，回到 k 空间后替换未采集位置，形成“修复后的 k 空间”，再进入下一轮。",
+        "整条流程属于 PromptMR 的展开结构，HyperCMR 没有改动任何模块，只改了训练时的损失（见 §3.2）。"
+      ],
+      "takeaway": "这张图说明本文的改动位置：所有方框都是 PromptMR 原有的，HyperCMR 的贡献在图外——损失函数。",
+      "boundary": "图里没有画出多帧通道拼接（10 线圈 × 5 相邻帧 = 50 通道），也没有画出级联次数；这些只在正文与代码里。"
+    },
+    {
+      "id": "F2",
+      "num": 2,
+      "title": "不同 patch 大小与截止频率下的高通权重与幅值图",
+      "caption": "图 2：不同 patch 大小与截止频率对高通滤波器及所得幅值图影响的示意。所选 patch 大小 5 与截止频率 0.35 在捕捉中频与空间细节之间取得平衡，用于 HyperCMR 框架。",
+      "labels": [
+        {
+          "en": "Patch size 3",
+          "zh": "patch 大小 3"
+        },
+        {
+          "en": "Patch size 5",
+          "zh": "patch 大小 5"
+        },
+        {
+          "en": "Cutoff 0.3",
+          "zh": "截止 0.3"
+        },
+        {
+          "en": "Cutoff 0.35",
+          "zh": "截止 0.35"
+        },
+        {
+          "en": "Cutoff 0.5",
+          "zh": "截止 0.5"
+        }
+      ],
+      "section": "S3",
+      "source": "img/method-eagleLoss.png（arXiv 源码）",
+      "image": "hypercmr-assets/figure-02.webp",
+      "original": "hypercmr-assets/figure-02.webp",
+      "read": [
+        "三列分别对应不同的高通权重形状与滤波后的幅值图；图的作用是给“为什么选 5 和 0.35”提供视觉依据。",
+        "patch 越小，方差图的像素越少（相当于对更细尺度取方差），高通后保留的结构越碎。",
+        "截止频率越低，权重曲线越向低频延伸，通过的高频能量越多，幅值图看起来更“锐”但也更吵。",
+        "作者最终选 5 / 0.35，理由是幅值图与真值最接近——这是目视判断，没有给出量化准则或扫描曲线。"
+      ],
+      "takeaway": "这张图是超参选择的唯一依据，属于定性示意；它没有报告在不同超参下重训模型的指标，因此不能证明 5 / 0.35 是最优。",
+      "boundary": "图注只说明“提供了平衡的性能”，正文也没有给出其它 patch/截止组合的训练结果。"
+    },
+    {
+      "id": "F3",
+      "num": 3,
+      "title": "Eagle 损失的计算流程（x 方向梯度示例）",
+      "caption": "图 3：图示 Eagle 损失实现中计算 x 方向梯度时的详细流程。流程先分别计算预测图像与目标图像的梯度，再在互不重叠的 patch 上计算方差；这些方差图经二维 FFT 变换，其幅值用巴特沃斯高通滤波；最后在频域比较滤波后的幅值并计算 L1 损失。y 方向梯度执行相同流程。总 Eagle 损失为 x 与 y 两个方向梯度损失之和。",
+      "labels": [
+        {
+          "en": "Scharr gradient",
+          "zh": "Scharr 梯度"
+        },
+        {
+          "en": "Non-overlapping patches",
+          "zh": "不重叠分块"
+        },
+        {
+          "en": "Variance map",
+          "zh": "方差图"
+        },
+        {
+          "en": "2D FFT magnitude",
+          "zh": "二维 FFT 幅值"
+        },
+        {
+          "en": "Butterworth high-pass",
+          "zh": "巴特沃斯高通"
+        },
+        {
+          "en": "L1 loss",
+          "zh": "L1 损失"
+        }
+      ],
+      "section": "S3",
+      "source": "img/eagleLossProcess.png（arXiv 源码）",
+      "image": "hypercmr-assets/figure-03.webp",
+      "original": "hypercmr-assets/figure-03.webp",
+      "read": [
+        "上下两条支路分别是预测图与目标图，并行做同样的四步：Scharr 梯度 → 分块方差 → FFT → 高通加权。",
+        "比较发生在最后：两条支路滤波后的幅值图相减取绝对值，全图求均值，就是这一方向的 L1。",
+        "代码里 FFT 之前会先补零到 2 的幂（`pad_to_pow2`），并且把幅值逐样本标准化（减均值除标准差）——这两步图里没有画。",
+        "方差图比原图小 $p$ 倍，因此频率轴的分辨率也相应降低；补零只是让 FFT 更快，不改变频率含义。"
+      ],
+      "takeaway": "关键设计在“先取方差再比频谱”：它让损失对局部纹理结构敏感、对整体亮度不敏感。",
+      "boundary": "图只画了 x 方向；y 方向是同构复制。标准化与补零属于代码实现细节，论文正文未提。"
+    },
+    {
+      "id": "F4",
+      "num": 4,
+      "title": "10× 加速下三种模态的目视比较（本文 vs PromptMR）",
+      "caption": "图 4：10× 加速下三种 CMR 模态（aorta_tra、cine_lvot、cine_sax）重建图像的目视比较。SSIM 数值与局部放大区域凸显我们的模型（HyperCMR）相对 PromptMR 基线的更优表现。该图给出本文方法在保留精细细节、提升整体图像质量方面的清晰示例，尤其是在欠采样 k 空间的高频区域。",
+      "labels": [
+        {
+          "en": "Reference",
+          "zh": "参考"
+        },
+        {
+          "en": "PromptMR",
+          "zh": "PromptMR 基线"
+        },
+        {
+          "en": "HyperCMR",
+          "zh": "本文方法"
+        },
+        {
+          "en": "Zoom-in",
+          "zh": "局部放大"
+        }
+      ],
+      "section": "S4",
+      "source": "img/result.png（arXiv 源码）",
+      "image": "hypercmr-assets/figure-04.webp",
+      "original": "hypercmr-assets/figure-04.webp",
+      "read": [
+        "三行对应 aorta_tra、cine_lvot、cine_sax，三列是参考、PromptMR、HyperCMR 的重建与局部放大。",
+        "放大框里能看出差别主要在细纹理与边缘：基线偏平滑，本文结果保留了更多高频结构。",
+        "每格标注的 SSIM 与表 1/表 2 的数值口径一致（逐切片归一化后计算），但图里只给单例。",
+        "这是定性证据：没有误差图、没有差值放大，判断依赖读者对“哪张更接近参考”的目视共识。"
+      ],
+      "takeaway": "这张图是全文唯一的视觉证据，支持“高频细节恢复更好”的说法，但不能量化。",
+      "boundary": "只展示 3 个模态、每模态 1 例、10× 一种加速；没有失败案例，也没有展示未见对比度（Flow2d、BlackBlood）的例子。"
+    },
+    {
+      "id": "F5",
+      "num": 5,
+      "title": "任务 2（随机采样）的部分重建示例",
+      "caption": "图 5：任务 2 结果。部分示例。",
+      "labels": [
+        {
+          "en": "Fully sampled",
+          "zh": "全采样"
+        },
+        {
+          "en": "Reconstruction",
+          "zh": "重建"
+        }
+      ],
+      "section": "S8",
+      "source": "img/task2Result.png（arXiv 源码）",
+      "image": "hypercmr-assets/figure-05.webp",
+      "original": "hypercmr-assets/figure-05.webp",
+      "read": [
+        "补充材料只给了这张示例图，正文与附录都没有任何任务 2 的指标数字。",
+        "例子的作用是证明“同一套方法也能跑随机采样掩膜”，而非证明它在该任务上有竞争力。",
+        "仓库 README 声称任务 2 排名第 5，但论文没有给出对应表格或官方榜单链接。",
+        "因此本页不引用任何任务 2 的数值，只把它当作定性示例。"
+      ],
+      "takeaway": "任务 2 的实质内容缺失：没有指标、没有基线、没有掩膜设置细节。",
+      "boundary": "图注原文只有一句“Some examples”，没有说明选例标准、加速倍数或掩膜类型。"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "num": 1,
+      "title": "不同 CMR 模态与加速倍数（4×、8×、10×）下的 SSIM、PSNR、NMSE",
+      "caption": "表 1：不同 CMR 模态与加速倍数（4×、8×、10×）下按 SSIM、PSNR 与 NMSE 衡量的性能。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "模态",
+            "4× SSIM",
+            "4× PSNR",
+            "4× NMSE",
+            "8× SSIM",
+            "8× PSNR",
+            "8× NMSE",
+            "10× SSIM",
+            "10× PSNR",
+            "10× NMSE"
+          ],
+          "rows": [
+            [
+              "Tagging",
+              "0.9621",
+              "38.57",
+              "0.0118",
+              "0.9162",
+              "33.98",
+              "0.0321",
+              "0.9112",
+              "33.20",
+              "0.0380"
+            ],
+            [
+              "Mapping",
+              "0.9508",
+              "37.33",
+              "0.0077",
+              "0.8880",
+              "31.87",
+              "0.0220",
+              "0.8791",
+              "30.91",
+              "0.0268"
+            ],
+            [
+              "Cine",
+              "0.9391",
+              "36.54",
+              "0.0102",
+              "0.8512",
+              "30.83",
+              "0.0312",
+              "0.8121",
+              "29.13",
+              "0.0437"
+            ],
+            [
+              "Aorta",
+              "0.9393",
+              "36.70",
+              "0.0137",
+              "0.8475",
+              "31.12",
+              "0.0452",
+              "0.8078",
+              "29.61",
+              "0.0609"
+            ],
+            [
+              "BlackBlood",
+              "0.9426",
+              "36.14",
+              "0.0104",
+              "0.8404",
+              "30.22",
+              "0.0375",
+              "0.7842",
+              "28.30",
+              "0.0570"
+            ],
+            [
+              "Flow2d",
+              "0.9770",
+              "40.98",
+              "0.0028",
+              "0.9212",
+              "33.38",
+              "0.0153",
+              "0.9121",
+              "32.38",
+              "0.0188"
+            ],
+            [
+              "Overall",
+              "0.9518",
+              "37.71",
+              "0.0094",
+              "0.8774",
+              "31.90",
+              "0.0306",
+              "0.8511",
+              "30.59",
+              "0.0409"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "整张表只有本文方法一行组，没有同表列出任何基线——它回答“我的模型在各模态各加速下如何”，不回答“比谁好”。",
+        "加速越高指标越差，且跨模态的差距在最难的两个（BlackBlood、Aorta）被放大：8× → 10× 时 BlackBlood 的 SSIM 掉 0.056。",
+        "Flow2d 是未见对比度里表现最好的（10× 仍 0.912），BlackBlood 最差（0.784）；作者没有解释这两个差异的原因。",
+        "NMSE 与 SSIM/PSNR 的排序基本一致，说明结果不是靠某一种指标的偏好在支撑。"
+      ],
+      "takeaway": "一致性是这张表的主要卖点：6 个模态 × 3 个加速倍数都给出了数值，且随加速单调下降，符合预期。",
+      "note": "表中 NMSE 为无量纲，原文未说明其定义（是相对 L2 能量还是逐像素 MSE 归一化）；PSNR 与 SSIM 的计算口径（逐切片还是逐病例）论文也未交代。"
+    },
+    {
+      "id": "T2",
+      "num": 2,
+      "title": "8× 加速下三种损失配置的消融",
+      "caption": "表 2：8× 加速结果。不同损失函数下 SSIM、PSNR 与 NMSE 分数的比较。“PromptMR with SSIM Loss”表示用仅以 SSIM 损失训练的预训练 PromptMR 模型得到的结果；“Ours without Eagle Loss”指用多损失组合但不含 Eagle 损失的我们的模型；“Ours with Eagle Loss”指用同一多损失组合、包含 Eagle 损失的我们的模型结果。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "模态",
+            "PromptMR+SSIM：SSIM",
+            "PSNR",
+            "NMSE",
+            "无 Eagle：SSIM",
+            "PSNR",
+            "NMSE",
+            "含 Eagle：SSIM",
+            "PSNR",
+            "NMSE"
+          ],
+          "rows": [
+            [
+              "Tagging",
+              "0.7423",
+              "28.60",
+              "0.1254",
+              "0.9155",
+              "33.92",
+              "0.0326",
+              "0.9166",
+              "34.03",
+              "0.0320"
+            ],
+            [
+              "Mapping",
+              "0.8878",
+              "31.86",
+              "0.0223",
+              "0.8890",
+              "31.93",
+              "0.0218",
+              "0.8941",
+              "32.18",
+              "0.0210"
+            ],
+            [
+              "Cine",
+              "0.8387",
+              "30.29",
+              "0.0347",
+              "0.8497",
+              "30.69",
+              "0.0316",
+              "0.8512",
+              "30.83",
+              "0.0312"
+            ],
+            [
+              "Aorta",
+              "0.8311",
+              "30.57",
+              "0.0510",
+              "0.8457",
+              "31.05",
+              "0.0458",
+              "0.8487",
+              "31.12",
+              "0.0448"
+            ],
+            [
+              "BlackBlood",
+              "0.8394",
+              "30.19",
+              "0.0377",
+              "0.8422",
+              "30.27",
+              "0.0369",
+              "0.8426",
+              "30.40",
+              "0.0361"
+            ],
+            [
+              "Flow2d",
+              "0.9078",
+              "32.37",
+              "0.0189",
+              "0.9205",
+              "33.20",
+              "0.0154",
+              "0.9212",
+              "33.38",
+              "0.0153"
+            ],
+            [
+              "Overall",
+              "0.8412",
+              "30.65",
+              "0.0483",
+              "0.8771",
+              "31.84",
+              "0.0307",
+              "0.8791",
+              "31.99",
+              "0.0300"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "第 1 → 第 2 行是“换一套损失重新训练”的收益：整体 SSIM +0.0359、PSNR +1.19 dB，占全部提升的绝大部分。",
+        "第 2 → 第 3 行才是 Eagle 的边际收益：整体 SSIM +0.0020、PSNR +0.15 dB；单模态最大也只有 +0.0011（Tagging）。",
+        "Tagging 那一行基线 0.7423 明显异常：同表其它模态的基线只低 0.001–0.01，说明该 checkpoint 与当前 Tagging 数据不匹配，不是损失函数的锅。",
+        "BlackBlood 上 Eagle 只带来 +0.0004 SSIM / +0.13 dB，是提升最小的模态之一；未见对比度上的效果并不突出。"
+      ],
+      "takeaway": "把两段增益分开看，结论就变成：多损失重训是主要贡献，Eagle 是稳定但很小的边际改进。",
+      "note": "三行不是同一训练协议：第一行是作者拿到的预训练 checkpoint，后两行是从头训练。跨行比较混入了“训练数据/预处理/时长”的差异，这是本表最大的解释风险。"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "A1",
+      "num": 1,
+      "title": "跨模态分组的训练流程",
+      "code": "Require: 11 modality groups, max_epochs, model, optimizer\nfor epoch in range(max_epochs) do\n  total_train_loss = 0\n  total_val_loss = 0\n  for modality_group in [group_1, group_2, ..., group_11] do\n    modality_train_loss = train_epoch(modality_group, model, optimizer, ...)\n    modality_val_loss = validate_epoch(modality_group, model, ...)\n    total_train_loss += modality_train_loss\n    total_val_loss += modality_val_loss\n  end for\n  Compute total_train_loss and total_val_loss for this epoch\nend for",
+      "read": [
+        "每个 epoch 不是把所有数据打散成一个 loader，而是依次遍历 11 个分组，各自跑完一个 epoch 的训练与验证。",
+        "分组依据是模态 + 图像尺寸（cine_lax 两种、cine_sax 三种），这样每组内部 batch 形状一致，不需要 padding 或裁切。",
+        "代价是每组只能用小 batch（多数是 1–2），作者用 8 步梯度累积来补偿。",
+        "11 组串行意味着一个 epoch 的时间是各组的和：论文报告的 16–26 小时就是这种串行的结果。"
+      ],
+      "takeaway": "这不是一个算法创新，而是工程上的数据组织方式：按形状分组避免变尺寸带来的实现复杂度。",
+      "boundary": "算法没有说明组间顺序是否随机、验证集是否与训练集同分布，也没有说明 early stopping 用哪个组的验证损失。"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref1",
+      "num": 1,
+      "en": "Hammernik, K., Klatzer, T., Kobler, E., Recht, M., Sodickson, D., Pock, T. & Knoll, F. Learning a variational network for reconstruction of accelerated MRI data. Magnetic Resonance in Medicine. 79, 3055-3071 (2018)",
+      "zhTitle": "学习用于加速 MRI 数据重建的变分网络"
+    },
+    {
+      "id": "ref2",
+      "num": 2,
+      "en": "Knoll, F., Hammernik, K., Zhang, C., Moeller, S., Pock, T., Sodickson, D. & Akcakaya, M. Deep-learning methods for parallel magnetic resonance imaging reconstruction: A survey of the current approaches, trends, and issues. IEEE Signal Processing Magazine. 37, 128-140 (2020)",
+      "zhTitle": "并行磁共振成像重建的深度学习方法：现状、趋势与问题综述"
+    },
+    {
+      "id": "ref3",
+      "num": 3,
+      "en": "Lustig, M., Donoho, D., Santos, J. & Pauly, J. Compressed sensing MRI. IEEE Signal Processing Magazine. 25, 72-82 (2008)",
+      "zhTitle": "压缩感知 MRI"
+    },
+    {
+      "id": "ref4",
+      "num": 4,
+      "en": "Schlemper, J., Caballero, J., Hajnal, J., Price, A. & Rueckert, D. A deep cascade of convolutional neural networks for dynamic MR image reconstruction. IEEE Transactions on Medical Imaging. 37, 491-503 (2017)",
+      "zhTitle": "用于动态 MR 图像重建的深度级联卷积神经网络"
+    },
+    {
+      "id": "ref5",
+      "num": 5,
+      "en": "Simonyan, K. & Zisserman, A. Very deep convolutional networks for large-scale image recognition. ArXiv Preprint ArXiv:1409.1556. (2014)",
+      "zhTitle": "用于大规模图像识别的极深卷积网络"
+    },
+    {
+      "id": "ref6",
+      "num": 6,
+      "en": "Sun, J., Li, H., Xu, Z. & Others Deep ADMM-Net for compressive sensing MRI. Advances In Neural Information Processing Systems. 29 (2016)",
+      "zhTitle": "用于压缩感知 MRI 的深度 ADMM-Net"
+    },
+    {
+      "id": "ref7",
+      "num": 7,
+      "en": "Sun, Y., Huang, Y., Schneider, L., Thies, M., Gu, M., Mei, S., Bayer, S. & Maier, A. EAGLE: An Edge-Aware Gradient Localization Enhanced Loss for CT Image Reconstruction. ArXiv Preprint ArXiv:2403.10695. (2024)",
+      "zhTitle": "EAGLE：用于 CT 图像重建的边缘感知梯度定位增强损失"
+    },
+    {
+      "id": "ref8",
+      "num": 8,
+      "en": "Wang, Z., Wang, F., Qin, C., Lyu, J., Cheng, O., Wang, S., Li, Y., Yu, M., Zhang, H., Guo, K. & Others CMRxRecon2024: A Multi-Modality, Multi-View K-Space Dataset Boosting Universal Machine Learning for Accelerated Cardiac MRI. ArXiv Preprint ArXiv:2406.19043. (2024)",
+      "zhTitle": "CMRxRecon2024：面向加速心脏 MRI 通用学习的多模态多视图 k 空间数据集"
+    },
+    {
+      "id": "ref9",
+      "num": 9,
+      "en": "Xin, B., Ye, M., Axel, L. & Metaxas, D. Fill the k-space and refine the image: Prompting for dynamic and multi-contrast MRI reconstruction. International Workshop On Statistical Atlases And Computational Models Of The Heart. pp. 261-273 (2023)",
+      "zhTitle": "填补 k 空间并精修图像：以提示方式做动态与多对比度 MRI 重建"
+    },
+    {
+      "id": "ref10",
+      "num": 10,
+      "en": "Xu, R. & Oksuz, I. Segmentation-aware MRI subsampling for efficient cardiac MRI reconstruction with reinforcement learning. Image And Vision Computing. pp. 105200 (2024)",
+      "zhTitle": "面向高效心脏 MRI 重建的分割感知 MRI 欠采样与强化学习"
+    },
+    {
+      "id": "ref11",
+      "num": 11,
+      "en": "Yang, Z., Shen, D., Chan, K. & Huang, J. Attention-Based MultiOffset Deep Learning Reconstruction of Chemical Exchange Saturation Transfer (AMO-CEST) MRI. IEEE Journal Of Biomedical And Health Informatics. (2024)",
+      "zhTitle": "基于注意力的多偏移深度学习重建化学交换饱和转移（AMO-CEST）MRI"
+    }
+  ],
+  "footnotes": [],
+  "notes": [
+    {
+      "after": "abstract.p1",
+      "title": "一句话结论与证据强度",
+      "text": "方法上是“PromptMR 结构不动、只换训练目标”：五项损失加权，核心是优化过的 Eagle 损失（巴特沃斯高通 + 补零）。证据强度中等偏弱：只有一张汇总表（无方差、无显著性）和一张消融表，而消融基线与本方法不在同一训练协议下。"
+    },
+    {
+      "after": "S3.1.p1",
+      "title": "为什么“高频不足”这个诊断值得信一半",
+      "text": "PromptMR 擅长补低频、弱于高频，这个判断在 CMRxRecon 社区里有共识基础（63 号总结里能看到大量队伍在这一层做文章）。但本文没有做频谱分析或误差分解来证明自己模型的失效模式确实是高频，这个诊断是从文献与目视经验借来的。"
+    },
+    {
+      "after": "S3.2.p8",
+      "title": "权重与代码对不上的地方",
+      "text": "论文写 $\\alpha_4=0.1$（VGG），代码是 0.01；论文写 $\\beta$ 未给值，代码是 0.05；论文把 Eagle 写成一个损失，代码是 0.6 倍裁剪区 + 0.4 倍全图。复现时以代码为准，但这样得到的数值不会和表 1/表 2 完全一致。"
+    },
+    {
+      "after": "S3.3.p2",
+      "title": "超参的选择依据只有目视",
+      "text": "patch 5 与截止 0.35 的正当性来自图 2 的目视比较（“幅值图更像真值”），没有在不同超参下重训模型并比较指标。这在 workshop 论文里常见，但意味着这两个数不能被当作调优结论。"
+    },
+    {
+      "after": "T2",
+      "title": "这张消融表真正证明了什么",
+      "text": "第 1 行是“别人的预训练 checkpoint”，第 2、3 行是本方法从头训练。三者的数据、预处理、训练时长都可能不同，所以第 1→2 行的巨大提升主要反映“重训 + 多损失”，不是某个损失的功劳。Eagle 的边际收益应读第 2→3 行：整体 +0.002 SSIM、+0.15 dB。"
+    },
+    {
+      "after": "T2",
+      "title": "Tagging 基线异常",
+      "text": "Tagging 的预训练 PromptMR SSIM 只有 0.7423，比同表其它模态低 0.17，而其它模态基线只低 0.001–0.01。最可能的解释是该 checkpoint 与 CMRxRecon2024 的 Tagging 数据（或预处理）不匹配。这一点作者没有讨论。"
+    },
+    {
+      "after": "S8.1.1.p1",
+      "title": "排名说法要分开看",
+      "text": "仓库 README 写“Task 1 第 6、Task 2 第 5”，论文正文没有给出官方榜单、参赛队数量或评分脚本。这属于作者自述，本站未在 CMRxRecon2024 官方页面核实到对应条目。"
+    }
+  ],
+  "study": {
+    "glossary": [
+      [
+        "PromptMR",
+        "Xin 等人 2023 年提出的多对比度/动态 MRI 重建网络：逐级估计线圈敏感度、在 k 空间做数据一致性、用 PromptUnet 在图像域精修。HyperCMR 的骨架就是它。"
+      ],
+      [
+        "ACS（自校准信号）",
+        "k 空间中心的一段全采样行。本文固定 16 行，用来估计线圈敏感度图，因此推理时不需要额外的校准扫描。"
+      ],
+      [
+        "敏感度图与 RSS",
+        "每个线圈对同一张图有不同的空间权重，这就是敏感度图；把各线圈图像按 $\\sqrt{\\sum_c |I_c|^2}$ 合并成一张，就是平方和开根（RSS）。"
+      ],
+      [
+        "展开网络（unrolled network）",
+        "把迭代优化的若干步展开成网络层，每层包含数据一致性与一个可学习先验。PromptMR 是 12 级展开。"
+      ],
+      [
+        "Scharr 核",
+        "一种 3×3 的梯度算子，比 Sobel 对角方向更对称，本文用来算 $x$、$y$ 方向梯度。"
+      ],
+      [
+        "方差图",
+        "把梯度图切成不重叠的 $p\\times p$ 小块，每块取方差得到的小图；它衡量“局部边缘能量有多不均匀”。"
+      ],
+      [
+        "巴特沃斯高通",
+        "幅频响应为 $1-1/\\left(1+(f_c/\\lVert f\\rVert)^{2n}\\right)$ 的滤波器，阶数 $n$ 越大过渡带越陡。本文用 2 阶。"
+      ],
+      [
+        "NMSE",
+        "归一化均方误差，越小越好；与 PSNR 大致反向，但不受图像动态范围影响。本文未交代具体定义。"
+      ]
+    ]
+  }
+}

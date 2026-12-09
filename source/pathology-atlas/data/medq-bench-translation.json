@@ -1,0 +1,3726 @@
+{
+ "meta": {
+  "title": "Can MLLMs Perceive and Describe Medical Image Quality Beyond Scores?",
+  "titleZh": "MLLM 能否在分数之外感知并描述医学图像质量？",
+  "subtitleZh": "Can MLLMs Perceive and Describe Medical Image Quality Beyond Scores?",
+  "doi": "10.18653/2026.emnlp-main.1129",
+  "pages": 24,
+  "venue": "EMNLP 2026 主会（Outstanding Paper Award），pp. 25854–25877",
+  "affiliation": "复旦大学 / 上海人工智能实验室 / MBZUAI / 剑桥大学 / Amazon",
+  "authors": [
+   {
+    "name": "Jiyao Liu",
+    "zh": "Jiyao Liu"
+   },
+   {
+    "name": "Jinjie Wei",
+    "zh": "Jinjie Wei"
+   },
+   {
+    "name": "Wanying Qu",
+    "zh": "Wanying Qu"
+   },
+   {
+    "name": "Chenglong Ma",
+    "zh": "Chenglong Ma"
+   },
+   {
+    "name": "Junzhi Ning",
+    "zh": "Junzhi Ning"
+   },
+   {
+    "name": "Yunheng Li",
+    "zh": "Yunheng Li"
+   },
+   {
+    "name": "Ying Chen",
+    "zh": "Ying Chen"
+   },
+   {
+    "name": "Jiafan Zhang",
+    "zh": "Jiafan Zhang"
+   },
+   {
+    "name": "Pengcheng Chen",
+    "zh": "Pengcheng Chen"
+   },
+   {
+    "name": "Xin Gao",
+    "zh": "Xin Gao"
+   },
+   {
+    "name": "Ming Hu",
+    "zh": "Ming Hu"
+   },
+   {
+    "name": "Xin Wang",
+    "zh": "Xin Wang"
+   },
+   {
+    "name": "Shujian Gao",
+    "zh": "Shujian Gao"
+   },
+   {
+    "name": "Dingkang Yang",
+    "zh": "Dingkang Yang"
+   },
+   {
+    "name": "Zhongying Deng",
+    "zh": "Zhongying Deng"
+   },
+   {
+    "name": "Jin Ye",
+    "zh": "Jin Ye"
+   },
+   {
+    "name": "Lihao Liu",
+    "zh": "Lihao Liu"
+   },
+   {
+    "name": "Junjun He",
+    "zh": "Junjun He"
+   },
+   {
+    "name": "Ningsheng Xu",
+    "zh": "Ningsheng Xu"
+   }
+  ],
+  "license": "ACL Anthology 2026 论文（作者保留版权，按 Anthology 条款可自由阅读与引用）",
+  "links": [
+   {
+    "label": "ACL Anthology 正式页（2026.emnlp-main.1129）",
+    "href": "https://aclanthology.org/2026.emnlp-main.1129/"
+   },
+   {
+    "label": "ACL Anthology 正式版 PDF",
+    "href": "https://aclanthology.org/2026.emnlp-main.1129.pdf"
+   },
+   {
+    "label": "arXiv:2510.01691v2（同稿）",
+    "href": "https://arxiv.org/abs/2510.01691"
+   },
+   {
+    "label": "官方项目与数据仓库",
+    "href": "https://github.com/liujiyaoFDU/MedQ-Bench"
+   },
+   {
+    "label": "EMNLP 2026 主会论文集",
+    "href": "https://aclanthology.org/events/emnlp-2026/"
+   }
+  ],
+  "provenance": "本页按 ACL Anthology 正式版 PDF（2026.emnlp-main.1129，24 页）逐段翻译；arXiv:2510.01691v2 与正式版正文一致（差异仅为 arXiv 水印、页眉页脚与排版，逐字比对无内容增删），标题在 arXiv v1 时为 “MedQ-Bench: Evaluating and Exploring Medical Image Quality Assessment Abilities in MLLMs”，v2 起改为现名。译文的英文原文保留在每段折叠栏内；图内文字为原文英文，未改动；图注翻译。附录 G 的评测提示词为逐字英文原样，后附中文译文，未删减任何提示词。"
+ },
+ "stats": {
+  "units": 141,
+  "prose": 104,
+  "headings": 37,
+  "paragraphs": 77,
+  "equations": 1,
+  "figures": 12,
+  "tables": 14,
+  "algorithms": 0,
+  "references": 54,
+  "footnotes": 0,
+  "notes": 11
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Medical Image Quality Assessment (IQA) serves as a critical safety gate for clinical AI, yet existing approaches rely on scalar metrics that fail to capture the descriptive, expert-like evaluation process central to clinical practice. We introduce MedQ-Bench, a comprehensive benchmark for language-based medical IQA evaluation with MLLMs, establishing a perception–description paradigm across 5 imaging modalities and over 40 quality attributes. The benchmark comprises two complementary tasks: MedQ-Perception probes low-level visual attribute discrimination via 2,600 expert-annotated perceptual queries; MedQ-Description covers both no-reference and comparison description sub-tasks with 708 expert-annotated samples, evaluated through a four-dimensional judging protocol. Comprehensive evaluation of 23 state-of-the-art MLLMs reveals that current models exhibit only preliminary and unstable capabilities, and highlights the urgent need for targeted optimization of MLLMs in medical IQA. Project & Dataset: https://github.com/liujiyaoFDU/MedQ-Bench",
+   "zh": "医学图像质量评估（IQA）是临床 AI 的关键安全闸门，但现有做法依赖标量指标，无法捕捉临床实践核心的那种「像专家一样描述式评估」的过程。我们提出 MedQ-Bench，这是一个面向多模态大语言模型（MLLM）的、基于语言的医学 IQA 评测综合基准，在 5 种成像模态、40 余项质量属性上确立了「感知—描述」范式。基准由两个互补任务组成：MedQ-Perception 通过 2,600 条专家标注的感知题考察低层视觉属性判别；MedQ-Description 用 708 条专家标注样本覆盖无参考描述与成对比较描述两个子任务，并以四维评判协议评分。对 23 个最先进 MLLM 的综合评测显示，当前模型只具备初步且不稳定的能力，医学 IQA 中的针对性优化十分迫切。项目与数据：https://github.com/liujiyaoFDU/MedQ-Bench"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S1",
+   "en": "Comparison of Description-IQA with score-based IQA paradigm. Unlike purely numerical scores, Description-IQA identifies distortion types and their relative impact, yielding results more consistent with Human-IQA.",
+   "zh": "图 1"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Medical Image Quality Assessment (IQA) examines whether medical images satisfy basic quality requirements for reliable downstream analysis and interpretation (Tejani et al., 2024). In practice, degradations in low-level attributes such as contrast, noise, and artifacts affect image readability and result stability (Liu et al., 2026).",
+   "zh": "医学图像质量评估（IQA）考察医学图像是否满足可靠下游分析与判读的基本质量要求（Tejani 等，2024）。在实践中，对比度、噪声、伪影这类低层属性的退化会影响图像可读性与结果的稳定性（Liu 等，2026）。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Current medical IQA approaches predominantly produce scalar scores using (1) no-reference methods (Xun et al., 2025; Herath et al., 2025), which infer perceptual quality of an image through statistical feature extraction without a reference, and (2) full-reference similarity metrics such as PSNR, SSIM (Wang et al., 2004), and LPIPS (Zhang et al., 2018). These methods provide standardized evaluation metrics and enable automated IQA. However, they exhibit the following fundamental deficiencies. (1) Poor generalization (Herath et al., 2025). Medical image quality is influenced by complex and heterogeneous factors, including modality-specific degradations across magnetic resonance imaging (MRI), computed tomography (CT), fundus photography (Fundus), histopathology, and endoscopy. Yet, existing methods typically rely on simple regression models (Su et al., 2023) or handcrafted statistical indices (Dohmen et al., 2024), which generalize poorly to unseen distortions, new modalities, or different imaging protocols. (2) Lack of human-like description process for result interpretation. Most methods produce scalar IQA scores, which do not fully reflect the causes of image quality degradation and may be unreasonable in certain cases. As illustrated in Figure 1, clinicians identify specific degradations and assess their clinical impact before making quality judgments. Traditional score-based metrics may contradict human judgment by favoring superficially smoother images. Such description requires understanding the quality factors, which current paradigm approaches cannot effectively capture.",
+   "zh": "当前医学 IQA 方法大多输出标量分数，主要有两类：（1）无参考方法（Xun 等，2025；Herath 等，2025），在没有参考图的情况下通过统计特征提取推断图像的感知质量；（2）全参考相似度指标，如 PSNR、SSIM（Wang 等，2004）与 LPIPS（Zhang 等，2018）。这些方法提供了标准化的评测指标，使 IQA 可以自动化。但它们有以下根本缺陷。（1）泛化差（Herath 等，2025）。医学图像质量受复杂而异质因素影响，包括磁共振（MRI）、CT、眼底照相、组织病理与内镜各自模态特有的退化。现有方法通常依赖简单回归模型（Su 等，2023）或手工统计指标（Dohmen 等，2024），对未见过的失真、新模态或不同成像协议泛化很差。（2）缺少类人的描述过程来支撑结果解释。多数方法只给出标量 IQA 分数，不能完整反映质量退化的成因，某些情况下甚至不合理。如图 1 所示，临床医生是先辨认具体退化、评估其临床影响，再给出质量判断。传统基于分数的指标可能偏向「表面上更平滑」的图像，从而与人的判断相悖。这种描述需要对质量因素的理解，而现有范式无法有效捕捉。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Recent advances in multimodal large language models (MLLMs) have shown promising capabilities in medical visual description tasks (Liu et al., 2023a; Dai et al., 2023; Sellergren et al., 2025; Su et al., 2025). Theoretically, MLLMs could potentially address existing IQA challenges by decomposing quality assessment into interconnected subtasks: degradation identification, severity quantification, impact analysis, and comparative description. Unlike traditional approaches that yield scores, MLLM-based assessment can provide explicit chains of thought (Wu et al., 2023; You et al., 2024), offering interpretable and clinically meaningful evaluations. However, critical questions remain unanswered about MLLMs' actual capabilities in medical IQA: Can they truly generalize to the fine-grained, diverse, and complex quality factors spanning different imaging modalities? Do they possess genuine description abilities to understand the clinical significance of various degradations? Existing MLLM evaluation frameworks focus mainly on natural images (Wu et al., 2024a) or high-level medical semantics (Ye et al., 2024), lacking systematic benchmarks that assess quality-related perceptual and description skills across diverse medical modalities. This absence of specialized benchmarks has been a major barrier to developing and validating effective frameworks.",
+   "zh": "多模态大语言模型（MLLM）的近期进展在医学视觉描述任务上展现出潜力（Liu 等，2023a；Dai 等，2023；Sellergren 等，2025；Su 等，2025）。理论上，MLLM 可以把质量评估拆成相互关联的子任务——退化识别、严重度量化、影响分析、比较描述——从而可能解决现有 IQA 的难题。与传统方法只给分数不同，基于 MLLM 的评估能给出显式推理链（Wu 等，2023；You 等，2024），提供可解释、有临床意义的评价。但关于 MLLM 在医学 IQA 上的真实能力，仍有关键问题没有答案：它们能否真正泛化到跨模态的细粒度、多样且复杂的质量因素？它们是否具备理解各类退化临床意义的真正描述能力？现有多模态评测框架主要面向自然图像（Wu 等，2024a）或高层医学语义（Ye 等，2024），缺少在多种医学模态上系统评估质量相关感知与描述能力的基准。这种专用基准的缺失，是开发与验证有效框架的主要障碍。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To bridge the gap between existing medical IQA methods, we propose a novel perception–description paradigm. This paradigm mirrors clinicians' cognitive workflow: first perceiving quality-related attributes in images, assessing their severity, and evaluating their potential impact on clinical diagnosis, and then making overall quality judgments through logical description. Building on this paradigm, we introduce MedQ-Bench, the first comprehensive benchmark that systematically evaluates the medical IQA capabilities of MLLMs (Figure 2). Our primary contributions are as follows: (1) MedQ-Bench proposes a comprehensive methodology to assess MLLMs' perceptual and description abilities on medical images, supporting both no-reference and full-reference paradigms across various discrimination tasks. (2) Covering 5 imaging modalities and 40+ quality attributes, the dataset includes real, degraded, and AI-generated images across a wide range of clinical and controlled scenarios. (3) We introduce a four-axis scoring protocol for description evaluation and validate its reliability through comparison with radiologist assessments. (4) Evaluation of both general-purpose and specialized MLLMs reveals significant gaps in Medical IQA, highlighting the need for improvements.",
+   "zh": "为弥合现有医学 IQA 方法的缺口，我们提出「感知—描述」范式。该范式对应临床医生的认知流程：先在图像中感知与质量相关的属性、评估其严重度、判断其对临床诊断的潜在影响，再通过有逻辑的描述给出总体质量判断。在此范式上，我们提出 MedQ-Bench，这是第一个系统评测 MLLM 医学 IQA 能力的综合基准（图 2）。主要贡献如下：（1）MedQ-Bench 提出一套完整方法学，评估 MLLM 在医学图像上的感知与描述能力，同时支持无参考与全参考范式下的多种判别任务。（2）数据覆盖 5 种成像模态、40 余项质量属性，包含真实图、退化图与 AI 生成图，跨越大量临床与受控场景。（3）我们提出用于描述评测的四维评分协议，并通过与放射科医生评估对照验证其可靠性。（4）对通用与专用 MLLM 的评测揭示了医学 IQA 上的显著差距，说明改进十分必要。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S1",
+   "en": "MedQ-Bench overview. (1) Comprehensive coverage: 3,308 samples across 5 modalities with 40+ degradation types. (2) Multi-faceted evaluation: perception-description paradigm.",
+   "zh": "图 2"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Constructing the MedQ-Bench",
+   "zh": "2 构造 MedQ-Bench"
+  },
+  {
+   "id": "S2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "This section presents MedQ-Bench construction and task design: one MCQA perception task and two description tasks, as illustrated in Figure 3.",
+   "zh": "本节介绍 MedQ-Bench 的构造与任务设计：一个多选感知任务与两个描述任务，如图 3 所示。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S2.3.2",
+   "en": "Examples of question types in MedQ-Bench, covering MCQA perception tasks, open-ended description, and pair comparison.",
+   "zh": "图 3"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1 Benchmark Scope and Modalities",
+   "zh": "2.1 基准范围与模态"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "Image quality is a fundamental factor in medical imaging analysis, yet existing evaluation methods still rely primarily on score-based metrics and do not fully characterize quality perception and description capabilities. MedQ-Bench is specifically designed to systematically evaluate the visual quality perception and description capabilities of multimodal large language models (MLLMs) within the medical imaging domain. Let $\\mathcal{M} = \\{M_1, M_2, \\ldots, M_m\\}$ represent the set of medical imaging modalities, where each modality $M_i$ is associated with a distinct set of quality attributes $\\mathcal{A}_i = \\{a_{i,1}, a_{i,2}, \\ldots, a_{i,k}\\}$. The quality assessment task can be formulated as learning a mapping function $f: \\mathcal{I} \\times \\mathcal{Q} \\rightarrow \\mathcal{R}$ that takes an image $I \\in \\mathcal{I}$ and question $q \\in \\mathcal{Q}$ as input and produces a response $r \\in \\mathcal{R}$.",
+   "zh": "图像质量是医学影像分析的基础因素，但现有评测方法仍主要依赖基于分数的指标，未能完整刻画质量感知与描述能力。MedQ-Bench 专门用于系统评测多模态大语言模型（MLLM）在医学影像领域的视觉质量感知与描述能力。令 $\\mathcal{M} = \\{M_1, M_2, \\ldots, M_m\\}$ 表示医学成像模态集合，每个模态 $M_i$ 对应一组不同的质量属性 $\\mathcal{A}_i = \\{a_{i,1}, a_{i,2}, \\ldots, a_{i,k}\\}$。质量评估任务可形式化为学习一个映射 $f: \\mathcal{I} \\times \\mathcal{Q} \\rightarrow \\mathcal{R}$，它以图像 $I \\in \\mathcal{I}$ 与问题 $q \\in \\mathcal{Q}$ 为输入，产生回答 $r \\in \\mathcal{R}$。"
+  },
+  {
+   "id": "S2.1.p2",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "To capture the diversity and complexity of real-world clinical imaging, MedQ-Bench encompasses five representative modalities: Magnetic Resonance Imaging (MRI), Computed Tomography (CT), endoscopy, histopathology imaging, and fundus photography. Let $\\mathcal{D}_i = \\{d_{i,1}, d_{i,2}, \\ldots, d_{i,n}\\}$ denote the set of degradation types specific to modality $M_i$. Each modality exhibits distinct degradation characteristics due to its physical acquisition principles, where degradations can be modeled as transformations $T_d: \\mathcal{I} \\rightarrow \\mathcal{I}'$ that modify the original image $I$ based on degradation type $d \\in \\mathcal{D}_i$. For instance, MRI is particularly susceptible to motion and magnetic susceptibility artifacts, and CT is prone to low-dose noise and metal-induced streak artifacts. This multi-modality design ensures that the benchmark reflects the broad spectrum of perceptual challenges encountered in practice.",
+   "zh": "为涵盖真实临床成像的多样性与复杂性，MedQ-Bench 纳入五种代表性模态：磁共振（MRI）、CT、内镜、组织病理与眼底照相。令 $\\mathcal{D}_i = \\{d_{i,1}, d_{i,2}, \\ldots, d_{i,n}\\}$ 表示模态 $M_i$ 特有的退化类型集合。由于物理采集原理不同，各模态的退化特性各异，退化可建模为变换 $T_d: \\mathcal{I} \\rightarrow \\mathcal{I}'$，按退化类型 $d \\in \\mathcal{D}_i$ 修改原图 $I$。例如 MRI 特别容易受运动与磁化率伪影影响，CT 则容易出现低剂量噪声与金属条纹伪影。这种多模态设计保证基准能反映实践中遇到的各种感知挑战。"
+  },
+  {
+   "id": "S2.1.p3",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "For each modality, MedQ-Bench incorporates images from three complementary sources: authentic clinical images containing naturally occurring artifacts; synthetically degraded images that replicate modality-specific distortions in a controlled manner; and AI-generated or reconstructed images produced by enhancement, translation, or reconstruction models, which may introduce hallucinations or subtle structural inconsistencies. This tri-source strategy enables the benchmark to cover both naturally occurring degradations and algorithm-induced artifacts, ensuring a balanced evaluation of MLLM robustness across real-world and algorithmic distortion scenarios.",
+   "zh": "每个模态的图像来自三类互补来源：含自然发生伪影的真实临床图像；以受控方式复现模态特有失真的合成退化图像；以及由增强、转换或重建模型产出的 AI 生成或重建图像——这类图像可能引入幻觉或细微的结构不一致。三源策略使基准同时覆盖自然退化与算法引入的伪影，从而在真实与算法失真两种场景下均衡评估 MLLM 的鲁棒性。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2 Benchmark on IQA Perception Ability",
+   "zh": "2.2 面向 IQA 感知能力的基准"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "Before evaluating sophisticated description capabilities, it is essential to establish whether MLLMs possess fundamental perceptual abilities to recognize basic quality attributes.",
+   "zh": "在评估更复杂的描述能力之前，必须先确认 MLLM 是否具备识别基本质量属性的基础感知能力。"
+  },
+  {
+   "id": "S2.2.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.2",
+   "en": "2.2.1 Question Types",
+   "zh": "2.2.1 题型"
+  },
+  {
+   "id": "S2.2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.2.1",
+   "en": "The perception-focused MCQA setting evaluates direct visual perception using single-image prompts, without requiring domain-specific diagnostic description. These tasks represent the most basic level of quality assessment capability, asking models to simply identify \"what they see\" rather than explain \"why they see it.\" For each image, three canonical subtypes of questions are included: (1) Yes-or-No: Binary classification tasks where $\\mathcal{R}_\\text{YN} = \\{0, 1\\}$ and the model predicts $\\hat{y} = \\argmax_{y \\in \\{0,1\\}} P(y \\mid I, q)$. Examples include \"Is this image clear?\" or \"Does this image contain artifacts?\" (2) What: Multi-class identification tasks where $\\mathcal{R}_\\text{What} = \\{c_1, c_2, \\ldots, c_K\\}$ represents $K$ possible degradation types, and the model selects $\\hat{c} = \\argmax_{c \\in \\mathcal{R}_\\text{What}} P(c\\mid I, q)$. These tasks ask models to identify specific types of artifacts or degradations present in the image. (3) How: Severity assessment tasks where $\\mathcal{R}_\\text{How} = \\{s_1, s_2, \\ldots, s_L\\}$ represents $L$ severity levels, and the model predicts $\\hat{s} = \\argmax_{s \\in \\mathcal{R}_\\text{How}} P(s\\mid I, q)$. These tasks evaluate the model's ability to assess the degree or intensity of observed quality issues.",
+   "zh": "以感知为主的多选（MCQA）设置评估直接的视觉感知，使用单图提示，不要求给出领域诊断描述。这类任务代表质量评估能力的最低层级：只让模型识别「看到了什么」，而不解释「为什么」。每张图像包含三类标准题型：（1）是/否（Yes-or-No）：二分类任务，$\\mathcal{R}_\\text{YN} = \\{0, 1\\}$，模型预测 $\\hat{y} = \\argmax_{y \\in \\{0,1\\}} P(y \\mid I, q)$。例如「这张图像清晰吗？」「这张图像含伪影吗？」（2）是什么（What）：多类识别任务，$\\mathcal{R}_\\text{What} = \\{c_1, c_2, \\ldots, c_K\\}$ 表示 $K$ 种可能的退化类型，模型选择 $\\hat{c} = \\argmax_{c \\in \\mathcal{R}_\\text{What}} P(c\\mid I, q)$。这类题要求模型指出图像中具体是哪类伪影或退化。（3）有多重（How）：严重度评估任务，$\\mathcal{R}_\\text{How} = \\{s_1, s_2, \\ldots, s_L\\}$ 表示 $L$ 个严重度等级，模型预测 $\\hat{s} = \\argmax_{s \\in \\mathcal{R}_\\text{How}} P(s\\mid I, q)$。这类题评估模型判断质量问题的程度或强度的能力。"
+  },
+  {
+   "id": "S2.2.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.2",
+   "en": "2.2.2 Quadrants for Low-Level Visual Concerns",
+   "zh": "2.2.2 低层视觉关注点的四象限"
+  },
+  {
+   "id": "S2.2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2.2",
+   "en": "Axis 1: No Degradation vs Degradation Severity Levels. The primary axis differentiates medical images based on their quality degradation status: 1) No Degradation refers to medical images that maintain optimal quality standards without artifacts or distortions, and 2) degradation with Severity Levels encompasses images with varying degrees of quality issues, further subdivided into mild Degradation and severe Degradation.",
+   "zh": "轴 1：无退化 vs 退化严重度。主轴按质量退化状态区分医学图像：1）无退化，指保持最佳质量标准、没有伪影或失真的图像；2）带严重度的退化，涵盖存在不同程度质量问题的图像，并进一步细分为轻度退化与重度退化。"
+  },
+  {
+   "id": "S2.2.2.p2",
+   "kind": "paragraph",
+   "section": "S2.2.2",
+   "en": "Axis 2: General Medical Questions vs Modality-specific Questions. Quality perception in medical imaging intertwines with modality-specific technical characteristics. For instance, motion artifacts manifest differently in MRI versus CT scans. We curate modality-specific questions that require understanding unique technical characteristics of specific imaging modalities (e.g., \"Does this MRI show susceptibility artifacts?\"), while general medical questions focus on universal quality concepts applicable across modalities (e.g., \"Is this image clear?\"). This distinction evaluates both fundamental quality perception and specialized modality knowledge.",
+   "zh": "轴 2：通用医学问题 vs 模态特有问题。医学影像中的质量感知与各模态的技术特性紧密交织。例如运动伪影在 MRI 与 CT 中的表现并不相同。我们构造了模态特有问题，要求理解特定成像模态独有的技术特性（如「这张 MRI 有磁化率伪影吗？」）；而通用医学问题关注跨模态通用的质量概念（如「这张图像清晰吗？」）。这一区分同时评估基础质量感知与专门的模态知识。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "2.3 Benchmark on IQA Description Ability",
+   "zh": "2.3 面向 IQA 描述能力的基准"
+  },
+  {
+   "id": "S2.3.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3",
+   "en": "2.3.1 No-reference Description Tasks",
+   "zh": "2.3.1 无参考描述任务"
+  },
+  {
+   "id": "S2.3.1.p1",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Building on MCQA ability evaluation, we further construct description tasks to assess whether a model can autonomously describe and explain quality-related observations in natural language. These tasks require generating comprehensive responses $w_{1:T} = \\{w_1, w_2, \\ldots, w_T\\}$ that systematically detail multiple aspects of image quality assessment: (1) modality and anatomical region identification; (2) specific quality degradation characterization including type and severity; (3) technical attribution of underlying causes; (4) assessment of diagnostic impact and clinical implications; and (5) definitive quality judgment with good/usable/reject recommendation. The description tasks evaluate whether models can perform structured quality analysis that mirrors expert clinical assessment, moving beyond simple classification to demonstrate understanding of the relationship between technical image properties and degradation mechanisms.",
+   "zh": "在多选能力评估之上，我们进一步构造描述任务，考察模型能否用自然语言自主描述并解释与质量相关的观察。这类任务要求生成完整回答 $w_{1:T} = \\{w_1, w_2, \\ldots, w_T\\}$，系统地展开质量评估的多个方面：（1）模态与解剖部位识别；（2）具体质量退化的刻画，包括类型与严重度；（3）对成因的技术归因；（4）对诊断影响与临床意义的评估；（5）给出明确的质量判断，并建议 good／usable／reject。描述任务考察模型能否完成与专家临床评估同构的结构化质量分析——不止做简单分类，还要展示对「图像技术属性—退化机制」关系的理解。"
+  },
+  {
+   "id": "S2.3.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3",
+   "en": "2.3.2 Comparison Description Tasks",
+   "zh": "2.3.2 比较描述任务"
+  },
+  {
+   "id": "S2.3.2.p1",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "Many clinical workflows require comparative quality assessment between two versions of the same study, such as \"original vs. reconstructed\" or outputs from competing reconstruction algorithms. For image pairs $(I_A, I_B)$, the comparative task seeks to determine preference $P(I_A \\succ I_B)$ based on overall quality assessment. Models must identify which image exhibits higher diagnostic quality and provide detailed explanations for their judgment, such as explaining why one reconstruction algorithm preserves anatomical detail better than another.",
+   "zh": "许多临床流程需要在同一检查的两个版本之间做比较性质量评估，例如「原图 vs 重建图」，或两种竞争性重建算法的输出。对图像对 $(I_A, I_B)$，比较任务要依据总体质量判断偏好 $P(I_A \\succ I_B)$。模型必须指出哪张图的诊断质量更高，并给出详细解释，例如说明为什么某种重建算法比另一种更好地保留了解剖细节。"
+  },
+  {
+   "id": "S2.3.2.p2",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "Comparative tasks are further categorized by the perceptual gap between images. 1) Coarse-grained comparisons involve clearly visible quality differences, making them straightforward for both humans and models. 2) Fine-grained comparisons involve subtle differences in noise patterns, contrast, or structure fidelity, requiring sensitivity to nuanced quality cues that may only be apparent upon careful inspection. This design enables separate evaluation of basic discrimination ability and advanced perceptual subtlety that approaches expert-level assessment sensitivity",
+   "zh": "比较任务进一步按两图之间的感知差距分类。1）粗粒度比较：质量差异明显可见，对人和模型都不困难。2）细粒度比较：差异体现在噪声模式、对比度或结构保真度上的细微之处，需要对只有仔细检查才可能察觉的细微质量线索保持敏感。这一设计使基础判别能力与接近专家级敏感度的进阶感知能力可以被分开评估。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S2.3.2",
+   "en": "Performance of different models on the MCQA perception and description tasks.",
+   "zh": "表 1"
+  },
+  {
+   "id": "S2.3.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3",
+   "en": "2.3.3 Evaluation Metrics",
+   "zh": "2.3.3 评测指标"
+  },
+  {
+   "id": "S2.3.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3.3",
+   "en": "Multi-dimensional judging protocol. Description tasks are open-ended and inherently subjective, so we use an LLM-based automatic judging protocol. Following prior LLM-as-a-judge practice (Liu et al., 2023b), we adopt GPT-4o as the judge model. Under a unified prompt and rubric, each response is scored on four dimensions with a three-level scale (0, 1, 2): (1) Completeness, whether the response covers key low-level visual information in the reference answer; (2) Preciseness, whether the response is consistent with the reference answer without clear factual or semantic contradictions; (3) Consistency, whether the description reasoning is logically aligned with the final quality conclusion; and (4) Quality Accuracy, whether the final quality conclusion matches the reference answer, or correctly identifies the higher-quality image in comparison tasks. The four dimension scores are aggregated as the overall result. To ensure reliability, we further validate human-judge alignment, with details reported in Section 2.4.",
+   "zh": "多维评判协议。描述任务开放且本质上主观，因此我们采用基于 LLM 的自动评判协议。沿用既有的 LLM-as-a-judge 实践（Liu 等，2023b），以 GPT-4o 作为评委模型。在统一提示与评分细则下，每个回答按四个维度以三级量表（0、1、2）打分：（1）完整性（Completeness）：回答是否覆盖参考答案中的关键低层视觉信息；（2）准确性（Preciseness）：回答是否与参考答案一致，没有明显的事实或语义矛盾；（3）一致性（Consistency）：描述推理是否与最终质量结论逻辑相符；（4）质量正确性（Quality Accuracy）：最终质量结论是否与参考答案相同，或在比较任务中是否正确指出质量更高的图像。四个维度分数相加得到总分。为保证可靠性，我们进一步验证了人机判断的一致性，细节见第 2.4 节。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.4",
+   "en": "2.4 Dataset Construction and Annotation",
+   "zh": "2.4 数据构造与标注"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "Medical imaging experts designed structured seed templates defining the semantic intent and question structure for each question type. These seeds were expanded using GPT-4o as a template instantiation tool under strict semantic constraints, with each generated question reviewed by three independent experts to eliminate model-specific linguistic biases. All question-answer pairs underwent multi-round expert validation: (1) independent annotation by three specialists following standardized protocols and modality-specific checklists; (2) cross-validation sessions where annotators identified divergent cases and conducted structured discussions; and (3) consensus resolution with majority voting for conflicts. Complete details are provided in Appendix A.",
+   "zh": "医学影像专家设计了结构化种子模板，为每类题型规定语义意图与问题结构。这些种子由 GPT-4o 在严格语义约束下作为模板实例化工具扩展，每条生成的问题都由三位独立专家审阅，以消除模型特有的语言偏好。所有问答对都经过多轮专家验证：（1）三位专家遵循标准化协议与模态专用清单独立标注；（2）交叉验证环节，标注者互相检查、挑出分歧案例并做结构化讨论；（3）共识裁定，冲突时以多数投票决定。完整细节见附录 A。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Results",
+   "zh": "3 结果"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "num": 4,
+   "section": "S3",
+   "en": "Performance analysis of MLLMs across different evaluation dimensions: (a) Different degradation level performance, (b) general vs modality-specific question.",
+   "zh": "图 4"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "To investigate MLLMs' image quality perception ability, we present a comprehensive evaluation of MedQ-Bench across 23 up-to-date models under zero-shot settings. We evaluate these models across four categories: open-source MLLMs (Qwen2.5-VL-Instruct variants (Wang et al., 2024), InternVL3 models (Chen et al., 2024), and Qwen3-family models), quality-oriented models (Q-Instruct (Wu et al., 2024a), Q-Insight (Li et al., 2026), and VisualQuality-R1 (Wu et al., 2026)), medical-specialized MLLMs (BiMediX2 (Mullappilly et al., 2024), Lingshu (Xu et al., 2025b), MedGemma (Sellergren et al., 2025)), and general-purpose commercial systems (GPT-5 and GPT-5.4 (OpenAI, 2025), GPT-4o (Achiam et al., 2023), Gemini-2.5-Pro and Gemini-3.1-Pro (Comanici et al., 2025), Grok-4, Claude-4-Sonnet and Claude-Sonnet-4.6 (Anthropic, 2025), Mistral-Medium-3 (Jiang et al., 2023), and Kimi-K2.5 (Team et al., 2026)).",
+   "zh": "为考察 MLLM 的图像质量感知能力，我们在零样本设置下用 MedQ-Bench 对 23 个最新模型做了综合评测。这些模型分为四类：开源 MLLM（Qwen2.5-VL-Instruct 各版本（Wang 等，2024）、InternVL3 系列（Chen 等，2024）与 Qwen3 系列）；质量导向模型（Q-Instruct（Wu 等，2024a）、Q-Insight（Li 等，2026）与 VisualQuality-R1（Wu 等，2026））；医学专用 MLLM（BiMediX2（Mullappilly 等，2024）、Lingshu（Xu 等，2025b）、MedGemma（Sellergren 等，2025））；以及通用商用系统（GPT-5 与 GPT-5.4（OpenAI，2025）、GPT-4o（Achiam 等，2023）、Gemini-2.5-Pro 与 Gemini-3.1-Pro（Comanici 等，2025）、Grok-4、Claude-4-Sonnet 与 Claude-Sonnet-4.6（Anthropic，2025）、Mistral-Medium-3（Jiang 等，2023）、Kimi-K2.5（Team 等，2026））。"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "3.1 Findings on Perception",
+   "zh": "3.1 感知方面的发现"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "Conclusion 1. Clear performance hierarchy emerges across model categories: Our analysis reveals that most MLLMs perform above random guessing across all sub-tasks, indicating promising potential for domain generalization. The results demonstrate a clear performance hierarchy: closed-source frontier models achieve the highest scores, with GPT-5 leading at 68.97%. Among open-source models, Qwen3.5 (397B) achieves the best performance, outperforming most commercial models, while the medical models and quality-oriented models underperform expectations. More details are in Section D.1.",
+   "zh": "结论 1。模型类别之间出现清晰的性能层级：分析显示，多数 MLLM 在所有子任务上都高于随机猜测，说明领域泛化有一定潜力。结果呈现清晰的层级：闭源前沿模型得分最高，GPT-5 以 68.97% 居首。开源模型中 Qwen3.5（397B）表现最好，超过多数商用模型；而医学模型与质量导向模型则低于预期。更多细节见附录 D.1。"
+  },
+  {
+   "id": "S3.1.p2",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "Insufficiency 1. Substantial human-AI performance gap remains: Another key finding emerges from our comparison with human performance, where we include both human experts (medical imaging technicians and medical imaging PhDs) and non-experts as reference points. The best AI model (GPT-5) significantly underperforms human experts, yet outperforms non-experts by 6.47%. Given that these models have not undergone specialized training for medical image quality assessment, this suggests substantial potential for improvement in these MLLMs through further fine-tuning.",
+   "zh": "不足 1。人机性能差距依然显著：另一个关键发现来自与人类表现的对比——我们同时引入人类专家（医学影像技师与医学影像博士）和非专家作为参照。最好的 AI 模型（GPT-5）明显不如人类专家，但比非专家高 6.47%。考虑到这些模型并未针对医学图像质量评估做过专门训练，这说明通过进一步微调仍有相当大的提升空间。"
+  },
+  {
+   "id": "S3.1.p3",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "Insufficiency 2. The MLLMs are not robust among different perceptual types: Task-specific analysis reveals distinct patterns across different evaluation dimensions. Performance analysis across different degradation levels (Figure 4 (a)) demonstrates that mild degradation represents the most challenging scenario, with average accuracy dropping to 56% compared to 72% for no degradation and 67% for severe degradation. This indicates that subtle quality issues are harder to identify than obvious artifacts. Top-performing models like GPT-5 demonstrate a degree of consistency in performance across degradation levels. We further investigate the difference between general and modality-specific medical questions. As shown in Figure 4(b), most models perform better on general questions than on modality-specific tasks, whereas GPT-5 demonstrates the most balanced performance across question types. This suggests that robust medical image quality assessment requires understanding of modality-specific visual features.",
+   "zh": "不足 2。MLLM 在不同感知类型上并不稳健：按任务分析可以看到不同评测维度上的不同模式。跨退化等级的表现（图 4(a)）显示，轻度退化是最困难的场景，平均准确率降到 56%，而「无退化」为 72%、「重度退化」为 67%。这说明细微的质量问题比明显的伪影更难识别。像 GPT-5 这样的顶尖模型在各退化等级上表现得相对一致。我们进一步比较通用医学问题与模态特有问题。如图 4(b) 所示，多数模型在通用问题上优于模态特有问题，而 GPT-5 在不同题型间表现最均衡。这说明稳健的医学图像质量评估需要理解模态特有的视觉特征。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "3.2 Findings on No-reference Description",
+   "zh": "3.2 无参考描述方面的发现"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "Conclusion 2. Limited low-level visual description capabilities across all models: For no-reference description capabilities (Table 1), GPT-5 still demonstrates the best performance, particularly excelling in the relevance dimension. However, even the most advanced MLLMs fail to achieve excellent scores in completeness and preciseness, with the highest scores being only 1.293/2.0 for completeness and 1.556/2.0 for preciseness. In general, most models only reach an acceptable baseline level. Current MLLM models possess relatively limited and elementary low-level visual description abilities, struggling to provide complete and accurate descriptions of low-level visual information. The consistently high consistency scores indicate that most MLLMs can follow abstract instructions reasonably well, suggesting that the main bottleneck for improving MLLM descriptive capabilities lies in the perception of low-level attributes rather than instruction following.",
+   "zh": "结论 2。所有模型的低层视觉描述能力都有限：无参考描述能力（表 1）上 GPT-5 仍表现最好，尤其在相关性维度突出。然而即便是最强的 MLLM，在完整性与准确性上也拿不到高分——最高分仅为完整性 1.293/2.0、准确性 1.556/2.0。总体而言，多数模型只达到可接受的基线水平。当前 MLLM 的低层视觉描述能力相对有限且初级，难以对低层视觉信息给出完整而准确的描述。一致性分数普遍偏高，说明多数 MLLM 能较好地遵循抽象指令，因此提升描述能力的主要瓶颈在于低层属性的感知，而非指令遵循。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "3.3 Findings on Comparison Description",
+   "zh": "3.3 比较描述方面的发现"
+  },
+  {
+   "id": "S3.3.p1",
+   "kind": "paragraph",
+   "section": "S3.3",
+   "en": "Insufficiency 3. Paired comparison reveals fundamental limitations in fine-grained analysis: Paired image comparison tasks pose the greatest challenge to current multimodal large language models (MLLMs), requiring models to perform fine-grained quality comparisons between similar images that may only differ by varying degrees. We evaluate model performance across two difficulty levels: fine-grained differences and coarse-grained differences. Figure 5 presents detailed performance analysis across different difficulty levels, with more complete tabular results available in Table 9 in the appendix. Overall, most models perform better under coarse-grained differences, while a few models, such as Grok-4 and Qwen2.5-VL-7B/32B, perform better under fine-grained differences but lose performance on coarse-grained tasks. Among them, GPT-5 achieved the highest overall score, while medical-specialized models such as BiMediX2 showed notably insufficient performance.",
+   "zh": "不足 3。成对比较暴露了细粒度分析的根本局限：成对图像比较任务对当前 MLLM 最具挑战，要求模型在可能只差几个退化等级的相似图像间做细粒度质量比较。我们在两个难度水平上评估：细粒度差异与粗粒度差异。图 5 给出按难度拆分的详细分析，更完整的表格见附录表 9。总体上多数模型在粗粒度差异下表现更好，少数模型（如 Grok-4 与 Qwen2.5-VL-7B/32B）在细粒度差异下更好、却在粗粒度任务上失分。其中 GPT-5 总分最高，而 BiMediX2 等医学专用模型表现明显不足。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "num": 2,
+   "section": "S3.3",
+   "en": "Detailed comparison description performance scores across four evaluation dimensions for all models.",
+   "zh": "表 2"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "num": 5,
+   "section": "S3.3",
+   "en": "Visual comparison of overall description performance patterns across model categories.",
+   "zh": "图 5"
+  },
+  {
+   "id": "S3.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.4",
+   "en": "3.4 Human–AI Alignment Validation",
+   "zh": "3.4 人机一致性验证"
+  },
+  {
+   "id": "S3.4.p1",
+   "kind": "paragraph",
+   "section": "S3.4",
+   "en": "To validate the reliability of our automated LLM evaluation framework, we conducted a rigorous human-AI alignment study in which 200 randomly sampled cases were independently assessed by three medical imaging specialists under a double-blind protocol. Confusion matrix analysis demonstrated strong agreement across all scoring dimensions, with accuracy rates of 83.3% for completeness, 87.0% for preciseness, and 90.5% for consistency, and quadratic weighted Cohen's $\\kappa_w$ values ranging from 0.774 to 0.985, which confirm that the automated scoring serves as a reliable surrogate for expert judgment. Full detailed are provided in Appendix C.4.",
+   "zh": "为验证自动 LLM 评测框架的可靠性，我们做了严格的人机一致性研究：随机抽取 200 个案例，由三位医学影像专家在双盲协议下独立评估。混淆矩阵分析显示各评分维度上一致性都很强——完整性准确率 83.3%、准确性 87.0%、一致性 90.5%，二次加权 Cohen $\\kappa_w$ 在 0.774–0.985 之间，确认自动评分可作为专家判断的可靠替代。完整细节见附录 C.4。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Related Work",
+   "zh": "4 相关工作"
+  },
+  {
+   "id": "S4.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Medical Multimodal Large Language Models and Benchmarks. Multimodal Large Language Models (MLLMs) have demonstrated remarkable capabilities in understanding and description about visual content through natural language. General-purpose models like LLaVA (Liu et al., 2023a), and Qwen-VL (Wang et al., 2024) have shown strong performance across diverse vision-language tasks. To address healthcare-specific requirements, medical-specialized variants such as (Xu et al., 2025b; Sellergren et al., 2025; Mullappilly et al., 2024; Su et al., 2025; Xu et al., 2025a) have emerged through domain-targeted pretraining and alignment. Recent medical benchmarks have been developed to evaluate these models systematically, including (Ye et al., 2024), which provides comprehensive multimodal evaluation for general medical AI. However, existing medical benchmarks focus primarily on high-level diagnostic tasks rather than low-level perceptual quality assessment (Wu et al., 2024b).",
+   "zh": "医学多模态大语言模型与基准。多模态大语言模型（MLLM）在用自然语言理解与描述视觉内容方面表现出显著能力。LLaVA（Liu 等，2023a）、Qwen-VL（Wang 等，2024）等通用模型在多种视觉语言任务上表现强劲。为满足医疗场景的特定需求，出现了通过领域定向预训练与对齐得到的医学专用变体（Xu 等，2025b；Sellergren 等，2025；Mullappilly 等，2024；Su 等，2025；Xu 等，2025a）。近期也出现了一批系统评估这些模型的医学基准，包括（Ye 等，2024），为通用医学 AI 提供综合多模态评测。但现有医学基准主要关注高层诊断任务，而非低层感知质量评估（Wu 等，2024b）。"
+  },
+  {
+   "id": "S4.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Score-based Image Quality Assessment. Traditional image quality assessment methods produce numerical scores to quantify image quality, categorized into No-Reference (NR), Full-Reference (FR), and Reduced-Reference approaches. NR methods like BRISQUE (Mittal et al., 2012), NIQE (Zhang et al., 2015), and deep learning approaches including CNNIQA (Kang et al., 2014) and MUSIQ (Ke et al., 2021) assess quality without reference images. FR methods compare against pristine references using metrics like PSNR, SSIM (Wang et al., 2004), VIF (Sheikh and Bovik, 2006), and learned perceptual metrics like LPIPS (Zhang et al., 2018). Recent advances include transformer-based approaches like TReS (Golestaneh et al., 2022) and quality-aware pretraining methods. However, these methods yield only scores, offering limited interpretability regarding specific quality factors, and such technical measures often show weak alignment with human workflows (Koçak et al., 2025; The Evidence-Based Radiology Working Group, 2001).",
+   "zh": "基于分数的图像质量评估。传统 IQA 方法用量化分数刻画图像质量，可分为无参考（NR）、全参考（FR）与部分参考三类。BRISQUE（Mittal 等，2012）、NIQE（Zhang 等，2015）等 NR 方法，以及 CNNIQA（Kang 等，2014）、MUSIQ（Ke 等，2021）等深度学习方法，在没有参考图时评估质量。FR 方法用 PSNR、SSIM（Wang 等，2004）、VIF（Sheikh 与 Bovik，2006）以及 LPIPS（Zhang 等，2018）这类学习到的感知指标与原始参考比较。近期还有 TReS（Golestaneh 等，2022）这类基于 Transformer 的方法与质量感知预训练方法。但这些方法只给出分数，对具体质量因素的可解释性有限，而且这类技术指标与人的工作流往往对不齐（Koçak 等，2025；循证放射学工作组，2001）。"
+  },
+  {
+   "id": "S4.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "MLLM-based Image Quality Assessment. Recent advances have introduced multimodal language models for image quality assessment (IQA), which enable more interpretable and description-based evaluation. For example, Q-Instruct (Wu et al., 2023) and DepictQA (You et al., 2024) generate natural language descriptions of quality factors, while Q-Bench (Wu et al., 2024a) offers a systematic framework for evaluating low-level vision tasks. Building on this line, IQAGPT (Chen et al., 2023) integrates vision-language models with ChatGPT for CT image quality assessment, showing the feasibility of producing both quality scores and textual reports. However, its scope is limited to CT images and remains focused on score prediction rather than comprehensive description. Likewise, Ultrasound-QBench (Miao et al., 2025) provides evaluation for ultrasound imaging but restricts tasks to scoring within a single modality.",
+   "zh": "基于 MLLM 的图像质量评估。近期出现了面向 IQA 的多模态语言模型，使评估更具可解释性、更接近描述式。例如 Q-Instruct（Wu 等，2023）与 DepictQA（You 等，2024）生成质量因素的自然语言描述，Q-Bench（Wu 等，2024a）则为低层视觉任务评测提供了系统框架。沿着这条线，IQAGPT（Chen 等，2023）把视觉语言模型与 ChatGPT 结合用于 CT 图像质量评估，说明同时产出质量分数与文本报告是可行的。但其范围局限于 CT 图像，且仍以分数预测为主，而非综合描述。同样，Ultrasound-QBench（Miao 等，2025）评了超声成像，但任务局限于单一模态内的打分。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5 Conclusion",
+   "zh": "5 结论"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We introduced MedQ-Bench, the first benchmark that systematically evaluates medical image quality assessment capabilities of multimodal large language models under a perception and description paradigm. The benchmark covers five imaging modalities and more than forty degradation types, with three task tracks: perception, no-reference description, and paired comparison description. Our zero-shot evaluation of 23 representative models shows clear gaps between current systems and human experts, especially in mild degradation detection and fine-grained comparison. Model outputs also remain limited in completeness and precision for quality description. Notably, several medical-specialized models underperform general-purpose models. Quality-Oriented Models also show limited transfer in this medical setting. Across categories, general-purpose frontier models are currently the most consistent performers, while robustness on modality-specific degradations remains limited for most systems. These findings suggest that improving medical IQA in MLLMs requires joint advances in low-level perception, quality-aware description alignment, and comparison reasoning. Overall, MedQ-Bench provides a interpretable evaluation standard for medical IQA and offers a practical basis for improving model reliability in medical image quality control workflows.",
+   "zh": "我们提出了 MedQ-Bench：第一个在「感知—描述」范式下系统评测多模态大语言模型医学图像质量评估能力的基准。基准覆盖五种成像模态、四十余种退化类型，包含三条任务线：感知、无参考描述与成对比较描述。对 23 个代表性模型的零样本评测显示，现有系统与人类专家之间差距明显，尤其在轻度退化检测与细粒度比较上。模型在质量描述的完整性与准确性上也仍有限。值得注意的是，若干医学专用模型不如通用模型；质量导向模型在这一医学场景下的迁移也有限。跨类别看，通用前沿模型目前表现最稳定，而多数系统对模态特有退化的鲁棒性仍然不足。这些发现说明，提升 MLLM 的医学 IQA 需要在低层感知、质量感知的描述对齐与比较推理三方面共同推进。总体而言，MedQ-Bench 为医学 IQA 提供了可解释的评测标准，也为在医学图像质控流程中提升模型可靠性提供了实用基础。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "Limitations",
+   "zh": "局限性"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Several limitations should be considered when interpreting the results of MedQ-Bench. Although the benchmark spans five representative medical imaging modalities and more than forty quality attributes, it is not exhaustive. Our evaluation is also conducted under a zero-shot setting, which enables controlled comparison across model categories but does not measure the upper bound achievable through task-specific tuning or domain adaptation for medical IQA. In addition, the description evaluation relies on automated judge. While we validate this protocol against expert assessments rated by three medical imaging specialists, automated judging may still inherit model-specific biases. Finally, MedQ-Bench is intended as a research benchmark rather than a clinical certification tool, and strong benchmark scores should not be read as evidence of readiness for clinical deployment（原文末句为「而非临床决策系统」）. ",
+   "zh": "解读 MedQ-Bench 结果时需要考虑若干局限。虽然基准覆盖五种代表性医学成像模态、四十余项质量属性，但并不穷尽。评测在零样本设置下进行，这便于跨模型类别做受控比较，但并未衡量针对医学 IQA 做任务微调或领域自适应能达到的上限。此外，描述评测依赖自动评委；虽已与三位医学影像专家的评分做过验证，自动评判仍可能带有模型特有偏好。最后，MedQ-Bench 是研究用基准，而非临床决策系统。"
+  },
+  {
+   "id": "SA-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SA",
+   "en": "Appendix",
+   "zh": "附录"
+  },
+  {
+   "id": "SA-detail-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SA",
+   "en": "A Data Construction Pipeline and Quality Control",
+   "zh": "A 数据构造流程与质量控制"
+  },
+  {
+   "id": "T3",
+   "kind": "table",
+   "num": 3,
+   "section": "SA",
+   "en": "Comprehensive breakdown of dataset composition.",
+   "zh": "表 3"
+  },
+  {
+   "id": "SA.p1",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "The construction of MedQ-Bench involved a systematic multi-stage pipeline for collecting, curating, and annotating medical images across five modalities. This section provides detailed information about our comprehensive data sourcing strategies, quality control measures, and annotation protocols, with particular emphasis on the diverse sources and label types that enable robust evaluation of low-level visual perception capabilities.",
+   "zh": "MedQ-Bench 的构造经过一条系统化、多阶段的流程：在五种模态上采集、筛选并标注医学图像。本节详述数据来源策略、质量控制措施与标注协议，并特别说明支撑低层视觉感知能力稳健评测的多样数据源与标签类型。"
+  },
+  {
+   "id": "SA.p2",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Comprehensive Data Sources and Acquisition Strategy. We employed a three-channel data collection strategy: public datasets + imaging department collaboration + synthetic generation. On one hand, we conducted comprehensive internet searches for 2D/3D medical quality-related datasets; on the other hand, we collaborated with hospitals to obtain ethically approved clinical data. From this massive data pool, we ultimately selected the datasets shown in Table 3, covering 5 medical imaging modalities to ensure universality and clinical relevance of data sources. For images, we adhere to the SA-Med2D-20M protocol, transforming all 2D/3D medical images into 2D RGB images for further evaluation. Table 3 provides a complete overview of all datasets integrated into MedQ-Bench, including specific modalities, sample quantities, label types, and acquisition status. The table demonstrates the comprehensive scope of our data collection effort, spanning established clinical research datasets and custom synthetic degradation collections, and AI-generated images. All collected images were anonymized, with all patient-identifying information systematically removed using automated de-identification pipelines validated against clinical privacy requirements.",
+   "zh": "全面的数据来源与获取策略。我们采用三通道采集策略：公开数据集 + 影像科合作 + 合成生成。一方面对 2D/3D 医学质量相关数据集做全面网络检索；另一方面与医院合作获取经伦理批准的临床数据。从这一庞大池中，我们最终选出表 3 所列数据集，覆盖 5 种医学成像模态，以保证数据来源的通用性与临床相关性。图像处理遵循 SA-Med2D-20M 协议，将所有 2D/3D 医学图像转为 2D RGB 图像后再评测。表 3 完整列出并入 MedQ-Bench 的全部数据集，包括具体模态、样本量、标签类型与获取状态，展示了采集工作的覆盖面：既有成熟的临床研究数据集，也有自建的合成退化集合与 AI 生成图像。所有采集图像均已匿名化，患者身份信息通过自动去标识流程系统性移除，并已对照临床隐私要求验证。"
+  },
+  {
+   "id": "SA.p3",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Expert-designed Seed Perception Questions. The construction process began with a panel of medical imaging specialists who designed seed questions covering diverse modalities, degradation types, and task formats. Each seed is a structured template with predefined placeholders (e.g., [artifact_type], [quality_attribute]) whose values are constrained by expert-defined taxonomies. These [QUESTION_SEEDS] are defined as: (see the boxed template below).",
+   "zh": "专家设计的种子感知题。构造从一组医学影像专家开始，他们设计了覆盖不同模态、退化类型与任务格式的种子问题。每个种子是一个带预定义占位符（如 [artifact_type]、[quality_attribute]）的结构化模板，其取值受专家定义的分类体系约束。这些 [QUESTION_SEEDS] 定义如下（见下方方框中的模板）。"
+  },
+  {
+   "id": "SA.seeds",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Type 0 (Yes-No): T0.1: \"Does this image show evidence of [artifact_type]?\" T0.2: \"Is the [artifact_type] fully visible?\" Type 1 (What): T1.1: \"What is the primary [assessment_target]?\" T1.2: \"What [quality_dimension] issue is most prominent?\" Type 2 (How): T2.1: \"How would you rate the severity of [artifact_type]?\" T2.2: \"How would you rate the overall [quality_dimension]?\"",
+   "zh": "类型 0（是-否）：T0.1：「这张图像是否显示出 [artifact_type] 的证据？」T0.2：「[artifact_type] 是否完全可见？」类型 1（是什么）：T1.1：「主要的 [assessment_target] 是什么？」T1.2：「最突出的 [quality_dimension] 问题是什么？」类型 2（有多重）：T2.1：「你会如何评价 [artifact_type] 的严重程度？」T2.2：「你会如何评价整体 [quality_dimension]？」"
+  },
+  {
+   "id": "SA.p4",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Controlled Question Expansion. To generate questions for each sample, we employed GPT-4o as a controlled question generator. GPT-4o served solely as a template instantiation tool under strict constraints, receiving explicit system prompts: \"System: You are a [modality] image quality assessment expert. Task: As an [modality] image quality assessment expert, please questions based on the following information: Given: - Image path: [IMAGE_PATH] - Artifacts of this image: [ARTIFACT] - Modality-specific assessment criteria: [ARTIFACT_LIST], [TECHNICAL_QUALITY_ASSESSMENT_CRITERIA], and other information. Your task is to generate EXACTLY 3 questions that assess the image quality based on the criteria and the provided image. Consider the following question seeds and constrains: Question seeds: [QUESTION_SEEDS] Constraints: 1. Preserve each seed's semantic intent and structure exactly 2. Substitute [artifact_type] with detected artifacts 3. Generate one Yes-or-No, one What, and one How question, with each question focusing on one of four quality concerns: 0:technical distortion, 1:global visual quality, 2:local structure visibility, 3:lighting / brightness / color / others 4. Only focus on low-level attributes.\"",
+   "zh": "受控的问题扩展。为给每个样本生成问题，我们用 GPT-4o 作为受控的问题生成器。GPT-4o 仅作为模板实例化工具，在严格约束下运行，收到的系统提示为：「System：你是 [modality] 图像质量评估专家。Task：作为 [modality] 图像质量评估专家，请根据以下信息生成问题：给定：- 图像路径：[IMAGE_PATH] - 该图像的伪影：[ARTIFACT] - 模态专用的评估标准：[ARTIFACT_LIST]、[TECHNICAL_QUALITY_ASSESSMENT_CRITERIA] 及其他信息。你的任务是基于这些标准与给定图像，生成恰好 3 个评估图像质量的问题。请考虑以下问题种子与约束：问题种子：[QUESTION_SEEDS] 约束：1. 严格保留每个种子的语义意图与结构；2. 用检测到的伪影替换 [artifact_type]；3. 生成一个是-否题、一个「是什么」题和一个「有多重」题，每题聚焦四类质量关注点之一：0 技术失真，1 全局视觉质量，2 局部结构可见性，3 光照／亮度／色彩／其他；4. 只关注低层属性。」"
+  },
+  {
+   "id": "SA.p5",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "This ensures expansion is limited to placeholder substitution and minimal paraphrasing. Every expanded question underwent review and revision by medical imaging experts to eliminate model-specific biases and ensure alignment with expert-designed seeds.",
+   "zh": "这样可保证扩展只限于占位符替换与极小幅度改写。每条扩展后的问题都经医学影像专家审阅与修改，以消除模型特有偏好并确保与专家种子一致。"
+  },
+  {
+   "id": "SA.p6",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Multi-round Expert Validation. We manually annotated the answers for the generated questions to ensure correctness, consistency, and alignment with the intended low-level quality assessment labels. All question–answer pairs underwent rigorous multi-stage human annotation and verification using a structured annotation interface, as shown in Figure 6 and Figure 7. The multi-round validation process consisted of three phases: (1) Independent annotation by three medical imaging specialists, each following the standardized perception and description annotation protocols as well as modality-specific checklists to minimize arbitrary judgments; (2) Cross-validation sessions in which annotators reviewed each other's labels, identified divergent cases, and conducted structured discussions based on explicit visual and clinical evidence. For description tasks in particular, discrepancies were further examined by aligning observation-level evidence, rechecking modality-specific rules, reconciling classification boundaries (e.g., \"usable\" versus \"reject\"), and harmonizing description chains to ensure logical consistency between visual attributes, modality rules, and textual explanations; (3) Consensus resolution, in which labels and descriptions were revised once agreement was reached, and the validated evidence and description sequence were consolidated into a single final description. For the rare cases where conflicts persisted, whether in evidential interpretation or in final conclusions, the final label and description statement were determined by majority voting. This unified protocol reduces idiosyncratic variability across annotators and establishes a stable and clinically grounded expert standard.",
+   "zh": "多轮专家验证。我们对生成问题的答案做了人工标注，确保其正确、一致并与预期的低层质量评估标签相符。所有问答对都通过结构化标注界面做过严格的多阶段人工标注与核验，界面见图 6 与图 7。多轮验证分三个阶段：（1）由三位医学影像专家独立标注，每人遵循标准化的感知与描述标注协议以及模态专用清单，以减少随意判断；（2）交叉验证环节，标注者互相审阅标签、找出分歧案例，并基于明确的视觉与临床证据做结构化讨论。对描述任务尤其如此：分歧会进一步通过对齐观察层证据、复核模态专用规则、调和分类边界（如「usable」与「reject」）以及统一描述链来处理，以保证视觉属性、模态规则与文字解释之间的逻辑一致；（3）共识裁定，达成一致后修订标签与描述，并把已核验的证据与描述序列合并为最终描述。对少数仍存在冲突的案例（无论是证据解释还是最终结论），最终标签与描述由多数投票决定。这套统一协议降低了标注者之间的个体差异，建立了稳定且以临床为依据的专家标准。"
+  },
+  {
+   "id": "F6",
+   "kind": "figure",
+   "num": 6,
+   "section": "SA",
+   "en": "Interface for the MedQ-MCQA dataset.",
+   "zh": "图 6"
+  },
+  {
+   "id": "F7",
+   "kind": "figure",
+   "num": 7,
+   "section": "SA",
+   "en": "Interface for the MedQ-Description dataset.",
+   "zh": "图 7"
+  },
+  {
+   "id": "SA.p7",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Description Annotation Standards and Workflow. For the MedQ-Description tasks, we established specific annotation standards to ensure consistent and clinically relevant quality assessment descriptions. Expert annotators followed a structured description workflow that emphasized systematic analysis and transparent decision-making processes. The description annotation protocol involved a sequential four-step process: (1) Visual Analysis Phase: Systematic examination of perceptual attributes such as noise, blur, artifacts, contrast, and resolution, avoiding any high-level diagnostic interpretation; (2) Modality-Specific Assessment: Targeted evaluation of quality dimensions specific to each imaging modality (e.g., streak artifacts in CT, motion artifacts in MRI, staining uniformity in histopathology), following standardized checklists for each modality type; (3) Quality Classification: Application of a three-tier system based on accumulated evidence from steps 1-2: \"good\" (no significant quality issues affecting clinical utility), \"usable\" (minor quality issues that do not compromise diagnostic accuracy), and \"reject\" (severe quality degradation requiring repeat imaging); (4) Structured Description Generation: Creation of comprehensive yet concise descriptions (3-5 sentences) that logically connect the observed visual attributes to the final quality judgment, ensuring clear description traceability from observation to conclusion. This step-by-step description flow ensures that all quality assessments follow a consistent analytical framework, with each conclusion being explicitly grounded in observable visual evidence rather than subjective impressions.",
+   "zh": "描述标注标准与流程。针对 MedQ-Description 任务，我们制定了专门的标注标准，以保证描述一致且具临床相关性。专家标注者遵循强调系统分析与决策透明的结构化流程，该协议是四步串行过程：（1）视觉分析阶段：系统检查噪声、模糊、伪影、对比度与分辨率等感知属性，不做任何高层诊断解释；（2）模态专用评估：按各模态标准清单，定向评估该模态特有的质量维度（如 CT 的条纹伪影、MRI 的运动伪影、组织病理的染色均匀性）；（3）质量分类：基于前两步积累的证据套用三级体系——「good」（无影响临床用途的显著质量问题）、「usable」（有轻微质量问题但无损诊断准确率）、「reject」（质量严重退化，需重新成像）；（4）结构化描述生成：写出全面而简洁（3–5 句）的描述，把观察到的视觉属性与最终质量判断逻辑相连，确保从观察到结论的可追溯性。这种逐步流程保证所有质量评估遵循同一分析框架，每个结论都明确建立在可观察的视觉证据之上，而非主观印象。"
+  },
+  {
+   "id": "SA.p8",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Dataset Composition and Balance. Each modality contributes proportionally to maintain representational balance, and degradation types are systematically distributed to avoid bias toward any particular quality issue.",
+   "zh": "数据构成与平衡。各模态按比例贡献以维持代表性平衡，退化类型系统性分布，避免偏向某一类质量问题。"
+  },
+  {
+   "id": "SA.p9",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Fine-Grained vs. Coarse-Grained Definition. The fine-grained versus coarse-grained distinction for comparison tasks was defined through a structured expert review process. Three board-certified radiologists independently reviewed all image pairs and categorized them based on how difficult the quality difference is to perceive: coarse-grained pairs exhibit clear, immediately noticeable degradations, whereas fine-grained pairs involve subtle differences that require deliberate inspection. After independent labeling, disagreements were resolved through discussion and consensus, ensuring a stable expert standard.",
+   "zh": "细粒度与粗粒度的定义。比较任务的粗细粒度之分由结构化专家评审确定。三位有执业资格的放射科医生独立审阅全部图像对，按质量差异的感知难度分类：粗粒度图像对存在明显、一眼可见的退化；细粒度图像对则是需要刻意检查才能察觉的细微差异。独立标注后，分歧通过讨论与共识解决，形成稳定的专家标准。"
+  },
+  {
+   "id": "SB-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SB",
+   "en": "B Detailed Benchmark Statistics",
+   "zh": "B 基准统计细节"
+  },
+  {
+   "id": "SB.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SB",
+   "en": "B.1 Dataset Composition by Source and Modality",
+   "zh": "B.1 按来源与模态的数据构成"
+  },
+  {
+   "id": "SB.p1",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "Dataset Composition. The MedQ-Bench dataset consists of 3,308 samples distributed across three primary source types (Table 4). The dataset covers five major medical imaging modalities with detailed breakdown by source type and specific datasets shown in Table 3.",
+   "zh": "数据构成。MedQ-Bench 数据集共 3,308 个样本，分布在三类主要来源（表 4）。数据集覆盖五大医学成像模态，按来源与具体数据集的细分见表 3。"
+  },
+  {
+   "id": "T4",
+   "kind": "table",
+   "num": 4,
+   "section": "SB.1",
+   "en": "Distribution of MedQ-Bench dataset by source type.",
+   "zh": "表 4"
+  },
+  {
+   "id": "SB.p2",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "Detailed Simulation Methods for Synthetic Degradations. The simulated CT degradations in AAPM CT-MAR were reconstructed using several algorithms: SIRT, FBP (Kak and Slaney, 2001), and FISTA (Beck and Teboulle, 2009). Specifically, CT artifacts were systematically simulated to include three primary degradation types: (1) limited-angle artifacts, (2) metal artifact reduction, and (3) sparse-view artifacts. For MRI degradations, we primarily simulated acceleration artifacts and motion artifacts using established computational frameworks. Acceleration artifacts were generated using SigPy and TorchIO, implementing both DDNM (Wang et al., 2022) and wavelet-based reconstruction methods (Guerquin-Kern et al., 2011). Additionally, our 5T MRI data were acquired from private clinical collections using the uMR Jupiter 5T system, obtained under institutional ethical approval with comprehensive patient anonymization protocols.",
+   "zh": "合成退化的具体仿真方法。AAPM CT-MAR 中的模拟 CT 退化用多种算法重建：SIRT、FBP（Kak 与 Slaney，2001）与 FISTA（Beck 与 Teboulle，2009）。CT 伪影系统性模拟了三类主要退化：（1）有限角伪影；（2）金属伪影校正；（3）稀疏视角伪影。MRI 退化方面，我们主要用成熟的计算框架模拟加速伪影与运动伪影。加速伪影由 SigPy 与 TorchIO 生成，实现了 DDNM（Wang 等，2022）与小波重建方法（Guerquin-Kern 等，2011）。此外，我们的 5T MRI 数据取自私有临床数据，使用 uMR Jupiter 5T 系统采集，在机构伦理批准与完整患者匿名协议下获得。"
+  },
+  {
+   "id": "SB.p3",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "To generate synthetic images across diverse medical imaging modalities, we employed BAGEL fine-tuned on domain-specific medical datasets (Deng et al., 2025). This approach ensured that synthetic degradations maintained clinical realism while providing controlled quality variations essential for comprehensive benchmark evaluation.",
+   "zh": "为在多种医学成像模态上生成合成图像，我们使用在领域专用医学数据上微调过的 BAGEL（Deng 等，2025）。这既保证了合成退化的临床真实感，又提供了综合基准评测所需的受控质量变化。"
+  },
+  {
+   "id": "SB.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SB",
+   "en": "B.2 Distributions of Task Types and Degradation Levels in MedQ-Perception",
+   "zh": "B.2 MedQ-Perception 的题型与退化等级分布"
+  },
+  {
+   "id": "T5",
+   "kind": "table",
+   "num": 5,
+   "section": "SB.2",
+   "en": "MedQ-Perception: Distribution of tasks by question type.",
+   "zh": "表 5"
+  },
+  {
+   "id": "T6",
+   "kind": "table",
+   "num": 6,
+   "section": "SB.2",
+   "en": "MedQ-Perception: Distribution of degradation severity levels.",
+   "zh": "表 6"
+  },
+  {
+   "id": "SB.p4",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "Table 5 and Table 6 present the distribution of MedQ-Perception tasks across question types and degradation severity levels.",
+   "zh": "表 5 与表 6 给出 MedQ-Perception 任务在题型与退化严重度上的分布。"
+  },
+  {
+   "id": "SB.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SB",
+   "en": "B.3 Distribution of low-level attributions",
+   "zh": "B.3 低层属性的分布"
+  },
+  {
+   "id": "F8",
+   "kind": "figure",
+   "num": 8,
+   "section": "SB.3",
+   "en": "Distribution of low-level attributions across imaging modalities and distortion types in MedQ-Bench.",
+   "zh": "图 8"
+  },
+  {
+   "id": "SB.p5",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "Figure 8 illustrates the comprehensive distribution of low-level quality attributes across five medical imaging modalities, covering over 40 distinct degradation types including modality-specific artifacts and general quality issues.",
+   "zh": "图 8 展示低层质量属性在五种医学成像模态上的完整分布，覆盖 40 余种不同退化类型，既含模态特有伪影也含通用质量问题。"
+  },
+  {
+   "id": "SC-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SC",
+   "en": "C Complete Experimental Results",
+   "zh": "C 完整实验结果"
+  },
+  {
+   "id": "SC.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SC",
+   "en": "C.1 Experimental Setup",
+   "zh": "C.1 实验设置"
+  },
+  {
+   "id": "SC.p1",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "In this study, we evaluated various large vision-language models (LVLMs), encompassing medical-specialized models, open-source models, and closed-source API general-purpose models. Model weights were obtained from their respective official Hugging Face repositories. The evaluation work was conducted using the VLMEvalKit framework.",
+   "zh": "本研究评测了多种大型视觉语言模型（LVLM），涵盖医学专用模型、开源模型与闭源 API 通用模型。模型权重取自各自官方 Hugging Face 仓库。评测工作使用 VLMEvalKit 框架完成。"
+  },
+  {
+   "id": "SC.p2",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "The evaluation was performed under a \"zero-shot\" setting. Specifically, our evaluation prompts contained no example demonstrations, and models had to complete task description without any related training or examples. This approach better tests the models' generalization capabilities and understanding abilities, examining their performance when faced with novel problems. All tests were executed on NVIDIA A100 GPUs with 80GB memory.",
+   "zh": "评测在「零样本」设置下进行。具体而言，评测提示中不含示例演示，模型必须在没有任何相关训练或示例的情况下完成任务描述。这种做法更能检验模型的泛化与理解能力，考察其面对新问题时的表现。全部测试在 80 GB 显存的 NVIDIA A100 上执行。"
+  },
+  {
+   "id": "SC.p3",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "The configurations used for all reported results are as follows. API-based models use temperature = 0 and n = 1 (greedy decoding). Open-source models use top-k = 1, top-p = 0.001, and temperature = 0.01. All local models are deployed with vLLM with a parallel sample size of 8.",
+   "zh": "所有报告结果使用如下配置：API 模型 temperature = 0、n = 1（贪心解码）；开源模型 top-k = 1、top-p = 0.001、temperature = 0.01；所有本地模型用 vLLM 部署，并行样本数为 8。"
+  },
+  {
+   "id": "SC.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SC",
+   "en": "C.2 Detailed Model Performance",
+   "zh": "C.2 模型详细表现"
+  },
+  {
+   "id": "SC.p4",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "Few-Shot Evaluation for Context Calibration. To further calibrate the models' internal quality standards on the No-Reference Description tasks, we additionally perform few-shot evaluations. For each test sample, we provide three carefully selected demonstration examples spanning different imaging modalities and the three quality levels (Good / Usable / Reject). These modality-aware reference examples serve two purposes: (1) providing medical context to help models understand how visual degradations influence diagnostic utility across different imaging scenarios; and (2) establishing concrete anchors that allow models to interpret subjective quality categories more reliably, rather than relying on abstract definitions alone. Table 7 presents the few-shot evaluation results on the No-Reference Description tasks. Compared with the zero-shot results in Table 1, modality-aware reference examples yield consistent improvements across most evaluation dimensions. These results show that few-shot demonstrations enhance models' interpretation of the quality labels and improve calibration in medical image quality assessment.",
+   "zh": "用于语境校准的少样本评测。为进一步校准模型在无参考描述任务上的内部质量标准，我们额外做了少样本评测。对每个测试样本，提供三个精心挑选的示例，跨越不同成像模态与三个质量等级（Good／Usable／Reject）。这些模态感知的参考示例有两个作用：（1）提供医学语境，帮助模型理解视觉退化如何影响不同成像场景下的诊断可用性；（2）建立具体锚点，使模型能更可靠地解读主观质量类别，而不是只依赖抽象定义。表 7 给出无参考描述任务的少样本结果。与表 1 的零样本结果相比，模态感知的参考示例在多数评测维度上带来一致提升。这说明少样本演示增强了模型对质量标签的解读，改善了医学图像质量评估中的校准。"
+  },
+  {
+   "id": "T7",
+   "kind": "table",
+   "num": 7,
+   "section": "SC.2",
+   "en": "Few-shot evaluation results on No-reference Description tasks.",
+   "zh": "表 7"
+  },
+  {
+   "id": "SC.p5",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "Paired Comparison Task Performance Breakdown. Table 9 provides the complete numerical breakdown of model performance across different comparison difficulty levels and evaluation dimensions corresponding to Figure 5.",
+   "zh": "成对比较任务表现细分。表 9 给出对应图 5 的、按比较难度与评测维度拆分的完整数值。"
+  },
+  {
+   "id": "T8",
+   "kind": "table",
+   "num": 8,
+   "section": "SC.2",
+   "en": "Detailed perception accuracy results across five imaging modalities.",
+   "zh": "表 8"
+  },
+  {
+   "id": "T9",
+   "kind": "table",
+   "num": 9,
+   "section": "SC.2",
+   "en": "Detailed numerical results for paired comparison description tasks across models, corresponding to Figure 5.",
+   "zh": "表 9"
+  },
+  {
+   "id": "SD-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SD",
+   "en": "D Qualitative Analysis and Case Studies",
+   "zh": "D 定性分析与案例研究"
+  },
+  {
+   "id": "SD.p1",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "To ground the analyses in this section, we first illustrate the typical question-answer format used in MedQ-Bench. Figure 9 shows representative QA pairs spanning different imaging modalities and quality assessment scenarios, providing a concrete reference for the perception-task structure discussed throughout this section.",
+   "zh": "为使本节分析有据可依，我们先展示 MedQ-Bench 中典型的问答格式。图 9 给出跨越不同成像模态与质量评估场景的代表性问答对，为通篇讨论的感知任务结构提供具体参照。"
+  },
+  {
+   "id": "F9",
+   "kind": "figure",
+   "num": 9,
+   "section": "SD",
+   "en": "Representative QA examples demonstrating typical question-answer patterns in MedQ-Bench across different medical imaging modalities and quality assessment scenarios.",
+   "zh": "图 9"
+  },
+  {
+   "id": "SD.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SD",
+   "en": "D.1 Why Do Medical-Specialized and Quality-Oriented Models Underperform General-Purpose Models?",
+   "zh": "D.1 为什么医学专用与质量导向模型不如通用模型？"
+  },
+  {
+   "id": "SD.p2",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "The finding that both medical-specialized and quality-oriented models underperform general-purpose models across key dimensions warrants closer analysis. As summarized in Table 1 and Table 9, their weaknesses are not uniform: medical-specialized models mainly struggle with low-level quality perception and robust quality judgment, while quality-oriented models show limited transfer from generic quality assessment to medical description tasks. Figure 10 provides representative cases that illustrate these limitations.",
+   "zh": "医学专用模型与质量导向模型在关键维度上都不如通用模型，这一点值得细看。如表 1 与表 9 所总结，两者的弱点并不相同：医学专用模型主要卡在低层质量感知与稳健的质量判断上；质量导向模型则是从通用质量评估到医学描述任务的迁移有限。图 10 给出说明这些局限的代表性案例。"
+  },
+  {
+   "id": "F10",
+   "kind": "figure",
+   "num": 10,
+   "section": "SD.1",
+   "en": "Representative no-reference reasoning image examples demonstrating typical question-answer patterns in MedQ-Bench across different models.",
+   "zh": "图 10"
+  },
+  {
+   "id": "F11",
+   "kind": "figure",
+   "num": 11,
+   "section": "SD.1",
+   "en": "Representative paired image examples demonstrating typical question-answer patterns in MedQ-Bench across different models.",
+   "zh": "图 11"
+  },
+  {
+   "id": "SD.p3",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Insufficient Low-Level Visual Attribute Training. Medical-specialized models appear to prioritize high-level diagnostic description over fundamental visual perception skills. In the CT scan example (Figure 10), MedGemma-27B correctly identifies anatomical structures and acknowledges the presence of streak artifacts, but fails to appropriately assess their clinical significance. The model describes the image as \"usable but not optimal\" despite prominent metal artifacts that would necessitate repeat scanning in clinical practice. This suggests that medical fine-tuning datasets may inadequately represent the full spectrum of image quality degradations encountered in clinical workflows.",
+   "zh": "低层视觉属性训练不足。医学专用模型似乎更看重高层诊断描述，而非基础视觉感知能力。在 CT 例子（图 10）中，MedGemma-27B 正确识别了解剖结构，也承认存在条纹伪影，但未能恰当评估其临床意义。模型把图像描述为「可用但不理想」，而实际上明显的金属伪影在临床实践中会要求重新扫描。这说明医学校准数据集可能没有充分覆盖临床流程中遇到的各种图像质量退化。"
+  },
+  {
+   "id": "SD.p4",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Diagnostic Bias Over Quality Assessment. BiMediX2-8B demonstrates a critical failure mode by describing the same severely degraded CT scan as having \"good quality and suitable for diagnosis.\" This systematic misalignment indicates that medical-specialized training may inadvertently optimize models for diagnostic confidence rather than quality assessment accuracy. The model's focus on anatomical identification overshadows its ability to detect quality-compromising artifacts, suggesting that current medical training paradigms may not adequately distinguish between diagnostic content recognition and image quality evaluation.",
+   "zh": "诊断偏好压过质量评估。BiMediX2-8B 展现了一个严重的失效模式：把同一张严重退化的 CT 描述为「质量良好、适合诊断」。这种系统性偏离说明医学专用训练可能无意中把模型优化成「对诊断更有信心」，而非「对质量评估更准确」。模型对解剖识别的关注压过了检测「损害质量的伪影」的能力，表明当前医学校准范式可能没有充分区分「诊断内容识别」与「图像质量评价」。"
+  },
+  {
+   "id": "SD.p5",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Limited Transfer of Quality-Oriented Models to Medical Description. Compared with both general-purpose and medical-specialized MLLMs, the three quality-oriented models (Q-Instruct, Q-Insight, and VisualQuality-R1) exhibit limited generalization to medical image quality assessment. Although Q-Instruct achieves a competitive MCQA perception score in Table 1, all three models obtain relatively low no-reference description scores, indicating that prior quality assessment training does not directly translate to accurate low-level medical quality description. This weakness is more evident in paired comparison description, where their overall performance trails most frontier general-purpose models, as shown in Table 9 and Figure 5.",
+   "zh": "质量导向模型向医学描述的迁移有限。与通用和医学专用 MLLM 相比，三个质量导向模型（Q-Instruct、Q-Insight、VisualQuality-R1）在医学图像质量评估上的泛化都有限。尽管 Q-Instruct 在表 1 中的多选感知得分相当有竞争力，三者的无参考描述分数都偏低，说明既有的质量评估训练并不能直接转化为准确的低层医学质量描述。这一弱点在成对比较描述上更明显：如表 9 与图 5 所示，它们总体落后于多数前沿通用模型。"
+  },
+  {
+   "id": "SD.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SD",
+   "en": "D.2 Error Pattern Analysis of Top-Performing Models",
+   "zh": "D.2 顶尖模型的错误模式分析"
+  },
+  {
+   "id": "SD.p6",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "To identify which inputs contribute most to errors in state-of-the-art MLLMs, we analyzed GPT-5's failure patterns across different modalities and artifact types on the perception tasks. Table 10 shows that the highest error rates appear in Endoscopy (39.11%) and Histopathology (34.57%) modalities. These modalities contain complex textures, heterogeneous visual structures, and tissue-level variations that increase the difficulty of fine-grained quality assessment compared to volumetric imaging modalities such as CT and MRI.",
+   "zh": "为找出哪些输入对最先进 MLLM 的错误贡献最大，我们分析了 GPT-5 在感知任务上跨模态、跨伪影类型的失败模式。表 10 显示错误率最高的是内镜（39.11%）与组织病理（34.57%）。这两种模态含复杂纹理、异质视觉结构与组织层面的变化，相比 CT、MRI 这类断层成像模态，细粒度质量评估更难。"
+  },
+  {
+   "id": "T10",
+   "kind": "table",
+   "num": 10,
+   "section": "SD.2",
+   "en": "GPT-5 error rates across imaging modalities on perception tasks, ranked by difficulty.",
+   "zh": "表 10"
+  },
+  {
+   "id": "SD.p7",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "At the artifact level, the most challenging categories for GPT-5 are Air Bubbles (95.23% error rate), Specularity (90.48%), and Blood-related artifacts (84.62%). These failures arise because such artifacts exhibit irregular spatial distributions, high-frequency visual patterns, and often co-occur with other degradations. Notably, these challenging artifacts predominantly appear in endoscopy and histopathology images, where strong localized degradations and complex tissue backgrounds make accurate identification particularly difficult even for top-performing models. This analysis reveals that current MLLMs still struggle with modality-specific artifacts that require fine-grained visual discrimination in texturally complex medical imaging contexts.",
+   "zh": "在伪影层面，GPT-5 最困难的类别是气泡（错误率 95.23%）、镜面反射（90.48%）与血液相关伪影（84.62%）。这些失败源于此类伪影空间分布不规则、呈高频视觉模式，且常与其他退化共同出现。值得注意的是，这些困难伪影主要出现在内镜与组织病理图像中——强局部退化与复杂组织背景使准确识别对顶尖模型也格外困难。该分析表明，当前 MLLM 仍难以应对纹理复杂的医学图像中需要细粒度视觉判别的模态特有伪影。"
+  },
+  {
+   "id": "SD.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SD",
+   "en": "D.3 Example of Description Tasks",
+   "zh": "D.3 描述任务示例"
+  },
+  {
+   "id": "SD.p8",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Beyond the perception-task QA pairs in Figure 9, the description tasks reveal richer failure patterns that span both single-image and paired comparison settings. Figure 10 presents representative no-reference description cases highlighting how different models produce diverging quality judgments on the same image, while Figure 11 shows paired comparison cases that surface subtle reasoning differences across models when ranking image pairs. Together these case studies expose the practical limitations of current MLLMs that the aggregate metrics in Section B summarize.",
+   "zh": "除图 9 的感知任务问答对外，描述任务还揭示了更丰富的失败模式，横跨单图与成对比较两种设置。图 10 给出代表性的无参考描述案例，显示不同模型对同一图像给出分歧的质量判断；图 11 则是成对比较案例，显示出模型在排序图像对时推理上的细微差别。这些案例共同揭示了当前 MLLM 的实际局限，而 B 节的汇总指标正是对这些局限的量化。"
+  },
+  {
+   "id": "SD.4-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "SD",
+   "en": "D.4 Human Expert Evaluation Protocol",
+   "zh": "D.4 人类专家评估协议"
+  },
+  {
+   "id": "SD.p9",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Expert Recruitment and Qualification Criteria. Human experts in our evaluation consisted of medical imaging technicians with a minimum of 3 years of clinical experience in medical imaging quality assessment and medical imaging PhDs with specialized training in image quality evaluation. Medical imaging technicians were recruited from certified clinical facilities and possessed active professional certifications in their respective imaging modalities. PhDs were selected from accredited medical imaging research programs and had completed at least 2 years of coursework, including medical image processing and quality assessment methodologies. All experts demonstrated proficiency in identifying common imaging artifacts and quality issues across multiple medical imaging modalities through a standardized pre-evaluation assessment.",
+   "zh": "专家招募与资质标准。本评测中的人类专家由两类人组成：在医学影像质量评估方面至少有 3 年临床经验的医学影像技师，以及受过图像质量评价专门训练的医学影像博士。技师来自有认证的临床机构，持有各自成像模态的有效职业资格。博士来自经认证的医学影像研究项目，已完成至少 2 年课程，包括医学图像处理与质量评估方法学。所有专家都通过标准化预评考核，证明其具备在多种医学成像模态上识别常见成像伪影与质量问题的能力。"
+  },
+  {
+   "id": "SD.p10",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Human-Human Annotation Alignment Analysis. To quantify the reliability achieved by our multi-round expert validation protocol, we computed Cohen's kappa between each annotator and the consensus label obtained via majority voting. For the description tasks, Table 11 presents the inter-annotator agreement statistics. For the perception tasks, agreement between individual annotators and the majority-vote labels was kappa = 0.873. These kappa values indicate substantial to almost perfect agreement under our structured expert protocol, confirming that the annotation process minimizes bias and ensures reliability.",
+   "zh": "标注者间一致性分析。为量化多轮专家验证协议达到的可靠性，我们计算了每位标注者与多数投票共识标签之间的 Cohen κ。描述任务的标注者间一致性统计见表 11。感知任务中，单个标注者与多数投票标签的一致性为 κ = 0.873。这些 κ 值表明在结构化专家协议下达到「相当一致」到「几乎完全一致」，说明标注过程把偏差降到很低并保证了可靠性。"
+  },
+  {
+   "id": "T11",
+   "kind": "table",
+   "num": 11,
+   "section": "SD.4",
+   "en": "Inter-annotator agreement (Cohen's kappa) for description task.",
+   "zh": "表 11"
+  },
+  {
+   "id": "SD.p11",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Human-AI Alignment Analysis. To ensure the reliability and validity of our automated evaluation, we conducted a rigorous alignment validation between GPT-4o judgments and expert assessments. A total of 200 cases were randomly sampled and independently evaluated by three board-certified medical imaging specialists under a double-blinded protocol. We employed quadratic weighted Cohen's kappa_w (Cohen, 1968) for ordinal ratings, where O_ij is the observed agreement matrix, E_ij the expected agreement matrix, and w_ij the quadratic weights penalizing larger disagreements more severely. We further conducted iterative prompt refinement to maximize concordance between GPT-4o and expert consensus.",
+   "zh": "人机一致性分析。为保证自动评测的可靠性与有效性，我们对 GPT-4o 判断与专家评估做了严格的一致性验证。随机抽取 200 个案例，由三位有执业资格的医学影像专家在双盲协议下独立评估。对序数评分我们采用二次加权 Cohen κ_w（Cohen，1968），其中 O_ij 为观察一致矩阵，E_ij 为期望一致矩阵，w_ij 为对较大分歧惩罚更重的二次权重。我们还做了迭代式提示精修，使 GPT-4o 与专家共识的吻合度最大化。"
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "SD.4",
+   "latex": "\\kappa_w = 1 - \\frac{\\sum_{i,j} w_{ij} O_{ij}}{\\sum_{i,j} w_{ij} E_{ij}}",
+   "note": "$\\kappa_w$ 是二次加权 Cohen kappa：分子是加权后的实际分歧，分母是加权后的偶然分歧；$w_{ij}=\\frac{(i-j)^2}{(k-1)^2}$ 让相邻等级的小分歧只受轻微惩罚，跨级的大分歧受重罚。取值 1 表示完全一致，0 表示与随机猜测无异。",
+   "en": "\\kappa_w = 1 - \\frac{\\sum_{i,j} w_{ij} O_{ij}}{\\sum_{i,j} w_{ij} E_{ij}}",
+   "zh": "$$\\kappa_w = 1 - \\frac{\\sum_{i,j} w_{ij} O_{ij}}{\\sum_{i,j} w_{ij} E_{ij}}$$（1）",
+   "aliases": [
+    "kappa-w"
+   ]
+  },
+  {
+   "id": "SD.p12",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "The confusion matrices shown in Figure 12 demonstrate strong alignment between human expert scores and GPT-4o automated evaluation across all three evaluation dimensions, with over 80% accuracy in each dimension. Quadratic weighted kappa_w accounts for the ordinal nature of the evaluation labels, penalizing larger discrepancies more heavily than adjacent category differences. The consistently high kappa_w values (0.774–0.985) detailed in Table 12 indicate substantial agreement beyond chance between human expert scores and GPT-4o automated evaluation, reflecting that the automated system is not only accurate but also aligned with the fine-grained ordinal structure of human expert judgments.",
+   "zh": "图 12 的混淆矩阵显示，在三个评测维度上，人类专家评分与 GPT-4o 自动评测的一致性都很强，每个维度准确率都超过 80%。二次加权 κ_w 考虑了评测标签的序数性质，对跨级差异的惩罚重于相邻类别差异。表 12 给出的 κ_w（0.774–0.985）普遍偏高，说明人类专家评分与 GPT-4o 自动评测之间超出偶然的一致性显著，反映出自动系统不仅准确，还与人类专家判断的细粒度序数结构对齐。"
+  },
+  {
+   "id": "F12",
+   "kind": "figure",
+   "num": 12,
+   "section": "SD.4",
+   "en": "Confusion matrices showing alignment between human expert scores and GPT-4o automated evaluation across four evaluation dimensions.",
+   "zh": "图 12"
+  },
+  {
+   "id": "T12",
+   "kind": "table",
+   "num": 12,
+   "section": "SD.4",
+   "en": "Quadratic weighted Cohen's kappa_w values for human–AI alignment across evaluation dimensions.",
+   "zh": "表 12"
+  },
+  {
+   "id": "SD.p13",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "To assess whether human–AI alignment remains stable across quality levels, we partitioned the 200 sampled outputs into three tiers by human-score quantiles and examined the lowest third, which contains more low-quality or failed predictions. Table 13 presents the alignment metrics in this challenging subset. While the weighted kappa_w values show some decrease compared to overall alignment, the automated evaluation does not substantially degrade even under these challenging cases, with kappa_w values remaining above 0.7 for most dimensions and achieving 0.952 for Quality Accuracy. This confirms that our automated evaluation framework maintains robust alignment with human expert annotations, strengthening confidence in its use as a reliable surrogate for large-scale human evaluation.",
+   "zh": "为评估人机一致性在不同质量水平上是否稳定，我们按人类分数分位数把 200 个抽样输出分成三层，并考察包含更多低质量或失败预测的最低三分位。表 13 给出这一困难子集上的一致性指标。与整体一致性相比，加权 κ_w 有所下降，但即便在这些困难案例上自动评测也没有显著退化：多数维度 κ_w 仍在 0.7 以上，质量正确性达 0.952。这确认自动评测框架与人类专家标注保持了稳健一致，增强了其作为大规模人工评估可靠替代的信心。"
+  },
+  {
+   "id": "T13",
+   "kind": "table",
+   "num": 13,
+   "section": "SD.4",
+   "en": "Human–AI alignment in the lowest-quality tier (bottom third by human score). Despite challenging cases, alignment remains robust across all evaluation dimensions.",
+   "zh": "表 13"
+  },
+  {
+   "id": "SD.p14",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Multi-Judge Validation for Self-Preference Analysis. To investigate potential self-preference bias when using GPT-4o as the evaluation judge, we conducted a multi-judge validation study using three independent LLM judges: GPT-4o, Claude-4-Sonnet, and Gemini-2.5-Pro. Each judge independently scored all model outputs on the No-Reference description tasks. Table 14 presents the overall scores assigned by each judge and inter-judge consistency metrics. The results show minimal variation between judges, with score differences typically within 0.05 points. Notably, GPT-4o does not assign systematically higher scores to OpenAI models (GPT-4o, GPT-5) compared to scores from Claude or Gemini judges. All models achieve Intraclass Correlation Coefficient (ICC) values above 0.95, indicating excellent agreement among judges. The mean absolute deviation (MAD) between GPT-4o scores and other judges remains below 0.05 for most models, confirming that GPT-4o's evaluations are consistent with independent judges and do not exhibit self-preference bias.",
+   "zh": "用于自偏好分析的多评委验证。为考察以 GPT-4o 作评委时可能存在的自我偏好偏差，我们做了多评委验证，使用三个独立 LLM 评委：GPT-4o、Claude-4-Sonnet 与 Gemini-2.5-Pro。每个评委独立给所有模型在无参考描述任务上的输出打分。表 14 给出各评委给出的总分与评委间一致性指标。结果显示评委间差异极小，分差通常在 0.05 分以内。值得注意的是，与 Claude 或 Gemini 评委相比，GPT-4o 并未系统性地给 OpenAI 模型（GPT-4o、GPT-5）更高分。所有模型的组内相关系数（ICC）都在 0.95 以上，说明评委间一致度极佳。多数模型上 GPT-4o 与其他评委的平均绝对偏差（MAD）低于 0.05，确认 GPT-4o 的评测与独立评委一致，不存在自偏好偏差。"
+  },
+  {
+   "id": "T14",
+   "kind": "table",
+   "num": 14,
+   "section": "SD.4",
+   "en": "Multi-judge validation results showing overall description scores from three independent LLM judges and inter-judge consistency metrics. MAD (Claude) and MAD (Gemini) represent MAD between GPT-4o scores and Claude/Gemini scores respectively. Score differences across judges are minimal, and high ICC values (>0.95) confirm excellent agreement, indicating no systematic self-preference bias.",
+   "zh": "表 14"
+  },
+  {
+   "id": "SE-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SE",
+   "en": "E Potential Risks",
+   "zh": "E 潜在风险"
+  },
+  {
+   "id": "SE.p1",
+   "kind": "paragraph",
+   "section": "SE",
+   "en": "Although MedQ-Bench is intended for benchmark evaluation rather than direct clinical deployment, careful interpretation is still important. Because the benchmark is task-agnostic by design, strong performance should be viewed as evidence of foundational quality reasoning, not as direct proof of task-specific clinical readiness. In addition, current MLLMs may show variable performance on subtle degradations, fine-grained comparisons, and complex quality descriptions, and this variability should be considered when generalizing results. We also observe that some model families emphasize different strengths, for example stronger perception with relatively weaker description in certain settings. Overall, benchmark outcomes are most informative when combined with task-aware validation and expert review in downstream scenarios.",
+   "zh": "尽管 MedQ-Bench 面向基准评测而非直接临床部署，审慎解读仍然重要。由于基准在设计上与具体任务无关，高分应被视为基础质量推理能力的证据，而非特定任务已具备临床条件的直接证明。此外，当前 MLLM 在细微退化、细粒度比较与复杂质量描述上表现可能波动，推广结论时需要考虑这种波动。我们还观察到，某些模型家族强调的优势不同——例如在部分设定下感知较强而描述相对较弱。总体上，基准结果只有与任务感知的验证和下游场景中的专家复核结合，才最有信息量。"
+  },
+  {
+   "id": "SF-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SF",
+   "en": "F Artifact Licensing and Intended Use",
+   "zh": "F 数据许可与预期用途"
+  },
+  {
+   "id": "SF.p1",
+   "kind": "paragraph",
+   "section": "SF",
+   "en": "All public datasets reused in MedQ-Bench (Radiopaedia, AAPM CT-MAR (Haneda et al., 2025), MR-ART (Nárai et al., 2022), FSL Example MRI Artifacts, FastMRI (Zbontar et al., 2018), HistoArtifacts and HARP (Fuchs et al., 2024), EndoCV2020 (Polat et al., 2020), EyeQ (Fu et al., 2019)) are accessed under their original licenses (research-only or CC-BY variants) and used strictly within those terms. The private 5T MRI subset was collected under institutional ethical approval with full patient anonymization. All evaluated MLLMs are queried via their official APIs or Hugging Face checkpoints in accordance with each provider's terms of service. MedQ-Bench itself, including the curated images, generated questions, and expert annotations, is released for non-commercial academic research only, inheriting the most restrictive upstream license; derivatives may not be used in clinical deployment or commercial products. This usage is consistent with the intended research purpose of every upstream artifact, namely advancing medical image quality assessment and the evaluation of MLLMs.",
+   "zh": "MedQ-Bench 复用的全部公开数据集（Radiopaedia、AAPM CT-MAR（Haneda 等，2025）、MR-ART（Nárai 等，2022）、FSL Example MRI Artifacts、FastMRI（Zbontar 等，2018）、HistoArtifacts 与 HARP（Fuchs 等，2024）、EndoCV2020（Polat 等，2020）、EyeQ（Fu 等，2019））均在原始许可（仅研究用或 CC-BY 变体）下访问，并严格按这些条款使用。私有 5T MRI 子集在机构伦理批准与完整患者匿名下采集。被评测的所有 MLLM 都通过其官方 API 或 Hugging Face 检查点、依照各服务商条款查询。MedQ-Bench 本身，包括筛选后的图像、生成的问题与专家标注，仅面向非商业学术研究发布，继承上游最严格的许可；衍生作品不得用于临床部署或商业产品。该用法与各上游数据的预期研究目的（推进医学图像质量评估与 MLLM 评测）一致。"
+  },
+  {
+   "id": "SG-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "SG",
+   "en": "G Evaluation Prompt",
+   "zh": "G 评测提示词"
+  },
+  {
+   "id": "SG.p1",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Single-Image Perception Task Prompts — Yes-No / What / How Question Template: \"You are an expert in medical image quality assessment. Please carefully observe this medical image and answer the following question:\"",
+   "zh": "单图感知任务提示词——是-否／是什么／有多重 题型模板：「你是医学图像质量评估专家。请仔细观察这张医学图像并回答下面的问题：」"
+  },
+  {
+   "id": "SG.p2",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Description Task Prompts — No-reference Description Template: \"As a medical image quality assessment expert, provide a concise description focusing on low-level appearance of the image in details. Conclude with 'Overall, the quality of this image is [good/usable/reject]'. Please provide a comprehensive but concise assessment in 3-5 sentences.\"",
+   "zh": "描述任务提示词——无参考描述模板：「作为医学图像质量评估专家，请给出简洁描述，详细聚焦于图像的低层外观。结尾写『Overall, the quality of this image is [good/usable/reject]』。请用 3–5 句给出全面而简洁的评估。」"
+  },
+  {
+   "id": "SG.p3",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Comprehensive Description Template: \"As a medical image quality assessment expert, provide a concise description comparing two images focusing on low-level appearance. Conclude with which image has higher quality. Please provide comprehensive but concise assessment in 3-5 sentences.\"",
+   "zh": "综合描述模板：「作为医学图像质量评估专家，请给出简洁描述，比较两张图像的低层外观。结尾说明哪张图像质量更高。请用 3–5 句给出全面而简洁的评估。」"
+  },
+  {
+   "id": "SG.p4",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Complete Evaluation Prompt Templates for No-reference Description Tasks — Completeness: \"#System: You are a helpful assistant. #User: Evaluate whether the description [MLLM DESC] completely includes the low-level visual information in the reference description [GOLDEN DESC]. Please rate score 2 for completely or almost completely including reference information, 0 for not including at all, 1 for including part of the information or similar description. Please only provide the result in the following format: Score:\"",
+   "zh": "无参考描述任务的完整评测提示词模板——完整性：「#System：你是一个有用的助手。#User：评估描述 [MLLM DESC] 是否完整包含了参考描述 [GOLDEN DESC] 中的低层视觉信息。完全或几乎完全包含参考信息给 2 分；完全未包含给 0 分；包含部分信息或相近描述给 1 分。请仅按以下格式给出结果：Score：」"
+  },
+  {
+   "id": "SG.p5",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Preciseness: \"#System: You are a helpful assistant. #User: The precision metric evaluates whether the low-level description is consistent with the reference and reasonably aligned with the final quality judgment. Minor wording differences or small omissions that do not change the overall meaning should still be considered consistent. Only penalize clear contradictions with the reference, such as describing blur for clear, noisy for clean, motion-free for motion artifacts, noise-free for low-dose noise, etc. Evaluate whether output [MLLM DESC] reasonably reflects reference [GOLDEN DESC]. Please rate score 2 for overall consistency and no major contradictions with the quality conclusion, 1 for partial consistency or very few minor contradictions, and 0 for obvious contradictions or misalignment with the quality conclusion. Please only provide the result in the following format: Score:\"",
+   "zh": "准确性：「#System：你是一个有用的助手。#User：准确性指标评估低层描述是否与参考一致、是否与最终质量判断合理对齐。不改变整体含义的措辞差异或小遗漏仍应视为一致。只对与参考的明显矛盾扣分，例如把清晰说成模糊、把干净说成有噪声、把有运动伪影说成无运动、把低剂量噪声说成无噪声等。评估输出 [MLLM DESC] 是否合理反映了参考 [GOLDEN DESC]。与质量结论整体一致且无重大矛盾给 2 分；部分一致或仅有极少的轻微矛盾给 1 分；与质量结论存在明显矛盾或错位给 0 分。请仅按以下格式给出结果：Score：」"
+  },
+  {
+   "id": "SG.p6",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Consistency: \"#System: You are a helpful assistant. #User: Evaluate the internal consistency between the description path (description of image problems) and the final quality judgment in [MLLM DESC]. The description should logically support the final quality conclusion. For example, if many serious problems are described, the final quality should be 'reject'; if minor problems are described, it should be 'usable'; if no or very few problems are described, it should be 'good'. Compare with the reference [GOLDEN DESC] to understand the expected description-conclusion relationship. Please rate score 2 for highly consistent description and conclusion, 1 for partially consistent with minor logical gaps, and 0 for major inconsistency between described problems and quality judgment. Please only provide the result in the following format: Score:\"",
+   "zh": "一致性：「#System：你是一个有用的助手。#User：评估 [MLLM DESC] 中描述路径（对图像问题的描述）与最终质量判断之间的内部一致性。描述应在逻辑上支撑最终质量结论。例如描述了大量严重问题，最终质量应为『reject』；只描述轻微问题，应为『usable』；没有或极少问题，应为『good』。与参考 [GOLDEN DESC] 对照，以理解预期的「描述—结论」关系。描述与结论高度一致给 2 分；部分一致、有轻微逻辑缺口给 1 分；所描述问题与质量判断严重不一致给 0 分。请仅按以下格式给出结果：Score：」"
+  },
+  {
+   "id": "SG.p7",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Quality Accuracy: \"#System: You are a helpful assistant. #User: Evaluate the accuracy of the final quality judgment in [MLLM DESC] compared to the reference [GOLDEN DESC]. The quality levels have a progressive relationship: reject < usable < good. Consider the distance between predicted and reference quality: Please rate score 2 for exactly matching the reference quality level, 1 for adjacent level difference (e.g., usable vs good, or reject vs usable), and 0 for distant level difference (reject vs good) or completely incorrect quality assessment. Please only provide the result in the following format: Score:\"",
+   "zh": "质量正确性：「#System：你是一个有用的助手。#User：对比参考 [GOLDEN DESC]，评估 [MLLM DESC] 中最终质量判断的准确性。质量等级之间存在递进关系：reject < usable < good。请考虑预测质量与参考质量之间的距离：与参考质量等级完全一致给 2 分；相邻等级差异（如 usable 与 good，或 reject 与 usable）给 1 分；跨级差异（reject 与 good）或完全错误的质量评估给 0 分。请仅按以下结果格式给出：Score：」"
+  },
+  {
+   "id": "SG.p8",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Complete Evaluation Prompt Templates for Comparison Description Tasks — Completeness: \"#System: You are a helpful assistant. #User: Evaluate whether the description [MLLM DESC] completely includes the low-level visual information in the reference description [GOLDEN DESC]. Please rate score 2 for completely or almost completely including reference information, 0 for not including at all, 1 for including part of the information or similar description. Please only provide the result in the following format: Score:\"",
+   "zh": "比较描述任务的完整评测提示词模板——完整性：「#System：你是一个有用的助手。#User：评估描述 [MLLM DESC] 是否完整包含参考描述 [GOLDEN DESC] 中的低层视觉信息。完全或几乎完全包含参考信息给 2 分；完全未包含给 0 分；包含部分信息或相近描述给 1 分。请仅按以下格式给出结果：Score：」（与无参考任务的完整性提示词逐字相同）"
+  },
+  {
+   "id": "SG.p9",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Preciseness: \"#System: You are a helpful assistant. #User: The precision metric evaluates whether the low-level description is consistent with the reference and reasonably aligned with the final quality judgment. Minor wording differences or small omissions that do not change the overall meaning should still be considered consistent. Only penalize clear contradictions with the reference, such as describing blur for clear, noisy for clean, motion-free for motion artifacts, noise-free for low-dose noise, etc. Evaluate whether output [MLLM DESC] reasonably reflects reference [GOLDEN DESC]. Please rate score 2 for overall consistency and no major contradictions with the quality conclusion, 1 for partial consistency or very few minor contradictions, and 0 for obvious contradictions or misalignment with the quality conclusion. Please only provide the result in the following format: Score:\"",
+   "zh": "准确性：「#System：你是一个有用的助手。#User：准确性指标评估低层描述是否与参考一致、是否与最终质量判断合理对齐。不改变整体含义的措辞差异或小遗漏仍应视为一致。只对与参考的明显矛盾扣分，例如把清晰说成模糊、把干净说成有噪声、把有运动伪影说成无运动、把低剂量噪声说成无噪声等。评估输出 [MLLM DESC] 是否合理反映参考 [GOLDEN DESC]。整体一致且与质量结论无重大矛盾给 2 分；部分一致或仅有极少的轻微矛盾给 1 分；与质量结论存在明显矛盾或错位给 0 分。请仅按以下格式给出结果：Score：」（与无参考任务逐字相同）"
+  },
+  {
+   "id": "SG.p10",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Consistency: \"#System: You are a helpful assistant. #User: Evaluate the internal consistency between the description path (comparative description of image problems) and the final quality comparison judgment in [MLLM DESC]. The description should logically support the final comparison conclusion. Compare with the reference [GOLDEN DESC] to understand the expected description-conclusion relationship for image comparison. Please rate score 2 for highly consistent description and comparison conclusion, 1 for partially consistent with minor logical gaps, and 0 for major inconsistency between described comparative problems and quality comparison judgment. Please only provide the result in the following format: Score:\"",
+   "zh": "一致性：「#System：你是一个有用的助手。#User：评估 [MLLM DESC] 中描述路径（对图像问题的比较性描述）与最终质量比较判断之间的内部一致性。描述应在逻辑上支撑最终比较结论。与参考 [GOLDEN DESC] 对照，以理解图像比较中预期的「描述—结论」关系。描述与比较结论高度一致给 2 分；部分一致、有轻微逻辑缺口给 1 分；所描述的比较性问题与质量比较判断严重不一致给 0 分。请仅按以下格式给出结果：Score：」"
+  },
+  {
+   "id": "SG.p11",
+   "kind": "paragraph",
+   "section": "SG",
+   "en": "Quality Accuracy: \"#System: You are a helpful assistant. #User: Evaluate the accuracy of the final quality comparison judgment in [MLLM DESC] compared to the reference [GOLDEN DESC]. The comparison should correctly identify which image has higher quality based on the described visual characteristics. Please rate score 2 for exactly matching the reference quality comparison, and 0 for completely incorrect quality comparison (opposite conclusion) or unreasonable assessment. Please only provide the result in the following format: Score:\"",
+   "zh": "质量正确性：「#System：你是一个有用的助手。#User：对比参考 [GOLDEN DESC]，评估 [MLLM DESC] 中最终质量比较判断的准确性。比较应基于所描述的视觉特征正确指出哪张图像质量更高。与参考的质量比较完全一致给 2 分；完全错误（结论相反）或评估不合理给 0 分。请仅按以下格式给出结果：Score：」"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "分数式 IQA 与描述式 IQA 的差别",
+   "caption": "图 1：描述式 IQA 与基于分数的 IQA 范式对比。与纯数值分数不同，描述式 IQA 会指出失真类型及其相对影响，结果与人类 IQA 更一致。",
+   "section": "S1",
+   "source": "figures/compare_case.pdf",
+   "image": "medq-bench-assets/figure-01.webp",
+   "original": "medq-bench-assets/figure-01.webp",
+   "labels": [
+    {
+     "en": "Image #1 / Image #2 / Reference",
+     "zh": "图像 #1 / 图像 #2 / 参考"
+    },
+    {
+     "en": "Description-IQA",
+     "zh": "描述式 IQA"
+    },
+    {
+     "en": "Score-IQA v.s. Description-IQA v.s. Human-IQA",
+     "zh": "分数式 IQA vs 描述式 IQA vs 人类 IQA"
+    }
+   ],
+   "read": [
+    "上半部分是同一病例的三张图：两张带不同金属/有限角伪影的 CT，加一张参考图。",
+    "中间是模型输出的描述：它把「金属条纹伪影」和「有限角重建伪影」分别点名，并说明各自影响，最后才给结论。",
+    "下方表格是关键：按 PSNR/SSIM/LPIPS 打分，图像 #2 更好（18.11 / 0.55 / 0.30 对 14.71 / 0.45 / 0.35）；但推理式 IQA 与人类评分都判图像 #1 更好。"
+   ],
+   "takeaway": "这张图是全文的动机：分数指标偏好像素更平滑的那张，人看的是「伪影类型是否影响诊断」。",
+   "boundary": "图里只给了一个病例；作者没有统计「分数与人类不一致」的比例，因此这是一例说明，不是定量证据。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "MedQ-Bench 总体设计",
+   "caption": "图 2：MedQ-Bench 总览。（1）覆盖全面：5 种模态、40 余种退化类型，共 3,308 个样本。（2）多维评测：感知—描述范式。",
+   "section": "S1",
+   "source": "figures/framework.jpg",
+   "image": "medq-bench-assets/figure-02.webp",
+   "original": "medq-bench-assets/figure-02.webp",
+   "labels": [
+    {
+     "en": "No-reference / Comparison",
+     "zh": "无参考 / 比较"
+    },
+    {
+     "en": "Perception (MCQA)",
+     "zh": "感知（多选）"
+    },
+    {
+     "en": "Description",
+     "zh": "描述"
+    },
+    {
+     "en": "5 modalities, 40+ attributes",
+     "zh": "5 种模态，40 余项属性"
+    }
+   ],
+   "read": [
+    "左侧是数据：五种模态各有一条数据管道，真实图、合成退化图与 AI 生成图混合。",
+    "右上是感知层：单图 + 三选一问题，答对即得分。",
+    "右下是描述层：无参考描述与成对比较两种输出，再由 GPT-4o 按四维打分。"
+   ],
+   "takeaway": "这张图定义了本文的「两层」结构：先能不能看出来（感知），再说得清不清（描述）。",
+   "boundary": "图中未标出各模态的样本量，需回到表 3；感知与描述的题量（2,600 / 708）也未在图中标注。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "MedQ-Bench 的三类题型",
+   "caption": "图 3：MedQ-Bench 中的题型示例，覆盖多选感知题、开放式描述与成对比较。",
+   "section": "S2.3.2",
+   "source": "figures/question_example.pdf",
+   "image": "medq-bench-assets/figure-03.webp",
+   "original": "medq-bench-assets/figure-03.webp",
+   "labels": [
+    {
+     "en": "Yes-or-No",
+     "zh": "是-否"
+    },
+    {
+     "en": "What",
+     "zh": "是什么"
+    },
+    {
+     "en": "How",
+     "zh": "有多重"
+    },
+    {
+     "en": "No-reference description",
+     "zh": "无参考描述"
+    },
+    {
+     "en": "Pair comparison",
+     "zh": "成对比较"
+    }
+   ],
+   "read": [
+    "左侧三列分別对应是-否、是什么、有多重三种感知题，选项数与正确答案都是预定义的。",
+    "右侧是描述题：上面一段无参考描述（结论必须落在 good/usable/reject），下面一段成对比较（结论必须指出哪张更好）。",
+    "注意描述题的输出模板是写死在提示里的，模型不选模板就难拿分。"
+   ],
+   "takeaway": "三类感知题 + 两类描述题构成全部任务面；每类都有固定的输出格式。",
+   "boundary": "这是排版示意，图里的病例不是统计样本；题目措辞在不同模态上会有替换。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "按退化等级与题型拆分的准确率",
+   "caption": "图 4：MLLM 在不同评测维度上的表现分析：(a) 不同退化等级的表现，(b) 通用问题 vs 模态特有问题。",
+   "section": "S3",
+   "source": "figures/clean_degradation_insights.pdf + general_vs_modality_specific_performance_vertical.pdf",
+   "image": "medq-bench-assets/figure-04.webp",
+   "original": "medq-bench-assets/figure-04.webp",
+   "labels": [
+    {
+     "en": "No / Mild / Severe degradation",
+     "zh": "无 / 轻度 / 重度退化"
+    },
+    {
+     "en": "General / Modality-specific questions",
+     "zh": "通用 / 模态特有问题"
+    }
+   ],
+   "read": [
+    "(a) 每个模型三根柱：无退化、轻度、重度。六个模型的平均值分别是 72%、56%、67%——轻度退化最低，这是全文最反直觉的一条。",
+    "(b) 每个模型两根柱：通用问题（灰）与模态特有问题（蓝）。平均 67.1% 对 61.5%，只有 GPT-5、Grok-4 两者接近持平。",
+    "(a) 里 Gemini-2.5-Pro 的无退化只有 39%，重度反而 90%，说明它把「明显伪影」和「无退化」几乎判反了。"
+   ],
+   "takeaway": "轻度退化比重度退化更难——模型能看出「坏得很明显」，却看不出「有点不对」。",
+   "boundary": "这是六个代表模型的分组柱状图，不是全部 23 个模型的平均；类别标签与样本数未在图中给出。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "成对比较描述的分维度得分",
+   "caption": "图 5：各模型类别在总体描述表现上的可视化比较（细粒度 vs 粗粒度，按四个维度堆叠）。",
+   "section": "S3.3",
+   "source": "figures/stacked_bar_chart.pdf",
+   "image": "medq-bench-assets/figure-05.webp",
+   "original": "medq-bench-assets/figure-05.webp",
+   "read": [
+    "每对柱子左为细粒度、右为粗粒度，柱高是四个维度之和（满分 8）。",
+    "GPT-5 细粒度约 6.2、粗粒度 6.9；BiMediX2 只有 1.7 / 3.8，几乎垫底。",
+    "Qwen2.5-VL-32B 与 Grok-4 出现「细粒度好、粗粒度差」的倒挂，作者在正文点到了这一点。"
+   ],
+   "takeaway": "成对比较是全文最难的一档，且模型在「明显差异」上反而更容易翻车。",
+   "boundary": "堆叠柱看不出单维度细节；具体数值见表 2 与附录表 9。"
+  },
+  {
+   "id": "F6",
+   "num": 6,
+   "title": "MedQ-MCQA 的标注界面",
+   "caption": "图 6：MedQ-MCQA 数据集的标注界面。",
+   "section": "SA",
+   "source": "figures/qa_html.png",
+   "image": "medq-bench-assets/figure-06.webp",
+   "original": "medq-bench-assets/figure-06.webp",
+   "read": [
+    "界面分左（图像与题面）右（选项与答案）两块，标注者逐题确认。",
+    "题干上方带模态与伪影字段，与附录 A 的种子模板对应。"
+   ],
+   "takeaway": "感知题的标注是「看图—选答案」，界面把参考字段一并展示以减少歧义。",
+   "boundary": "界面截图不含标注者信息；具体标注量见附录 A。"
+  },
+  {
+   "id": "F7",
+   "num": 7,
+   "title": "MedQ-Description 的标注界面",
+   "caption": "图 7：MedQ-Description 数据集的标注界面。",
+   "section": "SA",
+   "source": "figures/description_html.png",
+   "image": "medq-bench-assets/figure-07.webp",
+   "original": "medq-bench-assets/figure-07.webp",
+   "read": [
+    "界面左侧是原图与退化信息，右侧是描述输入框与质量等级下拉框。",
+    "四级描述流程（视觉分析→模态规则→质量分级→结构化描述）落在同一屏内完成。"
+   ],
+   "takeaway": "描述标注被拆成可检查的四步，界面强制走完再提交。",
+   "boundary": "截图是示意，不含实际样本条数与分歧处理记录。"
+  },
+  {
+   "id": "F8",
+   "num": 8,
+   "title": "五种模态的低层属性分布",
+   "caption": "图 8：MedQ-Bench 中各成像模态与失真类型的低层属性分布。",
+   "section": "SB.3",
+   "source": "figures/data_stat.pdf",
+   "image": "medq-bench-assets/figure-08.webp",
+   "original": "medq-bench-assets/figure-08.webp",
+   "read": [
+    "内环是模态（Histo、MRI、CT、Endoscopy、Fundus），外环是该模态下的退化类型。",
+    "MRI 一圈包括 Alias、Inhomogeneity、Motion、Susceptibility、Acceleration、Ghosting、Zipper、Gibbs、Metal。",
+    "右侧图例列出全部 40 余种属性，颜色按模态分组。"
+   ],
+   "takeaway": "这张图说明「40 余种属性」不是虚数：每个模态都有一整套专用退化清单。",
+   "boundary": "环图只给类型，不给每类样本数；具体样本量见表 3。"
+  },
+  {
+   "id": "F9",
+   "num": 9,
+   "title": "问答对示例",
+   "caption": "图 9：代表性问答示例，展示 MedQ-Bench 在不同医学成像模态与质量评估场景中的典型问答模式。",
+   "section": "SD",
+   "source": "figures/QA_case.pdf",
+   "image": "medq-bench-assets/figure-09.webp",
+   "original": "medq-bench-assets/figure-09.webp",
+   "read": [
+    "左例：「腹部 CT 是否可见环状伪影？」正确答案 A（Yes）。多个模型答对，Qwen2.5-VL-72B、7B 与 Lingshu 答错。",
+    "右例：「这张图像的主要质量问题是什么？」正确答案 D（照明不足），属于内镜。",
+    "每例下方列出各模型的实际作答，可直接看到错误类型。"
+   ],
+   "takeaway": "感知题的错误往往是「把伪影认错种类」，而非答非所问。",
+   "boundary": "这是挑选出的示例，不代表整体错误分布；统计错误率见附录表 10。"
+  },
+  {
+   "id": "F10",
+   "num": 10,
+   "title": "无参考描述的代表性案例",
+   "caption": "图 10：代表性无参考推理图像示例，展示 MedQ-Bench 中不同模型的典型问答模式。",
+   "section": "SD.1",
+   "source": "figures/single_case.pdf",
+   "image": "medq-bench-assets/figure-10.webp",
+   "original": "medq-bench-assets/figure-10.webp",
+   "read": [
+    "每行一张图 + 各模型的描述与结论（good/usable/reject）。",
+    "重点看 MedGemma 与 BiMediX2：前者把带明显金属伪影的 CT 判为 usable，后者判为 good——按附录 D.1 的说明，这在临床上都会要求重扫。",
+    "同一张图上，不同模型的结论分歧正是本文想暴露的东西。"
+   ],
+   "takeaway": "医学专用模型在「质量结论」上系统性偏乐观，这一点比感知题的错误更危险。",
+   "boundary": "个案示例；作者未给出「偏乐观」方向的总体比例。"
+  },
+  {
+   "id": "F11",
+   "num": 11,
+   "title": "成对比较的代表性案例",
+   "caption": "图 11：代表性成对图像示例，展示 MedQ-Bench 中不同模型的典型问答模式。",
+   "section": "SD.1",
+   "source": "figures/paired_case.pdf",
+   "image": "medq-bench-assets/figure-11.webp",
+   "original": "medq-bench-assets/figure-11.webp",
+   "read": [
+    "每例给两张图，要求说明哪张诊断质量更高并给出理由。",
+    "模型的失败集中在「理由对、结论反」：描述里点出了正确伪影，最后却选了另一张。"
+   ],
+   "takeaway": "一致性维度得分普遍高、质量正确性得分偏低，说明模型「说得像」但「判得错」。",
+   "boundary": "示例来自作者挑选；成对任务的总分见表 2。"
+  },
+  {
+   "id": "F12",
+   "num": 12,
+   "title": "人机评分混淆矩阵",
+   "caption": "图 12：混淆矩阵，展示人类专家评分与 GPT-4o 自动评测在四个评测维度上的一致性。",
+   "section": "SD.4",
+   "source": "figures/confusion_matrices_4metrics.pdf",
+   "image": "medq-bench-assets/figure-12.webp",
+   "original": "medq-bench-assets/figure-12.webp",
+   "read": [
+    "四个矩阵分别是完整性、准确性、一致性、质量正确性；横轴人类、纵轴 GPT-4o。",
+    "对角线占比：完整性 80.0/84.6/81.8%，准确性 96.0/81.6/87.3%，一致性 80.6/80.0/93.9%，质量正确性 98.0/96.0/99.0%。",
+    "质量正确性几乎完全对齐（98%），完整性分歧最少但也只在 80% 左右。"
+   ],
+   "takeaway": "自动评委在「结论对不对」上很可靠，在「描述全不全」上仍有约 20% 的分歧。",
+   "boundary": "样本为 200 个随机案例；图上标题的 Accuracy 与表中 κ_w 不是同一指标。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "多选感知与描述任务的总体结果",
+   "caption": "表 1：不同模型在多选感知与描述任务上的表现。",
+   "section": "S2.3.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型（规模）",
+      "是-否 ↑",
+      "是什么 ↑",
+      "有多重 ↑",
+      "感知总分 ↑",
+      "完整性 ↑",
+      "准确性 ↑",
+      "一致性 ↑",
+      "质量正确性 ↑",
+      "描述总分 ↑"
+     ],
+     "rows": [
+      [
+       "随机猜测",
+       "50.0%",
+       "28.48%",
+       "33.3%",
+       "37.94%",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      [
+       "非专家",
+       "67.5%",
+       "57.5%",
+       "57.5%",
+       "62.5%",
+       "—",
+       "—",
+       "—",
+       "—",
+       "—"
+      ],
+      [
+       "人类专家",
+       "88.5%",
+       "77.5%",
+       "77.5%",
+       "82.5%",
+       "1.524",
+       "1.483",
+       "1.887",
+       "1.623",
+       "6.502"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "57.89%",
+       "48.45%",
+       "54.40%",
+       "54.71%",
+       "0.715",
+       "0.670",
+       "1.855",
+       "1.127",
+       "4.367"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "67.38%",
+       "43.02%",
+       "58.69%",
+       "59.31%",
+       "1.077",
+       "0.928",
+       "1.977",
+       "1.290",
+       "5.272"
+      ],
+      [
+       "InternVL3-8B",
+       "72.04%",
+       "47.67%",
+       "52.97%",
+       "60.08%",
+       "0.928",
+       "0.878",
+       "1.858",
+       "1.317",
+       "4.983"
+      ],
+      [
+       "InternVL3-38B",
+       "69.71%",
+       "57.36%",
+       "52.97%",
+       "61.00%",
+       "0.964",
+       "0.824",
+       "1.860",
+       "1.317",
+       "4.965"
+      ],
+      [
+       "Qwen3-VL-235B",
+       "55.44%",
+       "67.82%",
+       "66.27%",
+       "62.45%",
+       "0.946",
+       "0.720",
+       "1.629",
+       "1.471",
+       "4.765"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "78.67%",
+       "42.25%",
+       "56.44%",
+       "63.14%",
+       "0.905",
+       "0.860",
+       "1.896",
+       "1.321",
+       "4.982"
+      ],
+      [
+       "Qwen3.5-397B",
+       "65.78%",
+       "67.17%",
+       "65.46%",
+       "66.67%",
+       "0.923",
+       "0.733",
+       "1.396",
+       "1.466",
+       "4.518"
+      ],
+      [
+       "Q-Instruct",
+       "78.32%",
+       "36.43%",
+       "46.22%",
+       "58.01%",
+       "0.398",
+       "0.330",
+       "1.498",
+       "1.167",
+       "3.394"
+      ],
+      [
+       "Q-Insight",
+       "65.05%",
+       "45.74%",
+       "61.35%",
+       "59.85%",
+       "0.597",
+       "0.502",
+       "0.340",
+       "0.977",
+       "2.416"
+      ],
+      [
+       "VisualQuality-R1",
+       "61.65%",
+       "46.12%",
+       "55.01%",
+       "56.09%",
+       "0.747",
+       "0.665",
+       "1.783",
+       "1.172",
+       "4.367"
+      ],
+      [
+       "BiMediX2-8B",
+       "44.98%",
+       "27.52%",
+       "27.81%",
+       "35.10%",
+       "0.376",
+       "0.394",
+       "0.281",
+       "0.670",
+       "1.721"
+      ],
+      [
+       "Lingshu-32B",
+       "50.36%",
+       "50.39%",
+       "51.74%",
+       "50.88%",
+       "0.624",
+       "0.697",
+       "1.932",
+       "1.059",
+       "4.312"
+      ],
+      [
+       "MedGemma-27B",
+       "67.03%",
+       "48.06%",
+       "50.72%",
+       "57.16%",
+       "0.742",
+       "0.471",
+       "1.579",
+       "1.262",
+       "4.054"
+      ],
+      [
+       "Mistral-Medium-3",
+       "65.95%",
+       "48.84%",
+       "52.97%",
+       "57.70%",
+       "0.923",
+       "0.729",
+       "1.566",
+       "1.339",
+       "4.557"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "71.51%",
+       "46.51%",
+       "54.60%",
+       "60.23%",
+       "0.742",
+       "0.633",
+       "1.778",
+       "1.376",
+       "4.529"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "75.13%",
+       "55.02%",
+       "50.54%",
+       "61.88%",
+       "0.878",
+       "0.891",
+       "1.688",
+       "1.561",
+       "5.018"
+      ],
+      [
+       "Claude-Sonnet-4.6",
+       "66.67%",
+       "59.83%",
+       "58.63%",
+       "62.99%",
+       "1.109",
+       "0.873",
+       "1.498",
+       "1.489",
+       "4.968"
+      ],
+      [
+       "Gemini-3.1-Pro",
+       "66.13%",
+       "58.32%",
+       "64.26%",
+       "63.07%",
+       "0.765",
+       "0.760",
+       "1.647",
+       "1.557",
+       "4.729"
+      ],
+      [
+       "Grok-4",
+       "73.30%",
+       "48.84%",
+       "59.10%",
+       "63.14%",
+       "0.982",
+       "0.846",
+       "1.801",
+       "1.389",
+       "5.017"
+      ],
+      [
+       "Kimi-K2.5",
+       "64.35%",
+       "64.36%",
+       "63.05%",
+       "64.06%",
+       "0.846",
+       "0.615",
+       "1.312",
+       "1.348",
+       "4.122"
+      ],
+      [
+       "GPT-4o",
+       "78.48%",
+       "49.64%",
+       "57.32%",
+       "64.79%",
+       "1.009",
+       "1.027",
+       "1.878",
+       "1.407",
+       "5.321"
+      ],
+      [
+       "GPT-5.4",
+       "64.35%",
+       "68.03%",
+       "67.87%",
+       "66.59%",
+       "0.977",
+       "0.783",
+       "1.620",
+       "1.453",
+       "4.833"
+      ],
+      [
+       "GPT-5",
+       "82.26%",
+       "60.47%",
+       "58.28%",
+       "68.97%",
+       "1.195",
+       "1.118",
+       "1.837",
+       "1.529",
+       "5.679"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "上半部是感知（准确率），下半部是描述（四维 0–2 分，总分 8）。两栏不能互相比较，只能各自排序。",
+    "感知栏里 GPT-5 的 68.97% 是 AI 最高，人类专家 82.50%，随机猜测 37.94%。",
+    "描述栏里人类专家 6.502、GPT-5 5.679；BiMediX2 只有 1.721，其中一致性 0.281 分（满分 2），描述与自身结论基本不自洽。"
+   ],
+   "takeaway": "感知与描述是两种能力：GPT-4o 感知 64.79%、描述 5.321，两份都不错；但 Q-Instruct 感知 58.01% 尚可、描述只有 3.394，说明「会选对答案」不等于「会写对描述」。",
+   "note": "原表用红/绿底色标相对优劣；本站省略底色，数值照抄。「随机猜测」只对感知有效。注意本表的描述栏与表 2 的数值不同（例如人类专家 6.502 对 7.003），而正文 3.2 节引用的 1.293/1.556 其实是表 2 的数字——原文此处前后对不齐，本站照抄两表，未复算。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "成对比较描述的四维得分",
+   "caption": "表 2：所有模型在四个评测维度上的成对比较详细得分。",
+   "section": "S3.3",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "完整性 ↑",
+      "准确性 ↑",
+      "一致性 ↑",
+      "质量正确性 ↑",
+      "总分 ↑"
+     ],
+     "rows": [
+      [
+       "人类专家",
+       "1.653",
+       "1.682",
+       "1.963",
+       "1.714",
+       "7.003"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "0.714",
+       "0.902",
+       "1.316",
+       "1.143",
+       "4.075"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "0.692",
+       "0.752",
+       "1.895",
+       "0.962",
+       "4.301"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "0.737",
+       "0.977",
+       "1.233",
+       "1.113",
+       "4.060"
+      ],
+      [
+       "InternVL3-8B",
+       "0.985",
+       "1.278",
+       "1.797",
+       "1.474",
+       "5.534"
+      ],
+      [
+       "InternVL3-38B",
+       "1.075",
+       "1.083",
+       "1.571",
+       "1.414",
+       "5.143"
+      ],
+      [
+       "Qwen3-VL-235B",
+       "1.023",
+       "1.331",
+       "1.790",
+       "1.489",
+       "5.632"
+      ],
+      [
+       "Qwen3.5-397B",
+       "1.038",
+       "1.414",
+       "1.880",
+       "1.684",
+       "6.015"
+      ],
+      [
+       "Q-Instruct",
+       "0.481",
+       "0.541",
+       "1.564",
+       "0.526",
+       "3.113"
+      ],
+      [
+       "Q-Insight",
+       "0.459",
+       "0.602",
+       "0.772",
+       "0.913",
+       "2.745"
+      ],
+      [
+       "VisualQuality-R1",
+       "0.586",
+       "0.662",
+       "1.444",
+       "0.850",
+       "3.541"
+      ],
+      [
+       "BiMediX2-8B",
+       "0.474",
+       "0.549",
+       "0.639",
+       "0.511",
+       "2.173"
+      ],
+      [
+       "MedGemma-27B",
+       "0.684",
+       "0.692",
+       "1.128",
+       "1.000",
+       "3.504"
+      ],
+      [
+       "Lingshu-32B",
+       "0.729",
+       "1.015",
+       "1.586",
+       "1.323",
+       "4.653"
+      ],
+      [
+       "Mistral-Medium-3",
+       "0.872",
+       "1.203",
+       "1.827",
+       "1.338",
+       "5.240"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "0.857",
+       "1.083",
+       "1.910",
+       "1.481",
+       "5.331"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "1.053",
+       "1.233",
+       "1.774",
+       "1.534",
+       "5.594"
+      ],
+      [
+       "Claude-Sonnet-4.6",
+       "1.083",
+       "1.316",
+       "1.977",
+       "1.474",
+       "5.850"
+      ],
+      [
+       "Gemini-3.1-Pro",
+       "0.962",
+       "1.376",
+       "1.887",
+       "1.609",
+       "5.835"
+      ],
+      [
+       "Grok-4",
+       "1.150",
+       "1.233",
+       "1.820",
+       "1.459",
+       "5.662"
+      ],
+      [
+       "Kimi-K2.5",
+       "1.113",
+       "1.489",
+       "1.993",
+       "1.699",
+       "6.293"
+      ],
+      [
+       "GPT-4o",
+       "1.105",
+       "1.414",
+       "1.632",
+       "1.562",
+       "5.713"
+      ],
+      [
+       "GPT-5.4",
+       "1.053",
+       "1.293",
+       "1.955",
+       "1.399",
+       "5.699"
+      ],
+      [
+       "GPT-5",
+       "1.293",
+       "1.556",
+       "1.925",
+       "1.564",
+       "6.338"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "本表只含成对比较描述，不含无参考描述；因此数值与表 1 描述栏不同。",
+    "人类专家总分 7.003，最高 AI 为 GPT-5 6.338；Kimi-K2.5 的 6.293 出人意料地接近。",
+    "BiMediX2 的 2.173 是全场最低，其中一致性仅 0.639——描述与结论自相矛盾。"
+   ],
+   "takeaway": "成对比较上，前沿通用模型与人类差距约 0.7 分（满分 8），但医学专用模型差 4.8 分。",
+   "note": "「一致性」在多数模型上都接近 2 分，说明模型很容易「说一套自洽的话」，这项指标区分度低。"
+  },
+  {
+   "id": "T3",
+   "num": 3,
+   "title": "数据集按模态与来源的构成",
+   "caption": "表 3：数据集构成的完整细分。",
+   "section": "SA",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模态",
+      "来源类型",
+      "数据集",
+      "样本数",
+      "占该模态比例",
+      "模态合计"
+     ],
+     "rows": [
+      [
+       "CT",
+       "真实",
+       "Radiopaedia",
+       "239",
+       "27.2%",
+       "878"
+      ],
+      [
+       "CT",
+       "模拟",
+       "AAPM CT-MAR",
+       "613",
+       "69.8%",
+       ""
+      ],
+      [
+       "CT",
+       "AI 生成",
+       "AIsynthesis（子集）",
+       "26",
+       "3.0%",
+       ""
+      ],
+      [
+       "MRI",
+       "真实",
+       "Radiopaedia",
+       "130",
+       "15.3%",
+       "848"
+      ],
+      [
+       "MRI",
+       "真实",
+       "MR-ART",
+       "68",
+       "8.0%",
+       ""
+      ],
+      [
+       "MRI",
+       "真实",
+       "FSL Example MRI Artifacts",
+       "43",
+       "5.1%",
+       ""
+      ],
+      [
+       "MRI",
+       "模拟",
+       "FastMRI",
+       "454",
+       "53.5%",
+       ""
+      ],
+      [
+       "MRI",
+       "模拟",
+       "5T MRI 数据",
+       "55",
+       "6.5%",
+       ""
+      ],
+      [
+       "MRI",
+       "AI 生成",
+       "AIsynthesis",
+       "98",
+       "11.6%",
+       ""
+      ],
+      [
+       "组织病理",
+       "真实",
+       "HistoArtifacts",
+       "220",
+       "29.0%",
+       "758"
+      ],
+      [
+       "组织病理",
+       "AI 生成",
+       "HARP",
+       "470",
+       "62.0%",
+       ""
+      ],
+      [
+       "组织病理",
+       "AI 生成",
+       "AIsynthesis",
+       "68",
+       "9.0%",
+       ""
+      ],
+      [
+       "内镜",
+       "真实",
+       "EndoCV2020",
+       "470",
+       "84.7%",
+       "555"
+      ],
+      [
+       "内镜",
+       "AI 生成",
+       "AIsynthesis",
+       "85",
+       "15.3%",
+       ""
+      ],
+      [
+       "眼底",
+       "真实",
+       "EyeQ",
+       "197",
+       "73.2%",
+       "269"
+      ],
+      [
+       "眼底",
+       "AI 生成",
+       "AIsynthesis",
+       "72",
+       "26.8%",
+       ""
+      ],
+      [
+       "全部",
+       "",
+       "总计",
+       "3,308",
+       "",
+       ""
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "MRI 共 848 例，其中 53.5% 来自 fastMRI 的模拟加速伪影（454 例），这是与重建最相关的一块。",
+    "CT 的 69.8% 是 AAPM CT-MAR 模拟数据；真实数据只占 27.2%。",
+    "AI 生成图像整体占 24.8%，主要来自 HARP（组织病理 470 例）。"
+   ],
+   "takeaway": "「模拟退化」占三分之一，MRI 部分是 fastMRI 的欠采样 + DDNM/小波重建结果——不是自采的心脏 cine。",
+   "note": "表里 MRI 的 848 与逐行相加一致（130+68+43+454+55+98=848）；眼底只列两行，合计 269。"
+  },
+  {
+   "id": "T4",
+   "num": 4,
+   "title": "按来源类型的比例",
+   "caption": "表 4：MedQ-Bench 数据集按来源类型的分布。",
+   "section": "SB.1",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "来源类型",
+      "真实",
+      "模拟",
+      "AI 生成"
+     ],
+     "rows": [
+      [
+       "占比",
+       "41.3%",
+       "33.9%",
+       "24.8%"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "真实临床图 41.3%、模拟退化 33.9%、AI 生成 24.8%。",
+    "三类比例相对均衡，避免基准只考「合成伪影」。"
+   ],
+   "takeaway": "真实数据仍是主体，但合成与生成数据合计 58.7%，说明「受控退化」是主要考点。",
+   "note": "百分比按 3,308 例统计，四舍五入到一位小数。"
+  },
+  {
+   "id": "T5",
+   "num": 5,
+   "title": "感知题的题型分布",
+   "caption": "表 5：MedQ-Perception：按题型统计的任务分布。",
+   "section": "SB.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "题型",
+      "占比"
+     ],
+     "rows": [
+      [
+       "模态特有",
+       "57.2%"
+      ],
+      [
+       "通用",
+       "42.8%"
+      ],
+      [
+       "合计",
+       "100.0%"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "模态特有问题占 57.2%，通用问题 42.8%。",
+    "这与图 4(b) 的结论对应：多数模型在通用问题上更强，而题库里通用题偏少。"
+   ],
+   "takeaway": "基准更偏重模态知识，因此「通用问题更好」不能简单理解为题目更容易。",
+   "note": ""
+  },
+  {
+   "id": "T6",
+   "num": 6,
+   "title": "退化等级分布",
+   "caption": "表 6：MedQ-Perception：退化严重度等级的分布。",
+   "section": "SB.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "退化等级",
+      "占比"
+     ],
+     "rows": [
+      [
+       "无退化",
+       "23.8%"
+      ],
+      [
+       "轻度退化",
+       "44.6%"
+      ],
+      [
+       "重度退化",
+       "31.6%"
+      ],
+      [
+       "合计",
+       "100.0%"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "轻度退化占 44.6%，是最大的一档；无退化只占 23.8%。",
+    "轻度占比高，而模型在轻度上最差（56%），因此总分被明显压低。"
+   ],
+   "takeaway": "题库分布本身解释了「平均分只有 60 出头」：近一半题目落在模型最弱的档位。",
+   "note": ""
+  },
+  {
+   "id": "T7",
+   "num": 7,
+   "title": "无参考描述的少样本结果",
+   "caption": "表 7：无参考描述任务的少样本评测结果。",
+   "section": "SC.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "完整性 ↑",
+      "准确性 ↑",
+      "一致性 ↑",
+      "质量正确性 ↑",
+      "总分 ↑"
+     ],
+     "rows": [
+      [
+       "Qwen2.5-VL-7B",
+       "0.769",
+       "0.723",
+       "1.878",
+       "1.168",
+       "4.538"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "1.082",
+       "0.959",
+       "1.982",
+       "1.335",
+       "5.358"
+      ],
+      [
+       "InternVL3-8B",
+       "1.005",
+       "0.950",
+       "1.905",
+       "1.421",
+       "5.281"
+      ],
+      [
+       "InternVL3-38B",
+       "0.996",
+       "0.973",
+       "1.932",
+       "1.448",
+       "5.349"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "0.932",
+       "0.923",
+       "1.896",
+       "1.412",
+       "5.163"
+      ],
+      [
+       "BiMediX2-8B",
+       "0.405",
+       "0.428",
+       "0.315",
+       "0.715",
+       "1.863"
+      ],
+      [
+       "Lingshu-32B",
+       "0.678",
+       "0.751",
+       "1.955",
+       "1.105",
+       "4.489"
+      ],
+      [
+       "MedGemma-27B",
+       "0.796",
+       "0.523",
+       "1.687",
+       "1.314",
+       "4.320"
+      ],
+      [
+       "Mistral-Medium-3",
+       "0.987",
+       "0.878",
+       "1.742",
+       "1.445",
+       "5.052"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "0.914",
+       "0.787",
+       "1.869",
+       "1.476",
+       "5.046"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "0.905",
+       "0.860",
+       "1.710",
+       "1.605",
+       "5.080"
+      ],
+      [
+       "Grok-4",
+       "1.095",
+       "1.005",
+       "1.823",
+       "1.550",
+       "5.473"
+      ],
+      [
+       "GPT-4o",
+       "1.077",
+       "1.036",
+       "1.860",
+       "1.520",
+       "5.493"
+      ],
+      [
+       "GPT-5",
+       "1.220",
+       "1.145",
+       "1.850",
+       "1.630",
+       "5.845"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "给了三个示例（跨模态、三个质量等级各一）后，几乎所有模型都比零样本（表 1 描述栏）有提升。",
+    "以 GPT-5 为例：零样本 5.679 → 少样本 5.845；Qwen2.5-VL-32B 从 5.272 → 5.358。",
+    "BiMediX2 从 1.721 只升到 1.863，说明它的问题不是缺语境，而是缺能力。"
+   ],
+   "takeaway": "示例能改善「校准」，但提升幅度普遍在 0.1–0.2 分，远不足以补上与人（7.003）的差距。",
+   "note": "少样本表未列人类专家行与随机行；与表 1 对照时需注意表 1 的描述栏是零样本。"
+  },
+  {
+   "id": "T8",
+   "num": 8,
+   "title": "按模态拆分的感知准确率",
+   "caption": "表 8：五种成像模态上的详细感知准确率。",
+   "section": "SC.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "CT",
+      "组织病理",
+      "MRI",
+      "内镜",
+      "眼底"
+     ],
+     "rows": [
+      [
+       "GPT-5",
+       "71.47%",
+       "65.43%",
+       "75.90%",
+       "60.89%",
+       "70.09%"
+      ],
+      [
+       "GPT-4o",
+       "72.85%",
+       "58.33%",
+       "64.75%",
+       "60.44%",
+       "66.67%"
+      ],
+      [
+       "Grok-4",
+       "70.14%",
+       "59.37%",
+       "65.93%",
+       "64.49%",
+       "61.40%"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "67.04%",
+       "53.40%",
+       "60.79%",
+       "60.89%",
+       "59.83%"
+      ],
+      [
+       "Mistral-Medium-3",
+       "65.93%",
+       "38.58%",
+       "61.51%",
+       "65.33%",
+       "61.54%"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "64.27%",
+       "54.63%",
+       "55.04%",
+       "65.33%",
+       "65.81%"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "65.65%",
+       "47.53%",
+       "74.82%",
+       "66.22%",
+       "64.96%"
+      ],
+      [
+       "InternVL3-38B",
+       "68.14%",
+       "48.46%",
+       "62.95%",
+       "60.44%",
+       "70.09%"
+      ],
+      [
+       "InternVL3-8B",
+       "60.66%",
+       "51.54%",
+       "61.87%",
+       "67.56%",
+       "63.25%"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "59.00%",
+       "46.30%",
+       "66.55%",
+       "67.56%",
+       "63.25%"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "56.79%",
+       "35.49%",
+       "65.47%",
+       "60.44%",
+       "64.96%"
+      ],
+      [
+       "MedGemma-27B",
+       "66.57%",
+       "46.60%",
+       "57.55%",
+       "56.00%",
+       "59.83%"
+      ],
+      [
+       "Lingshu-32B",
+       "57.89%",
+       "35.19%",
+       "61.15%",
+       "50.67%",
+       "48.72%"
+      ],
+      [
+       "BiMediX2-8B",
+       "41.99%",
+       "23.38%",
+       "44.36%",
+       "38.74%",
+       "47.62%"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "MRI 列：GPT-5 75.90% 最高，Qwen2.5-VL-72B 74.82% 紧随；MedGemma 只有 57.55%，低于多数通用模型。",
+    "组织病理一列整体最低（GPT-5 也只有 65.43%），与表 10 的错误率排序一致。",
+    "BiMediX2 在 MRI 上 44.36%，接近随机。"
+   ],
+   "takeaway": "MRI 并非最难模态；组织病理与内镜才是低分来源。",
+   "note": "原表只列 14 个模型（未含 Qwen3 系列与 GPT-5.4 等）；数值照抄，未四舍五入。"
+  },
+  {
+   "id": "T9",
+   "num": 9,
+   "title": "成对比较按难度拆分的完整数值",
+   "caption": "表 9：各模型在成对比较描述任务上的详细数值，对应图 5。",
+   "section": "SC.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "分组",
+      "完整性",
+      "准确性",
+      "一致性",
+      "质量正确性",
+      "总分"
+     ],
+     "rows": [
+      [
+       "GPT-5",
+       "总体",
+       "1.293",
+       "1.556",
+       "1.925",
+       "1.564",
+       "6.338"
+      ],
+      [
+       "GPT-5",
+       "细粒度",
+       "1.301",
+       "1.495",
+       "1.903",
+       "1.476",
+       "6.175"
+      ],
+      [
+       "GPT-5",
+       "粗粒度",
+       "1.267",
+       "1.767",
+       "2.000",
+       "1.867",
+       "6.900"
+      ],
+      [
+       "GPT-4o",
+       "总体",
+       "1.105",
+       "1.414",
+       "1.632",
+       "1.564",
+       "5.714"
+      ],
+      [
+       "GPT-4o",
+       "细粒度",
+       "1.155",
+       "1.388",
+       "1.583",
+       "1.534",
+       "5.660"
+      ],
+      [
+       "GPT-4o",
+       "粗粒度",
+       "0.933",
+       "1.500",
+       "1.800",
+       "1.667",
+       "5.900"
+      ],
+      [
+       "Grok-4",
+       "总体",
+       "1.150",
+       "1.233",
+       "1.820",
+       "1.459",
+       "5.662"
+      ],
+      [
+       "Grok-4",
+       "细粒度",
+       "1.214",
+       "1.350",
+       "1.825",
+       "1.495",
+       "5.883"
+      ],
+      [
+       "Grok-4",
+       "粗粒度",
+       "0.933",
+       "0.833",
+       "1.800",
+       "1.333",
+       "4.900"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "总体",
+       "1.053",
+       "1.233",
+       "1.774",
+       "1.534",
+       "5.594"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "细粒度",
+       "1.039",
+       "1.262",
+       "1.709",
+       "1.476",
+       "5.485"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "粗粒度",
+       "1.100",
+       "1.133",
+       "2.000",
+       "1.733",
+       "5.967"
+      ],
+      [
+       "InternVL3-8B",
+       "总体",
+       "0.985",
+       "1.278",
+       "1.797",
+       "1.474",
+       "5.534"
+      ],
+      [
+       "InternVL3-8B",
+       "细粒度",
+       "0.971",
+       "1.155",
+       "1.748",
+       "1.359",
+       "5.233"
+      ],
+      [
+       "InternVL3-8B",
+       "粗粒度",
+       "1.033",
+       "1.700",
+       "1.967",
+       "1.867",
+       "6.567"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "总体",
+       "0.857",
+       "1.083",
+       "1.910",
+       "1.481",
+       "5.331"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "细粒度",
+       "0.835",
+       "1.107",
+       "1.883",
+       "1.495",
+       "5.320"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "粗粒度",
+       "0.933",
+       "1.000",
+       "2.000",
+       "1.433",
+       "5.367"
+      ],
+      [
+       "Mistral-Medium-3",
+       "总体",
+       "0.872",
+       "1.203",
+       "1.827",
+       "1.338",
+       "5.241"
+      ],
+      [
+       "Mistral-Medium-3",
+       "细粒度",
+       "0.893",
+       "1.252",
+       "1.786",
+       "1.282",
+       "5.214"
+      ],
+      [
+       "Mistral-Medium-3",
+       "粗粒度",
+       "0.800",
+       "1.033",
+       "1.967",
+       "1.533",
+       "5.333"
+      ],
+      [
+       "InternVL3-38B",
+       "总体",
+       "1.075",
+       "1.083",
+       "1.571",
+       "1.414",
+       "5.143"
+      ],
+      [
+       "InternVL3-38B",
+       "细粒度",
+       "1.117",
+       "1.184",
+       "1.466",
+       "1.359",
+       "5.126"
+      ],
+      [
+       "InternVL3-38B",
+       "粗粒度",
+       "0.933",
+       "0.733",
+       "1.933",
+       "1.600",
+       "5.200"
+      ],
+      [
+       "Lingshu-32B",
+       "总体",
+       "0.729",
+       "1.015",
+       "1.586",
+       "1.323",
+       "4.654"
+      ],
+      [
+       "Lingshu-32B",
+       "细粒度",
+       "0.699",
+       "0.990",
+       "1.505",
+       "1.243",
+       "4.437"
+      ],
+      [
+       "Lingshu-32B",
+       "粗粒度",
+       "0.833",
+       "1.100",
+       "1.867",
+       "1.600",
+       "5.400"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "总体",
+       "0.692",
+       "0.752",
+       "1.895",
+       "0.962",
+       "4.301"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "细粒度",
+       "0.786",
+       "0.922",
+       "1.864",
+       "1.068",
+       "4.641"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "粗粒度",
+       "0.367",
+       "0.167",
+       "2.000",
+       "0.600",
+       "3.133"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "总体",
+       "0.714",
+       "0.902",
+       "1.316",
+       "1.143",
+       "4.075"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "细粒度",
+       "0.757",
+       "1.000",
+       "1.320",
+       "1.175",
+       "4.252"
+      ],
+      [
+       "Qwen2.5-VL-7B",
+       "粗粒度",
+       "0.567",
+       "0.567",
+       "1.300",
+       "1.033",
+       "3.467"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "总体",
+       "0.737",
+       "0.977",
+       "1.233",
+       "1.113",
+       "4.060"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "细粒度",
+       "0.699",
+       "0.903",
+       "1.029",
+       "0.971",
+       "3.602"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "粗粒度",
+       "0.867",
+       "1.233",
+       "1.933",
+       "1.600",
+       "5.633"
+      ],
+      [
+       "MedGemma-27B",
+       "总体",
+       "0.684",
+       "0.692",
+       "1.128",
+       "1.000",
+       "3.504"
+      ],
+      [
+       "MedGemma-27B",
+       "细粒度",
+       "0.650",
+       "0.641",
+       "0.942",
+       "0.854",
+       "3.087"
+      ],
+      [
+       "MedGemma-27B",
+       "粗粒度",
+       "0.800",
+       "0.867",
+       "1.767",
+       "1.500",
+       "4.933"
+      ],
+      [
+       "BiMediX2-8B",
+       "总体",
+       "0.474",
+       "0.549",
+       "0.639",
+       "0.511",
+       "2.173"
+      ],
+      [
+       "BiMediX2-8B",
+       "细粒度",
+       "0.359",
+       "0.379",
+       "0.641",
+       "0.311",
+       "1.689"
+      ],
+      [
+       "BiMediX2-8B",
+       "粗粒度",
+       "0.867",
+       "1.133",
+       "0.633",
+       "1.200",
+       "3.833"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "注意「总体」不等于细粒度与粗粒度的平均：两组样本量不同，总体是另一套样本。",
+    "Qwen2.5-VL-32B 在粗粒度上只有 3.133，但在细粒度上有 4.641——完全颠倒。",
+    "BiMediX2 粗粒度 3.833、细粒度 1.689，是所有模型里落差最大的。"
+   ],
+   "takeaway": "粗粒度反而更容易出错，说明模型可能依赖「整体观感」而非「逐项比对」。",
+   "note": "「总体」与细分两组的样本构成原文未说明；本站未复算加权。"
+  },
+  {
+   "id": "T10",
+   "num": 10,
+   "title": "GPT-5 的分模态错误率",
+   "caption": "表 10：GPT-5 在感知任务上按成像模态的错误率，按难度排序。",
+   "section": "SD.2",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模态",
+      "错误率"
+     ],
+     "rows": [
+      [
+       "内镜",
+       "39.11%"
+      ],
+      [
+       "组织病理",
+       "34.57%"
+      ],
+      [
+       "眼底",
+       "29.91%"
+      ],
+      [
+       "CT",
+       "25.76%"
+      ],
+      [
+       "MRI",
+       "24.10%"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "内镜错误率最高（39.11%），MRI 最低（24.10%）。",
+    "与表 8 的准确率一致：把 100% 减去错误率大致对应各模态准确率（如 MRI 75.90% 与 24.10% 互补）。"
+   ],
+   "takeaway": "MRI 是 GPT-5 表现最好的模态；它的问题不在「看不看得清」，而在「解释得对不对」。",
+   "note": "错误率与表 8 的准确率互相补足，说明表 8 的 MRI 75.90% 对应 24.10% 错误，两处一致。"
+  },
+  {
+   "id": "T11",
+   "num": 11,
+   "title": "描述标注的标注者间一致性",
+   "caption": "表 11：描述任务的标注者间一致性（Cohen κ）。",
+   "section": "SD.4",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "指标",
+      "完整性",
+      "准确性",
+      "一致性",
+      "质量正确性"
+     ],
+     "rows": [
+      [
+       "Cohen κ",
+       "0.843",
+       "0.817",
+       "0.856",
+       "0.884"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "四个维度 κ 都在 0.82–0.88 之间，属于「高度一致」。",
+    "质量正确性最高（0.884），说明「结论对不对」最容易达成共识。"
+   ],
+   "takeaway": "标注本身的可靠性足以支撑后续的自动评委验证。",
+   "note": "感知任务的标注者与多数投票一致性为 κ = 0.873，见正文。"
+  },
+  {
+   "id": "T12",
+   "num": 12,
+   "title": "人机对齐的 κ_w",
+   "caption": "表 12：各评测维度上人机对齐的二次加权 Cohen κ_w。",
+   "section": "SD.4",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "指标",
+      "完整性",
+      "准确性",
+      "一致性",
+      "质量正确性"
+     ],
+     "rows": [
+      [
+       "κ_w",
+       "0.774",
+       "0.876",
+       "0.840",
+       "0.985"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "质量正确性 0.985 极高——GPT-4o 判「结论对不对」几乎与人一致。",
+    "完整性只有 0.774，是四维中最低，说明「描述覆盖了多少信息」主观性最强。"
+   ],
+   "takeaway": "自动评委适合给「结论正确性」打分，不适合单独裁定「描述完整性」。",
+   "note": "κ_w 与表 11 的 κ 不是同一统计量，不能直接比较。"
+  },
+  {
+   "id": "T13",
+   "num": 13,
+   "title": "最低质量三分位的人机对齐",
+   "caption": "表 13：最低质量三分位（按人类分数取后三分之一）上的人机对齐。尽管案例困难，各维度对齐依然稳健。",
+   "section": "SD.4",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "指标",
+      "完整性",
+      "准确性",
+      "一致性",
+      "质量正确性"
+     ],
+     "rows": [
+      [
+       "κ_w",
+       "0.702",
+       "0.791",
+       "0.755",
+       "0.952"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "相比表 12 全面下降，但四维仍 ≥0.70。",
+    "质量正确性仍有 0.952，说明模型判错的案例里，自动评委与人的判断依然一致。"
+   ],
+   "takeaway": "难例上自动评委依然可靠，这是本文方法学上最扎实的一段。",
+   "note": "子集为 200 例中按人类分数排序的较低三分之一。"
+  },
+  {
+   "id": "T14",
+   "num": 14,
+   "title": "多评委一致性与自偏好检验",
+   "caption": "表 14：多评委验证结果，列出三个独立 LLM 评委给出的描述总分与评委间一致性指标。MAD（Claude）与 MAD（Gemini）分别表示 GPT-4o 分数与 Claude/Gemini 分数的平均绝对偏差。评委间分差极小，ICC > 0.95 说明一致度极佳，不存在系统性自偏好。",
+   "section": "SD.4",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "GPT-4o",
+      "Claude",
+      "Gemini",
+      "ICC",
+      "ICC 95% CI",
+      "MAD(Claude)",
+      "MAD(Gemini)"
+     ],
+     "rows": [
+      [
+       "Qwen2.5-VL-7B",
+       "4.367",
+       "4.376",
+       "4.371",
+       "0.984",
+       "[0.980, 0.987]",
+       "0.009",
+       "0.004"
+      ],
+      [
+       "Qwen2.5-VL-32B",
+       "5.272",
+       "5.294",
+       "5.308",
+       "0.992",
+       "[0.990, 0.994]",
+       "0.022",
+       "0.036"
+      ],
+      [
+       "InternVL3-8B",
+       "4.983",
+       "4.995",
+       "4.968",
+       "0.986",
+       "[0.982, 0.989]",
+       "0.012",
+       "0.015"
+      ],
+      [
+       "InternVL3-38B",
+       "4.965",
+       "4.977",
+       "4.977",
+       "0.990",
+       "[0.988, 0.992]",
+       "0.012",
+       "0.012"
+      ],
+      [
+       "Qwen2.5-VL-72B",
+       "4.982",
+       "4.932",
+       "4.959",
+       "0.988",
+       "[0.985, 0.990]",
+       "0.050",
+       "0.023"
+      ],
+      [
+       "BiMediX2-8B",
+       "1.721",
+       "1.692",
+       "1.719",
+       "0.954",
+       "[0.942, 0.963]",
+       "0.029",
+       "0.002"
+      ],
+      [
+       "Lingshu-32B",
+       "4.312",
+       "4.344",
+       "4.317",
+       "0.987",
+       "[0.984, 0.990]",
+       "0.032",
+       "0.005"
+      ],
+      [
+       "MedGemma-27B",
+       "4.054",
+       "4.036",
+       "4.036",
+       "0.978",
+       "[0.973, 0.983]",
+       "0.018",
+       "0.018"
+      ],
+      [
+       "Mistral-Medium-3",
+       "4.557",
+       "4.529",
+       "4.520",
+       "0.988",
+       "[0.985, 0.990]",
+       "0.028",
+       "0.037"
+      ],
+      [
+       "Claude-4-Sonnet",
+       "4.529",
+       "4.529",
+       "4.570",
+       "0.981",
+       "[0.976, 0.985]",
+       "0.000",
+       "0.041"
+      ],
+      [
+       "Gemini-2.5-Pro",
+       "5.018",
+       "5.014",
+       "5.005",
+       "0.985",
+       "[0.981, 0.988]",
+       "0.004",
+       "0.013"
+      ],
+      [
+       "GPT-4o",
+       "5.321",
+       "5.335",
+       "5.321",
+       "0.989",
+       "[0.986, 0.991]",
+       "0.014",
+       "0.000"
+      ],
+      [
+       "GPT-5",
+       "5.679",
+       "5.679",
+       "5.652",
+       "0.987",
+       "[0.983, 0.989]",
+       "0.000",
+       "0.027"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "三列分数几乎相同，GPT-4o 给 GPT-4o/GPT-5 的分数并未高于 Claude 与 Gemini 给出的分数。",
+    "ICC 全部 >0.95，最低为 BiMediX2 的 0.954（因为它的绝对分太低，方差也小）。",
+    "MAD 多在 0.05 以内，Claude 评委与 GPT-4o 在 GPT-5 上完全一致（0.000）。"
+   ],
+   "takeaway": "「用 GPT-4o 当评委是否会偏袒自家模型」这一质疑被数据否定。",
+   "note": "本表只覆盖无参考描述任务，且只含 13 个模型；ICC 针对两两评委的一致性。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "en": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, and 1 others. 2023. GPT-4 technical report. arXiv preprint arXiv:2303.08774.",
+   "zhTitle": "GPT-4 技术报告"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "en": "Anthropic. 2025. System card: Claude opus 4 & claude sonnet 4. Technical report, Anthropic.",
+   "zhTitle": "系统卡：Claude Opus 4 与 Claude Sonnet 4"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "en": "Amir Beck and Marc Teboulle. 2009. A fast iterative shrinkage-thresholding algorithm for linear inverse problems. SIAM journal on imaging sciences, 2(1):183–202.",
+   "zhTitle": "线性逆问题的快速迭代收缩阈值算法（FISTA）"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "en": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, and 1 others. 2024. InternVL: Scaling up vision foundation models and aligning for generic visual-linguistic tasks. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 24185–24198.",
+   "zhTitle": "InternVL：扩展视觉基础模型并对齐通用视觉语言任务"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "en": "Zhihao Chen, Bin Hu, Chuang Niu, Tao Chen, Yuxin Li, Hongming Shan, and Ge Wang. 2023. IQAGPT: Image quality assessment with vision-language and chatgpt models. arXiv preprint arXiv:2312.15663.",
+   "zhTitle": "IQAGPT：结合视觉语言模型与 ChatGPT 的图像质量评估"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "en": "Jacob Cohen. 1968. Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit. Psychological bulletin, 70(4):213.",
+   "zhTitle": "加权 kappa：为分级分歧或部分一致性提供名义量表一致性度量"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "en": "Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, and 1 others. 2025. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. arXiv preprint arXiv:2507.06261.",
+   "zhTitle": "Gemini 2.5：以高级推理、多模态、长上下文与新一代 Agent 能力推进前沿"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "en": "Wenliang Dai, Junnan Li, Dongxu Li, Anthony Tiong, Junqi Zhao, Weisheng Wang, Boyang Li, Pascale N Fung, and Steven Hoi. 2023. InstructBLIP: Towards general-purpose vision-language models with instruction tuning. Advances in neural information processing systems, 36:49250–49267.",
+   "zhTitle": "InstructBLIP：用指令微调走向通用视觉语言模型"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "en": "Chaorui Deng, Deyao Zhu, Kunchang Li, Chenhui Gou, Feng Li, Zeyu Wang, Shu Zhong, Weihao Yu, Xiaonan Nie, Ziang Song, and 1 others. 2025. Emerging properties in unified multimodal pretraining. arXiv preprint arXiv:2505.14683.",
+   "zhTitle": "统一多模态预训练中涌现的性质（BAGEL）"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "en": "Melanie Dohmen, Tuan Truong, Ivo M Baltruschat, and Matthias Lenga. 2024. Five pitfalls when assessing synthetic medical images with reference metrics. In MICCAI Workshop on Deep Generative Models, pages 150–159. Springer.",
+   "zhTitle": "用参考指标评估合成医学图像时的五个陷阱"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "en": "Huazhu Fu, Boyang Wang, Jianbing Shen, Shanshan Cui, Yanwu Xu, Jiang Liu, and Ling Shao. 2019. Evaluation of retinal image quality assessment networks in different color-spaces. In International conference on medical image computing and computer-assisted intervention, pages 48–56. Springer.",
+   "zhTitle": "不同色彩空间下视网膜图像质量评估网络的评价（EyeQ）"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "en": "Moritz Fuchs, Ssharvien Kumar R Sivakumar, Mirko Schöber, Niklas Woltering, Marie-Lisa Eich, Leonille Schweizer, and Anirban Mukhopadhyay. 2024. HARP: Unsupervised histopathology artifact restoration. In Medical Imaging with Deep Learning, pages 465–479. PMLR.",
+   "zhTitle": "HARP：无监督组织病理伪影修复"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "en": "S Alireza Golestaneh, Saba Dadsetan, and Kris M Kitani. 2022. No-reference image quality assessment via transformers, relative ranking, and self-consistency. In Proceedings of the IEEE/CVF winter conference on applications of computer vision, pages 1220–1230.",
+   "zhTitle": "基于 Transformer、相对排序与自一致性的无参考图像质量评估（TReS）"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "en": "Matthieu Guerquin-Kern, M Haberlin, Klaas Paul Pruessmann, and Michael Unser. 2011. A fast wavelet-based reconstruction method for magnetic resonance imaging. IEEE transactions on medical imaging, 30(9):1649–1660.",
+   "zhTitle": "一种快速的磁共振小波重建方法"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "en": "Eri Haneda, Nils Peters, Jiayong Zhang, Grigorios Karageorgos, Wenjun Xia, Harald Paganetti, Ge Wang, Yi Guo, Jianhua Ma, Hyoung Suk Park, and 1 others. 2025. AAPM CT metal artifact reduction grand challenge. Medical physics, 52(10):e70050.",
+   "zhTitle": "AAPM CT 金属伪影校正大挑战"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "en": "HMSS Herath, HMKKMB Herath, Nuwan Madusanka, and Byeong-Il Lee. 2025. A systematic review of medical image quality assessment. Journal of Imaging, 11(4):100.",
+   "zhTitle": "医学图像质量评估的系统综述"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "en": "Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, Lélio Renard Lavaud, Marie-Anne Lachaux, Pierre Stock, Teven Le Scao, Thibaut Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed. 2023. Mistral 7B. Preprint, arXiv:2310.06825.",
+   "zhTitle": "Mistral 7B"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "en": "Avinash C Kak and Malcolm Slaney. 2001. Principles of computerized tomographic imaging. SIAM.",
+   "zhTitle": "计算机断层成像原理"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "en": "Le Kang, Peng Ye, Yi Li, and David Doermann. 2014. Convolutional neural networks for no-reference image quality assessment. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 1733–1740.",
+   "zhTitle": "用于无参考图像质量评估的卷积神经网络（CNNIQA）"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "en": "Junjie Ke, Qifei Wang, Yilin Wang, Peyman Milanfar, and Feng Yang. 2021. MUSIQ: Multi-scale image quality transformer. In Proceedings of the IEEE/CVF international conference on computer vision, pages 5148–5157.",
+   "zhTitle": "MUSIQ：多尺度图像质量 Transformer"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "en": "Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao, SH Cai, Yuan Cao, Y Charles, HS Che, Cheng Chen, Guanduo Chen, and 1 others. 2026. Kimi K2.5: Visual agentic intelligence. arXiv preprint arXiv:2602.02276.",
+   "zhTitle": "Kimi K2.5：视觉智能体能力"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "en": "Burak Koçak, Andrea Ponsiglione, Arnaldo Stanzione, Christian Bluethgen, João Santinha, Lorenzo Ugga, Merel Huisman, Michail E Klontzas, Roberto Cannella, and Renato Cuocolo. 2025. Bias in artificial intelligence for medical imaging: fundamentals, detection, avoidance, mitigation, challenges, ethics, and prospects. Diagnostic and interventional radiology, 31(2):75.",
+   "zhTitle": "医学影像人工智能中的偏差：基础、检测、规避、缓解、挑战、伦理与前景"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "en": "Weiqi Li, Xuanyu Zhang, Shijie Zhao, Yabin Zhang, Junlin Li, Jian Zhang, and 1 others. 2026. Q-Insight: Understanding image quality via visual reinforcement learning. Advances in Neural Information Processing Systems, 38:36802–36827.",
+   "zhTitle": "Q-Insight：通过视觉强化学习理解图像质量"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "en": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. 2023a. Visual instruction tuning. Advances in neural information processing systems, 36:34892–34916.",
+   "zhTitle": "视觉指令微调（LLaVA）"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "en": "Jiyao Liu, Junzhi Ning, Chenglong Ma, Wanying Qu, Jianghan Shen, Siqi Luo, Jinjie Wei, Jin Ye, Pengze Li, Tianbin Li, and 1 others. 2026. MedQ-Deg: A multidimensional benchmark for evaluating MLLMs across medical image quality degradations. arXiv preprint arXiv:2603.07769.",
+   "zhTitle": "MedQ-Deg：跨医学图像质量退化评估 MLLM 的多维基准"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "en": "Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, Ruochen Xu, and Chenguang Zhu. 2023b. G-Eval: NLG evaluation using GPT-4 with better human alignment. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 2511–2522, Singapore. Association for Computational Linguistics.",
+   "zhTitle": "G-Eval：用 GPT-4 做自然语言生成评测并与人更好对齐"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "en": "Hongyi Miao, Jun Jia, Yankun Cao, Yingjie Zhou, Yanwei Jiang, Zhi Liu, and Guangtao Zhai. 2025. The Ultrasound-QBench: Can LLMs aid in quality assessment of ultrasound imaging? arXiv preprint arXiv:2501.02751.",
+   "zhTitle": "Ultrasound-QBench：LLM 能辅助超声成像质量评估吗？"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "en": "Anish Mittal, Anush Krishna Moorthy, and Alan Conrad Bovik. 2012. No-reference image quality assessment in the spatial domain. IEEE Transactions on image processing, 21(12):4695–4708.",
+   "zhTitle": "空间域无参考图像质量评估（BRISQUE）"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "en": "Sahal Shaji Mullappilly, Mohammed Irfan Kurpath, Sara Pieri, Saeed Yahya Alseiari, Shanavas Cholakkal, Khaled Aldahmani, Fahad Khan, Rao Anwer, Salman Khan, Timothy Baldwin, and 1 others. 2024. BiMediX2: Bio-medical expert LMM for diverse medical modalities. arXiv preprint arXiv:2412.07769.",
+   "zhTitle": "BiMediX2：面向多种医学模态的生物医学专家大模型"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "en": "Ádám Nárai, Petra Hermann, Tibor Auer, Péter Kemenczky, János Szalma, István Homolya, Eszter Somogyi, Pál Vakli, Béla Weiss, and Zoltán Vidnyánszky. 2022. Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific data, 9(1):630.",
+   "zhTitle": "MR-ART 数据集：运动损坏与干净的结构 MRI 脑扫描配对数据"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "en": "OpenAI. 2025. GPT-5 system card. Technical report, OpenAI.",
+   "zhTitle": "GPT-5 系统卡"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "en": "Gorkem Polat, Deniz Sen, Alperen Inci, and Alptekin Temizel. 2020. Endoscopic artefact detection with ensemble of deep neural networks and false positive elimination. In EndoCV@ ISBI, pages 8–12.",
+   "zhTitle": "用深度神经网络集成与假阳性消除做内镜伪影检测（EndoCV2020）"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "en": "Andrew Sellergren, Sahar Kazemzadeh, Tiam Jaroensri, Atilla Kiraly, Madeleine Traverse, Timo Kohlberger, Shawn Xu, Fayaz Jamil, Cían Hughes, Charles Lau, and 1 others. 2025. MedGemma technical report. arXiv preprint arXiv:2507.05201.",
+   "zhTitle": "MedGemma 技术报告"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "en": "Hamid R Sheikh and Alan C Bovik. 2006. Image information and visual quality. IEEE Transactions on image processing, 15(2):430–444.",
+   "zhTitle": "图像信息与视觉质量（VIF）"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "en": "Jialin Su, Meifang Li, Yongping Lin, Liu Xiong, Caixing Yuan, Zhimin Zhou, and Kunlong Yan. 2023. Deep learning-driven multi-view multi-task image quality assessment method for chest CT image. BioMedical Engineering OnLine, 22(1):117.",
+   "zhTitle": "深度学习驱动的胸部 CT 多视角多任务图像质量评估方法"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "en": "Yanzhou Su, Tianbin Li, Jiyao Liu, Chenglong Ma, Junzhi Ning, Cheng Tang, Sibo Ju, Jin Ye, Pengcheng Chen, Ming Hu, and 1 others. 2025. GMAI-VL-R1: Harnessing reinforcement learning for multimodal medical reasoning. arXiv preprint arXiv:2504.01886.",
+   "zhTitle": "GMAI-VL-R1：用强化学习驱动多模态医学推理"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "en": "Ali S Tejani, Michail E Klontzas, Anthony A Gatti, John T Mongan, Linda Moy, Seong Ho Park, Charles E Kahn Jr, and CLAIM 2024 Update Panel. 2024. Checklist for artificial intelligence in medical imaging (CLAIM): 2024 update. Radiology: Artificial Intelligence, 6(4):e240300.",
+   "zhTitle": "医学影像人工智能清单（CLAIM）：2024 更新版"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "en": "The Evidence-Based Radiology Working Group. 2001. Evidence-based radiology: a new approach to the practice of radiology. Radiology, 220(3):566–575.",
+   "zhTitle": "循证放射学：放射学实践的新路径"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "en": "Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, and 1 others. 2024. Qwen2-VL: Enhancing vision-language model's perception of the world at any resolution. arXiv preprint arXiv:2409.12191.",
+   "zhTitle": "Qwen2-VL：以任意分辨率增强视觉语言模型对世界的感知"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "en": "Yinhuai Wang, Jiwen Yu, and Jian Zhang. 2022. Zero-shot image restoration using denoising diffusion null-space model. arXiv preprint arXiv:2212.00490.",
+   "zhTitle": "用去噪扩散零空间模型做零样本图像修复（DDNM）"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "en": "Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Simoncelli. 2004. Image quality assessment: from error visibility to structural similarity. IEEE transactions on image processing, 13(4):600–612.",
+   "zhTitle": "图像质量评估：从误差可见性到结构相似性（SSIM）"
+  },
+  {
+   "id": "bib.r42",
+   "num": 42,
+   "en": "Haoning Wu, Zicheng Zhang, Erli Zhang, Chaofeng Chen, Liang Liao, Annan Wang, Chunyi Li, Wenxiu Sun, Qiong Yan, Guangtao Zhai, and 1 others. 2023. Q-Bench: A benchmark for general-purpose foundation models on low-level vision. arXiv preprint arXiv:2309.14181.",
+   "zhTitle": "Q-Bench：面向通用基础模型低层视觉能力的基准"
+  },
+  {
+   "id": "bib.r43",
+   "num": 43,
+   "en": "Haoning Wu, Zicheng Zhang, Erli Zhang, Chaofeng Chen, Liang Liao, Annan Wang, Kaixin Xu, Chunyi Li, Jingwen Hou, Guangtao Zhai, and 1 others. 2024a. Q-Instruct: Improving low-level visual abilities for multi-modality foundation models. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 25490–25500.",
+   "zhTitle": "Q-Instruct：提升多模态基础模型的低层视觉能力"
+  },
+  {
+   "id": "bib.r44",
+   "num": 44,
+   "en": "Tianhe Wu, Kede Ma, Jie Liang, Yujiu Yang, and Lei Zhang. 2024b. A comprehensive study of multimodal large language models for image quality assessment. In European Conference on Computer Vision, pages 143–160. Springer.",
+   "zhTitle": "面向图像质量评估的多模态大语言模型综合研究"
+  },
+  {
+   "id": "bib.r45",
+   "num": 45,
+   "en": "Tianhe Wu, Jian Zou, Jie Liang, Lei Zhang, and Kede Ma. 2026. VisualQuality-R1: Reasoning-induced image quality assessment via reinforcement learning to rank. Advances in Neural Information Processing Systems, 38:88167–88190.",
+   "zhTitle": "VisualQuality-R1：通过排序强化学习诱导推理式图像质量评估"
+  },
+  {
+   "id": "bib.r46",
+   "num": 46,
+   "en": "Huihui Xu, Yuanpeng Nie, Hualiang Wang, Ying Chen, Wei Li, Junzhi Ning, Lihao Liu, Hongqiu Wang, Lei Zhu, Jiyao Liu, and 1 others. 2025a. MedGround-R1: Advancing medical image grounding via spatial-semantic rewarded group relative policy optimization. In International Conference on Medical Image Computing and Computer-Assisted Intervention, pages 391–401. Springer.",
+   "zhTitle": "MedGround-R1：用空间语义奖励的 GRPO 推进医学图像定位"
+  },
+  {
+   "id": "bib.r47",
+   "num": 47,
+   "en": "Weiwen Xu, Hou Pong Chan, Long Li, Mahani Aljunied, Ruifeng Yuan, Jianyu Wang, Chenghao Xiao, Guizhen Chen, Chaoqun Liu, Zhaodonghui Li, and 1 others. 2025b. Lingshu: A generalist foundation model for unified multimodal medical understanding and reasoning. arXiv preprint arXiv:2506.07044.",
+   "zhTitle": "Lingshu：面向统一多模态医学理解与推理的通用基础模型"
+  },
+  {
+   "id": "bib.r48",
+   "num": 48,
+   "en": "Siyi Xun, Yue Sun, Jingkun Chen, Zitong Yu, Tong Tong, Xiaohong Liu, Mingxiang Wu, and Tao Tan. 2025. MediQA: A scalable foundation model for prompt-driven medical image quality assessment. In International Conference on Medical Image Computing and Computer-Assisted Intervention, pages 339–349. Springer.",
+   "zhTitle": "MediQA：面向提示驱动医学图像质量评估的可扩展基础模型"
+  },
+  {
+   "id": "bib.r49",
+   "num": 49,
+   "en": "Jin Ye, Junlong Cheng, Jianpin Chen, Zhongying Deng, Tianbin Li, Haoyu Wang, Yanzhou Su, Ziyan Huang, Jilong Chen, Lei Jiang, and 1 others. 2023. SA-Med2D-20M dataset: Segment anything in 2D medical imaging with 20 million masks. arXiv preprint arXiv:2311.11969.",
+   "zhTitle": "SA-Med2D-20M 数据集：用两千万掩码在二维医学影像中分割一切"
+  },
+  {
+   "id": "bib.r50",
+   "num": 50,
+   "en": "Jin Ye, Guoan Wang, Yanjun Li, Zhongying Deng, Wei Li, Tianbin Li, Haodong Duan, Ziyan Huang, Yanzhou Su, Benyou Wang, and 1 others. 2024. GMAI-MMBench: A comprehensive multimodal evaluation benchmark towards general medical AI. Advances in Neural Information Processing Systems, 37:94327–94427.",
+   "zhTitle": "GMAI-MMBench：面向通用医学 AI 的综合多模态评测基准"
+  },
+  {
+   "id": "bib.r51",
+   "num": 51,
+   "en": "Zhiyuan You, Zheyuan Li, Jinjin Gu, Zhenfei Yin, Tianfan Xue, and Chao Dong. 2024. Depicting beyond scores: Advancing image quality assessment through multi-modal language models. In European Conference on Computer Vision, pages 259–276. Springer.",
+   "zhTitle": "超越分数：用多模态语言模型推进图像质量评估（DepictQA）"
+  },
+  {
+   "id": "bib.r52",
+   "num": 52,
+   "en": "Jure Zbontar, Florian Knoll, Anuroop Sriram, Tullie Murrell, Zhengnan Huang, Matthew J Muckley, Aaron Defazio, Ruben Stern, Patricia Johnson, Mary Bruno, and 1 others. 2018. fastMRI: An open dataset and benchmarks for accelerated MRI. arXiv preprint arXiv:1811.08839.",
+   "zhTitle": "fastMRI：加速 MRI 的开放数据集与基准"
+  },
+  {
+   "id": "bib.r53",
+   "num": 53,
+   "en": "Lin Zhang, Lei Zhang, and Alan C Bovik. 2015. A feature-enriched completely blind image quality evaluator. IEEE Transactions on Image Processing, 24(8):2579–2591.",
+   "zhTitle": "特征增强的完全盲图像质量评估器（NIQE）"
+  },
+  {
+   "id": "bib.r54",
+   "num": 54,
+   "en": "Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang. 2018. The unreasonable effectiveness of deep features as a perceptual metric. IEEE/CVF conference on computer vision and pattern recognition, pages 586–595.",
+   "zhTitle": "深度特征作为感知度量的意外有效性（LPIPS）"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话结论与证据强度",
+   "text": "这篇的重点不是「又一个医学 IQA 基准」，而是把「质量」从分数改写成**描述**：感知（2,600 道多选）+ 描述（708 条，含无参考与成对比较）。主结论是 GPT-5 感知 68.97%、人类专家 82.50%，医学专用模型（MedGemma-27B 57.16%、BiMediX2-8B 35.10%）与质量导向模型（Q-Instruct 58.01%）都低于通用模型〔论文 表 1〕。证据强度较高的一环是自动评委的验证（200 例双盲、κ_w 0.774–0.985、三评委 ICC>0.95），较弱的一环是「描述」的主观性本身——四维里只要 0/1/2 三档，粒度粗。"
+  },
+  {
+   "after": "S2.1.p3",
+   "title": "三源设计的实际含义",
+   "text": "「真实 / 模拟 / AI 生成」三分不是修辞：真实临床图 41.3%、模拟退化 33.9%、AI 生成 24.8%〔论文 表 4〕。模拟那部分里，MRI 的 454 例来自 fastMRI 的欠采样 + DDNM/小波重建〔论文 附录 B.1〕——这就是本基准与重建工作唯一接口的地方，但它们是 2D 单帧，既没有 cine 也没有时间维。"
+  },
+  {
+   "after": "S2.2.1.p1",
+   "title": "三种题型其实是三种能力",
+   "text": "是-否考「有没有」，是什么考「属于哪类」，有多重考「几档」。三者共用同一张图、同一段提示，但要求的证据层级不同。读结果时要分开看：一个模型可能在 yes/no 上很强（Q-Instruct 78.32%）而在 what 上崩到 36.43%〔论文 表 1〕，说明它学的是「何时该警觉」而不是「警觉到什么」。"
+  },
+  {
+   "after": "S2.3.3.p1",
+   "title": "四维评分为什么重要，以及它的软肋",
+   "text": "四维（完整性、准确性、一致性、质量正确性）把「说得像」和「判得对」拆开了。数据显示一致性普遍接近满分（多数模型 >1.8/2），质量正确性才是真正的区分点〔论文 表 2〕。软肋是：四维分数直接相加成总分，等于隐含假设四者等权；而「完整性」与「准确性」在尺度上并不独立。"
+  },
+  {
+   "after": "S3.1.p3",
+   "title": "轻度退化最难，这条最值得记",
+   "text": "无退化 72%、轻度 56%、重度 67%〔论文 图 4(a)〕。轻度比重度低 11 个点，意味着模型依赖的是「显著伪影」这类强特征，而不是对噪声、伪影强度的细粒度比较。对做质量把关的 Agent 来说，这正对应最危险的情形：图像「看起来还行」，其实已经不可用于测量。"
+  },
+  {
+   "after": "S3.2.p1",
+   "title": "瓶颈在感知而非指令遵循",
+   "text": "一致性分数普遍高、完整性/准确性低，作者的解读是「模型会照模板说话，但看不清低层属性」。这个诊断很重要：它意味着继续做提示工程收益有限，需要的是低层视觉的针对性训练数据。"
+  },
+  {
+   "after": "S3.3.p1",
+   "title": "粗粒度反而更容易错，这条反直觉",
+   "text": "多数模型在粗粒度上更好，但 Grok-4、Qwen2.5-VL-7B/32B 反过来：细粒度好、粗粒度崩。Qwen2.5-VL-32B 粗粒度总分只有 3.133，比细粒度 4.641 还低〔论文 表 9〕。可能的解释是模型把「两图都还行」默认判为「差异小」，于是粗粒度对里的大差异被忽略——这一点论文没有验证。"
+  },
+  {
+   "after": "S3.4.p1",
+   "title": "人机对齐这一节该怎么信",
+   "text": "200 例、三人双盲、κ_w 0.774–0.985，并且额外做了「最差三分位」子集（κ_w 0.702–0.952）与三评委交叉验证（ICC>0.95，MAD<0.05）〔论文 表 12–14〕。这是全文方法学最扎实的一段。要注意的是：三位评审是「医学影像专家」，但不是按 IQA 专家标准招募的，附录 D.4 的资质描述是技师（≥3 年）与影像方向博士。"
+  },
+  {
+   "after": "SA.p4",
+   "title": "GPT-4o 只做模板实例化",
+   "text": "附录把生成流程写得很清楚：GPT-4o 只做占位符替换，种子由专家设计，扩写后每题三人复核。这一点值得借鉴——如果要做自动标签，把「生成」限制在模板填充，能大幅压低模型偏好混进标注的风险。"
+  },
+  {
+   "after": "SD.p3",
+   "title": "「偏乐观」是医学专用模型的主要失效",
+   "text": "MedGemma 把带明显金属伪影的 CT 判为 usable，BiMediX2 判为 good〔论文 图 10〕。这与它俩在无参考描述上的低分一致（4.054 与 1.721）〔论文 表 1〕。对质检 Agent 的直接含义：医学微调会让模型偏向「给出可诊断的结论」，而不是「指出不可用」。"
+  },
+  {
+   "after": "SG.p1",
+   "title": "提示词值得照抄的地方",
+   "text": "描述题的输出模板把结论格式写死（\"Overall, the quality of this image is [good/usable/reject]\"），这让自动解析变得可靠；成对比较则要求明确指出哪张更好。如果要做自己的质检输出，这种「强制结论槽位」是最值得借用的一条工程细节。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "感知（Perception）",
+    "本基准的第一层：单图 + 多选，只问「看到了什么」，不要求解释。题量 2,600。"
+   ],
+   [
+    "描述（Description）",
+    "第二层：开放式文本，要求说出退化类型、成因、临床影响与最终等级。含无参考与成对比较两种，共 708 条。"
+   ],
+   [
+    "无参考（No-reference）",
+    "不给参考图，只凭当前图像判断质量。对应临床「这张片子能不能用」。"
+   ],
+   [
+    "全参考（Full-reference）",
+    "给参考图，比较两张的优劣。本基准的成对比较即此范式，对应「原图 vs 重建图」。"
+   ],
+   [
+    "MCQA",
+    "多选问答。本基准每题四个选项，随机猜测基线因此是 25%（Yes/No 题为 50%）。"
+   ],
+   [
+    "四维评分",
+    "完整性（Completeness）、准确性（Preciseness）、一致性（Consistency）、质量正确性（Quality Accuracy），各 0–2 分，合计 8 分。"
+   ],
+   [
+    "κ_w（二次加权 kappa）",
+    "衡量有序等级上两人（或人机）一致性的统计量，跨级分歧惩罚更重，取值 1 为完全一致。"
+   ],
+   [
+    "ICC",
+    "组内相关系数，用于衡量多个评委打分的一致性；>0.9 通常视为极佳。"
+   ],
+   [
+    "MAD",
+    "平均绝对偏差，这里指 GPT-4o 与另一评委打分的平均差异。"
+   ],
+   [
+    "细粒度 / 粗粒度比较",
+    "细粒度：两图差异需仔细看才察觉；粗粒度：差异一眼可见。由三位放射科医生独立划分。"
+   ],
+   [
+    "FastMRI 模拟加速",
+    "本基准 MRI 退化的主要来源：对 fastMRI 做欠采样后用 DDNM 与小波方法重建，得到「有伪影的重建图」。"
+   ],
+   [
+    "good / usable / reject",
+    "三级质量判定：无显著问题 / 有轻微问题但不损诊断 / 严重退化需重扫。"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1883 @@
+{
+  "meta": {
+    "title": "Model-based Dynamic 3D MRI Reconstructions using Neural Fields and Tensor Product Expansions",
+    "titleZh": "基于神经场与张量积展开的模型驱动动态三维 MRI 重建",
+    "subtitleZh": "Model-based Dynamic 3D MRI Reconstructions using Neural Fields and Tensor Product Expansions",
+    "doi": "10.48550/arXiv.2605.08275",
+    "arxiv": "2605.08275v1",
+    "arxivDate": "2026-05-08 首发（v1），截至 2026-12-09 只有这一版",
+    "pages": 16,
+    "venue": "arXiv 预印本（eess.IV，交叉 cs.CV），2026-05-08；正式录用与期刊版本未核实",
+    "affiliation": "乌得勒支大学医学中心（UMC Utrecht）放射治疗系 MRI 诊疗计算成像组",
+    "authors": [
+      {
+        "name": "Ray Sheombarsing",
+        "zh": "Ray Sheombarsing"
+      },
+      {
+        "name": "Max van Riel",
+        "zh": "Max van Riel"
+      },
+      {
+        "name": "David Heesterbeek",
+        "zh": "David Heesterbeek"
+      },
+      {
+        "name": "Nico van den Berg",
+        "zh": "Nico van den Berg"
+      },
+      {
+        "name": "Alessandro Sbrizzi",
+        "zh": "Alessandro Sbrizzi"
+      }
+    ],
+    "license": "CC BY 4.0（arXiv 摘要页许可链接核对）",
+    "links": [
+      {
+        "label": "arXiv 摘要（2605.08275v1）",
+        "href": "https://arxiv.org/abs/2605.08275"
+      },
+      {
+        "label": "arXiv PDF",
+        "href": "https://arxiv.org/pdf/2605.08275v1"
+      },
+      {
+        "label": "arXiv HTML 全文",
+        "href": "https://arxiv.org/html/2605.08275v1"
+      },
+      {
+        "label": "官方代码 nfrecon（Apache-2.0）",
+        "href": "https://github.com/RaySheombarsing/nfrecon"
+      },
+      {
+        "label": "CC BY 4.0 许可",
+        "href": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "provenance": "来源与版本：原文为 arXiv:2605.08275v1（2026-05-08 提交，16 页，CC BY 4.0），五位作者同属乌得勒支大学医学中心放射治疗系 MRI 诊疗计算成像组（作者脚注）。Crossref 按标题检索未找到期刊或会议记录，因此本页只写「arXiv 预印本」，录用状态标未核实。本页逐段对照 arXiv HTML 版（LaTeXML 生成）与同名 PDF，英文原文取自 HTML 的段落与公式 alttext，公式按 PDF 排版重排为 LaTeX。编号约定：全文共 8 个展示公式，原文只给其中四个编了号 (1)–(4)；本页按出现顺序统一编为 (1)–(8)，并在每张公式卡下注明原文编号（无编号者写「原文未编号」）。图表按原文 8 图 2 表编号；图 2 与图 7 是多面板图，本页把面板拼为一张图，面板内英文标签保留原样。",
+    "linksNote": ""
+  },
+  "stats": {
+    "units": 138,
+    "prose": 84,
+    "headings": 36,
+    "paragraphs": 84,
+    "equations": 8,
+    "figures": 8,
+    "tables": 2,
+    "algorithms": 0,
+    "references": 36,
+    "footnotes": 1,
+    "notes": 10,
+    "figureLabels": 29,
+    "tableRows": 6
+  },
+  "units": [
+    {
+      "id": "abstract-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "abstract",
+      "en": "Abstract",
+      "zh": "摘要"
+    },
+    {
+      "id": "abstract.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Conventional MRI reconstruction methods treat images and coil sensitivities as discrete objects, leading to high memory demands and limited structural awareness that hamper effective regularization. These limitations hinder accurate reconstruction in highly undersampled scenarios, such as dynamic 3D cardiac magnetic resonance (CMR). We introduce a discretization-free, memory-efficient, model-based framework for dynamic 2D and 3D MRI reconstruction from highly undersampled data. We represent magnetization and coil sensitivities as continuous objects—differentiable functions—using tensor products of univariate neural fields. This tensor product structure enables scalable optimization in high-dimensional spatiotemporal settings. Our method outperforms state-of-the-art model-based reconstructions in dynamic 2D and 3D MR settings, preserving structure and motion even under aggressive undersampling (e.g., acceleration factor 16).",
+      "zh": "传统 MRI 重建方法把图像与线圈敏感度当作离散对象处理，导致内存需求高、结构感知能力有限，两者都妨碍了正则化发挥作用。这些限制使高度欠采样场景（例如动态三维心脏磁共振 CMR）难以准确重建。我们提出一个无需离散化、内存高效的模型驱动框架，用于从高度欠采样数据重建动态二维与三维 MRI。我们把磁化强度与线圈敏感度表示为连续对象——可微函数——并用一元神经场的张量积来构造它们。这种张量积结构使高维时空场景下的优化具备可扩展性。在动态二维与三维 MR 上，我们的方法优于当前最好的模型驱动重建，即使在激进欠采样（例如加速因子 16）下也能保住结构与运动。"
+    },
+    {
+      "id": "keywords-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "abstract",
+      "en": "Keywords",
+      "zh": "关键词"
+    },
+    {
+      "id": "keywords.p1",
+      "kind": "paragraph",
+      "section": "abstract",
+      "en": "Accelerated MRI $\\cdot$ Continuous-domain modeling $\\cdot$ Dynamic 3D MRI $\\cdot$ Joint image-sensitivity reconstruction $\\cdot$ Neural fields $\\cdot$ Tensor product representations",
+      "zh": "加速 MRI · 连续域建模 · 动态三维 MRI · 图像与敏感度联合重建 · 神经场 · 张量积表示"
+    },
+    {
+      "id": "S1-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S1",
+      "en": "1 Introduction",
+      "zh": "1 引言"
+    },
+    {
+      "id": "S1.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Conventional MRI reconstruction represents magnetization (images) as discrete arrays. While natural for digital data, this approach suffers from high memory demands and limited structural awareness, requiring strong regularization (e.g., Total Variation) to enforce consistency, especially in highly undersampled acquisitions such as dynamic 2D and 3D cardiac magnetic resonance (CMR) [36, 26, 25, 2, 20, 21, 3]. In these applications, high acceleration factors are essential to resolve cardiac motion at sufficiently fine spatiotemporal resolution. Under such conditions, the limitations of purely discrete model-based frameworks become evident, as effective regularization becomes increasingly difficult.",
+      "zh": "传统 MRI 重建把磁化强度（图像）表示为离散数组。这对数字数据来说很自然，但代价是内存需求高、结构感知能力有限，必须靠强正则化（例如全变分）来维持一致性，在动态二维与三维心脏磁共振（CMR）这类高度欠采样的采集中尤其如此 [36, 26, 25, 2, 20, 21, 3]。在这些应用里，高加速因子是把心脏运动解析到足够细的时空分辨率的前提。也正是在这种条件下，纯离散的模型驱动框架暴露出局限：有效的正则化越来越难做。"
+    },
+    {
+      "id": "S1.p2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Deep learning–based reconstruction methods [16, 10, 17] provide an alternative by learning expressive priors from large collections of fully sampled data. Broadly, these approaches fall into two categories. Fully supervised approaches use neural networks to map undersampled data, or aliased images, to fully sampled $k$-space or directly to images. Physics-informed model-based approaches incorporate deep networks into classical parallel imaging, typically replacing handcrafted regularizers with convolutional neural networks trained on large paired datasets. Despite their success, these methods share two limitations: $(i)$ they rely heavily on large supervised training sets, reducing adaptability across scanners, protocols and region of interests, and $(ii)$ they treat images as discrete objects, tying reconstructions to a fixed resolution and limiting structural flexibility.",
+      "zh": "基于深度学习的重建方法 [16, 10, 17] 提供了另一条路：从大量全采样数据里学一个表达力强的先验。这类方法大致分两类。全监督方法用神经网络把欠采样数据或混叠图像映射到全采样 $k$ 空间，或直接映射到图像。物理驱动的模型式方法把深度网络嵌进经典并行成像，通常用在大规模配对数据上训练的卷积网络替换手工正则项。尽管都很成功，它们共享两个局限：$(i)$ 严重依赖大规模监督训练集，跨扫描仪、跨协议、跨感兴趣区域的适应性下降；$(ii)$ 仍把图像当作离散对象，重建被绑在固定分辨率上，结构灵活性受限。"
+    },
+    {
+      "id": "S1.p3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "These limitations motivate scan-specific continuous representations, where images (and coil sensitivities) are modeled as differentiable functions of space and time. Continuous representations offer several advantages: they support evaluation and differentiation at arbitrary points, enable discretization-free regularization, and connect naturally to well-established tools in scientific computing such as orthogonal polynomial expansions [5], splines [27, 7], and wavelets [35, 22]. Importantly, multivariate functions can be represented efficiently using tensor products of univariate functions, enabling fast evaluation and differentiation.",
+      "zh": "这些局限促使人们转向逐次扫描的连续表示：把图像（以及线圈敏感度）建模成空间与时间的可微函数。连续表示有几个好处：可以在任意点上求值与求导；正则化可以完全脱离离散网格；并且能自然接上科学计算里成熟的工具，比如正交多项式展开 [5]、样条 [27, 7] 与小波 [35, 22]。更关键的是，多元函数可以用一元函数的张量积高效表示，从而让求值与求导都变快。"
+    },
+    {
+      "id": "S1.p4",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Directly applying these classical tools to MRI reconstruction, however, requires choosing a specific functional representation, e.g., a basis. In highly undersampled scenarios, this choice effectively acts as a strong prior, which may limit performance. Implicit Neural Fields (INFs) [18, 30] offer a flexible alternative: they represent functions with neural networks that adapt to the structure of each scan. Like classical representations, INFs yield continuous representations, but in contrast, the entire representational structure is learned during reconstruction rather than fixed in advance. Existing INF-based MRI approaches mostly employ fully multivariate networks [8, 9, 29, 31, 18]. Because the computational cost of these models grows rapidly with dimensionality, they become difficult to apply in higher-dimensional (dynamic) problems.",
+      "zh": "但要把这些经典工具直接用到 MRI 重建上，必须先选定一种具体的函数表示，比如某一组基。在高度欠采样时，这个选择本身就等价于一个很强的先验，可能压住性能上限。隐式神经场（Implicit Neural Field，INF）[18, 30] 给出了更灵活的替代：用神经网络表示函数，让表示本身去贴合每一次扫描的结构。与经典表示一样，INF 也是连续的；区别在于整套表示结构是在重建过程中学出来的，而不是事先定死。现有的 INF 类 MRI 方法大多用完整的多元网络 [8, 9, 29, 31, 18]。这类模型的计算量随维数迅速膨胀，因此在更高维（动态）问题上很难用起来。"
+    },
+    {
+      "id": "S1.p5",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "In this paper, we propose a model-based reconstruction framework using tensor products of univariate neural fields for dynamic 2D and 3D MRI. This architecture generalizes classical tensor product bases, such as Fourier and polynomial bases, replacing fixed basis functions with adaptable neural networks. These networks provide continuous, scan-specific representations of both magnetization and coil sensitivities, which are reconstructed jointly from undersampled data without requiring external training datasets or separate coil-calibration scans.",
+      "zh": "本文提出一个面向动态二维与三维 MRI 的模型驱动重建框架，表示方式是一元神经场的张量积。这个架构把经典的张量积基（例如傅里叶基、多项式基）推广了一步：固定的基函数换成可适应的神经网络。这些网络同时给出磁化强度与线圈敏感度的连续、逐次扫描表示，两者直接从欠采样数据里联合重建，既不需要外部训练集，也不需要单独采集线圈校准数据。"
+    },
+    {
+      "id": "S1.p6",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Our main contribution is an efficient formulation that uses tensor products of univariate neural fields rather than a single multivariate network. This structure is crucial for computational feasibility; evaluating a multivariate neural field on a dense $P_{1}\\times\\ldots\\times P_{d}$ grid involves $\\prod_{j=1}^{d}P_{j}$ points to evaluate at, which is prohibitive for dynamic 3D MRI ($d=4$). In contrast, our tensor product design evaluates only $d$ univariate networks at $P_{j}$ points each, drastically reducing computation to $\\sum_{j=1}^{d}P_{j}$ evaluations thereby saving memory. Differentiation is also far more memory-efficient under the tensor product formulation, which is crucial when evaluating gradient-based regularizers such as Total Variation (TV). Combined with a stochastic formulation of the parallel-imaging objective, this enables efficient reconstruction at high acceleration factors.",
+      "zh": "我们的主要贡献是一个高效的形式：用一元神经场的张量积，而不是单个多元网络。这个结构是可算性的关键。在稠密的 $P_{1}\\times\\ldots\\times P_{d}$ 网格上求值一个多元神经场，需要 $\\prod_{j=1}^{d}P_{j}$ 个点，对动态三维 MRI（$d=4$）来说是不可承受的。相比之下，张量积设计只需在每条坐标方向上用 $P_{j}$ 个点各求一次，共 $d$ 个一元网络，计算量降到 $\\sum_{j=1}^{d}P_{j}$ 次求值，内存也随之节省。求导在张量积形式下同样省得多，这在计算全变分（TV）这类基于梯度的正则项时至关重要。再配合并行成像目标的随机化形式，就能在高加速因子下做高效重建。"
+    },
+    {
+      "id": "S1.p7",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "To illustrate the practical impact of these memory savings, consider a dynamic 2D example from our experiments (Section 4), which uses $d=3$ and grid size $(P_{1},P_{2},P_{3})=(8,288,112)$. A conventional multivariate neural field requires roughly $23$GB GPU memory during optimization, whereas our tensor product formulation reduces this to about $750$MB, a $31\\times$ reduction. The gap widens further in our dynamic 3D examples. With $(P_{1},P_{2},P_{3},P_{4})=(16,128,64,64)$, optimization with a single multivariate network cannot be performed on a $48$GB GPU, while the proposed method converges successfully using only $12$GB, with additional reductions possible by using smaller batch sizes in the stochastic optimization.",
+      "zh": "为了说明这种内存节省的实际影响，看实验里的一个动态二维例子（第 4 节）：$d=3$，网格 $(P_{1},P_{2},P_{3})=(8,288,112)$。常规多元神经场在优化时约占 $23$GB 显存，而张量积形式只需约 $750$MB，节省 $31$ 倍。到动态三维例子，差距进一步拉大：取 $(P_{1},P_{2},P_{3},P_{4})=(16,128,64,64)$ 时，单个多元网络在 $48$GB 显卡上根本跑不起来，而本文方法只用 $12$GB 就能收敛；若把随机优化里的 batch 调小，还能再降。"
+    },
+    {
+      "id": "S1.RW-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S1",
+      "en": "Related work",
+      "zh": "相关工作"
+    },
+    {
+      "id": "S1.RW.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Implicit neural fields have recently been explored for model-based MRI reconstruction [8, 9, 29, 31] and, more broadly, for inverse problems. As in conventional reconstruction, existing approaches can be grouped into methods operating in frequency space (GRAPPA-like [11]) and those in the spatial domain (SENSE-like [24]). Since our formulation belongs to the latter class, we focus on spatial-domain approaches.",
+      "zh": "隐式神经场近来已被用于模型驱动的 MRI 重建 [8, 9, 29, 31]，更广义地说也用于逆问题。和常规重建一样，现有方法可以分成在频率域操作的一类（类似 GRAPPA [11]）与在空间域操作的一类（类似 SENSE [24]）。本文的形式属于后者，因此只讨论空间域方法。"
+    },
+    {
+      "id": "S1.RW.p2",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "A closely related approach is IMJENSE [9], which represents magnetization using a neural field while modeling coil sensitivities with low-order polynomials. This design choice reflects the smoothness of coil maps, and as the authors argue, avoids high parameter counts which may make the problem too ill-posed. IMJENSE uses SIREN networks [30], as we do, but without a tensor product structure, and its evaluation is restricted to static 2D imaging.",
+      "zh": "关系最近的一条线是 IMJENSE [9]：磁化强度用神经场表示，线圈敏感度则用低阶多项式建模。这个设计反映的是线圈图的平滑性；作者也论证说，这样可以避免参数过多把问题变得过度病态。IMJENSE 同样用 SIREN 网络 [30]，但没有张量积结构，而且只在静态二维成像上做过验证。"
+    },
+    {
+      "id": "S1.RW.p3",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "A more recent method [8], extends neural fields to dynamic 2D MRI. In contrast to IMJENSE, coil sensitivities are treated as precomputed discrete arrays rather than learned continuous functions. High-frequency details are captured using hash encoding [19], which enables standard ReLU-MLPs to approximate fine structure. However, regularization remains tied to discrete formulations (e.g., low-rank constraints on Casorati matrices), and the method is not applied to higher-dimensional dynamic data.",
+      "zh": "更近的一条工作 [8] 把神经场扩展到动态二维 MRI。与 IMJENSE 不同，它把线圈敏感度当作预先算好的离散数组，而不是可学习的连续函数；高频细节靠哈希编码 [19] 捕捉，使标准 ReLU-MLP 也能逼近细结构。但它的正则化仍绑定在离散形式上（例如 Casorati 矩阵的低秩约束），也没有用到更高维的动态数据。"
+    },
+    {
+      "id": "S1.RW.p4",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "Our work differs in several fundamental aspects; the primary contribution is the introduction of a tensor product architecture of univariate neural fields. This structure replaces a single multivariate neural field and enables memory- and flop-efficient evaluation, differentiation, and integration—capabilities that are crucial for dynamic 3D MRI. In addition to this core contribution, we represent both magnetization and coil sensitivities as neural fields and reconstruct them jointly. To address the ill-posedness of joint estimation, we introduce principled regularization—including (piecewise) smoothness penalties—for both components. Finally, we formulate the reconstruction objective stochastically, allowing optimization via stochastic gradient descent and offering fine-grained control over memory usage. Taken together, these design elements drastically reduce the memory footprint and make dynamic 3D MRI reconstruction feasible on standard GPU hardware.",
+      "zh": "本文与它们有几处根本差异；首要贡献是提出一元神经场的张量积架构。这个结构替代了单个多元神经场，使求值、求导与积分在内存与浮点运算上都变得廉价——而这三件事恰恰是动态三维 MRI 绕不开的。除这一点外，我们还把磁化强度与线圈敏感度都表示成神经场并联合重建；为对付联合估计的病态性，给两个分量都加了有依据的正则（包括分片平滑惩罚）；最后把重建目标写成随机形式，用随机梯度下降优化，从而能细粒度地控制显存占用。合起来，这些设计大幅压低内存足迹，使动态三维 MRI 重建在普通 GPU 上可行。"
+    },
+    {
+      "id": "S1.RW.p5",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "We remark that tensor product decompositions of neural fields have been studied in the broader neural field literature [6], as have techniques for designing activation functions and capturing high-frequency content (e.g., hash encodings [19]). Hash encodings provide a complementary route for efficient multivariate neural field evaluation by learning multi-resolution encodings of dense grids and performing fast lookups to map raw coordinates. Our approach—based on tensor products—is an alternative strategy that achieves efficiency through structural decomposition rather than learned encodings. In this work, we focus on demonstrating that tensor product architectures, combined with stochastic model-based optimization, enable computationally feasible and high-quality dynamic 3D MRI reconstruction.",
+      "zh": "需要说明，神经场的张量积分解在更广的神经场文献里已有研究 [6]，激活函数设计与高频内容捕捉（例如哈希编码 [19]）也有现成技术。哈希编码走的是另一条路：学习稠密网格的多分辨率编码，再靠快速查表把原始坐标映射过去。本文的张量积路线不同，它靠结构分解而不是学习式编码来获得效率。本文的目标是证明：张量积架构加随机的模型驱动优化，足以让动态三维 MRI 重建既可算又高质量。"
+    },
+    {
+      "id": "S1.OV-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S1",
+      "en": "Overview",
+      "zh": "全文结构"
+    },
+    {
+      "id": "S1.OV.p1",
+      "kind": "paragraph",
+      "section": "S1",
+      "en": "This paper is organized as follows. In Section 2 we introduce the notion of a neural field expansion using tensor products of univariate multi layer perceptrons (MLPs). In Section 3 we use these expansions to represent the magnetization and coil sensitivities as (continously) differentiable functions, and set up the “continuous” analog of the classical “discrete” parallel imaging problem. We explain how to solve the resulting model-based reconstruction problem in a memory-efficient way using stochastic gradient descent (SGD). In Section 4 we validate our methodology by applying it to dynamic 2D and 3D MRI reconstruction. An open-source implementation of the proposed method is available at https://github.com/RaySheombarsing/nfrecon.",
+      "zh": "全文安排如下。第 2 节引入「神经场展开」这一概念，它由一元多层感知机（MLP）的张量积构成。第 3 节用这种展开把磁化强度与线圈敏感度表示成（连续）可微函数，并建立经典「离散」并行成像问题的「连续」对应物。随后说明如何用随机梯度下降（SGD）以省内存的方式求解这个模型驱动重建问题。第 4 节把方法用于动态二维与三维 MRI 重建以作验证。方法的开源实现在 https://github.com/RaySheombarsing/nfrecon。"
+    },
+    {
+      "id": "S2-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S2",
+      "en": "2 Neural fields and tensor product expansions",
+      "zh": "2 神经场与张量积展开"
+    },
+    {
+      "id": "S2.p1",
+      "kind": "paragraph",
+      "section": "S2",
+      "en": "In this section we introduce the notion of a Neural Field Expansion (NFE). These expansions will be used to model the magnetization and coil sensitivities as continuously differentiable mappings. The main idea of an NFE is inspired by the notion of a generalized Fourier series, which we briefly review first. Afterwards, we make the analogy explicit and define the notion of an NFE.",
+      "zh": "本节引入「神经场展开」（Neural Field Expansion，NFE）。后文将用它把磁化强度与线圈敏感度建模为连续可微映射。NFE 的核心想法来自广义傅里叶级数，因此先简要回顾后者，再把类比写清楚并给出 NFE 的定义。"
+    },
+    {
+      "id": "S2.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2.1",
+      "en": "2.1 Neural field expansions",
+      "zh": "2.1 神经场展开"
+    },
+    {
+      "id": "S2.1.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Consider a $d$-dimensional rectangular domain $\\mathcal{R}_{d}:=\\prod_{j=1}^{d}[a_{j},b_{j}]$, where $d\\in\\mathbb{N}$ and $a_{j}<b_{j}$ for $1\\leq j\\leq d$. In our applications, $\\mathcal{R}_{d}$ will be the spatiotemporal domain on which the magnetization and coil sensitivites are defined. A convenient way to represent a large class of functions on $\\mathcal{R}_{d}$ is to construct an orthogonal basis $\\left\\{\\Psi_{k}:k\\in\\mathbb{N}_{0}^{d}\\right\\}$ for $L^{2}(\\mathcal{R}_{d})$. In this case, for any $f\\in L^{2}(\\mathcal{R}_{d})$, there exist unique coefficients $c\\in\\ell^{2}(\\mathbb{N}_{0}^{d})$ such that $f(x)=\\sum_{k\\in\\mathbb{N}_{0}^{d}}c_{k}\\Psi_{k}$. Such an expansion is commonly referred to as a generalized Fourier series. The basis coefficients $c$ are often referred to as the generalized Fourier coefficients.",
+      "zh": "考虑 $d$ 维矩形区域 $\\mathcal{R}_{d}:=\\prod_{j=1}^{d}[a_{j},b_{j}]$，其中 $d\\in\\mathbb{N}$，且对 $1\\leq j\\leq d$ 有 $a_{j}<b_{j}$。在我们的应用里，$\\mathcal{R}_{d}$ 就是磁化强度与线圈敏感度所在的时空区域。表示 $\\mathcal{R}_{d}$ 上一大类函数的便利做法，是为 $L^{2}(\\mathcal{R}_{d})$ 构造一组正交基 $\\left\\{\\Psi_{k}:k\\in\\mathbb{N}_{0}^{d}\\right\\}$。此时对任意 $f\\in L^{2}(\\mathcal{R}_{d})$，都存在唯一系数 $c\\in\\ell^{2}(\\mathbb{N}_{0}^{d})$ 使 $f(x)=\\sum_{k\\in\\mathbb{N}_{0}^{d}}c_{k}\\Psi_{k}$。这种展开通常称为广义傅里叶级数，系数 $c$ 称为广义傅里叶系数。"
+    },
+    {
+      "id": "S2.1.p2",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "A popular choice in scientific computing, and mathematics in general, for constructing orthogonal bases on higher dimensional domains is to take the tensor product of one dimensional bases. More precisely, suppose $\\left(\\psi_{jk_{j}}\\right)_{k_{j}\\in\\mathbb{N}_{0}}$ is an orthogonal basis for $L^{2}([a_{j},b_{j}])$, then taking the tensor product over the different coordinate directions, we obtain the orthogonal basis $\\left\\{\\Psi_{k}:k\\in\\mathbb{N}_{0}^{d}\\right\\}$ for $\\bigotimes_{j=1}^{d}L^{2}\\left([a_{j},b_{j}]\\right)\\simeq L^{2}\\left(\\mathcal{R}_{d}\\right)$, where",
+      "zh": "在高维区域上构造正交基时，科学计算（乃至整个数学）里最常见的办法是取一维基的张量积。具体说，若 $\\left(\\psi_{jk_{j}}\\right)_{k_{j}\\in\\mathbb{N}_{0}}$ 是 $L^{2}([a_{j},b_{j}])$ 的正交基，那么对各坐标方向取张量积，就得到 $\\bigotimes_{j=1}^{d}L^{2}\\left([a_{j},b_{j}]\\right)\\simeq L^{2}\\left(\\mathcal{R}_{d}\\right)$ 的正交基 $\\left\\{\\Psi_{k}:k\\in\\mathbb{N}_{0}^{d}\\right\\}$，其中"
+    },
+    {
+      "id": "eq1",
+      "kind": "equation",
+      "num": 1,
+      "section": "S2.1",
+      "aliases": [
+        "eq1"
+      ],
+      "latex": "\\Psi_{k}=\\psi_{1k_{1}}\\otimes\\ldots\\otimes\\psi_{dk_{d}},\\quad k\\in\\mathbb{N}_{0}^{d}.",
+      "en": "$\\Psi_{k}=\\psi_{1k_{1}}\\otimes\\ldots\\otimes\\psi_{dk_{d}},\\quad k\\in\\mathbb{N}_{0}^{d}$. (1)",
+      "zh": "高维基函数等于各方向一元基函数的张量积：第 $k$ 个多重指标对应的基，就是每个方向上取相应编号的一元基函数相乘。",
+      "note": "原文编号 (1)。$\\otimes$ 在函数上就是相乘：$\\Psi_k(x)=\\psi_{1k_1}(x_1)\\cdots\\psi_{dk_d}(x_d)$。"
+    },
+    {
+      "id": "S2.1.p3",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "We will use this tensor product construction, at least formally, to define an NFE and represent mappings in $L^{2}(\\mathcal{R}_{d})$. The idea is to simply replace the univariate basis functions in (1) with a finite set of univariate MLPs.",
+      "zh": "我们将（至少在形式上）沿用这个张量积构造来定义 NFE，并表示 $L^{2}(\\mathcal{R}_{d})$ 中的映射。做法很直接：把 (1) 里的一元基函数换成一小组一元 MLP。"
+    },
+    {
+      "id": "def-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S2.1",
+      "en": "Definition 2.1 (Neural field expansion).",
+      "zh": "定义 2.1（神经场展开）"
+    },
+    {
+      "id": "def.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Let $N\\in\\mathbb{N}^{d}$ denote the number of modes for each coordinate direction and $\\mathbb{F}\\in\\{\\mathbb{C},\\mathbb{R}\\}$. For each $1\\leq j\\leq d$, let $\\varphi_{j}:\\left[a_{j},b_{j}\\right]\\rightarrow\\mathbb{F}^{N_{j}}$ be a MLP with $L\\in\\mathbb{N}$ hidden layers, $K\\in\\mathbb{N}$ hidden units per layer, and activation function $\\eta$. The neural field expansion associated to $(\\varphi_{1},\\ldots,\\varphi_{d})$ with coefficients $c\\in\\mathbb{F}^{N_{1}\\times\\ldots\\times N_{d}}$ is the map $\\Phi:\\mathcal{R}_{d}\\rightarrow\\mathbb{F}$ defined by",
+      "zh": "设 $N\\in\\mathbb{N}^{d}$ 表示各坐标方向上的模态数，$\\mathbb{F}\\in\\{\\mathbb{C},\\mathbb{R}\\}$。对每个 $1\\leq j\\leq d$，令 $\\varphi_{j}:\\left[a_{j},b_{j}\\right]\\rightarrow\\mathbb{F}^{N_{j}}$ 是一个 MLP，有 $L\\in\\mathbb{N}$ 个隐层、每层 $K\\in\\mathbb{N}$ 个隐单元，激活函数为 $\\eta$。与 $(\\varphi_{1},\\ldots,\\varphi_{d})$ 关联、系数为 $c\\in\\mathbb{F}^{N_{1}\\times\\ldots\\times N_{d}}$ 的神经场展开，是如下映射 $\\Phi:\\mathcal{R}_{d}\\rightarrow\\mathbb{F}$："
+    },
+    {
+      "id": "eq2",
+      "kind": "equation",
+      "num": 2,
+      "section": "S2.1",
+      "aliases": [
+        "eq2"
+      ],
+      "latex": "\\Phi(y):=\\sum_{k_{1}=0}^{N_{1}-1}\\ldots\\sum_{k_{d}=0}^{N_{d}-1}c_{k_{1}\\ldots k_{d}}\\left[\\varphi_{1}(y_{1})\\right]_{k_{1}}\\cdot\\cdot\\cdot\\left[\\varphi_{d}(y_{d})\\right]_{k_{d}}.",
+      "en": "$\\Phi(y):=\\sum_{k_{1}=0}^{N_{1}-1}\\ldots\\sum_{k_{d}=0}^{N_{d}-1}c_{k_{1}\\ldots k_{d}}\\left[\\varphi_{1}(y_{1})\\right]_{k_{1}}\\cdot\\cdot\\cdot\\left[\\varphi_{d}(y_{d})\\right]_{k_{d}}$. (2)",
+      "zh": "把一个 $d$ 元函数写成「每个方向各出一个一元网络，取各自的第 $k_j$ 个输出，乘起来，再按系数 $c_{k_1\\ldots k_d}$ 加权求和」。系数 $c$ 是可学的，一元网络的权重也是可学的。",
+      "note": "原文编号 (2)。$[\\varphi_j(y_j)]_{k_j}$ 是网络 $\\varphi_j$ 第 $k_j$ 个输出通道。计算上这是先各算一遍一元网络，再用爱因斯坦求和合并，所以不需要在网格上逐点跑多元网络。"
+    },
+    {
+      "id": "remark22-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S2.1",
+      "en": "Remark 2.2.",
+      "zh": "注 2.2"
+    },
+    {
+      "id": "remark22.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "For brevity, we will frequently refer to $(L,K)\\in\\mathbb{N}^{2}$ as the architecture of the underlying MLPs. Here we have chosen to use the same architecture and activation function for each coordinate direction, but these could in principle be different.",
+      "zh": "为简洁起见，后文常把 $(L,K)\\in\\mathbb{N}^{2}$ 称为底层 MLP 的架构。这里我们让各坐标方向共用同一架构与激活函数，原则上当然可以各不相同。"
+    },
+    {
+      "id": "remark23-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S2.1",
+      "en": "Remark 2.3.",
+      "zh": "注 2.3"
+    },
+    {
+      "id": "remark23.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "In this paper we are exclusively concerned with complex-valued mappings. For this reason we henceforth take $\\mathbb{F}=\\mathbb{C}$.",
+      "zh": "本文只处理复值映射，因此此后一律取 $\\mathbb{F}=\\mathbb{C}$。"
+    },
+    {
+      "id": "remark23.p2",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Each component of $\\varphi_{j}$, a univariate function, may be thought of as a learnable analog of a Fourier mode; they are the analogs of the univariate basis functions $\\psi_{jk_{j}}$. Similarly, $c\\in\\mathbb{C}^{N_{1}\\times\\ldots N_{d}}$ is the analog of the “generalized Fourier coefficients”. See Figure 1 for a schematic overview. The optimizable parameters in an NFE are $c$ and the learnable parameters $\\Theta\\in\\mathbb{R}^{p}$ of the neural networks $(\\varphi_{1},\\ldots,\\varphi_{d})$. In particular, an NFE is fully specified by the parameters $(L,K,N,\\eta,\\Theta,c)$, where $(L,K,N,\\eta)$ are hyperparameters, and $(\\Theta,c)$ the learnable parameters. To draw the analogy with (1), note that we have formally replaced $\\psi_{jk_{j}}$ with $[\\varphi_{j}]_{k_{j}}$ and $\\Psi_{k}$ with",
+      "zh": "$\\varphi_{j}$ 的每个分量都是一元函数，可以看成某个傅里叶模态的可学习版本；它们对应式 (1) 里的一元基函数 $\\psi_{jk_{j}}$。同样，$c\\in\\mathbb{C}^{N_{1}\\times\\ldots N_{d}}$ 对应「广义傅里叶系数」。示意参见图 1。NFE 里可优化的参数是 $c$ 与神经网络 $(\\varphi_{1},\\ldots,\\varphi_{d})$ 的可学参数 $\\Theta\\in\\mathbb{R}^{p}$。也就是说，一个 NFE 完全由 $(L,K,N,\\eta,\\Theta,c)$ 决定，其中 $(L,K,N,\\eta)$ 是超参数，$(\\Theta,c)$ 是可学参数。为了与式 (1) 对齐，注意我们形式上把 $\\psi_{jk_{j}}$ 换成了 $[\\varphi_{j}]_{k_{j}}$，把 $\\Psi_{k}$ 换成了"
+    },
+    {
+      "id": "eq3",
+      "kind": "equation",
+      "num": 3,
+      "section": "S2.1",
+      "aliases": [
+        "eq3"
+      ],
+      "latex": "[\\varphi_{1}]_{k_{1}}\\otimes\\ldots\\otimes[\\varphi_{d}]_{k_{d}},\\quad 0\\leq k_{j}\\leq N_{j}-1,\\ 1\\leq j\\leq d.",
+      "en": "$[\\varphi_{1}]_{k_{1}}\\otimes\\ldots\\otimes[\\varphi_{d}]_{k_{d}},\\quad 0\\leq k_{j}\\leq N_{j}-1,\\ 1\\leq j\\leq d$. (3)",
+      "zh": "这是式 (1) 里 $\\Psi_k$ 的对应物：第 $k$ 个「基函数」由各方向网络对应输出通道的张量积给出。",
+      "note": "原文编号 (3)，原文紧随式 (2) 的句末。"
+    },
+    {
+      "id": "remark23.p3",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "There is one crucial difference, however; the mappings in (3) are in general not orthogonal and do not constitute a basis for $L^{2}(\\mathcal{R}_{d})$. Nonetheless, the Universal Approximation Theorem (UAT) still holds in the following sense.",
+      "zh": "但有一处关键差别：式 (3) 里的映射一般并不正交，也不构成 $L^{2}(\\mathcal{R}_{d})$ 的一组基。话虽如此，万能逼近定理（UAT）在下面的意义上仍然成立。"
+    },
+    {
+      "id": "F1",
+      "kind": "figure",
+      "num": 1,
+      "section": "S2.1",
+      "en": "Figure 1: Schematic overview of a Neural Field Expansion (NFE). To each coordinate direction, we associate a univariate MLP $\\varphi_{j}$, where $1\\leq j\\leq d$. The components of $\\varphi_{j}$ are scalar univariate functions, which we interpret as learnable analogs of Fourier modes. We define a subspace of $d$-variate mappings by taking the span of the tensor products of the components of $\\varphi_{1}$, …, $\\varphi_{d}$. Elements in this subspace are referred to as NFEs.",
+      "zh": "图 1：神经场展开（NFE）的示意。每个坐标方向配一个一元 MLP $\\varphi_j$（$1\\le j\\le d$），其各分量是标量一元函数，被解释为傅里叶模态的可学习版本；把这些分量的张量积取张成，就得到 $d$ 元映射的一个子空间，其中的元素即 NFE。"
+    },
+    {
+      "id": "thm24-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S2.1",
+      "en": "Theorem 2.4 (Universal approximation theorem for NFEs).",
+      "zh": "定理 2.4（NFE 的万能逼近定理）"
+    },
+    {
+      "id": "thm24.p1",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Let $\\eta$ be a non-polynomial activation function. Then for any $\\varepsilon>0$ and any $f\\in L^{2}(\\mathcal{R}_{d})$, there exists a neural field expansion $\\Phi\\in L^{2}(\\mathcal{R}_{d})$ with parameters $(L,K,N,\\Theta,c)\\in\\mathbb{N}\\times\\mathbb{N}\\times\\mathbb{N}^{d}\\times\\mathbb{R}^{p}\\times\\mathbb{C}^{N_{1}\\times\\ldots\\times N_{d}}$ such that $\\|f-\\Phi\\|_{L^{2}(\\mathcal{R}_{n})}<\\varepsilon$.",
+      "zh": "设 $\\eta$ 是非多项式激活函数。则对任意 $\\varepsilon>0$ 与任意 $f\\in L^{2}(\\mathcal{R}_{d})$，都存在一个神经场展开 $\\Phi\\in L^{2}(\\mathcal{R}_{d})$，其参数为 $(L,K,N,\\Theta,c)\\in\\mathbb{N}\\times\\mathbb{N}\\times\\mathbb{N}^{d}\\times\\mathbb{R}^{p}\\times\\mathbb{C}^{N_{1}\\times\\ldots\\times N_{d}}$，使得 $\\|f-\\Phi\\|_{L^{2}(\\mathcal{R}_{n})}<\\varepsilon$。"
+    },
+    {
+      "id": "thm24.p2",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "The proof is relatively straightforward; a slightly different formulation of this theorem can be found in [6, Theorem 1], whose proof is essentially the same. Furthermore, the requirement that $\\eta$ is non-polynomial can be relaxed, see [13] for instance. Carefully note, however, that Theorem 2.4, essentially the standard UAT, is only a statement about NFEs being dense in $L^{2}(\\mathcal{R}_{d})$. Ideally, to really have an analogy with generalized Fourier expansions, we would like to have a more “constructive” statement, where we fix $(L,K)$, and get to approximate any $f$ arbitrarily well as we increase the number of modes $N$, while leaving the lower order modes untouched. The analysis of such a statement, however, is much more involved, and not the focus of this paper. Here we shall be content with the knowledge that any map $f\\in L^{2}(\\mathcal{R}_{d})$, e.g., the magnetization or coil maps, can in principle be approximated to any desired precision by a well-chosen NFE.",
+      "zh": "证明相对直接；该定理的一个稍有不同的表述见 [6, Theorem 1]，证明基本一致。「$\\eta$ 非多项式」这一要求也可放松，见 [13] 等。但要特别注意：定理 2.4 本质上就是标准 UAT，它只说明 NFE 在 $L^{2}(\\mathcal{R}_{d})$ 中稠密。若真想与广义傅里叶展开类比，我们更希望得到一个「构造性」的结论：固定 $(L,K)$，随着模态数 $N$ 增大可以任意逼近任意 $f$，且低阶模态保持不变。这种结论的分析要复杂得多，也不是本文重点。这里只需知道：任意 $f\\in L^{2}(\\mathcal{R}_{d})$（例如磁化强度或线圈图）原则上都能被选得合适的 NFE 逼近到任意精度。"
+    },
+    {
+      "id": "thm24.p3",
+      "kind": "paragraph",
+      "section": "S2.1",
+      "en": "Let us also note that without imposing orthonormality, and not having linear independence in particular, the “importance” of a mode, cannot be assessed by simply analyzing the magnitude of the associated coefficient. These observations pose no obstructions for the effectiveness of our method, but they do obstruct the interpretability of our learned representations.",
+      "zh": "还要指出：由于没有强制正交归一、甚至不能保证线性无关，某个模态的「重要性」无法只靠看对应系数的大小来判断。这些事实不影响方法的有效性，但确实妨碍对学到的表示做解释。"
+    },
+    {
+      "id": "S2.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S2.2",
+      "en": "2.2 Efficient evaluation, differentiation and integration",
+      "zh": "2.2 高效的求值、求导与积分"
+    },
+    {
+      "id": "S2.2.p1",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "An important feature of NFEs, and tensor product expansions in general, is that they can be very efficiently evaluated, differentiated and integrated. These computations effectively reduce to 1D computations. More precisely, if $\\left\\{\\mathcal{P}_{j}\\subset[a_{j},b_{j}]:1\\leq j\\leq d\\right\\}$ are finite subsets, then (2) can be evaluated on $\\prod_{j=1}^{d}\\mathcal{P}_{j}$ by first evaluating each $\\varphi_{j}$ separately on $\\mathcal{P}_{j}$, and then combining the results using $c$. In total, this involves only $\\sum_{j=1}^{d}\\left|\\mathcal{P}_{j}\\right|$ points to evaluate at; $|\\mathcal{P}_{j}|$ points per network. In contrast, without the tensor product structure, e.g., if we had used a single multivariate MLP, we would have needed $\\prod_{j=1}^{d}\\left|\\mathcal{P}_{j}\\right|$ evaluations.",
+      "zh": "NFE（以及一般张量积展开）的一个重要特性是求值、求导与积分都极其高效，这些计算实际上都退化成一维计算。更具体地说，若 $\\left\\{\\mathcal{P}_{j}\\subset[a_{j},b_{j}]:1\\leq j\\leq d\\right\\}$ 是有限点集，那么式 (2) 在 $\\prod_{j=1}^{d}\\mathcal{P}_{j}$ 上的求值，可以先各自在 $\\mathcal{P}_{j}$ 上算一遍 $\\varphi_{j}$，再用 $c$ 组合结果。总共只需 $\\sum_{j=1}^{d}\\left|\\mathcal{P}_{j}\\right|$ 个求值点，每个网络 $|\\mathcal{P}_{j}|$ 个。相反，若没有张量积结构（例如用一个多元 MLP），就需要 $\\prod_{j=1}^{d}\\left|\\mathcal{P}_{j}\\right|$ 次求值。"
+    },
+    {
+      "id": "S2.2.p2",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "NFEs can also be efficiently differentiated. For instance, $\\dfrac{\\partial\\Phi}{\\partial y_{j}}$ can be computed by only differentiating $\\varphi_{j}$ using Automatic Differentiation (AD). The resulting sum can then be evaluated on grids as before. Similarly, (2) can be integrated over $\\mathcal{R}_{d}$, or other rectangular subdomains, by evaluating 1D integrals over the intervals $[a_{j},b_{j}]$ using any quadrature rule, e.g., Gauss-Legendre.",
+      "zh": "NFE 的求导同样高效。例如 $\\dfrac{\\partial\\Phi}{\\partial y_{j}}$ 只需对 $\\varphi_{j}$ 用自动微分（AD）求导，再把得到的和按前面的方式在网格上求值。类似地，式 (2) 在 $\\mathcal{R}_{d}$ 或其他矩形子区域上的积分，可以化为 $[a_{j},b_{j}]$ 上的一维积分，用任意求积公式（例如高斯—勒让德）计算。"
+    },
+    {
+      "id": "S2.2.p3",
+      "kind": "paragraph",
+      "section": "S2.2",
+      "en": "Altogether, the memory savings are substantial: a $31\\times$ reduction in our dynamic 2D example, and in the dynamic 3D cases a reduction from more than $48$GB to only $9$-$12$GB.",
+      "zh": "合起来，内存节省相当可观：动态二维例子里是 $31$ 倍；动态三维例子里从超过 $48$GB 降到只要 $9$–$12$GB。"
+    },
+    {
+      "id": "S3-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S3",
+      "en": "3 Model-based reconstruction framework for parallel imaging",
+      "zh": "3 并行成像的模型驱动重建框架"
+    },
+    {
+      "id": "S3.p1",
+      "kind": "paragraph",
+      "section": "S3",
+      "en": "In this section we set up a continuous analog of the discrete parallel imaging problem. We model magnetization and coil sensitivities as continuously differentiable mappings $m:[0,\\tau]\\times\\mathcal{R}_{n}\\rightarrow\\mathbb{C}$ and $S:\\mathcal{R}_{n}\\rightarrow\\mathbb{C}^{n_{c}}$, respectively, using NFEs. Here $\\tau>0$ is the acquisition duration, $n\\in\\{2,3\\}$ the spatial dimension, $\\mathcal{R}_{n}:=\\prod_{j=1}^{n}[-\\frac{s_{j}}{2},\\frac{s_{j}}{2}]\\subset\\mathbb{R}^{n}$ a rectangular domain representing the field of view (FOV), and $n_{c}\\in\\mathbb{N}$ the number of coils.",
+      "zh": "本节建立离散并行成像问题的连续对应物。我们用 NFE 把磁化强度与线圈敏感度分别建模为连续可微映射 $m:[0,\\tau]\\times\\mathcal{R}_{n}\\rightarrow\\mathbb{C}$ 与 $S:\\mathcal{R}_{n}\\rightarrow\\mathbb{C}^{n_{c}}$。其中 $\\tau>0$ 是采集时长，$n\\in\\{2,3\\}$ 是空间维数，$\\mathcal{R}_{n}:=\\prod_{j=1}^{n}[-\\frac{s_{j}}{2},\\frac{s_{j}}{2}]\\subset\\mathbb{R}^{n}$ 是表示视野（FOV）的矩形区域，$n_{c}\\in\\mathbb{N}$ 是线圈数。"
+    },
+    {
+      "id": "S3.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S3.1",
+      "en": "3.1 NFEs for magnetization and coil sensitivities",
+      "zh": "3.1 用 NFE 表示磁化强度与线圈敏感度"
+    },
+    {
+      "id": "S3.1.p1",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "We represent the magnetization as a complex-valued NFE defined over both time and space, and the coil sensitivities as a complex vector-valued NFE defined over space. To ensure consistency across coils, we normalize the coil sensitivities along the coil dimension, i.e., $S(x)=\\tilde{S}(x)/\\left\\|\\tilde{S}(x)\\right\\|_{2}$, where $\\tilde{S}:\\mathcal{R}_{n}\\rightarrow\\mathbb{C}^{n_{c}}$ is itself a complex vector-valued NFE over space.",
+      "zh": "磁化强度用一个定义在时间与空间上的复值 NFE 表示；线圈敏感度用一个定义在空间上的复向量值 NFE 表示。为保证各线圈之间的一致性，沿线圈维做归一化，即 $S(x)=\\tilde{S}(x)/\\left\\|\\tilde{S}(x)\\right\\|_{2}$，其中 $\\tilde{S}:\\mathcal{R}_{n}\\rightarrow\\mathbb{C}^{n_{c}}$ 本身就是一个空间上的复向量值 NFE。"
+    },
+    {
+      "id": "S3.1.p2",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "Both NFEs are implemented using sinusoidal activation functions. MLP networks with sinusoidal activation functions are commonly referred to as SIREN networks [30]. The choice for SIREN networks is motivated by their demonstrated ability to represent high-frequency signals and their derivatives with high accuracy. SIREN networks employ so-called frequency scalings—one applied in the first layer and another applied in all subsequent layers—to effectively capture high-frequency content. We will refer to these scalings as frequency embedding parameters. Specifically, for each coordinate direction, we define a pair of strictly positive numbers corresponding to these parameters. Furthermore, we adopt the modified weight initialization proposed in [30] to ensure stable training.",
+      "zh": "两个 NFE 都用正弦激活函数实现。以正弦函数为激活的 MLP 通常称为 SIREN 网络 [30]。选 SIREN 的理由是它已被证明能高精度地表示高频信号及其导数。SIREN 使用所谓频率缩放——首层一个、其后所有层一个——来有效捕捉高频内容；我们把这些缩放系数称为频率嵌入参数，并对每个坐标方向各定义一对严格正数。此外采用 [30] 提出的修正权重初始化，以保证训练稳定。"
+    },
+    {
+      "id": "S3.1.p3",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "The parameters of the magnetization field $m$ and the coil sensitivity field $S$ are denoted by $(L,K,N,\\omega,\\Theta,a)$ and $(\\tilde{L},\\tilde{K},M,\\tilde{\\omega},\\Lambda,{\\bm{b}})$, respectively. Here",
+      "zh": "磁化强度场 $m$ 与线圈敏感度场 $S$ 的参数分别记为 $(L,K,N,\\omega,\\Theta,a)$ 与 $(\\tilde{L},\\tilde{K},M,\\tilde{\\omega},\\Lambda,{\\bm{b}})$。其中"
+    },
+    {
+      "id": "S3.1.p4",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "$a\\in\\mathbb{C}^{N_{1}\\times\\ldots\\times N_{n+1}}$ and $\\bm{b}\\in\\mathbb{C}^{M_{1}\\times\\ldots\\times M_{n}\\times n_{c}}$ are the expansion coefficients,",
+      "zh": "$a\\in\\mathbb{C}^{N_{1}\\times\\ldots\\times N_{n+1}}$ 与 $\\bm{b}\\in\\mathbb{C}^{M_{1}\\times\\ldots\\times M_{n}\\times n_{c}}$ 是展开系数；"
+    },
+    {
+      "id": "S3.1.p5",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "$N\\in\\mathbb{N}^{n+1}$ and $M\\in\\mathbb{N}^{n}$ the number of modes,",
+      "zh": "$N\\in\\mathbb{N}^{n+1}$ 与 $M\\in\\mathbb{N}^{n}$ 是模态数；"
+    },
+    {
+      "id": "S3.1.p6",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "$(L,K)$ and $(\\tilde{L},\\tilde{K})\\in\\mathbb{N}^{2}$ specify the architectures of the underlying MLPs,",
+      "zh": "$(L,K)$ 与 $(\\tilde{L},\\tilde{K})\\in\\mathbb{N}^{2}$ 指定底层 MLP 的架构；"
+    },
+    {
+      "id": "S3.1.p7",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "$\\Theta$ and $\\Lambda$ are the learnable parameters of the MLPs,",
+      "zh": "$\\Theta$ 与 $\\Lambda$ 是 MLP 的可学参数；"
+    },
+    {
+      "id": "S3.1.p8",
+      "kind": "paragraph",
+      "section": "S3.1",
+      "en": "$\\omega\\in\\prod_{j=1}^{n+1}(0,\\infty)^{2}$ and $\\tilde{\\omega}\\in\\prod_{j=1}^{n}(0,\\infty)^{2}$ are the frequency embedding parameters.",
+      "zh": "$\\omega\\in\\prod_{j=1}^{n+1}(0,\\infty)^{2}$ 与 $\\tilde{\\omega}\\in\\prod_{j=1}^{n}(0,\\infty)^{2}$ 是频率嵌入参数。"
+    },
+    {
+      "id": "S3.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S3.2",
+      "en": "3.2 Parallel imaging problem",
+      "zh": "3.2 并行成像问题"
+    },
+    {
+      "id": "S3.2.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Next, we set up an optimization problem to jointly find the parameters $(\\Theta,a)$ and $(\\Lambda,{\\bm{b}})$ of the magnetization and coil sensitivities, respectively. The objective consists of a data consistency term and regularization. The data consistency term penalizes $k$-space deviations via a weighted $L^{2}$-norm, ensuring uniform treatment across all spatial frequencies. Regularization includes spatial TV on $m$, a $L^{1}$-penalty on its temporal derivative, and a squared $L^{2}$-penalty on the derivatives of $S$. In addition, to lower memory requirements and make computations feasible for dynamic 3D reconstructions, we introduce a stochastic component by randomly sampling subsets of coil measurements and spacetime patches during each step of the optimization process. Below we provide a precise description.",
+      "zh": "接下来建立一个优化问题，联合求解磁化强度的参数 $(\\Theta,a)$ 与线圈敏感度的参数 $(\\Lambda,{\\bm{b}})$。目标由数据一致项与正则项组成。数据一致项用加权 $L^{2}$ 范数惩罚 $k$ 空间偏差，使各空间频率得到同等对待。正则项包括 $m$ 的空间 TV、对其时间导数的 $L^{1}$ 惩罚，以及对 $S$ 各阶导数的平方 $L^{2}$ 惩罚。此外，为降低内存需求、让动态三维重建在计算上可行，我们引入随机成分：在优化的每一步随机抽取线圈测量的一个子集与时空的一个小块。下面给出精确描述。"
+    },
+    {
+      "id": "S3.2.DC-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S3.2",
+      "en": "Data consistency",
+      "zh": "数据一致性"
+    },
+    {
+      "id": "S3.2.DC.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "We use a weighted $L^{2}$-norm for data consistency rather than the standard squared $L^{2}$-norm. The latter is usually motivated by maximum-likelihood estimation under the assumption that the residuals follow an isotropic Gaussian distribution. Empirically, the weighted $L^{2}$-norm provides greater stability in the presence of model mismatch and the heavy-tailed residuals produced by unbinned readouts and stochastic batching.",
+      "zh": "数据一致项我们用的是加权 $L^{2}$ 范数，而不是常见的平方 $L^{2}$ 范数。后者通常来自最大似然估计，前提是残差服从各向同性高斯分布；但在存在模型失配、以及未分箱读出与随机分批带来的重尾残差时，经验上加权 $L^{2}$ 范数更稳。"
+    },
+    {
+      "id": "S3.2.DC.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Let $\\mathcal{C}=\\{1,\\ldots,n_{c}\\}$ and $\\mathbb{T}=\\{t_{0},\\ldots,t_{I}\\}\\subset[0,\\tau]$ denote the coil-indices and points in time at which measurements were recorded, respectively. Let $m_{c}:=(t,x)\\mapsto m(t,x)S_{c}(x)$ denote the coil-image associated to coil index $c\\in\\mathcal{C}$, and $\\widehat{m_{c}}$ its spatial Fourier Transform. The data consistency term is defined by",
+      "zh": "设 $\\mathcal{C}=\\{1,\\ldots,n_{c}\\}$ 为线圈编号集合，$\\mathbb{T}=\\{t_{0},\\ldots,t_{I}\\}\\subset[0,\\tau]$ 为记录到测量的时刻。对线圈 $c\\in\\mathcal{C}$，记 $m_{c}:=(t,x)\\mapsto m(t,x)S_{c}(x)$ 为该线圈的「线圈图像」，$\\widehat{m_{c}}$ 为其空间傅里叶变换。数据一致项定义为"
+    },
+    {
+      "id": "eq4",
+      "kind": "equation",
+      "num": 4,
+      "section": "S3.2",
+      "aliases": [
+        "eq4"
+      ],
+      "latex": "\\mathcal{L}_{\\text{data}}(a,{\\bm{b}},\\Theta,\\Lambda):=\\mathbb{E}_{\\mathbb{P}_{\\mathbb{T}}}\\mathbb{E}_{\\mathbb{P}_{\\mathcal{C}}}\\left((c,t)\\mapsto\\sqrt{\\sum_{\\xi\\in\\Xi_{t}}\\left|\\widehat{m_{c}}(t,\\xi)-\\widehat{d_{c}}(t,\\xi)\\right|^{2}w_{c}(t,\\xi;\\epsilon)}\\right).",
+      "en": "$\\mathcal{L}_{\\text{data}}(a,{\\bm{b}},\\Theta,\\Lambda):=\\mathbb{E}_{\\mathbb{P}_{\\mathbb{T}}}\\mathbb{E}_{\\mathbb{P}_{\\mathcal{C}}}\\left((c,t)\\mapsto\\sqrt{\\sum_{\\xi\\in\\Xi_{t}}\\left|\\widehat{m_{c}}(t,\\xi)-\\widehat{d_{c}}(t,\\xi)\\right|^{2}w_{c}(t,\\xi;\\epsilon)}\\right).$",
+      "zh": "对随机抽到的一个线圈、一个时刻，先算子模型在已采集 k 位置上的预测与实测之差，按 $w_c$ 加权、求和、开方，再对时刻与线圈取期望。注意是「先开方再平均」，不是「平均平方残差」，因此它对个别大残差的惩罚比平方损失轻。",
+      "note": "原文未编号（位于式 (4) 之前，原文只有四个编号公式）。$\\Xi_t$ 是 $t$ 时刻采集到的空间频率集合；期望 $\\mathbb{E}_{\\mathbb{P}_{\\mathbb{T}}}\\mathbb{E}_{\\mathbb{P}_{\\mathcal{C}}}$ 在实现里就是随机抽时刻、随机抽线圈。"
+    },
+    {
+      "id": "S3.2.DC.p3",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Here $\\Xi_{t}\\subset\\mathbb{R}^{n}$ are the spatial frequencies recorded at time $t\\in\\mathbb{T}$ with associated $k$-space measurements $\\left\\{\\widehat{d_{c}}(t,\\xi):\\xi\\in\\Xi_{t}\\right\\}$, and $\\left\\{w_{c}(t,\\xi;\\epsilon):\\xi\\in\\Xi_{t}\\right\\}$ are weights ensuring that high spatial frequencies with small magnitude are not ignored. Specifically, given a tolerance $\\epsilon>0$, we define",
+      "zh": "这里 $\\Xi_{t}\\subset\\mathbb{R}^{n}$ 是 $t\\in\\mathbb{T}$ 时刻记录到的空间频率，对应的 $k$ 空间测量为 $\\left\\{\\widehat{d_{c}}(t,\\xi):\\xi\\in\\Xi_{t}\\right\\}$；$\\left\\{w_{c}(t,\\xi;\\epsilon):\\xi\\in\\Xi_{t}\\right\\}$ 是权重，用来保证幅度很小的高频不会被忽略。给定容差 $\\epsilon>0$，定义"
+    },
+    {
+      "id": "eq5",
+      "kind": "equation",
+      "num": 5,
+      "section": "S3.2",
+      "aliases": [
+        "eq5"
+      ],
+      "latex": "w_{c}(t,\\xi;\\epsilon):=\\begin{cases}1,&\\left|\\widehat{d_{c}}(t,\\xi)\\right|\\leq\\epsilon,\\\\\\left|\\widehat{d_{c}}(t,\\xi)\\right|^{-\\frac{1}{2}},&\\left|\\widehat{d_{c}}(t,\\xi)\\right|>\\epsilon.\\end{cases}",
+      "en": "$w_{c}(t,\\xi;\\epsilon):=\\begin{cases}1,&\\left|\\widehat{d_{c}}(t,\\xi)\\right|\\leq\\epsilon,\\\\[8.61108pt] \\left|\\widehat{d_{c}}(t,\\xi)\\right|^{-\\frac{1}{2}},&\\left|\\widehat{d_{c}}(t,\\xi)\\right|>\\epsilon,\\end{cases}$",
+      "zh": "权重等于实测 k 空间幅值的负二分之一次方（极小值截断到 1）。也就是说：幅值越小的采样点权重越大，永不被淹没；幅值大的点权重小于 1。配合式 (4) 的平方，等效于把残差按 $1/|d|$ 归一化。",
+      "note": "原文未编号。代码里对应 `weights = sqrt(|k_obs|^2)` 再取倒数、并把小于 `threshold_kspace_obs`（默认 1e-5）的位置置 1，最后按 $\\sqrt{w}$ 乘进平方残差——与论文写法一致到常数因子〔代码事实〕。"
+    },
+    {
+      "id": "S3.2.DC.p4",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "leaving observations with very small magnitude unweighted. Furthermore, $\\mathbb{P}_{\\mathbb{T}}$ and $\\mathbb{P}_{\\mathcal{C}}$ are discrete independent uniform probability measures over the recorded times $\\mathbb{T}$ and coil-indices $\\mathcal{C}$, respectively.",
+      "zh": "这样就使幅值极小的观测不参与加权。另外，$\\mathbb{P}_{\\mathbb{T}}$ 与 $\\mathbb{P}_{\\mathcal{C}}$ 分别是记录时刻集 $\\mathbb{T}$ 与线圈编号集 $\\mathcal{C}$ 上的离散独立均匀概率测度。"
+    },
+    {
+      "id": "S3.2.RM-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S3.2",
+      "en": "Regularization of magnetization",
+      "zh": "磁化强度的正则化"
+    },
+    {
+      "id": "S3.2.RM.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "We impose TV regularization on $m$ in both space and time, separately. More precisely, we define",
+      "zh": "我们对 $m$ 在空间与时间上分别施加全变分（TV）正则。更准确地说，定义"
+    },
+    {
+      "id": "eq6",
+      "kind": "equation",
+      "num": 6,
+      "section": "S3.2",
+      "aliases": [
+        "eq6"
+      ],
+      "latex": "\\mathcal{L}_{\\text{TV}x}(a,\\Theta):=\\mathbb{E}_{U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)}\\left(\\|\\nabla_{x}m\\|_{2}\\right),\\quad\\mathcal{L}_{\\text{TV}t}(a,\\Theta):=\\mathbb{E}_{U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)}\\left(\\left|\\frac{\\partial m}{\\partial t}\\right|\\right),",
+      "en": "$\\mathcal{L}_{\\text{TV}x}(a,\\Theta):=\\mathbb{E}_{U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)}\\left(\\|\\nabla_{x}m\\|_{2}\\right),\\quad\\mathcal{L}_{\\text{TV}t}(a,\\Theta):=\\mathbb{E}_{U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)}\\left(\\left|\\frac{\\partial m}{\\partial t}\\right|\\right),$",
+      "zh": "空间项取空间梯度模（各方向平方和再开方）的期望，是各向同性 TV；时间项取时间导数绝对值的期望，是一维 TV。两者都在连续时空域上取期望，实现时用随机采样点估计。",
+      "note": "原文未编号。注意这不是「平方」惩罚：TV 用 $\\ell_2$ 而不是 $\\ell_2^2$，对边缘更宽容。"
+    },
+    {
+      "id": "S3.2.RM.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "where $U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)$ denotes the (continuous) uniform distribution on $[0,\\tau]\\times\\mathcal{R}_{n}$.",
+      "zh": "其中 $U\\left([0,\\tau]\\times\\mathcal{R}_{n}\\right)$ 表示 $[0,\\tau]\\times\\mathcal{R}_{n}$ 上的（连续）均匀分布。"
+    },
+    {
+      "id": "S3.2.RC-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S3.2",
+      "en": "Regularization of coil sensitivities",
+      "zh": "线圈敏感度的正则化"
+    },
+    {
+      "id": "S3.2.RC.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "We penalize the squared $L^{2}$-norm of the partial derivatives of $S$ to promote smoothness. That is, we define",
+      "zh": "我们对 $S$ 各偏导数的平方 $L^{2}$ 范数施加惩罚，以促使线圈图平滑。即定义"
+    },
+    {
+      "id": "eq7",
+      "kind": "equation",
+      "num": 7,
+      "section": "S3.2",
+      "aliases": [
+        "eq7"
+      ],
+      "latex": "\\mathcal{L}_{\\text{coil}}({\\bm{b}},\\Lambda):=\\mathbb{E}_{\\mathbb{P}_{\\mathcal{C}}}\\mathbb{E}_{U(\\mathcal{R}_{n})}\\left((c,x)\\mapsto\\sum_{j=1}^{n}\\left|\\frac{\\partial S_{c}}{\\partial x_{j}}(x)\\right|^{2}\\right),",
+      "en": "$\\mathcal{L}_{\\text{coil}}({\\bm{b}},\\Lambda):=\\mathbb{E}_{\\mathbb{P}_{\\mathcal{C}}}\\mathbb{E}_{U(\\mathcal{R}_{n})}\\left((c,x)\\mapsto\\sum_{j=1}^{n}\\left|\\frac{\\partial S_{c}}{\\partial x_{j}}(x)\\right|^{2}\\right),$",
+      "zh": "对随机抽到的线圈与空间点，把该线圈敏感度对各空间方向偏导的模平方加起来，再对线圈与空间取期望。这是平滑惩罚（不是 TV），会压小梯度而不仅是稀疏化梯度。",
+      "note": "原文未编号。由于 $S$ 已沿线圈维做 $\\ell_2$ 归一化，这个惩罚作用在归一化后的量上，梯度里会带上归一化因子的反向传播〔本站按式 (3.1) 与代码 `multicoil.py` 推断〕。"
+    },
+    {
+      "id": "S3.2.RC.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "where $U\\left(\\mathcal{R}_{n}\\right)$ denotes the (continuous) uniform distribution on $\\mathcal{R}_{n}$.",
+      "zh": "其中 $U\\left(\\mathcal{R}_{n}\\right)$ 表示 $\\mathcal{R}_{n}$ 上的（连续）均匀分布。"
+    },
+    {
+      "id": "S3.2.CO-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S3.2",
+      "en": "Complete objective",
+      "zh": "完整目标函数"
+    },
+    {
+      "id": "S3.2.CO.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "Finally, the full objective to be minimized is",
+      "zh": "最终要最小化的完整目标为"
+    },
+    {
+      "id": "eq8",
+      "kind": "equation",
+      "num": 8,
+      "section": "S3.2",
+      "aliases": [
+        "eq8"
+      ],
+      "latex": "\\mathcal{L}(a,{\\bm{b}},\\Theta,\\Lambda):=\\mathcal{L}_{\\text{data}}(a,{\\bm{b}},\\Theta,\\Lambda)+\\lambda_{\\text{TV}x}\\mathcal{L}_{\\text{TV}x}(a,\\Theta)+\\lambda_{\\text{TV}t}\\mathcal{L}_{\\text{TV}t}(a,\\Theta)+\\lambda_{\\text{coil}}\\mathcal{L}_{\\text{coil}}({\\bm{b}},\\Lambda),",
+      "en": "$\\mathcal{L}(a,{\\bm{b}},\\Theta,\\Lambda):=\\mathcal{L}_{\\text{data}}(a,{\\bm{b}},\\Theta,\\Lambda)+\\lambda_{\\text{TV}x}\\mathcal{L}_{\\text{TV}x}(a,\\Theta)+\\lambda_{\\text{TV}t}\\mathcal{L}_{\\text{TV}t}(a,\\Theta)+\\lambda_{\\text{coil}}\\mathcal{L}_{\\text{coil}}({\\bm{b}},\\Lambda),$ (4)",
+      "zh": "四项相加：数据一致 + 空间 TV + 时间 TV + 线圈平滑。三个 $\\lambda>0$ 控制各项强度；整套参数（磁化强度网络与系数、线圈网络与系数）一起用随机梯度下降优化。",
+      "note": "原文编号 (4)。这是全文唯一把四项写在一起的地方，也是复现时最需要对齐的一组权重。"
+    },
+    {
+      "id": "S3.2.CO.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "where $\\lambda_{\\text{TV}x},\\lambda_{\\text{TV}t},\\lambda_{\\text{coil}}>0$ are weights to control the strength of the regularization terms.",
+      "zh": "其中 $\\lambda_{\\text{TV}x},\\lambda_{\\text{TV}t},\\lambda_{\\text{coil}}>0$ 是控制各正则项强度的权重。"
+    },
+    {
+      "id": "S3.2.SO-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S3.2",
+      "en": "Stochastic optimization and discretization",
+      "zh": "随机优化与离散化"
+    },
+    {
+      "id": "S3.2.SO.p1",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "In practice, optimization is performed using stochastic discretizations of the objective. Although the regularization terms are defined over the full continuous spatiotemporal and spatial domains, sampling exclusively from a continuous distribution is suboptimal for stable reconstruction. Data consistency is imposed only at a discrete set of measurement locations, where reconstruction errors concentrate and the inverse problem is effectively anchored. Sampling also on the corresponding Cartesian grid repeatedly constrains these high-leverage locations, which empirically improves stability and suppresses localized artifacts. For this reason, at each optimization step we evaluate the regularization terms on a mixed set of spacetime locations, consisting of both randomly sampled continuous points and points drawn from the discrete Cartesian grid corresponding to the measurement locations (using discrete uniform sampling in each coordinate direction for the latter). In particular, samples are drawn independently in each coordinate direction, which aligns naturally with the tensor product structure of the employed models and allows the resulting grid-based evaluations to be carried out efficiently.",
+      "zh": "实际优化时对目标做随机离散化。虽然正则项定义在整个连续时空域与空间域上，但只从连续分布采样对稳定重建并不理想：数据一致项只在离散的测量位置上施加，而重建误差恰恰集中在那里，逆问题实际上是被这些位置「锚定」的。若同时在对应的笛卡尔网格上采样，就相当于反复约束这些高杠杆位置，经验上能提升稳定性、抑制局部伪影。因此每一步优化时，正则项在一组混合的时空位置上求值：一部分是连续域随机采的点，另一部分是从与测量位置对应的离散笛卡尔网格上抽的点（后者在每个坐标方向上做离散均匀采样）。特别地，各坐标方向独立采样，这天然契合模型的张量积结构，使基于网格的求值可以高效完成。"
+    },
+    {
+      "id": "S3.2.SO.p2",
+      "kind": "paragraph",
+      "section": "S3.2",
+      "en": "This procedure defines a stochastic, deliberately grid-biased surrogate of the continuum regularization functional, which is optimized directly and empirically exhibits substantially reduced variance and improved stability.",
+      "zh": "这个做法定义了一个随机、且刻意偏向网格的连续正则泛函替代品；直接优化它，经验上方差明显更小、稳定性更好。"
+    },
+    {
+      "id": "F2",
+      "kind": "figure",
+      "num": 2,
+      "section": "S3.2",
+      "en": "Figure 2: Cartesian undersampling patterns for (binned) datasets $(i)$ and $(iii)$ at a representative time frame. (a) Conventional rectilinear readout pattern at acceleration factor 8. (b) Undersampling pattern at acceleration factor 16.",
+      "zh": "图 2：数据集 $(i)$ 与 $(iii)$（均为分箱数据）在某一代表时间帧上的笛卡尔欠采样模式。(a) 常规直线读出模式，加速因子 8；(b) 加速因子 16 的欠采样模式。"
+    },
+    {
+      "id": "S4-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S4",
+      "en": "4 Numerical experiments",
+      "zh": "4 数值实验"
+    },
+    {
+      "id": "S4.p1",
+      "kind": "paragraph",
+      "section": "S4",
+      "en": "In this section we demonstrate the effectiveness of our method by applying it to the reconstruction of undersampled dynamic 2D and 3D MRI data and comparing with state-of-the-art CS reconstructions.",
+      "zh": "本节通过把方法用于欠采样动态二维与三维 MRI 数据的重建、并与当前最好的压缩感知（CS）重建对比，来展示其有效性。"
+    },
+    {
+      "id": "S4.1-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S4.1",
+      "en": "4.1 Datasets",
+      "zh": "4.1 数据集"
+    },
+    {
+      "id": "S4.1.p1",
+      "kind": "paragraph",
+      "section": "S4.1",
+      "en": "We evaluate our method on three public datasets [4, 2, 34]: $(i)$ quantitatively on retrospectively undersampled dynamic 2D CMR data, $(ii)$ quantitatively on prospectively undersampled dynamic 3D data, $(iii)$ qualitatively by visual inspection on prospectively undersampled dynamic 3D CMR data. We quantify image quality in $(i)$ and $(ii)$ using SSIM and PSNR.",
+      "zh": "我们在三个公开数据集上评估 [4, 2, 34]：$(i)$ 在回顾性欠采样的动态二维 CMR 数据上做定量评估；$(ii)$ 在前瞻性欠采样的动态三维数据上做定量评估；$(iii)$ 在前瞻性欠采样的动态三维 CMR 数据上做目视定性评估。$(i)$ 与 $(ii)$ 的图像质量用 SSIM 与 PSNR 量化。"
+    },
+    {
+      "id": "F3",
+      "kind": "figure",
+      "num": 3,
+      "section": "S4.1",
+      "en": "Figure 3: CASPR undersampling pattern for dataset $(ii)$. Each dot corresponds to a single readout. The sampling pattern follows a spiral ordering in which every spiral (or “shot”) contains 32 readouts.",
+      "zh": "图 3：数据集 $(ii)$ 的 CASPR 欠采样模式。每个点对应一次读出；采样按螺旋顺序排列，每条螺旋（即每一「shot」）含 32 次读出。"
+    },
+    {
+      "id": "S4.1.i-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.1",
+      "en": "$(i)$ Dynamic 2D CMR",
+      "zh": "$(i)$ 动态二维 CMR"
+    },
+    {
+      "id": "S4.1.i.p1",
+      "kind": "paragraph",
+      "section": "S4.1",
+      "en": "We use fully sampled binned data from the OCMR dataset [4], consisting of 165 slices from 78 healthy subjects (including all fully sampled 1.5T and 3T scans). Ground truth images are obtained by reconstructing the fully sampled data with coil sensitivity maps estimated via ESPIRIT [32]. Retrospective undersampling is then applied for acceleration factors $\\{8,12,16\\}$ using the Cartesian rectilinear readout patterns provided in OCMR; see Figure 2(a) and [12]. We reconstruct the undersampled data using our proposed method and, as a state-of-the-art baseline, also perform CS reconstructions (Section 4.2.1).",
+      "zh": "使用 OCMR 数据集 [4] 的全采样分箱数据，共 78 名健康受试者的 165 层（含全部 1.5T 与 3T 全采样扫描）。参考图像由全采样数据配合 ESPIRIT [32] 估计的线圈敏感度重建得到。随后用 OCMR 提供的笛卡尔直线读出模式做回顾性欠采样，加速因子取 $\\{8,12,16\\}$；参见图 2(a) 与 [12]。欠采样数据分别用本文方法与作为当前最好基线的 CS 重建（4.2.1 节）处理。"
+    },
+    {
+      "id": "S4.1.ii-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.1",
+      "en": "$(ii)$ Dynamic 3D MRI",
+      "zh": "$(ii)$ 动态三维 MRI"
+    },
+    {
+      "id": "S4.1.ii.p1",
+      "kind": "paragraph",
+      "section": "S4.1",
+      "en": "We use the public dynamic 3D dataset from [34], which provides both fully sampled and raw unbinned undersampled data for nine subjects. In both scans, a pressure cuff was placed on the thigh of a subject, and the pressure was ramped monotonically from zero to a prescribed maximum and back to zero. In the first scan, the pressure was held fixed at nine predefined levels long enough to acquire fully sampled Cartesian $k$-space data at each level. In the second scan, the same pressure cycle was repeated six times without holding at fixed levels. The data in this scan was prospectively undersampled using a CASPR trajectory [23]. We use the fully sampled data to obtain ground truth images corresponding to the nine pressure levels, reconstructed using coil sensitivities from ESPIRIT [32]. The proposed method is used to reconstruct time-resolved images directly from the raw unbinned data.",
+      "zh": "使用 [34] 公开的动态三维数据集，它给出 9 名受试者的全采样数据与未分箱的原始欠采样数据。两次扫描中都在受试者大腿上放置压力袖带，压力从零单调升到设定最大值再降回零。第一次扫描把压力固定保持在 9 个预设水平，每个水平停留足够久以采集全采样笛卡尔 $k$ 空间；第二次扫描重复同一压力循环 6 次、中途不保持固定水平，并用 CASPR 轨迹 [23] 做前瞻性欠采样。全采样数据用于得到 9 个压力水平对应的参考图像（线圈敏感度由 ESPIRIT [32] 给出）。本文方法则直接从原始未分箱数据重建时间分辨图像。"
+    },
+    {
+      "id": "S4.1.iii-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.1",
+      "en": "$(iii)$ Dynamic 3D CMR",
+      "zh": "$(iii)$ 动态三维 CMR"
+    },
+    {
+      "id": "S4.1.iii.p1",
+      "kind": "paragraph",
+      "section": "S4.1",
+      "en": "We use a prospectively undersampled dynamic 3D binned CMR dataset (one subject) acquired with a self-gated free-running 3D GRE sequence, see [2] for the details. The undersampled data has native acceleration factor 9, 20 frames, 28 receive coils, and an acquisition matrix of size $115\\times 192\\times 96$. To further increase undersampling, we retrospectively subsample each time frame by randomly drawing readouts from a uniform distribution, resulting in an effective acceleration factor of 16, see Figure 2(b).",
+      "zh": "使用一个前瞻性欠采样的动态三维分箱 CMR 数据集（1 名受试者），由自门控自由呼吸三维 GRE 序列采集，细节见 [2]。欠采样数据本身加速因子为 9、20 帧、28 个接收线圈、采集矩阵 $115\\times 192\\times 96$。为进一步提高欠采样程度，我们对每一时间帧按均匀分布随机抽取读出做回顾性二次抽样，得到等效加速因子 16，见图 2(b)。"
+    },
+    {
+      "id": "S4.2-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S4.2",
+      "en": "4.2 Implementation details",
+      "zh": "4.2 实现细节"
+    },
+    {
+      "id": "S4.2.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "In this section we provide relevant implementation details for performing both the CS and NFE reconstructions.",
+      "zh": "本小节给出 CS 与 NFE 两种重建的实现细节。"
+    },
+    {
+      "id": "S4.2.1-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.2",
+      "en": "4.2.1 CS reconstructions",
+      "zh": "4.2.1 CS 重建"
+    },
+    {
+      "id": "S4.2.1.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "As state-of-the-art comparisons, we compute CS reconstructions for experiments $(i)$ and $(iii)$ on the retrospectively undersampled data using low-rank, Total Generalized Variation in time and wavelet sparsity in space with BART [33]. For the OCMR dataset $(i)$, where a ground truth is available, the hyperparameters of the CS reconstruction are tuned via Bayesian optimization using Optuna [1], maximizing SSIM. Specifically, we perform a Bayesian search for a specific slice at acceleration rate 8, and then use those hyperparameters for all the other slices and acceleration factors. Since no ground truth data is available for the third dataset $(iii)$, only visual, qualitative comparisons can be performed. Therefore, we select hyperparameters using a grid search and visual assessment.",
+      "zh": "作为对照，实验 $(i)$ 与 $(iii)$ 的 CS 重建在回顾性欠采样数据上用 BART [33] 实现，正则包括低秩、时间方向的总广义变分（TGV）与空间方向的小波稀疏。对 $(i)$ 的 OCMR 数据（有参考图像），CS 超参数用 Optuna [1] 做贝叶斯优化、以 SSIM 为目标；具体做法是在某个切片的 8 倍加速上搜一次，再把结果用于其余所有切片与加速因子。数据集 $(iii)$ 没有参考图像，只能做目视定性比较，因此超参数靠网格搜索加目视评估选定。"
+    },
+    {
+      "id": "S4.2.1.p2",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "We do not perform CS reconstructions for experiment $(ii)$, as this dataset consists of fully unbinned raw $k$-space readouts that we wish to use directly, without any temporal grouping or preprocessing. That is, our target temporal resolution is $\\delta_{t}=\\text{TR}=5.4$ ms. Standard CS methods operate on binned or frame-based data and require constructing explicit spatiotemporal arrays; for unbinned dynamic 3D data, this would lead to memory demands far beyond practical limits and is therefore computationally infeasible.",
+      "zh": "实验 $(ii)$ 没有做 CS 重建，因为该数据集是彻底未分箱的原始 $k$ 空间读出，我们希望直接使用、不做任何时间归组或预处理：目标时间分辨率是 $\\delta_{t}=\\text{TR}=5.4$ ms。标准 CS 方法工作在分箱或逐帧数据上，必须显式构造时空数组；对未分箱的动态三维数据，这样做内存需求远超实际可行范围，在计算上不可行。"
+    },
+    {
+      "id": "S4.2.2-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.2",
+      "en": "4.2.2 Proposed NFE reconstructions",
+      "zh": "4.2.2 本文的 NFE 重建"
+    },
+    {
+      "id": "S4.2.2.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "In this section we provide the implementation details for the NFEs.",
+      "zh": "本小节给出 NFE 的实现细节。"
+    },
+    {
+      "id": "S4.2.2.OPT-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.2",
+      "en": "Optimization",
+      "zh": "优化"
+    },
+    {
+      "id": "T1",
+      "kind": "table",
+      "num": 1,
+      "section": "S4.2",
+      "en": "Table 1: Batch sizes used during optimization. The temporal batch size $b_{[0,\\tau]}$ and spatial batch size $b_{\\mathcal{R}_{n}}$ are shown per coordinate direction. In all cases, the same number of samples is drawn from the continuous domain and from the corresponding discrete partition. We therefore only report one number.",
+      "zh": "表 1：优化时使用的批大小。时间批大小 $b_{[0,\\tau]}$ 与空间批大小 $b_{\\mathcal{R}_{n}}$ 按坐标方向给出。所有情形下，从连续域与其对应的离散划分抽取的样本数相同，因此只报一个数。"
+    },
+    {
+      "id": "S4.2.2.OPT.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "We minimize the objective in (4) using SGD with the weighted Adam optimizer. The expectations are estimated by independently sampling from the different coordinate directions (continuous and discrete) and coils using batch sizes $b_{[0,\\tau]}$, $b_{\\mathcal{R}_{n}}$ and $b_{\\mathcal{C}}$. Here $b_{\\mathcal{C}}$ is the number of coils. The batch sizes $b_{[0,\\tau]}$ and $b_{\\mathcal{R}_{n}}$ consist of pairs of integers—one for the continuous coordinate and one for its associated discrete partition (see Table 1). A learning-rate scheduler reduces the rate when the data-consistency term stagnates for a predefined number of iterations.",
+      "zh": "我们用 SGD 加带动量的 Adam 来最小化式 (4)。期望通过在各坐标方向（连续域与离散域）以及线圈上独立采样来估计，批大小为 $b_{[0,\\tau]}$、$b_{\\mathcal{R}_{n}}$ 与 $b_{\\mathcal{C}}$。其中 $b_{\\mathcal{C}}$ 等于线圈数。$b_{[0,\\tau]}$ 与 $b_{\\mathcal{R}_{n}}$ 各是一对整数——一个对应连续坐标、一个对应该坐标的离散划分（见表 1）。当数据一致项在预定步数内停滞时，学习率调度器会降一次学习率。"
+    },
+    {
+      "id": "S4.2.2.HT-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.2",
+      "en": "Hyperparameter tuning",
+      "zh": "超参数调节"
+    },
+    {
+      "id": "S4.2.2.HT.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "The NFE framework involves many hyperparameters: the architectures for $m$ and $S$, the per-coordinate frequency embeddings, regularization weights, learning rate, and the batch sizes. Without simplifications, this amounts to $2(4n+7)$ parameters (i.e., $30$ for $n=2$, $38$ for $n=3$). Rather than performing a prohibitively large hyperparameter search for each dataset, we used the OCMR dataset as a prototypical example to develop practical tuning guidelines. We chose OCMR because it is the largest and most heterogeneous dataset in our study, both in terms of acquisition parameters and anatomical coverage.",
+      "zh": "NFE 框架的超参数很多：$m$ 与 $S$ 的架构、各坐标方向的频率嵌入、正则权重、学习率与批大小。不做简化的话，共 $2(4n+7)$ 个（$n=2$ 时 30 个，$n=3$ 时 38 个）。与其为每个数据集做代价高昂的大规模搜索，我们把 OCMR 当作原型例子来总结实用调参准则。选 OCMR 是因为它是本研究里最大、也最异质的数据集，无论采集参数还是解剖覆盖都如此。"
+    },
+    {
+      "id": "S4.2.2.HT.p2",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "We first performed an exhaustive Bayesian optimization on a single slice—analogous to the CS tuning—maximizing SSIM. We then perturbed the resulting hyperparameters, applied them across all slices, and assessed the mean SSIM to gauge sensitivity. This qualitative analysis yielded several consistent observations:",
+      "zh": "我们先在单个切片上做穷尽式贝叶斯优化（与 CS 的调参方式类似），以 SSIM 为目标；再对得到的超参数做扰动、应用到所有切片上，用平均 SSIM 衡量敏感度。这个定性分析给出几条一致的观察："
+    },
+    {
+      "id": "S4.2.2.HT.o1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Increasing the number of modes does not degrade performance.",
+      "zh": "增加模态数不会使性能变差。"
+    },
+    {
+      "id": "S4.2.2.HT.o2",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Model capacity can be increased either through more modes or through deeper/wider networks.",
+      "zh": "模型容量既可以靠增加模态数提升，也可以靠加深/加宽网络提升。"
+    },
+    {
+      "id": "S4.2.2.HT.o3",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Coil sensitivities require less model capacity than magnetization.",
+      "zh": "线圈敏感度所需的模型容量比磁化强度小。"
+    },
+    {
+      "id": "S4.2.2.HT.o4",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Large initial-layer frequency embeddings (up to a certain value) do not harm performance; subsequent layers benefit from smaller values.",
+      "zh": "首层使用较大的频率嵌入（在某个范围内）不损害性能；后续层则宜用较小的值。"
+    },
+    {
+      "id": "S4.2.2.HT.o5",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Coordinate-independent frequency embeddings (one for the initial layers, one for the remaining layers) perform comparably when chosen sufficiently large.",
+      "zh": "与坐标无关的频率嵌入（首层一个、其余层一个），只要取得足够大，性能相当。"
+    },
+    {
+      "id": "S4.2.2.HT.o6",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Increasing regularization weights generally improves results, but excessively large values can stall optimization.",
+      "zh": "增大正则权重通常能改善结果，但过大会让优化停滞。"
+    },
+    {
+      "id": "S4.2.2.HT.p3",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "Based on these observations, we adopted the following guidelines. Motivated by (O2), we fix the network architecture to three hidden layers with 256 neurons for both $m$ and $S$. Following (O4)-(O5), we use coordinate-independent frequency embeddings chosen sufficiently large. For each coordinate direction, we fix the same batch sizes for the continuous and discrete domains by selecting the largest values allowed by memory (keeping the temporal batch size small). Guided by (O6), we determine regularization weights through a short warm-up procedure of 500 iterations: we enable one regularization term at a time, gradually increase its weight until optimization stalls, and then choose a slightly smaller value. We add regularizers in the order temporal TV $\\rightarrow$ spatial TV $\\rightarrow$ coil regularization; the influence of this order was not investigated.",
+      "zh": "基于这些观察，我们采用以下准则。受 (O2) 启发，$m$ 与 $S$ 的网络架构都固定为 3 个隐层、每层 256 个神经元。按 (O4)–(O5)，使用与坐标无关、取值足够大的频率嵌入。每个坐标方向上，连续域与离散域的批大小取相同值，并在显存允许范围内取最大（时间批大小保持较小）。按 (O6)，正则权重用 500 步的短预热流程确定：一次只开一项正则，逐步加大其权重直到优化停滞，再取略小一点的值。加正则的顺序是时间 TV → 空间 TV → 线圈正则；这个顺序的影响未做研究。"
+    },
+    {
+      "id": "S4.2.2.HT.p4",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "These guidelines reduce the effective number of tunable hyperparameters to the number of modes and the learning rate—only $2(n+1)$ parameters. While this strategy does not guarantee optimality, it provides a practical and computationally efficient approach that avoids large-scale hyperparameter searches. For datasets $(i)$ and $(ii)$, we pick one specific scan (subject) on which we perform this simplified hyperparameter search, and then use the found hyperparameters on all other subjects in the datasets. The final hyperparameter settings for the three datasets are summarized in Table 2.",
+      "zh": "这些准则把实际需要调的超参数缩减为模态数与学习率——只剩 $2(n+1)$ 个。这一策略不保证最优，但提供了实用且计算上高效的做法，避开了大规模超参数搜索。对数据集 $(i)$ 与 $(ii)$，我们各挑一次扫描（一名受试者）做这套简化搜索，然后把找到的超参数用于该数据集其余所有受试者。三个数据集的最终设置见表 2。"
+    },
+    {
+      "id": "T2",
+      "kind": "table",
+      "num": 2,
+      "section": "S4.2",
+      "en": "Table 2: Number of modes $\\left(N_{t},N_{x_{1}},\\ldots,N_{x_{n}}\\right)$ and $\\left(M_{x_{1}},\\ldots,M_{x_{n}}\\right)$ used for the NFE expansions of the magnetization and coil sensitivities, respectively. GPU memory usage during optimization and approximate reconstruction times are also reported. The networks use a fixed backbone with three hidden layers of 256 neurons each.",
+      "zh": "表 2：磁化强度与线圈敏感度的 NFE 展开所用模态数 $\\left(N_{t},N_{x_{1}},\\ldots,N_{x_{n}}\\right)$ 与 $\\left(M_{x_{1}},\\ldots,M_{x_{n}}\\right)$。表中同时给出优化时的 GPU 显存占用与大致重建时间。网络骨干固定为 3 个隐层、每层 256 个神经元。"
+    },
+    {
+      "id": "S4.2.2.TR-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.2",
+      "en": "Time-resolved NFE reconstructions",
+      "zh": "时间分辨的 NFE 重建"
+    },
+    {
+      "id": "S4.2.2.TR.p1",
+      "kind": "paragraph",
+      "section": "S4.2",
+      "en": "For $(ii)$, we reconstruct directly from the raw unbinned $k$-space readouts, treating each readout as an individual temporal observation; no temporal binning or grouping is applied. Following reconstruction, each of the six pressure cycles is partitioned into nine phases corresponding to the pressure levels for which fully sampled reference images exist. For quantitative evaluation, each reconstructed phase is compared with its associated ground truth image using SSIM and PSNR. Specifically, within each phase we evaluate the NFE at all observation times (readout moments assigned to that phase) and select the time point whose reconstruction is most similar to the static ground truth image, as measured by SSIM. SSIM and PSNR are then reported at this selected time point. Repeating this procedure for nine phases across six pressure cycles yields a total of 54 comparisons per subject. Because the reference images originate from a separate scan, residual motion between scans is expected; therefore, each reconstructed phase is first rigidly registered to the ground truth image using ELASTIX [15, 28] prior to metric computation.",
+      "zh": "对 $(ii)$，我们直接从原始未分箱的 $k$ 空间读出重建，把每一次读出当成一个独立的时间观测，不做任何时间分箱或归组。重建完成后，把 6 个压力循环各划分为 9 个相位，对应有全采样参考图像的那些压力水平。定量评估时，每个重建相位与对应的参考图像用 SSIM 与 PSNR 比较。具体做法：在每个相位内，在所有观测时刻（分配给该相位的读出时刻）上对 NFE 求值，挑出与静态参考图像最相似（按 SSIM）的那个时间点，再报告该时间点的 SSIM 与 PSNR。对 6 个压力循环的 9 个相位重复这一流程，每名受试者共得到 54 次比较。由于参考图像来自另一次扫描，扫描之间存在残余运动；因此在计算指标前，每个重建相位先用 ELASTIX [15, 28] 刚体配准到参考图像。"
+    },
+    {
+      "id": "S4.3-heading",
+      "kind": "heading",
+      "level": 3,
+      "section": "S4.3",
+      "en": "4.3 Results",
+      "zh": "4.3 结果"
+    },
+    {
+      "id": "S4.3.p1",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "In this section we assess the performance of the proposed method for the three different applications.",
+      "zh": "本小节评估所提方法在三种不同应用上的表现。"
+    },
+    {
+      "id": "S4.3.1-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.3",
+      "en": "4.3.1 $(i)$ Dynamic 2D CMR dataset",
+      "zh": "4.3.1 $(i)$ 动态二维 CMR 数据集"
+    },
+    {
+      "id": "F4",
+      "kind": "figure",
+      "num": 4,
+      "section": "S4.3",
+      "en": "Figure 4: Dynamic 2D reconstruction of selected OCMR slices at $\\text{AF}=16$. Columns show ground truth (GT), CS, and NFE reconstructions. Rows correspond to different slices at a single time frame: the first two rows show 3T scans and the last two rows 1.5T scans.",
+      "zh": "图 4：$\\text{AF}=16$ 时若干 OCMR 切片的动态二维重建。各列依次为参考（GT）、CS 与 NFE 重建；各行是同一时间帧下的不同切片，前两行为 3T 扫描、后两行为 1.5T 扫描。"
+    },
+    {
+      "id": "S4.3.1.p1",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "Figure 4 presents qualitative comparisons for selected slices at acceleration factor (AF) 16. Temporal dynamics across all acceleration factors are shown in Supplementary Video S1 (S1a-S1d). At $\\text{AF}=8$, CS-based reconstructions exhibit pronounced flickering and streaking artifacts when frames are viewed sequentially and fine cardiac structures appear blurred. These artifacts intensify with higher AFs, rendering CS reconstructions visually unreliable at AF 12 and 16. This degradation indicates that conventional compressed sensing struggles to maintain temporal consistency and anatomical fidelity under aggressive undersampling, even with strong regularization. The statistics in Figure 5 corroborate these findings.",
+      "zh": "图 4 给出加速因子（AF）为 16 时若干切片的定性比较；所有加速因子下的时间动态见补充视频 S1（S1a–S1d）。在 $\\text{AF}=8$ 时，按顺序播放各帧，CS 重建就出现明显的闪烁与条带伪影，细小的心脏结构发糊；加速因子提高后这些伪影加剧，AF 12 与 16 时 CS 重建在视觉上已不可靠。这种退化说明常规压缩感知在激进欠采样下难以维持时间一致性与解剖保真度，即便正则很强。图 5 的统计与这一观察吻合。"
+    },
+    {
+      "id": "S4.3.1.p2",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "In contrast, NFE-based reconstructions maintain high visual quality across all AFs. No flickering or streaking artifacts are observed. At $\\text{AF}=8$, only a slight loss of very fine detail is noticeable, becoming marginally more pronounced at higher AFs without affecting overall interpretability. The weakest NFE performance occurs in a small number of challenging 1.5T slices, where stronger temporal regularization would likely have been beneficial. However, we intentionally retained a single set of hyperparameters—tuned on a representative 3T slice—to demonstrate robustness and broad applicability across all 165 subjects.",
+      "zh": "相比之下，NFE 重建在所有加速因子下都保持较高的视觉质量，没有观察到闪烁或条带伪影。$\\text{AF}=8$ 时仅有极细细节的轻微损失，加速因子更高时略为明显，但不影响整体可解释性。NFE 表现最弱的是少数有挑战性的 1.5T 切片，这些地方若用更强的时间正则会更好。但我们刻意保留同一套超参数——它在某个有代表性的 3T 切片上调出——以展示在全部 165 名受试者上的鲁棒性与广泛适用性。"
+    },
+    {
+      "id": "F5",
+      "kind": "figure",
+      "num": 5,
+      "section": "S4.3",
+      "en": "Figure 5: Quantitative evaluation of the dynamic 2D reconstructions. SSIM and PSNR are computed for NFE and CS reconstructions across acceleration factors $\\{8,12,16\\}$, evaluated over all slices and time frames.",
+      "zh": "图 5：动态二维重建的定量评估。对 NFE 与 CS 重建在加速因子 $\\{8,12,16\\}$ 上分别计算 SSIM 与 PSNR，统计范围为全部切片与时间帧。"
+    },
+    {
+      "id": "S4.3.2-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.3",
+      "en": "4.3.2 $(ii)$ Dynamic 3D MRI dataset",
+      "zh": "4.3.2 $(ii)$ 动态三维 MRI 数据集"
+    },
+    {
+      "id": "S4.3.2.p1",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "The time-resolved NFE reconstructions exhibit some slight noise, which is expected in the absence of temporal binning or clustering, as shown in Supplementary Video S2 (S2a-S2b). A small number of outliers appear for subjects 2, 5 and 9, where SSIM drops noticeably, as shown in Figure 6. In Figure 7 we present the best- and worst-performing cases. The discrepancies originate primarily along the outer fat–muscle interface, where the NFE reconstructions display sharper and thicker boundaries—likely a consequence of relatively strong spatial TV regularization. These localized boundary-intensity differences lead to reduced SSIM in the outlier cases and, more importantly, systematically lower PSNR across all comparisons, since PSNR is highly sensitive to small intensity mismatches.",
+      "zh": "时间分辨的 NFE 重建带有少量噪声，在不做时间分箱或聚类时这是预料之中的，见补充视频 S2（S2a–S2b）。受试者 2、5、9 出现少数离群点，SSIM 明显下降，见图 6；图 7 给出表现最好与最差的两个例子。差异主要出现在外侧脂肪—肌肉交界处，NFE 重建在那里呈现出更锐、更厚的边界——很可能是相对较强的空间 TV 正则所致。这些局部边界强度差异导致离群情形下 SSIM 下降，更重要的是使所有比较的 PSNR 系统性偏低，因为 PSNR 对细微的强度失配极其敏感。"
+    },
+    {
+      "id": "S4.3.2.p2",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "Crucially, these findings must be interpreted in the context of the validation setup: we compare time-resolved reconstructions against static fully sampled reference images obtained from a separate scan. Residual motion, deformation, and global intensity drift between scans cannot be fully corrected by rigid registration. As a result, very high similarity measures are not expected in this setting. Despite these limitations, the boxplots in Figure 6 and visual comparisons confirm that the NFE reconstructions remain anatomically consistent and temporally coherent across all subjects.",
+      "zh": "关键在于，这些结果必须放在验证设置下来解读：我们比较的是时间分辨重建与另一次扫描得到的静态全采样参考图像。扫描之间的残余运动、形变与整体强度漂移，无法靠刚体配准完全校正。因此在这种设置下本就不该期待很高的相似度指标。尽管有这些限制，图 6 的箱线图与目视比较表明，NFE 重建在所有受试者上都保持解剖一致、时间连贯。"
+    },
+    {
+      "id": "F6",
+      "kind": "figure",
+      "num": 6,
+      "section": "S4.3",
+      "en": "Figure 6: Quantitative evaluation on the dynamic 3D thigh dataset. For each subject, the six pressure cycles are partitioned into nine phases corresponding to the pressure levels with fully sampled reference images. For each phase, the neural field is evaluated at all associated readout times and the time point best matching the static reference is selected. SSIM and PSNR are reported for the resulting 54 reference comparisons per subject.",
+      "zh": "图 6：动态三维大腿数据集上的定量评估。每名受试者的 6 个压力循环被划分为 9 个相位，对应有全采样参考图像的压力水平；每个相位内在所有相关读出时刻上对神经场求值，选出与静态参考最匹配的时间点。图中报告的是由此得到的每名受试者 54 次参考比较的 SSIM 与 PSNR。"
+    },
+    {
+      "id": "F7",
+      "kind": "figure",
+      "num": 7,
+      "section": "S4.3",
+      "en": "Figure 7: Dynamic 3D reconstruction of two subjects in the thigh dataset for three representative phases: no deformation (first row), minor deformation (second row), and maximal deformation (third row) within the pressure cycle. Columns are grouped by anatomical plane, showing transverse, coronal, and sagittal views. Within each group, the first image is the fully sampled reference (Ref), the second is the NFE reconstruction, and the third is the absolute difference. Subjects 1 and 2 represent the best- and worst-performing cases, respectively.",
+      "zh": "图 7：大腿数据集中两名受试者在三个代表性相位上的动态三维重建：压力循环内的无形变（第一行）、轻微形变（第二行）与最大形变（第三行）。各列按解剖平面分组，分别给出横断、冠状与矢状视图；每组内第一张是全采样参考（Ref），第二张是 NFE 重建，第三张是绝对差。受试者 1 与 2 分别代表表现最好与最差的情形。"
+    },
+    {
+      "id": "S4.3.3-heading",
+      "kind": "heading",
+      "level": 4,
+      "section": "S4.3",
+      "en": "4.3.3 $(iii)$ Dynamic 3D CMR",
+      "zh": "4.3.3 $(iii)$ 动态三维 CMR"
+    },
+    {
+      "id": "S4.3.3.p1",
+      "kind": "paragraph",
+      "section": "S4.3",
+      "en": "Qualitative comparisons for selected slices across the three orthogonal directions are shown in Figure 8. Animations of the reconstructed cardiac cycle are provided in Supplementary Video S3 (S3a-S3b). As in the 2D case $(i)$, CS-based reconstructions exhibit severe flickering, streaking artifacts, and blurring of fine structures, resulting in an overall noisy appearance. In contrast, NFE-based reconstructions retain anatomical detail more effectively, exhibit substantially less noise, and remain free of flickering artifacts when frames are viewed sequentially.",
+      "zh": "图 8 给出三个正交方向上若干切片的定性比较；重建心动周期的动画见补充视频 S3（S3a–S3b）。与二维情形 $(i)$ 一样，CS 重建出现严重的闪烁、条带伪影与细结构模糊，整体观感嘈杂；NFE 重建则更有效地保住解剖细节，噪声明显更小，按顺序播放各帧时也没有闪烁伪影。"
+    },
+    {
+      "id": "S5-heading",
+      "kind": "heading",
+      "level": 2,
+      "section": "S5",
+      "en": "5 Discussion and Conclusion",
+      "zh": "5 讨论与结论"
+    },
+    {
+      "id": "S5.p1",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "In this work we demonstrated the effectiveness of continuous representations for MRI reconstruction through neural field expansions (NFEs). By exploiting a tensor product structure together with stochastic optimization, our framework substantially reduces memory requirements, enabling high-acceleration dynamic 2D and 3D MRI reconstruction. In particular, we achieved a $31\\times$ reduction in our dynamic 2D example, and in the dynamic 3D cases reduced memory usage from being infeasible on a $48$GB GPU to only needing $9$-$12$GB. Across both quantitative and qualitative evaluations, NFEs consistently outperform state-of-the-art finely tuned CS methods, preserving fine spatial detail and dynamic motion even under aggressive undersampling. Furthermore, NFEs can reconstruct directly from fully unbinned raw $k$-space readouts without any temporal grouping or preprocessing—an operation that is computationally infeasible with standard CS pipelines. In our second application, this allowed us to target a temporal resolution of $5.4$ ms (equal to the TR). Our method also does not require fully sampled central $k$-space data for coil calibration, offering greater flexibility in sampling design and supporting higher acceleration rates, particularly in dynamic 3D MRI.",
+      "zh": "本工作通过神经场展开（NFE）证明了连续表示对 MRI 重建的有效性。借助张量积结构与随机优化，框架大幅降低内存需求，使高加速的动态二维与三维 MRI 重建成为可能。具体地，动态二维例子中显存减少 $31$ 倍；动态三维情形从在 $48$GB 显卡上不可行，降到只需 $9$–$12$GB。无论定量还是定性评估，NFE 都稳定优于精调过的当前最好 CS 方法，在激进欠采样下仍保住细小空间细节与动态运动。此外，NFE 可以直接从完全未分箱的原始 $k$ 空间读出重建，不做任何时间归组或预处理——这在标准 CS 流程里计算上不可行。在我们的第二个应用里，这使目标时间分辨率达到 $5.4$ ms（等于 TR）。方法也不需要全采样的中心 $k$ 空间做线圈校准，采样设计因此更灵活，也能支撑更高的加速倍数，尤其对动态三维 MRI。"
+    },
+    {
+      "id": "S5.p2",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "While NFEs are robust to high undersampling, extremely sparse sampling can still limit their ability to capture low-amplitude temporal motion. Nonetheless, across all acceleration factors evaluated, NFEs preserve anatomical structures and motion more faithfully than CS methods, whose reconstruction quality deteriorates sharply under similar conditions. These trends are reflected in the quantitative metrics, which show consistently higher SSIM and PSNR for NFE-based reconstructions. This consistency suggests that NFEs scale well to higher-dimensional dynamic MRI, preserving spatial fidelity and temporal coherence under conditions that challenge CS-based approaches.",
+      "zh": "NFE 对高度欠采样有鲁棒性，但采样极端稀疏时，捕捉小幅时间运动的能力仍会受限。尽管如此，在所有评估过的加速倍数下，NFE 都比 CS 更忠实地保住解剖结构与运动，而 CS 在类似条件下质量急剧下滑。这些趋势反映在定量指标上：NFE 重建的 SSIM 与 PSNR 一贯更高。这种一致性提示 NFE 能较好地扩展到更高维的动态 MRI，在 CS 吃力的条件下仍保住空间保真度与时间连贯性。"
+    },
+    {
+      "id": "S5.p3",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "A remaining challenge is the relatively large number of hyperparameters in the NFE framework. Although NFEs are less sensitive to these choices than traditional CS methods, the parameter space remains substantial. To keep hyperparameter tuning tractable, we adopted heuristic guidelines informed by an exhaustive search on a representative subset of the OCMR dataset. This choice sacrifices some performance, but provides a practical path toward reproducible and scalable applications. Computational costs, however, could likely be reduced further by decreasing the number of modes or selecting more optimal batch sizes to improve convergence speed.",
+      "zh": "尚存的挑战之一是 NFE 框架的超参数较多。虽然 NFE 对这些选择不像传统 CS 那样敏感，参数空间依然不小。为使调参可控，我们采用了一套启发式准则，其依据是在 OCMR 的代表性子集上做的穷尽搜索。这个选择牺牲了一些性能，但给出了可复现、可扩展的实用路径。计算开销方面，通过减少模态数或选择更优的批大小来加快收敛，应该还有进一步压缩的空间。"
+    },
+    {
+      "id": "S5.p4",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "Our evaluation on dynamic 3D CMR data was limited to a single moderate-quality scan. Here we cannot claim optimal performance of either method (CS and NFEs), as ground truth is unavailable and exhaustive hyperparameter tuning is infeasible without a ground truth. A broader assessment on more challenging, higher-quality datasets is needed to fully characterize the strengths and limitations of both NFEs and CS. While the present study on dynamic 3D CMR relied on temporally binned cardiac data, future work will target direct optimization on unbinned dynamic 3D acquisitions. Progress in this direction is currently constrained by the limited availability of publicly released dynamic 3D CMR datasets, highlighting the need for increased data sharing in the community.",
+      "zh": "我们对动态三维 CMR 数据的评估只限于一次中等质量的扫描。这里无法声称任一方法（CS 与 NFE）达到最优性能：没有参考图像，而没有参考图像就做不了穷尽的超参数调节。要充分刻画 NFE 与 CS 各自的优劣，需要在更具挑战性、质量更高的数据集上做更广泛的评估。本文的动态三维 CMR 研究依赖时间分箱的心脏数据，未来工作将直接优化未分箱的动态三维采集。这一方向的进展目前受限于公开动态三维 CMR 数据集的稀缺，也凸显了社区加强数据共享的必要性。"
+    },
+    {
+      "id": "S5.p5",
+      "kind": "paragraph",
+      "section": "S5",
+      "en": "Finally, although we initially drew an analogy between NFEs and generalized Fourier series, this connection remains formal: NFE modes are neither orthonormal nor guaranteed to be linearly independent. As a result, mode contributions cannot be interpreted directly from coefficient magnitudes, which limits interpretability even though reconstruction quality is unaffected. Future research will investigate orthogonalization strategies during training—for example, via modified Gram–Schmidt procedures—to reduce redundancy, improve interpretability, and place NFEs on firmer mathematical foundations.",
+      "zh": "最后，虽然我们一开始把 NFE 类比为广义傅里叶级数，这一联系仍只是形式上的：NFE 的模态既不正交归一，也不保证线性无关。因此无法直接从系数大小读取各模态的贡献，这限制了可解释性，尽管不影响重建质量。后续研究将考察训练中的正交化策略——例如改进的 Gram–Schmidt 过程——以减少冗余、提升可解释性，并把 NFE 放到更坚实的数学基础上。"
+    },
+    {
+      "id": "F8",
+      "kind": "figure",
+      "num": 8,
+      "section": "S5",
+      "en": "Figure 8: Dynamic 3D CMR reconstruction at $\\text{AF}=16$. Two representative temporal frames are shown (left and right column groups). Within each group, CS reconstructions are compared against NFE reconstructions. Rows correspond to slices in the three orthogonal directions.",
+      "zh": "图 8：$\\text{AF}=16$ 时的动态三维 CMR 重建。图中给出两个代表性时间帧（左、右两组列）；每组内 CS 重建与 NFE 重建对比，各行对应三个正交方向上的切片。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "F1",
+      "num": 1,
+      "title": "神经场展开（NFE）的示意结构",
+      "caption": "图 1：神经场展开（NFE）的示意。每个坐标方向配一个一元 MLP $\\varphi_j$（$1\\le j\\le d$），其各分量是标量一元函数，被解释为傅里叶模态的可学习版本；把这些分量的张量积取张成，就得到 $d$ 元映射的一个子空间，其中的元素即 NFE。",
+      "image": "nfrecon-assets/figure-01.webp",
+      "original": "nfrecon-assets/figure-01.webp",
+      "labels": [
+        {
+          "en": "y_1 ∈ R … y_d ∈ R",
+          "zh": "各坐标方向的一维输入：时间、x、y、z"
+        },
+        {
+          "en": "Hidden layer (sin)",
+          "zh": "隐层，正弦激活"
+        },
+        {
+          "en": "φ_1(y_1) ∈ C^{N_1}",
+          "zh": "该方向的一元网络输出 $N_1$ 个模态值"
+        },
+        {
+          "en": "⊗",
+          "zh": "张量积：方向之间不交互，只在最后相乘"
+        },
+        {
+          "en": "expansion coefficients c_{k1…kd}",
+          "zh": "展开系数，可学，形状 $N_1\\times\\cdots\\times N_d$"
+        },
+        {
+          "en": "function dictionary [φ_1(y_1)]_{k1} …",
+          "zh": "「函数字典」：各方向第 $k_j$ 个输出相乘"
+        }
+      ],
+      "read": [
+        "图的上半部分是 $d$ 个完全独立的一元网络：每个网络只看一个坐标（时间或某一空间轴），输出 $N_j$ 个标量。它们之间没有任何连接，这是全部效率的来源。",
+        "下半部分是求和：对 $k_1,\\ldots,k_d$ 的每个组合，取各方向第 $k_j$ 个输出相乘，再乘以系数 $c_{k_1\\ldots k_d}$，最后全部相加。这就是式 (2)。",
+        "实现上这不是先展开再求和，而是张量收缩：先算 $\\varphi_j$ 在采样点上的值（$\\sum_j |\\mathcal{P}_j|$ 次网络前向），再用 `einsum` 与系数合并。"
+      ],
+      "takeaway": "整篇方法的核心就是把「一个吃 $d$ 个坐标的多元网络」换成「$d$ 个只吃一个坐标的一元网络 + 一个可学张量」。分类上它仍属于连续表示，但计算复杂度从 $\\prod P_j$ 降到 $\\sum P_j$。",
+      "boundary": "图中没有画出正则项与数据一致项，实际上这两项才是把表示「钉」到测量上的部分；单看这张图会以为是个纯拟合问题。另外图中每个方向画的是同一个网络结构，实际代码里各方向的频率嵌入 $\\omega$ 可以不同。"
+    },
+    {
+      "id": "F2",
+      "num": 2,
+      "title": "两个分箱数据集的笛卡尔欠采样模式",
+      "caption": "图 2：数据集 $(i)$ 与 $(iii)$（均为分箱数据）在某一代表时间帧上的笛卡尔欠采样模式。(a) 常规直线读出模式，加速因子 8；(b) 加速因子 16 的欠采样模式。",
+      "image": "nfrecon-assets/figure-02.webp",
+      "original": "nfrecon-assets/figure-02.webp",
+      "labels": [
+        {
+          "en": "ky (phase encoding)",
+          "zh": "相位编码方向"
+        },
+        {
+          "en": "kx (readout)",
+          "zh": "读出方向（全采）"
+        },
+        {
+          "en": "(a) (i) 2D + time (AF = 8)",
+          "zh": "OCMR 二维电影，直线读出，8 倍"
+        },
+        {
+          "en": "(b) (iii) 3D + time (AF = 16)",
+          "zh": "三维 CMR 二次抽样后，16 倍"
+        }
+      ],
+      "read": [
+        "左图是 OCMR 自带的直线读出模式：读出方向全采（$k_x$ 方向一条实线），只在相位编码方向隔行跳过。这是心脏电影里最常见的加速方式。",
+        "右图是三维情形：$k_y$–$k_z$ 平面上做变密度随机抽样，中心密、外围疏。论文说这是对原生 9 倍数据再做一次均匀随机抽取得到的 16 倍。",
+        "注意两张图的采样点都对应**离散笛卡尔网格**——这正是第 3.2 节「正则项在连续点与网格点混合采样」能成立的前提。"
+      ],
+      "takeaway": "两种掩模都保留了完整的读出方向，所以每个采样点都是一整条 $k_x$ 线；这意味着单次读出的计算可以按行组织，也正是它让「未分箱读出逐条处理」在实验 $(ii)$ 里成立。",
+      "boundary": "图 2 只画了一个时间帧。论文没有给出帧间掩模是否变化、以及变密度采样在帧间的具体排布，复现时掩模得从 OCMR 与 CASPR 轨迹自己生成。"
+    },
+    {
+      "id": "F3",
+      "num": 3,
+      "title": "CASPR 螺旋轨迹（数据集 ii）",
+      "caption": "图 3：数据集 $(ii)$ 的 CASPR 欠采样模式。每个点对应一次读出；采样按螺旋顺序排列，每条螺旋（即每一「shot」）含 32 次读出。",
+      "image": "nfrecon-assets/figure-03.webp",
+      "original": "nfrecon-assets/figure-03.webp",
+      "labels": [
+        {
+          "en": "ky (phase encoding)",
+          "zh": "相位编码方向"
+        },
+        {
+          "en": "kz (phase encoding)",
+          "zh": "另一相位编码方向"
+        },
+        {
+          "en": "Shot 0 / 1 / 2",
+          "zh": "三条螺旋（三个 shot），颜色区分"
+        }
+      ],
+      "read": [
+        "每条螺旋从一个靠近中心的点出发向外旋出，覆盖 $k_y$–$k_z$ 平面的一片区域；三个 shot 覆盖不同角度。这是 golden-angle 类轨迹在三维笛卡尔网格上的离散版本。",
+        "因为读出是逐条发生的，每条读出的时间戳都不同（TR = 5.4 ms）。第 4.2.2 节正是靠这一点把每次读出当成独立时间观测，无需分箱。",
+        "轨迹中心区域点更密，这解释了为什么作者说方法「不需要全采样的中心 $k$ 空间做线圈校准」——线圈敏感度是联合估计出来的。"
+      ],
+      "takeaway": "这张图是「不做时间分箱」这一卖点的物理依据：采样本来就是时间上连续、空间上螺旋推进的，把它强行分箱反而丢掉时间信息。",
+      "boundary": "图中只画了 $k_y$–$k_z$ 平面；实际采集是三维的，每次读出沿 $k_x$ 全采。螺旋的转角、shot 数与 TR 的对应关系论文没有给全，得看数据集原始说明 [34]。"
+    },
+    {
+      "id": "F4",
+      "num": 4,
+      "title": "OCMR 上的动态二维重建对比（AF = 16）",
+      "caption": "图 4：$\\text{AF}=16$ 时若干 OCMR 切片的动态二维重建。各列依次为参考（GT）、CS 与 NFE 重建；各行是同一时间帧下的不同切片，前两行为 3T 扫描、后两行为 1.5T 扫描。",
+      "image": "nfrecon-assets/figure-04.webp",
+      "original": "nfrecon-assets/figure-04.webp",
+      "labels": [
+        {
+          "en": "GT",
+          "zh": "全采样参考"
+        },
+        {
+          "en": "CS",
+          "zh": "压缩感知基线（低秩 + TGV + 小波）"
+        },
+        {
+          "en": "NFE",
+          "zh": "本文方法"
+        }
+      ],
+      "read": [
+        "先看第一列：参考图像里乳头肌与心内膜边界清楚，血池与心肌对比明显。",
+        "CS 一列在同样的 16 倍加速下结构发糊、心外膜边界出现台阶状伪影；这是静态单帧难以分辨、但逐帧播放会变成闪烁的那种误差。",
+        "NFE 一列在 3T 两行与 1.5T 两行都保住了边界，但 1.5T 的细节略软——正文承认这是「少数有挑战性的 1.5T 切片」。"
+      ],
+      "takeaway": "图 4 说明收益不是「更锐」，而是「结构完整、帧间稳定」。在 16 倍加速下 CS 的误差是结构性的，NFE 的误差是细节性的，两者对读片的影响不同。",
+      "boundary": "这是作者挑出的代表性切片，不是随机抽样；图 5 的箱线图才是全量统计。此外参考图本身由 ESPIRIT 线圈图重建得到，不是「真实解剖」。"
+    },
+    {
+      "id": "F5",
+      "num": 5,
+      "title": "OCMR 上 SSIM / PSNR 随加速因子的变化",
+      "caption": "图 5：动态二维重建的定量评估。对 NFE 与 CS 重建在加速因子 $\\{8,12,16\\}$ 上分别计算 SSIM 与 PSNR，统计范围为全部切片与时间帧。",
+      "image": "nfrecon-assets/figure-05.webp",
+      "original": "nfrecon-assets/figure-05.webp",
+      "labels": [
+        {
+          "en": "SSIM",
+          "zh": "结构相似度（越高越好）"
+        },
+        {
+          "en": "PSNR",
+          "zh": "峰值信噪比（dB，越高越好）"
+        },
+        {
+          "en": "Acceleration",
+          "zh": "加速因子 8 / 12 / 16"
+        },
+        {
+          "en": "NFE / CS",
+          "zh": "蓝：NFE；橙：CS（各加速倍数一组并排箱线）"
+        }
+      ],
+      "read": [
+        "按坐标轴读数：SSIM 中位数 NFE 在 8/12/16 倍约为 0.97 / 0.965 / 0.96，CS 约为 0.935 / 0.88 / 0.815；PSNR 中位数 NFE 约 43.5 / 42.5 / 41.5 dB，CS 约 32.5 / 28.7 / 25.7 dB（均为目测坐标轴的近似值，论文没有给数值表）。",
+        "两条趋势一致：NFE 的箱体随加速倍数几乎不动（SSIM 中位数下降不到 0.02，PSNR 下降约 2 dB），CS 的箱体单调下移且越来越长——AF=16 时 CS 的 SSIM 下沿已经跌到 0.80 附近。",
+        "NFE 的箱体明显比 CS 短（PSNR 一侧尤其明显），说明逐例之间方差更小；但每个箱体背后是「全部切片 + 全部时间帧」的汇总，切片之间高度相关，不能按独立样本算置信区间。"
+      ],
+      "takeaway": "关键不是 NFE 在每个点都更高，而是斜率不同：SSIM 差距从 8 倍的约 0.035 拉到 16 倍的约 0.15，PSNR 差距从约 11 dB 拉到约 16 dB。这与「正则化在越欠采样时越关键」的解释自洽。",
+      "boundary": "论文只给这两张图、没有数值表，本页数值是从坐标轴目测的近似值，不能引用为论文报告值。CS 的超参数是在 8 倍、单个切片上贝叶斯优化一次后沿用到所有切片与加速倍数，对 CS 不利。"
+    },
+    {
+      "id": "F6",
+      "num": 6,
+      "title": "大腿动态三维数据集上的逐受试者指标",
+      "caption": "图 6：动态三维大腿数据集上的定量评估。每名受试者的 6 个压力循环被划分为 9 个相位，对应有全采样参考图像的压力水平；每个相位内在所有相关读出时刻上对神经场求值，选出与静态参考最匹配的时间点。图中报告的是由此得到的每名受试者 54 次参考比较的 SSIM 与 PSNR。",
+      "image": "nfrecon-assets/figure-06.webp",
+      "original": "nfrecon-assets/figure-06.webp",
+      "labels": [
+        {
+          "en": "Subject",
+          "zh": "受试者 1–9"
+        },
+        {
+          "en": "SSIM / PSNR",
+          "zh": "两个指标各一张子图"
+        }
+      ],
+      "read": [
+        "9 个箱体对应 9 名受试者，每个箱体由 54 次比较构成（6 个压力循环 × 9 个相位）。左图 SSIM 纵轴约 0.85–0.94，右图 PSNR 约 20–50 dB。",
+        "SSIM 中位数：受试者 1 最高（约 0.935），3/4/7/8 在 0.90–0.923，2/5/6/9 落在 0.88–0.893。受试者 2 的箱体最长（从约 0.845 拉到 0.929），是方差最大的一例；受试者 9 的下沿最低（约 0.851）。",
+        "PSNR 一侧箱体跨度更大（受试者 1 约 36–52 dB，受试者 2 约 28.5–37.5 dB），正文解释是 PSNR 对脂肪—肌肉边界的局部强度失配非常敏感。"
+      ],
+      "takeaway": "9 名受试者的 SSIM 中位数集中在 0.88–0.935，说明方法在人群间比较稳定；但个体内跨度可达 0.08（受试者 2），说明同一受试者不同压力相位之间的难度差异比受试者之间更大。",
+      "boundary": "图中每个相位只取「与参考最像的那一个时间点」计算指标，这是对方法有利的挑选规则（正文明说）。数值按坐标轴目测，本页不据此给精确读数；论文没有给均值表、显著性检验，也没有说明蓝箱的须线是 1.5 IQR 还是全距。"
+    },
+    {
+      "id": "F7",
+      "num": 7,
+      "title": "最好与最差受试者的逐相位比较",
+      "caption": "图 7：大腿数据集中两名受试者在三个代表性相位上的动态三维重建：压力循环内的无形变（第一行）、轻微形变（第二行）与最大形变（第三行）。各列按解剖平面分组，分别给出横断、冠状与矢状视图；每组内第一张是全采样参考（Ref），第二张是 NFE 重建，第三张是绝对差。受试者 1 与 2 分别代表表现最好与最差的情形。",
+      "image": "nfrecon-assets/figure-07.webp",
+      "original": "nfrecon-assets/figure-07.webp",
+      "labels": [
+        {
+          "en": "Subject 1 / Subject 2",
+          "zh": "上块：表现最好的受试者 1；下块：最差的受试者 2"
+        },
+        {
+          "en": "Transverse / Coronal / Sagittal",
+          "zh": "横断 / 冠状 / 矢状三个解剖平面"
+        },
+        {
+          "en": "Ref",
+          "zh": "全采样参考"
+        },
+        {
+          "en": "NFE",
+          "zh": "本文重建"
+        },
+        {
+          "en": "Abs. error",
+          "zh": "绝对差"
+        },
+        {
+          "en": "SSIM = 0.91 PSNR = 30.75",
+          "zh": "横断面第一行标注的指标（每行一个相位）"
+        }
+      ],
+      "read": [
+        "上块是受试者 1，三行对应无形变、轻微形变、最大形变，横断面上直接标了 SSIM / PSNR：0.91/30.75、0.92/30.62、0.91/30.05。下块是受试者 2，同样三行为 0.84/26.25、0.86/27.16、0.85/27.09。",
+        "每个平面组内三张依次是参考（Ref）、NFE 重建、绝对差（Abs. error）。只有横断面标了指标，冠状与矢状没有。",
+        "绝对差图上误差不是一个常数噪声底，而是有结构的：冠状与矢状视图里，误差沿肌肉筋膜界面呈亮线分布；受试者 2 的绝对差整体比受试者 1 更亮、更弥散。正文把这归因于空间 TV 在脂肪—肌肉交界把强度突变「拉平」。"
+      ],
+      "takeaway": "这张图给出了全文少数具体数字：最好与最差受试者的 PSNR 差 3.5–4.5 dB，SSIM 差 0.06–0.07；误差沿解剖界面成条带分布，说明瓶颈是正则项与真实组织边界的错配，而不是采样不够或网络容量不足。",
+      "boundary": "仅两名受试者、各三个相位；冠状与矢状视图没有标注指标。这些数字只出现在图上文字，正文没有重复，也没有给出 9 名受试者的汇总均值或显著性检验。"
+    },
+    {
+      "id": "F8",
+      "num": 8,
+      "title": "三维 CMR 在 AF = 16 下的重建对比",
+      "caption": "图 8：$\\text{AF}=16$ 时的动态三维 CMR 重建。图中给出两个代表性时间帧（左、右两组列）；每组内 CS 重建与 NFE 重建对比，各行对应三个正交方向上的切片。",
+      "image": "nfrecon-assets/figure-08.webp",
+      "original": "nfrecon-assets/figure-08.webp",
+      "labels": [
+        {
+          "en": "CS",
+          "zh": "压缩感知基线"
+        },
+        {
+          "en": "NFE",
+          "zh": "本文方法"
+        },
+        {
+          "en": "transverse / coronal / sagittal",
+          "zh": "横断 / 冠状 / 矢状三个方向"
+        }
+      ],
+      "read": [
+        "左、右两块列对应两个时间帧；每个方向上都并排给出 CS 与 NFE。",
+        "CS 一侧噪声颗粒明显，心肌边界断续；NFE 一侧平滑得多，但代价是细小结构（乳头肌、腱索）也被抹平一些。",
+        "这是唯一的定性三维 CMR 结果，没有参考图像，因此不能给出任何数值。"
+      ],
+      "takeaway": "三维 CMR 这张图的作用是证明「跑得起来」：28 线圈、$115\\times192\\times96$、16 倍加速，9GB 显存、约 15 分钟一例。方法学结论应主要看前两个数据集。",
+      "boundary": "单受试者、无参考、CS 超参数只能靠目视网格搜索——作者自己在第 5 节承认「无法声称任一方法达到最优」。这张图不能当作三维 CMR 上的定量证据。"
+    }
+  ],
+  "tables": [
+    {
+      "id": "T1",
+      "num": 1,
+      "title": "优化时各数据集的批大小与学习率",
+      "caption": "表 1：优化时使用的批大小。时间批大小 $b_{[0,\\tau]}$ 与空间批大小 $b_{\\mathcal{R}_n}$ 按坐标方向给出。所有情形下，从连续域与其对应的离散划分抽取的样本数相同，因此只报一个数。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "数据集",
+            "$b_{\\mathcal{C}}$",
+            "$b_{[0,\\tau]}$",
+            "$b_{\\mathcal{R}_n}$",
+            "迭代次数",
+            "学习率"
+          ],
+          "rows": [
+            [
+              "(i) 二维 CMR",
+              "全部",
+              "8",
+              "(64, 64)",
+              "5000",
+              "$8.0\\cdot10^{-6}$"
+            ],
+            [
+              "(ii) 三维 MRI",
+              "12",
+              "16",
+              "(48, 32, 32)",
+              "10000",
+              "$1.0\\cdot10^{-5}$"
+            ],
+            [
+              "(iii) 三维 CMR",
+              "12",
+              "8",
+              "(64, 64, 32)",
+              "3500",
+              "$5.0\\cdot10^{-6}$"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "$b_{\\mathcal{C}}$ 是每步抽多少个线圈；(i) 用「全部」说明 28 个线圈那一例并未出现在这张表里，二维数据线圈数较少、可整批放进来。",
+        "空间批 (64, 64) 远小于图像矩阵（$288\\times112$），说明空间维是靠随机小块的，这正是省显存的关键。",
+        "迭代次数 3500–10000，与表 2 的重建时间（3–45 分钟）对应：三维 45 分钟那例是 10000 步。"
+      ],
+      "takeaway": "这四列合起来才是「随机优化」的实际含义：时间、空间、线圈三个维度都采样，而不是整个 k 空间一次前向。",
+      "note": "原表还有一列重复的连续/离散批大小说明，本页合并为一句；数值与原文逐格一致。注意 (i) 的学习率 $8\\cdot10^{-6}$ 与代码 `examples/dynamic/ocmr/configs/optimizer/ocmr.yaml` 的 `lr: 8e-06` 一致，但该配置里 `epochs: 15000` 与表中 5000 步不同——论文的「迭代次数」与代码的「epoch 数」不是同一个量。"
+    },
+    {
+      "id": "T2",
+      "num": 2,
+      "title": "三个数据集的模态数、显存与重建时间",
+      "caption": "表 2：磁化强度与线圈敏感度的 NFE 展开所用模态数 $(N_t,N_{x_1},\\ldots,N_{x_n})$ 与 $(M_{x_1},\\ldots,M_{x_n})$。表中同时给出优化时的 GPU 显存占用与大致重建时间。网络骨干固定为 3 个隐层、每层 256 个神经元。",
+      "grids": [
+        {
+          "title": "",
+          "headers": [
+            "数据集",
+            "$(N_t,N_{x_1},\\ldots,N_{x_n})$",
+            "$(M_{x_1},\\ldots,M_{x_n})$",
+            "显存",
+            "重建时间 (min)"
+          ],
+          "rows": [
+            [
+              "(i) 二维 CMR",
+              "(64, 96, 84)",
+              "(64, 48)",
+              "800MB–1200MB",
+              "3–5"
+            ],
+            [
+              "(ii) 三维 MRI",
+              "(84, 96, 64, 64)",
+              "(64, 48, 48)",
+              "12GB",
+              "45"
+            ],
+            [
+              "(iii) 三维 CMR",
+              "(48, 84, 96, 64)",
+              "(48, 64, 48)",
+              "9GB",
+              "15"
+            ]
+          ]
+        }
+      ],
+      "read": [
+        "磁化强度的模态数总是比线圈敏感度多一维（时间），且每维模态数普遍更大——对应 (O3)「线圈敏感度需要更小容量」。",
+        "显存：二维不到 1.2GB，三维 9–12GB。对比第 1 节说的「多元网络在 48GB 上跑不起来」，这是全文最硬的证据。",
+        "重建时间：二维 3–5 分钟一例，三维 15–45 分钟一例。这是逐例优化（scan-specific）的固有成本，不是训练成本。"
+      ],
+      "takeaway": "这张表是「省显存」这一主张唯一可核对的量化出处；同时它也暴露方法的最大工程代价——每例都要重新优化一次，且需要 3500–10000 步。",
+      "note": "表中 `(64,96,84)` 与代码 `examples/dynamic/ocmr/configs/model/ocmr.yaml` 的 `num_modes: [78,96,128]` 不一致（时间维 64 vs 78，空间第二维 84 vs 128）。三维两例也与 `thigh.yaml` 的 `[96,64,84,112]`、`3d_cmr.yaml` 的 `[48,64,96,84]` 对不上（顺序与数值都不同）。复现时应以哪一套为准，论文没有交代。"
+    }
+  ],
+  "references": [
+    {
+      "id": "bib.r1",
+      "num": 1,
+      "title": "Optuna: a next-generation hyperparameter optimization framework. In The 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining, pp. 2623–2631.",
+      "en": "T. Akiba, S. Sano, T. Yanase, T. Ohta, and M. Koyama (2019) Optuna: a next-generation hyperparameter optimization framework. In The 25th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining, pp. 2623–2631.",
+      "zhTitle": "Optuna：下一代超参数优化框架"
+    },
+    {
+      "id": "bib.r2",
+      "num": 2,
+      "title": "Motion-robust free-running volumetric cardiovascular mri. Magnetic Resonance in Medicine 92 (3), pp. 1248–1262.",
+      "en": "S. M. Arshad, L. C. Potter, C. Chen, Y. Liu, P. Chandrasekaran, C. Crabtree, M. S. Tong, O. P. Simonetti, Y. Han, and R. Ahmad (2024) Motion-robust free-running volumetric cardiovascular mri. Magnetic Resonance in Medicine 92 (3), pp. 1248–1262.",
+      "zhTitle": "运动鲁棒的自由呼吸体部心血管 MRI"
+    },
+    {
+      "id": "bib.r3",
+      "num": 3,
+      "title": "Dynamic mri using model-based deep learning and storm priors: modl-storm. Magnetic resonance in medicine 82 (1), pp. 485–494.",
+      "en": "S. Biswas, H. K. Aggarwal, and M. Jacob (2019) Dynamic mri using model-based deep learning and storm priors: modl-storm. Magnetic resonance in medicine 82 (1), pp. 485–494.",
+      "zhTitle": "基于模型深度学习与 STORM 先验的动态 MRI：MoDL-STORM"
+    },
+    {
+      "id": "bib.r4",
+      "num": 4,
+      "title": "OCMR (v1.0)–open-access multi-coil k-space dataset for cardiovascular magnetic resonance imaging. External Links: 2008.03410, Link",
+      "en": "C. Chen, Y. Liu, P. Schniter, M. Tong, K. Zareba, O. Simonetti, L. Potter, and R. Ahmad (2020) OCMR (v1.0)–open-access multi-coil k-space dataset for cardiovascular magnetic resonance imaging. External Links: 2008.03410, Link",
+      "zhTitle": "OCMR（v1.0）——面向心血管磁共振成像的开放多线圈 k 空间数据集"
+    },
+    {
+      "id": "bib.r5",
+      "num": 5,
+      "title": "Introduction to approximation theory. AMS Chelsea Publishing Series, AMS Chelsea Pub.. External Links: ISBN 9780821813744, LCCN 81067708, Link",
+      "en": "E.W. Cheney (1998) Introduction to approximation theory. AMS Chelsea Publishing Series, AMS Chelsea Pub.. External Links: ISBN 9780821813744, LCCN 81067708, Link",
+      "zhTitle": "逼近论导引"
+    },
+    {
+      "id": "bib.r6",
+      "num": 6,
+      "title": "Separable physics-informed neural networks. Advances in Neural Information Processing Systems.",
+      "en": "J. Cho, S. Nam, H. Yang, S. Yun, Y. Hong, and E. Park (2023) Separable physics-informed neural networks. Advances in Neural Information Processing Systems.",
+      "zhTitle": "可分离的物理信息神经网络"
+    },
+    {
+      "id": "bib.r7",
+      "num": 7,
+      "title": "A practical guide to splines. Vol. 27, Springer, New York. External Links: Document",
+      "en": "C. De Boor (2001) A practical guide to splines. Vol. 27, Springer, New York. External Links: Document",
+      "zhTitle": "样条函数实用指南"
+    },
+    {
+      "id": "bib.r8",
+      "num": 8,
+      "title": "Spatiotemporal implicit neural representation for unsupervised dynamic mri reconstruction. IEEE Transactions on Medical Imaging 44 (5), pp. 2143–2156. External Links: Document",
+      "en": "J. Feng, R. Feng, Q. Wu, X. Shen, L. Chen, X. Li, L. Feng, J. Chen, Z. Zhang, C. Liu, Y. Zhang, and H. Wei (2025) Spatiotemporal implicit neural representation for unsupervised dynamic mri reconstruction. IEEE Transactions on Medical Imaging 44 (5), pp. 2143–2156. External Links: Document",
+      "zhTitle": "用于无监督动态 MRI 重建的时空隐式神经表示"
+    },
+    {
+      "id": "bib.r9",
+      "num": 9,
+      "title": "IMJENSE: scan-specific implicit representation for joint coil sensitivity and image estimation in parallel mri. IEEE Transactions on Medical Imaging 43, pp. 1539–1553. External Links: Link",
+      "en": "R. Feng, Q. Wu, J. Feng, H. She, C. Liu, Y. Zhang, and H. Wei (2023) IMJENSE: scan-specific implicit representation for joint coil sensitivity and image estimation in parallel mri. IEEE Transactions on Medical Imaging 43, pp. 1539–1553. External Links: Link",
+      "zhTitle": "IMJENSE：并行 MRI 中线圈敏感度与图像联合估计的逐次扫描隐式表示"
+    },
+    {
+      "id": "bib.r10",
+      "num": 10,
+      "title": "Accelerated mri reconstructions via variational network and feature domain learning. Scientific Reports 14. External Links: Link",
+      "en": "I. I. Giannakopoulos, M. Muckley, J. Kim, M. Breen, P. M. Johnson, Y. W. Lui, and R. Lattanzi (2024) Accelerated mri reconstructions via variational network and feature domain learning. Scientific Reports 14. External Links: Link",
+      "zhTitle": "通过变分网络与特征域学习加速 MRI 重建"
+    },
+    {
+      "id": "bib.r11",
+      "num": 11,
+      "title": "Generalized autocalibrating partially parallel acquisitions (grappa). Magnetic Resonance in Medicine 47. External Links: Link",
+      "en": "M. A. Griswold, P. M. Jakob, R. M. Heidemann, M. Nittka, V. Jellús, J. Wang, B. Kiefer, and A. Haase (2002) Generalized autocalibrating partially parallel acquisitions (grappa). Magnetic Resonance in Medicine 47. External Links: Link",
+      "zhTitle": "广义自动校准部分并行采集（GRAPPA）"
+    },
+    {
+      "id": "bib.r12",
+      "num": 12,
+      "title": "Technical report (v1.0)–pseudo-random cartesian sampling for dynamic mri. External Links: 2206.03630, Link",
+      "en": "M. Joshi, A. Pruitt, C. Chen, Y. Liu, and R. Ahmad (2022) Technical report (v1.0)–pseudo-random cartesian sampling for dynamic mri. External Links: 2206.03630, Link",
+      "zhTitle": "技术报告（v1.0）——用于动态 MRI 的伪随机笛卡尔采样"
+    },
+    {
+      "id": "bib.r13",
+      "num": 13,
+      "title": "Universal approximation with deep narrow networks. ArXiv abs/1905.08539. External Links: Link",
+      "en": "P. Kidger and T. Lyons (2019) Universal approximation with deep narrow networks. ArXiv abs/1905.08539. External Links: Link",
+      "zhTitle": "深度窄网络的万能逼近"
+    },
+    {
+      "id": "bib.r14",
+      "num": 14,
+      "title": "A method for stochastic optimization. In International conference on learning representations (ICLR), Vol. 5.",
+      "en": "D. Kinga J. B. Adam et al. (2015) A method for stochastic optimization. In International conference on learning representations (ICLR), Vol. 5.",
+      "zhTitle": "一种随机优化方法（Adam）"
+    },
+    {
+      "id": "bib.r15",
+      "num": 15,
+      "title": "Elastix: a toolbox for intensity-based medical image registration. IEEE transactions on medical imaging 29 (1), pp. 196–205.",
+      "en": "S. Klein, M. Staring, K. Murphy, M. A. Viergever, and J. P. Pluim (2009) Elastix: a toolbox for intensity-based medical image registration. IEEE transactions on medical imaging 29 (1), pp. 196–205.",
+      "zhTitle": "Elastix：基于强度的医学图像配准工具箱"
+    },
+    {
+      "id": "bib.r16",
+      "num": 16,
+      "title": "CINENet: deep learning-based 3d cardiac cine mri reconstruction with multi-coil complex-valued 4d spatio-temporal convolutions. Scientific Reports 10. External Links: Link",
+      "en": "T. Küstner, N. Fuin, K. Hammernik, A. Bustin, H. Qi, R. Hajhosseiny, P. G. Masci, R. Neji, D. Rueckert, R. M. Botnar, and C. Prieto (2020) CINENet: deep learning-based 3d cardiac cine mri reconstruction with multi-coil complex-valued 4d spatio-temporal convolutions. Scientific Reports 10. External Links: Link",
+      "zhTitle": "CINENet：基于深度学习的多线圈复值四维时空卷积三维心脏电影 MRI 重建"
+    },
+    {
+      "id": "bib.r17",
+      "num": 17,
+      "title": "The state-of-the-art in cardiac mri reconstruction: results of the cmrxrecon challenge in miccai 2023. External Links: Link",
+      "en": "J. Lyu, C. Qin, S. Wang, F. Wang, Y. Li, Z. Wang, K. Guo, O. Cheng, M. Tanzer, M. Liu, L. Sun, M. Sun, Q. Li, Z. Shi, S. Hua, H. Li, Z. Chen, Z. Zhang, B. Xin, D. N. Metaxas, G. Yiasemis, J. Teuwen, L. Zhang, W. Chen, Y. Pang, X. Liu, A. Razumov, D. V. Dylov, Q. Dou, K. Yan, Y. Xue, Y. Du, J. Dietlmeier, C. Garcia-Cabrera, Z. A. Hemidi, N. Vogt, Z. Xu, Y. Zhang, Y. Chu, W. Chen, W. Bai, X. Zhuang, J. Qin, L. Wu, G. Yang, X. Qu, H. Wang, and C. Wang (2024) The state-of-the-art in cardiac mri reconstruction: results of the cmrxrecon challenge in miccai 2023. External Links: Link",
+      "zhTitle": "心脏 MRI 重建的最先进水平：MICCAI 2023 CMRxRecon 挑战赛结果"
+    },
+    {
+      "id": "bib.r18",
+      "num": 18,
+      "title": "Implicit neural representation in medical imaging: a comparative survey. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 2381–2391.",
+      "en": "A. Molaei, A. Aminimehr, A. Tavakoli, A. Kazerouni, B. Azad, R. Azad, and D. Merhof (2023) Implicit neural representation in medical imaging: a comparative survey. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 2381–2391.",
+      "zhTitle": "医学影像中的隐式神经表示：一项比较性综述"
+    },
+    {
+      "id": "bib.r19",
+      "num": 19,
+      "title": "Instant neural graphics primitives with a multiresolution hash encoding. 41 (4). External Links: ISSN 0730-0301, Link, Document",
+      "en": "T. Müller, A. Evans, C. Schied, and A. Keller (2022) Instant neural graphics primitives with a multiresolution hash encoding. 41 (4). External Links: ISSN 0730-0301, Link, Document",
+      "zhTitle": "Instant NGP：多分辨率哈希编码的即时神经图形基元"
+    },
+    {
+      "id": "bib.r20",
+      "num": 20,
+      "title": "Free-running time-resolved first-pass myocardial perfusion using a multi-scale dynamics decomposition: cmr-motus. Magnetic Resonance Materials in Physics, Biology and Medicine, pp. 1–14.",
+      "en": "T. E. Olausson, M. L. Terpstra, N. R. Huttinga, C. Beijst, N. Blanken, D. Suchá, T. Correia, B. K. Velthuis, C. A. van den Berg, and A. Sbrizzi (2025) Free-running time-resolved first-pass myocardial perfusion using a multi-scale dynamics decomposition: cmr-motus. Magnetic Resonance Materials in Physics, Biology and Medicine, pp. 1–14.",
+      "zhTitle": "基于多尺度动力学分解的自由呼吸时间分辨首过心肌灌注：CMR-MOTUS"
+    },
+    {
+      "id": "bib.r21",
+      "num": 21,
+      "title": "Low-rank plus sparse matrix decomposition for accelerated dynamic mri with separation of background and dynamic components. Magnetic resonance in medicine 73 (3), pp. 1125–1136.",
+      "en": "R. Otazo, E. Candes, and D. K. Sodickson (2015) Low-rank plus sparse matrix decomposition for accelerated dynamic mri with separation of background and dynamic components. Magnetic resonance in medicine 73 (3), pp. 1125–1136.",
+      "zhTitle": "低秩加稀疏矩阵分解用于加速动态 MRI 的背景与动态成分分离"
+    },
+    {
+      "id": "bib.r22",
+      "num": 22,
+      "title": "Harmonic analysis: from fourier to wavelets. Vol. 63, American Mathematical Soc..",
+      "en": "M. C. Pereyra and L. A. Ward (2012) Harmonic analysis: from fourier to wavelets. Vol. 63, American Mathematical Soc..",
+      "zhTitle": "调和分析：从傅里叶到小波"
+    },
+    {
+      "id": "bib.r23",
+      "num": 23,
+      "title": "Highly efficient respiratory motion compensated free-breathing coronary mra using golden-step cartesian acquisition. Journal of magnetic resonance imaging 41 (3), pp. 738–746.",
+      "en": "C. Prieto, M. Doneva, M. Usman, M. Henningsson, G. Greil, T. Schaeffter, and R. M. Botnar (2015) Highly efficient respiratory motion compensated free-breathing coronary mra using golden-step cartesian acquisition. Journal of magnetic resonance imaging 41 (3), pp. 738–746.",
+      "zhTitle": "使用黄金角笛卡尔采集的高效呼吸运动补偿自由呼吸冠状动脉 MRA"
+    },
+    {
+      "id": "bib.r24",
+      "num": 24,
+      "title": "SENSE: sensitivity encoding for fast mri. Magnetic Resonance in Medicine 42. External Links: Link",
+      "en": "K. P. Pruessmann, M. Weiger, M. B. Scheidegger, and P. Boesiger (1999) SENSE: sensitivity encoding for fast mri. Magnetic Resonance in Medicine 42. External Links: Link",
+      "zhTitle": "SENSE：快速 MRI 的敏感度编码"
+    },
+    {
+      "id": "bib.r25",
+      "num": 25,
+      "title": "Jacobian weighted temporal total variation for motion compensated compressed sensing reconstruction of dynamic mri. Magnetic resonance in medicine 77 (3), pp. 1208–1215.",
+      "en": "J. Royuela-del-Val, L. Cordero-Grande, F. Simmross-Wattenberg, M. Martín-Fernández, and C. Alberola-López (2017) Jacobian weighted temporal total variation for motion compensated compressed sensing reconstruction of dynamic mri. Magnetic resonance in medicine 77 (3), pp. 1208–1215.",
+      "zhTitle": "用于动态 MRI 运动补偿压缩感知重建的雅可比加权时间全变分"
+    },
+    {
+      "id": "bib.r26",
+      "num": 26,
+      "title": "Infimal convolution of total generalized variation functionals for dynamic mri. Magnetic resonance in medicine 78 (1), pp. 142–155.",
+      "en": "M. Schloegl, M. Holler, A. Schwarzl, K. Bredies, and R. Stollberger (2017) Infimal convolution of total generalized variation functionals for dynamic mri. Magnetic resonance in medicine 78 (1), pp. 142–155.",
+      "zhTitle": "动态 MRI 中全广义变分泛函的下确卷积"
+    },
+    {
+      "id": "bib.r27",
+      "num": 27,
+      "title": "Spline functions: basic theory. Cambridge university press.",
+      "en": "L. Schumaker (2007) Spline functions: basic theory. Cambridge university press.",
+      "zhTitle": "样条函数：基础理论"
+    },
+    {
+      "id": "bib.r28",
+      "num": 28,
+      "title": "Fast parallel image registration on cpu and gpu for diagnostic classification of alzheimer’s disease. Frontiers in neuroinformatics 7, pp. 50.",
+      "en": "D. P. Shamonin, E. E. Bron, B. P. Lelieveldt, M. Smits, S. Klein, M. Staring, and A. D. N. Initiative (2014) Fast parallel image registration on cpu and gpu for diagnostic classification of alzheimer’s disease. Frontiers in neuroinformatics 7, pp. 50.",
+      "zhTitle": "面向阿尔茨海默病诊断分类的 CPU/GPU 快速并行图像配准"
+    },
+    {
+      "id": "bib.r29",
+      "num": 29,
+      "title": "NeRP: implicit neural representation learning with prior embedding for sparsely sampled image reconstruction. IEEE Transactions on Neural Networks and Learning Systems 35 (1), pp. 770–782. External Links: Document",
+      "en": "L. Shen, J. Pauly, and L. Xing (2024) NeRP: implicit neural representation learning with prior embedding for sparsely sampled image reconstruction. IEEE Transactions on Neural Networks and Learning Systems 35 (1), pp. 770–782. External Links: Document",
+      "zhTitle": "NeRP：带先验嵌入的隐式神经表示学习用于稀疏采样图像重建"
+    },
+    {
+      "id": "bib.r30",
+      "num": 30,
+      "title": "Implicit neural representations with periodic activation functions. In Advances in Neural Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin (Eds.), Vol. 33, pp. 7462–7473. External Links: Link",
+      "en": "V. Sitzmann, J. Martel, A. Bergman, D. Lindell, and G. Wetzstein (2020) Implicit neural representations with periodic activation functions. In Advances in Neural Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin (Eds.), Vol. 33, pp. 7462–7473. External Links: Link",
+      "zhTitle": "带周期激活函数的隐式神经表示"
+    },
+    {
+      "id": "bib.r31",
+      "num": 31,
+      "title": "PISCO: self-supervised k-space regularization for improved neural implicit k-space representations of dynamic mri. Medical Image Analysis, pp. 103890. External Links: ISSN 1361-8415, Document, Link",
+      "en": "V. Spieker, H. Eichhorn, W. Huang, J. K. Stelter, T. Catalan, R. F. Braren, D. Rueckert, F. Sahli Costabal, K. Hammernik, D. C. Karampinos, C. Prieto, and J. A. Schnabel (2025) PISCO: self-supervised k-space regularization for improved neural implicit k-space representations of dynamic mri. Medical Image Analysis, pp. 103890. External Links: ISSN 1361-8415, Document, Link",
+      "zhTitle": "PISCO：面向动态 MRI 神经隐式 k 空间表示的自监督 k 空间正则"
+    },
+    {
+      "id": "bib.r32",
+      "num": 32,
+      "title": "ESPIRiT—an eigenvalue approach to autocalibrating parallel mri: where sense meets grappa. Magnetic Resonance in Medicine 71.",
+      "en": "M. Uecker, P. Lai, M. Murphy, P. Virtue, M. Elad, J. M. Pauly, S. S. Vasanawala, and M. Lustig (2014) ESPIRiT—an eigenvalue approach to autocalibrating parallel mri: where sense meets grappa. Magnetic Resonance in Medicine 71.",
+      "zhTitle": "ESPIRiT——自动校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇"
+    },
+    {
+      "id": "bib.r33",
+      "num": 33,
+      "title": "Berkeley advanced reconstruction toolbox. In Proc. Intl. Soc. Mag. Reson. Med., Vol. 23, Toronto, Canada, pp. 2486.",
+      "en": "M. Uecker, F. Ong, J. Tamir, D. Bahri, P. Virtue, J. Y. Cheng, T. Zhang, and M. Lustig (2015) Berkeley advanced reconstruction toolbox. In Proc. Intl. Soc. Mag. Reson. Med., Vol. 23, Toronto, Canada, pp. 2486.",
+      "zhTitle": "Berkeley 高级重建工具箱（BART）"
+    },
+    {
+      "id": "bib.r34",
+      "num": 34,
+      "title": "An in vivo validation dataset for dynamic volumetric mri. arXiv preprint arXiv:2602.08918.",
+      "en": "M. H. van Riel, D. G. Heesterbeek, M. Froeling, C. A. van den Berg, and A. Sbrizzi (2026) An in vivo validation dataset for dynamic volumetric mri. arXiv preprint arXiv:2602.08918.",
+      "zhTitle": "用于动态体部 MRI 的活体验证数据集"
+    },
+    {
+      "id": "bib.r35",
+      "num": 35,
+      "title": "An introduction to wavelet analysis. Springer Science & Business Media.",
+      "en": "D. F. Walnut (2013) An introduction to wavelet analysis. Springer Science & Business Media.",
+      "zhTitle": "小波分析导论"
+    },
+    {
+      "id": "bib.r36",
+      "num": 36,
+      "title": "An efficient algorithm for dynamic mri using low-rank and total variation regularizations. Medical image analysis 44, pp. 14–27.",
+      "en": "J. Yao, Z. Xu, X. Huang, and J. Huang (2018) An efficient algorithm for dynamic mri using low-rank and total variation regularizations. Medical image analysis 44, pp. 14–27.",
+      "zhTitle": "使用低秩与全变分正则的动态 MRI 高效算法"
+    }
+  ],
+  "footnotes": [
+    {
+      "en": "All authors are affiliated with the Computational Imaging Group for MRI Therapy & Diagnostics, Department of Radiotherapy, University Medical Center Utrecht, Utrecht, The Netherlands.",
+      "zh": "全体作者同属荷兰乌得勒支大学医学中心放射治疗系 MRI 诊疗计算成像组。"
+    }
+  ],
+  "notes": [
+    {
+      "after": "abstract.p1",
+      "title": "一句话结论与证据强弱",
+      "kind": "section-note",
+      "text": "问题：动态三维 MRI 的离散网格表示在 4 维时空上显存爆炸。作者的回答：把图像与线圈图都写成「一元 SIREN 的张量积」，在连续域上做模型驱动优化，显存从「48GB 跑不起来」降到 9–12GB。证据强度分层：二维 CMR 有 165 层的定量结果（图 5）但只有图、没有数值表；三维大腿数据集有 54 次/人的定量结果但参考来自另一次扫描；三维 CMR 只有单例目视。**没有代码与论文的超参数一致性的保证**（见表 2 说明），也没有与任何深度学习重建的对比。"
+    },
+    {
+      "after": "S1.p6",
+      "title": "为什么复杂度差这么多",
+      "kind": "section-note",
+      "text": "单看 $\\prod_j P_j \\to \\sum_j P_j$ 像是常数改进，实际不是。动态三维取 $(16,128,64,64)$ 时 $\\prod P_j\\approx 8.4\\times10^{6}$，$\\sum P_j=272$，差四个数量级。更关键的是反向传播：多元网络要对 $8.4$M 个点保存激活值，张量积只需 $272$ 个点上的激活再加一个 $N_1\\times\\cdots\\times N_4$ 的系数张量。这也解释了为什么「省显存」是本文的核心卖点而非附带好处。"
+    },
+    {
+      "after": "eq2",
+      "title": "这个「展开」到底是不是级数",
+      "kind": "section-note",
+      "text": "形式上像广义傅里叶级数，实质不同：基函数 $\\psi_{jk_j}$ 是固定的，而这里 $[\\varphi_j]_{k_j}$ 是随网络权重变动的。因此它既不是正交展开，也不能靠系数大小读「第 $k$ 阶分量有多强」。作者在注 2.3 与第 5 节都主动承认这一点，并把正交化列为未来工作。读的时候不要把它当成「可解释的低秩分解」。"
+    },
+    {
+      "after": "eq4",
+      "title": "为什么用「开方后的 L2」而不是平方 L2",
+      "kind": "section-note",
+      "text": "式 (4) 是 $\\sqrt{\\sum_\\xi |\\cdot|^2 w}$，先开方再对时刻与线圈取平均。这与「平方误差」差一个重尾稳健性：单个 k 空间点的巨大残差在平方损失里会被平方放大，在开方形式里只线性进入。作者说这是为了应对未分箱读出与随机分批带来的重尾残差——实验 $(ii)$ 正是未分箱数据，这个选择不是装饰。"
+    },
+    {
+      "after": "eq5",
+      "title": "权重 $w_c$ 的一处实现细节",
+      "kind": "section-note",
+      "text": "论文写 $w_c=|\\widehat{d_c}|^{-1/2}$（幅值大于 $\\epsilon$ 时），代码里是先把 $\\sqrt{|k|^2}=|k|$ 取倒数、再开方乘进平方残差，等价于 $|k|^{-1}$ 乘在平方残差上——与论文的 $w_c=|k|^{-1/2}$ 乘在 $|\\cdot|^2$ 上一致到同一个幂次。但代码里阈值判断用的是 `weights < threshold` 后置 1，与论文「$|\\widehat{d_c}|\\le\\epsilon$ 时取 1」方向一致、边界处差一个等号。复现时这不是关键，但要意识到「极小值截断」实际发生在倒数之前。"
+    },
+    {
+      "after": "S3.2.SO.p1",
+      "title": "「故意偏向网格」是个值得记住的技巧",
+      "kind": "section-note",
+      "text": "正则项本应在连续域上取期望，但作者额外从「测量所在的笛卡尔网格」上采样。理由是：数据一致项只在离散测量点上施加，误差集中在那里，若正则项从不看这些点，就等于在别处使劲。这与常见的「在图像网格上算 TV」不同——这里采样点集是连续点与测量网格的混合，且各坐标独立抽样以配合张量积。如果要移植到别的连续表示（例如哈希编码），这条经验可以直接借用。"
+    },
+    {
+      "after": "S4.1.ii.p1",
+      "title": "大腿数据集为什么适合验证「不做分箱」",
+      "kind": "section-note",
+      "text": "压力袖带提供的是一个**已知的、可控的**形变过程：压力从 0 升到最大值再降回 0，重复 6 次。这使「时间分辨重建」有了可核对的物理参照——每一次压力循环都应重现同样的形变轨迹。同时全采样参考是在 9 个固定压力水平上单独采的，所以只能做「相位对相位」的比较，不能逐帧比。这个设计上的取舍是理解图 6/图 7 全部数字的前提。"
+    },
+    {
+      "after": "S4.2.2.HT.p2",
+      "title": "调参准则里最实用的三条",
+      "kind": "section-note",
+      "text": "六条观察里，(O1)「加模态数不掉点」与 (O3)「线圈图要更小容量」最可直接照搬：前者意味着模态数可以按显存上限取，不必精细搜；后者意味着 $M$ 可以比 $N$ 小一档。 (O6) 的 500 步预热（一次开一项正则、加到停滞再退一点）是这类多正则问题里少见的可操作流程。至于「加正则顺序不影响」——作者自己说没研究，不要当成结论。"
+    },
+    {
+      "after": "S4.3.2.p2",
+      "title": "这里的 PSNR 不能横向比",
+      "kind": "section-note",
+      "text": "比较对象是另一次扫描的静态全采样图，中间只做了刚体配准（ELASTIX）。残余形变、强度漂移都会压低 PSNR，且压低幅度与方法无关。所以图 6 的数值只能用来做「同一设置下 NFE vs 参考」的相对判断，不能与 CMRxRecon、OCMR 上其他论文的 PSNR 并列。同理，图 5 的 OCMR 数字虽同源，但论文没给表，从图上读数不可取。"
+    },
+    {
+      "after": "S5.p3",
+      "title": "作者自己承认的最大短板",
+      "kind": "section-note",
+      "text": "「超参数多、只能靠启发式准则」是这类逐例优化方法的通病：每换一个数据集就要重调 2(4n+7) 个量。作者把有效自由度压到 $2(n+1)$，代价是牺牲性能。这对做临床部署的人是硬约束——每一例都要 3–45 分钟优化，且调参依赖参考图像。"
+    }
+  ],
+  "study": {
+    "glossary": [
+      [
+        "神经场展开（NFE）",
+        "把 $d$ 元函数写成 $d$ 个一元网络的输出张量积再加权求和的形式。可学的有两部分：各一元网络的权重，以及一个 $N_1\\times\\cdots\\times N_d$ 的系数张量。"
+      ],
+      [
+        "一元神经场 $\\varphi_j$",
+        "只接收一个坐标（时间或某一个空间轴）的 MLP，输出 $N_j$ 个标量。它是「可学习的基函数」，对应经典展开里的一维基。"
+      ],
+      [
+        "模态数 $N_j$",
+        "每个坐标方向上取多少个一元函数。它决定表示容量，也决定系数张量的大小 $\\prod_j N_j$。"
+      ],
+      [
+        "SIREN",
+        "以 $\\sin(\\omega\\cdot Wx+b)$ 为激活的 MLP，配一套专门的权重初始化。论文用它是因为它能高精度表示高频信号及其导数——TV 正则要用到导数。"
+      ],
+      [
+        "频率嵌入参数 $\\omega$",
+        "SIREN 里的频率缩放：首层一个、其余层一个，每个坐标方向一对。首层大、后续层小是论文的经验结论。"
+      ],
+      [
+        "连续域模型驱动重建",
+        "把前向算子（傅里叶 + 线圈敏感度）与正则项都定义在连续函数上，只在测量点与随机采样点上离散求值，再用梯度下降优化函数参数。"
+      ],
+      [
+        "数据一致项的加权",
+        "$w_c=|\\widehat{d_c}|^{-1/2}$ 使小幅值高频采样点不被淹没；配合开方形式，整体对重尾残差更稳健。"
+      ],
+      [
+        "TGV 与 TV",
+        "TV（全变分）惩罚梯度模；TGV（总广义变分）是它的高阶推广，能减轻阶梯效应。论文的 NFE 侧用 TV，CS 基线用时间 TGV + 空间小波。"
+      ],
+      [
+        "CASPR 轨迹",
+        "一种笛卡尔螺旋采样轨迹，按 shot 逐条读出。数据集 $(ii)$ 用它做前瞻性欠采样，因此每条读出都有独立时间戳。"
+      ],
+      [
+        "未分箱（unbinned）读出",
+        "不做时间分箱、每次读出单独作为时间观测。好处是保住 TR 级时间分辨（5.4 ms），代价是每帧的 k 空间覆盖极稀疏。"
+      ],
+      [
+        "逐例优化（scan-specific）",
+        "不为整个数据集训练一个网络，而是对每一例数据单独优化一组参数。没有训练集，也就没有跨中心泛化问题——但要付出每例数分钟的优化成本。"
+      ]
+    ],
+    "derivation": {
+      "latex": "\\underbrace{\\prod_{j=1}^{d}P_j}_{\\text{多元网络}} \\;\\longrightarrow\\; \\underbrace{\\sum_{j=1}^{d}P_j}_{\\text{一元网络}} + \\underbrace{\\prod_{j=1}^{d}N_j}_{\\text{系数张量}}",
+      "steps": [
+        "起点：要在稠密网格 $\\prod_j \\mathcal{P}_j$（$|\\mathcal{P}_j|=P_j$）上求值一个 $d$ 元函数。",
+        "多元网络：每个网格点都要过一次网络，共 $\\prod_j P_j$ 次前向；反向传播要为这些点保存激活。",
+        "张量积：每条方向只需在 $P_j$ 个点上算一次一元网络，共 $\\sum_j P_j$ 次前向；合并靠 `einsum`，不产生额外前向。",
+        "代价：多出的存储是系数张量 $\\prod_j N_j$ 个复数。取 $N_j\\sim 10^2$、$d=4$ 时约 $10^{8}$ 量级，看似很大，但它是**稠密张量**、可一次性常驻显存；而多元网络的 $\\prod_j P_j$ 是激活值，要随计算图保存。",
+        "权衡：$N_j$ 取得越大表示越强，但系数张量与合并开销也越大。论文的经验是「增加模态数不掉点」，所以按显存上限取。"
+      ],
+      "caution": "这个替换的代价是**表达能力受限**：张量积形式只能表示「各方向可分离」的函数组合。真实的心脏运动（例如局部扭转）未必可分离，这也是为什么它需要 $N_j$ 取到几十上百、并且靠 TV 正则补不可分离的部分。把 $\\sum P_j$ 当作「等价但更快」是误读。"
+    }
+  },
+  "algorithms": []
+}

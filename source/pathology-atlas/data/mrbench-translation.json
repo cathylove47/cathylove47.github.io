@@ -1,0 +1,1797 @@
+{
+ "meta": {
+  "title": "MRBench: Evaluating Robustness and Generalization of MRI Reconstruction Foundation Models in Cardiovascular MR",
+  "titleZh": "MRBench：系统评测心血管 MRI 重建基础模型的鲁棒性与泛化性",
+  "subtitleZh": "MRBench: Evaluating Robustness and Generalization of MRI Reconstruction Foundation Models in Cardiovascular MR",
+  "arxiv": "2611.37405v1",
+  "arxivDate": "2026-11-27",
+  "pages": 21,
+  "venue": "arXiv 预印本（v1，2026-11-27）；Elsevier 期刊投稿格式，录用与正式出版信息未核实",
+  "affiliation": "Medical Image and Data Analysis (MIDAS.lab)，图宾根大学诊断与介入放射学系；共同作者 Sergio Gatidis 另属斯坦福大学放射学系",
+  "authors": [
+   {
+    "name": "Siying Xu",
+    "zh": "Siying Xu"
+   },
+   {
+    "name": "Sergios Gatidis",
+    "zh": "Sergios Gatidis"
+   },
+   {
+    "name": "Thomas Küstner",
+    "zh": "Thomas Küstner"
+   }
+  ],
+  "license": "arXiv 非独占分发许可（arXiv.org perpetual, non-exclusive license）；代码仓库首方许可「待定」，仅第三方组件条款（Apache-2.0、OSU 非商业条款等）",
+  "links": [
+   {
+    "label": "arXiv 摘要",
+    "href": "https://arxiv.org/abs/2611.37405"
+   },
+   {
+    "label": "原文 PDF（v1）",
+    "href": "https://arxiv.org/pdf/2611.37405v1"
+   },
+   {
+    "label": "HTML 全文（v1）",
+    "href": "https://arxiv.org/html/2611.37405v1"
+   },
+   {
+    "label": "官方代码 lab-midas/MRBench",
+    "href": "https://github.com/lab-midas/MRBench"
+   },
+   {
+    "label": "交互式看板",
+    "href": "https://lab-midas.github.io/MRBench/"
+   }
+  ],
+  "provenance": "来源与版本：原文为 arXiv:2611.37405v1（2026-11-27 提交，21 页含 4 页补充材料），作者 Siying Xu、Sergios Gatidis、Thomas Küstner（图宾根大学 MIDAS.lab；Gatidis 兼属斯坦福）。正文与公式取自 arXiv 源码包（arXiv.tex，2026-11-30 打包），参考文献 31 条按原文顺序编号。图片取自源码包 figs/ 下的矢量 PDF（Framework.png 为位图），用 pdftoppm 220 dpi 渲染后转 WebP（质量 82–85），未重绘、图中文字未译。补充图 S1–S4 在原文中只有图号没有连续编号，本页按 S1–S4 译出，并在页内以图 8–11 连续编号。数值结论用仓库 website/data/*.csv 复算核对（见「本站讲解」），未在本机运行任何重建、未下载模型权重、未用 GPU。"
+ },
+ "stats": {
+  "units": 116,
+  "prose": 75,
+  "headings": 28,
+  "paragraphs": 70,
+  "equations": 5,
+  "figures": 11,
+  "tables": 2,
+  "algorithms": 0,
+  "references": 31,
+  "footnotes": 0,
+  "notes": 19,
+  "figureLabels": 51,
+  "tableRows": 13
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Background: Foundation models are emerging for magnetic resonance imaging (MRI) reconstruction, aiming to support diverse acquisition settings and imaging domains within a single model. However, differences in training data, preprocessing, and evaluation protocols make it difficult to assess and compare their generalization and operating limits directly. We aim to develop a standardized and reproducible framework for systematically evaluating pretrained MRI reconstruction foundation models.",
+   "zh": "背景：用于磁共振成像（MRI）重建的基础模型正在出现，目标是在单一模型内支持多种采集设置与成像域。然而，训练数据、预处理和评测协议上的差异，使直接评估与比较它们的泛化性和工作边界变得困难。我们旨在建立一个标准化、可复现的框架，系统评测预训练的 MRI 重建基础模型。"
+  },
+  {
+   "id": "abstract.p2",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Methods: We developed MRBench, a standardized, reproducible, and extensible framework for evaluating MRI reconstruction models under controlled test conditions. MRBench currently integrates three foundation models (two of which are designed for cardiovascular magnetic resonance) and supports evaluation of reconstruction performance across acquisition conditions, signal fidelity, and data domains. The primary evaluation was conducted on an in-house cardiac cine MRI dataset including 65 patients, with additional experiments using public CMRxRecon cardiac and fastMRI brain and knee datasets. Reconstruction performance was assessed quantitatively and qualitatively, and the results were made available through an interactive dashboard for comparison across models and test conditions.",
+   "zh": "方法：我们开发了 MRBench，一个标准化、可复现且可扩展的框架，用于在受控测试条件下评测 MRI 重建模型。MRBench 目前集成了三个基础模型（其中两个为心血管磁共振设计），并支持在采集条件、信号保真度与数据域三个维度上评测重建性能。主评测在一份包含 65 名患者的自建心脏电影 MRI 数据上进行，另用公开的 CMRxRecon 心脏数据与 fastMRI 脑、膝数据做补充实验。重建性能同时做定量与定性评估，结果通过一个交互式看板公开，便于跨模型、跨测试条件比较。"
+  },
+  {
+   "id": "abstract.p3",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Results: The evaluated foundation models showed distinct performance and robustness profiles across test conditions. Some changes, such as increased acceleration and measurement noise, led to gradual degradation in reconstruction quality, whereas other variations (e.g., fully-sampled center region) exposed model-specific inference failures when key acquisition or preprocessing requirements were not satisfied. Models with higher reconstruction accuracy under a given condition were not necessarily more stable as the test conditions changed, indicating that accuracy and robustness capture complementary aspects of model performance. In addition, current foundation models still showed limited generalization. Motion artifacts introduced during acquisition were difficult to remove, and reconstruction performance decreased substantially when models were applied outside their development domains, particularly to different anatomies.",
+   "zh": "结果：被评测的基础模型在不同测试条件下呈现出彼此不同的性能与鲁棒性轮廓。有些变化，例如提高加速倍数与测量噪声，只带来重建质量的逐渐下降；另一些变化（例如全采样的中心区域）则在关键的采集或预处理要求未被满足时，暴露出模型特有的推理失败。在某一给定条件下重建精度更高的模型，未必在测试条件改变时更稳定，这说明精度与鲁棒性刻画的是模型性能中互补的两个方面。此外，当前基础模型的泛化能力仍然有限：采集过程中引入的运动伪影难以去除，而当模型被用于其开发域之外、尤其是不同解剖部位时，重建性能显著下降。"
+  },
+  {
+   "id": "abstract.p4",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Conclusion: MRBench enables transparent comparison of reconstruction foundation models and reveals that current foundation models still have important limitations in robustness and generalization. By systematically identifying model-specific strengths, weaknesses, and failure modes, MRBench provides evidence to guide the development of more reliable and generalizable reconstruction foundation models for clinical translation.",
+   "zh": "结论：MRBench 使重建基础模型之间的透明比较成为可能，并揭示出当前基础模型在鲁棒性与泛化性上仍存在重要局限。通过系统地识别各模型特有的长处、短板与失效模式，MRBench 为开发更可靠、更可泛化、可临床转化的重建基础模型提供了证据。"
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: MRI reconstruction; Foundation models; Cardiac cine MRI; Generalization; Benchmarking",
+   "zh": "关键词：MRI 重建；基础模型；心脏电影 MRI；泛化；基准评测"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1. Introduction",
+   "zh": "1. 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Cardiovascular magnetic resonance (CMR) provides a comprehensive assessment of cardiac anatomy and function without exposure to ionizing radiation. However, CMR examinations can be time-consuming since data are often acquired across multiple sequences, cardiac phases, imaging planes, and breath-holds. The relatively long acquisition times can compromise patient comfort, increase susceptibility to motion artifacts, and limit scanner throughput. To reduce acquisition time, accelerated MRI routinely undersamples k-space data and reconstructs images from these incomplete measurements.",
+   "zh": "心血管磁共振（CMR）能在不接触电离辐射的前提下，全面评估心脏的解剖与功能。但 CMR 检查耗时长，因为数据往往要在多个序列、多个心动相位、多个成像平面和多次屏气之间采集。相对漫长的采集时间会降低患者舒适度、增加对运动伪影的敏感性，并限制扫描仪吞吐量。为缩短采集时间，加速 MRI 通常对 k 空间欠采样，再由这些不完整的测量重建图像。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Parallel imaging (PI) (Pruessmann et al., 1999; Griswold et al., 2002; Lustig and Pauly, 2010; Uecker et al., 2014) and compressed sensing (CS) (Donoho, 2006; Lustig et al., 2007; Lustig et al., 2008) are widely used reconstruction methods. PI leverages spatial encoding information from multiple receiver coils to recover missing information, while CS exploits prior knowledge of image structure, such as sparsity, through regularized reconstruction. Despite their widespread use, PI and CS remain limited by low acceleration factors, long iterative optimization processes, and manual parameter tuning.",
+   "zh": "并行成像（PI)(Pruessmann et al., 1999; Griswold et al., 2002; Lustig and Pauly, 2010; Uecker et al., 2014）与压缩感知（CS)(Donoho, 2006; Lustig et al., 2007; Lustig et al., 2008）是广泛使用的重建方法。PI 利用多个接收线圈提供的空间编码信息来恢复缺失信息；CS 则通过正则化重建，利用图像结构（例如稀疏性）这一先验知识。尽管应用广泛，PI 与 CS 仍受限于加速倍数低、迭代优化耗时长以及需要人工调参。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Deep learning has substantially improved accelerated MRI reconstruction by learning priors directly from data, enabling faster reconstruction and improved image quality. However, most reconstruction networks are developed for specific anatomies, acquisition protocols, or sampling conditions, which limits their performance when applied outside the training distribution. Foundation models have recently been explored as a way to extend reconstruction models across diverse imaging scenarios. These models are typically pretrained on large-scale and diverse datasets to support a broader range of MRI reconstruction applications within a single model(Zhang et al., 2024; Lyu et al., 2025; Tavakoli et al., 2025; He et al., 2025; Wang et al., 2025a; Terris et al., 2025; Wang et al., 2026). Some are developed within a specific imaging domain, such as CMR, and designed to support multiple sequences, sampling patterns, and acquisition settings, while others aim to solve a broader range of inverse problems.",
+   "zh": "深度学习直接从数据中学习先验，显著提升了加速 MRI 重建，既加快了重建速度也改善了图像质量。然而，多数重建网络是针对特定解剖部位、采集协议或采样条件开发的，一旦被用于训练分布之外，性能便受限。近期，基础模型被视为把重建模型扩展到多样成像场景的一条路径。这类模型通常在大规模、多样化的数据集上预训练，以便用单一模型支撑更广的 MRI 重建应用（Zhang et al., 2024; Lyu et al., 2025; Tavakoli et al., 2025; He et al., 2025; Wang et al., 2025a; Terris et al., 2025; Wang et al., 2026)。其中一些在特定成像域（如 CMR）内开发，设计目标是支持多种序列、采样模式与采集设置；另一些则试图求解范围更广的逆问题。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Despite these advances, it remains unclear when these models can be reliably applied and how well they perform when acquisition conditions or data characteristics differ from their development settings (Knoll et al., 2019; Darestani et al., 2022; Antun et al., 2020). Differences in training data, preprocessing and inference pipelines, and evaluation protocols further make their reported performance difficult to compare directly (Shimron et al., 2022). A systematic comparative evaluation is therefore needed to characterize their generalizability, robustness, and potential failure modes.",
+   "zh": "尽管有这些进展，这些模型在什么条件下可以可靠使用、当采集条件或数据特性偏离其开发设置时性能如何，仍然不清楚 (Knoll et al., 2019; Darestani et al., 2022; Antun et al., 2020)。训练数据、预处理与推理流程以及评测协议上的差异，还使它们各自报告的性能难以直接比较 (Shimron et al., 2022)。因此需要一次系统的对比评测，来刻画它们的泛化性、鲁棒性与潜在失效模式。"
+  },
+  {
+   "id": "S1.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To address these issues, we introduce MRBench, a standardized and reproducible framework for systematically evaluating pretrained MRI reconstruction foundation models under controlled test conditions. We aim to establish an extensible framework that can continuously incorporate newly developed foundation models and datasets as the field evolves. Currently, MRBench integrates three recently proposed reconstruction foundation models and investigates their performance across variations in acquisition conditions, signal fidelity, and data domains. The evaluation focuses on model robustness and the identification of potential failure modes. In this work, we focus on the analysis of CMR data. MRBench is therefore designed to support transparent and extensible benchmarking, providing evidence for model selection and the development of more generalizable MRI reconstruction models.",
+   "zh": "为解决这些问题，我们提出 MRBench：一个标准化、可复现的框架，在受控测试条件下系统评测预训练的 MRI 重建基础模型。我们的目标是建立一个可扩展的框架，能随领域发展持续纳入新出现的基础模型与数据集。目前，MRBench 集成了三个近期提出的重建基础模型，并考察它们在采集条件、信号保真度与数据域变化下的表现。评测聚焦于模型鲁棒性与潜在失效模式的识别。本文以 CMR 数据分析为主。因此，MRBench 的设计目标是支撑透明、可扩展的基准评测，为模型选型以及开发更可泛化的 MRI 重建模型提供证据。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2. Method",
+   "zh": "2. 方法"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1. MRBench framework",
+   "zh": "2.1. MRBench 框架"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "MRBench is a standardized and reproducible framework for systematically evaluating foundation models for MRI reconstruction. It brings MRI data, test conditions, foundation models, and performance evaluation into a single benchmarking framework. The framework is designed to support diverse MRI datasets and foundation models while providing a consistent basis for studying how model performance changes across acquisition, signal, and data domains.",
+   "zh": "MRBench 是一个标准化、可复现的框架，用于系统评测 MRI 重建的基础模型。它把 MRI 数据、测试条件、基础模型与性能评估收进同一个基准框架。该框架的设计目标是同时支持多样的 MRI 数据集与基础模型，并为研究「模型性能如何随采集域、信号域与数据域变化」提供一致的基准。"
+  },
+  {
+   "id": "S2.1.p2",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "As illustrated in Fig 1, MRBench connects four elements: input data, controlled experiments, model inference, and evaluation. MRBench supports MRI data from different sources and with different dimensions. In this work, the framework primarily investigates multi-coil cardiac cine MRI. The controlled experiments introduce representative variations that may affect reconstruction in practice. These variations are grouped into three categories: acquisition conditions, signal fidelity, and data domain generalization, which will be introduced in detail in Section 2.3.",
+   "zh": "如图 1 所示，MRBench 把四个要素连接起来：输入数据、受控实验、模型推理与评估。MRBench 支持来自不同来源、具有不同维度的 MRI 数据。本文中，框架主要考察多线圈心脏电影 MRI。受控实验引入的，是实际中可能影响重建的代表性变化。这些变化被分为三类：采集条件、信号保真度与数据域泛化，将在 2.3 节详述。"
+  },
+  {
+   "id": "S2.1.p3",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "All reconstructions are performed using pretrained foundation models without any additional training or fine-tuning. This setup reflects a practical clinical workflow in which existing foundation models are directly applied to acquired data. MRBench currently includes RAM (Terris et al., 2025), SDUM (Wang et al., 2026), and CardioMM (Wang et al., 2025a). Each model is integrated through a model-specific adapter that converts the MRBench data format into the inputs required by the inference pipeline. Reconstruction outputs are subsequently evaluated using qualitative and quantitative measures. These results are used to characterize the operating boundaries and potential failure modes of each foundation model, providing insight into its transferability to routine clinical practice. To facilitate comparison across models and experimental conditions, MRBench provides an interactive dashboard for visualizing and exploring the benchmark results.",
+   "zh": "所有重建都用预训练基础模型完成，不做任何额外训练或微调。这一设定对应一种实际临床工作流：把已有基础模型直接用于采集到的数据。MRBench 目前包含 RAM (Terris et al., 2025)、SDUM (Wang et al., 2026) 与 CardioMM (Wang et al., 2025a)。每个模型都通过一个模型专属适配器接入，把 MRBench 的数据格式转换成其推理流程所需的输入。随后用定性与定量指标评估重建输出。这些结果用于刻画各基础模型的工作边界与潜在失效模式，从而判断它向常规临床迁移的可能性。为便于跨模型、跨实验条件比较，MRBench 提供一个交互式看板，用来可视化并探索基准结果。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "section": "S2.1",
+   "num": 1,
+   "en": "Figure 1. Overview of the MRBench framework. (a) Support for diverse MRI datasets, with a primary focus in this work on cardiac cine MRI. (b) Controlled experimental designs for assessing acquisition conditions, signal fidelity, and domain generalization. (c) Standardized benchmark that investigates three pretrained MRI reconstruction models (RAM, SDUM, and CardioMM) through model-specific adapters, standardized data interfaces, and a unified inference pipeline. (d) Qualitative and quantitative evaluation (NRMSE, PSNR, and SSIM), with an interactive dashboard for visualizing reconstruction performance and inference failures across experimental conditions.",
+   "zh": "图 1：MRBench 框架总览。(a) 支持多样的 MRI 数据集，本文以心脏电影 MRI 为主。(b) 用于评估采集条件、信号保真度与域泛化的受控实验设计。(c) 标准化基准：通过模型专属适配器、标准化数据接口与统一推理流程，考察三个预训练 MRI 重建模型（RAM、SDUM、CardioMM)。(d) 定性与定量评估（NRMSE、PSNR、SSIM），并用交互式看板可视化各实验条件下的重建性能与推理失败。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2. Evaluated foundation models",
+   "zh": "2.2. 被评测的基础模型"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "MRBench currently integrates three foundation models for reconstruction: Reconstruct Anything Model (RAM) (Terris et al., 2025), Scalable Deep Unrolled Model (SDUM) (Wang et al., 2026), and CardioMM (Wang et al., 2025a). The three models were selected because they represent different scopes and strategies for achieving reconstruction generalization in CMR. RAM was developed for multiple inverse problems, whereas SDUM and CardioMM focus on reconstructions within CMR. Table 2 summarizes the key characteristics of each model.",
+   "zh": "MRBench 目前集成了三个重建基础模型：Reconstruct Anything Model (RAM) (Terris et al., 2025)、Scalable Deep Unrolled Model (SDUM) (Wang et al., 2026) 与 CardioMM (Wang et al., 2025a)。选这三个模型，是因为它们代表了在 CMR 中实现重建泛化的不同范围与不同策略：RAM 面向多种逆问题，SDUM 与 CardioMM 则聚焦 CMR 之内的重建。表 2 汇总了三者的关键特征。"
+  },
+  {
+   "id": "S2.2.p2",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "RAM is a general reconstruction model for solving diverse inverse problems, including MRI, computed tomography (CT), deblurring, inpainting, and super-resolution (Terris et al., 2025). Its MRI training data were derived from the multi-coil fastMRI brain dataset (Zbontar et al., 2018), which were converted into single-coil images using virtual coil combination. MRI reconstruction with 4x and 8x Cartesian undersampling masks was included in the training. For inference, RAM requires undersampled k-space together with the corresponding forward operator. For multi-coil MRI, this operator is defined by the undersampling mask and coil sensitivity maps.",
+   "zh": "RAM 是一个通用重建模型，用于求解包括 MRI、计算机断层成像（CT)、去模糊、修复与超分辨在内的多种逆问题 (Terris et al., 2025)。它的 MRI 训练数据来自多线圈 fastMRI 脑数据集 (Zbontar et al., 2018），并用虚拟线圈合并转成了单线圈图像。训练中包含 4× 与 8× 笛卡尔欠采样掩膜下的 MRI 重建。推理时，RAM 需要欠采样 k 空间以及对应的前向算子；对多线圈 MRI，该算子由欠采样掩膜与线圈敏感度图定义。"
+  },
+  {
+   "id": "S2.2.p3",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "SDUM was developed for universal cardiac MRI reconstruction (Wang et al., 2026). Its training data includes CMRxRecon2024 and CMRxRecon2025 datasets (Wang et al., 2025b; Xu, 2025), covering a broad range of CMR applications (e.g., cine, T1/T2 mapping, LGE, perfusion, and flow imaging), sampling patterns, and acceleration factors. Note that a brain-specific SDUM was additionally trained on fastMRI brain data, which was not included for this analysis in MRBench. Three released model sizes (“Small”, “Base”, and “Large”) are supported in MRBench and can be selected directly for inference through the model configuration. SDUM estimates coil sensitivity maps internally and therefore does not require them to be provided by the user. In addition to the undersampled k-space and sampling mask, inference requires acquisition information describing the sampling pattern, nominal acceleration factor, and acquisition type (e.g., “uniform”, “8”, “cine”).",
+   "zh": "SDUM 面向通用心脏 MRI 重建 (Wang et al., 2026)。其训练数据包括 CMRxRecon2024 与 CMRxRecon2025 数据集 (Wang et al., 2025b; Xu, 2025），覆盖范围很广的 CMR 应用（如 cine、T1/T2 mapping、LGE、灌注与血流成像)、采样模式与加速倍数。需要注意，另有一个在 fastMRI 脑数据上训练的脑专用 SDUM，本文分析不包含它。MRBench 支持已发布的三个模型尺寸（「Small」「Base」「Large」），可通过模型配置直接选用推理。SDUM 在内部估计线圈敏感度图，因此不需要用户提供。除欠采样 k 空间与采样掩膜外，推理还需要描述采样模式、标称加速倍数与采集类型（例如「uniform」「8」「cine」）的采集信息。"
+  },
+  {
+   "id": "S2.2.p4",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "CardioMM (Wang et al., 2025a) is a reconstruction foundation model for fast multimodal CMR imaging and analysis. It was developed using MMCMR-427K, a large-scale multi-population, multi-disease, multi-center, multi-vendor, and multimodal CMR database. Similar to SDUM, CardioMM estimates coil sensitivity maps internally. In addition to the undersampled k-space and undersampling mask, CardioMM requires two text prompts for reconstruction: an undersampling prompt specifying the sampling pattern and acceleration factor (e.g., “Undersampling: 8x uniform.”), and a metadata prompt describing the age group, field strength, scanner vendor, and imaging modality (e.g., “Adult cardiac MRI reconstruction. Vendor: 1.5T, Siemens, Aera. Modality: cine, short-axis.”).",
+   "zh": "CardioMM (Wang et al., 2025a) 是一个面向快速多模态 CMR 成像与分析的重建基础模型。它基于 MMCMR-427K 开发，这是一个大规模、跨人群、跨疾病、跨中心、跨厂商、多模态的 CMR 数据库。与 SDUM 类似，CardioMM 也在内部估计线圈敏感度图。除欠采样 k 空间与欠采样掩膜外，CardioMM 重建还需要两段文本提示：一是欠采样提示，说明采样模式与加速倍数（如「Undersampling: 8× uniform.」）；二是元数据提示，说明年龄段、场强、扫描仪厂商与成像模态（如「Adult cardiac MRI reconstruction. Vendor: 1.5T, Siemens, Aera. Modality: cine, short-axis.」)。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "section": "S2.2",
+   "num": 2,
+   "en": "Table 2. Development domains, acquisition exposure, and inference assumptions of the evaluated reconstruction foundation models.",
+   "zh": "表 2：被评测重建基础模型的开发域、采集暴露与推理假设。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "2.3. Controlled experiment designs",
+   "zh": "2.3. 受控实验设计"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "This section describes the controlled experiments supported in MRBench together with the investigated parameter ranges in this work. The experiments are designed to simulate variations and perturbations that may arise in scientific and clinical practice and are organized into three groups: acquisition conditions, signal fidelity, and domain generalization.",
+   "zh": "本节介绍 MRBench 支持的受控实验，以及本文实际考察的参数范围。实验旨在模拟科研与临床实践中可能出现的变化与扰动，分为三组：采集条件、信号保真度与域泛化。"
+  },
+  {
+   "id": "S2.3.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3.1",
+   "en": "2.3.1. Acquisition conditions",
+   "zh": "2.3.1. 采集条件"
+  },
+  {
+   "id": "S2.3.1.p1",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Acceleration factor. MRBench supports testing with flexible acceleration factors. To evaluate model robustness to increasing undersampling severity, we evaluated acceleration factors of R=8/16/24. The specified R represents the nominal acceleration. For sampling patterns that include fully-sampled autocalibration signal (ACS) data, the resulting net acceleration factor R_net can be lower because of the additional acquired ACS samples. For models requiring acceleration information in text, the acceleration factor refers to the nominal acceleration.",
+   "zh": "加速倍数。MRBench 支持灵活设定加速倍数进行测试。为评估模型对欠采样严重程度上升的鲁棒性，我们考察了 R = 8/16/24 三个加速倍数。所指定的 R 是标称加速倍数。对于含全采样自校准信号（ACS）区域的采样模式，由于额外采集了 ACS 样本，实际得到的净加速倍数 R_net 可能更低。对需要在文本中提供加速信息的模型，所指的加速倍数是标称值。"
+  },
+  {
+   "id": "S2.3.1.p2",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Sampling pattern. MRBench can generate different sampling masks, including 1D/2D masks for static imaging and k-t sampling masks for dynamic imaging. It also supports user-provided masks. In this study, we mainly evaluated three dynamic sampling patterns: kt-uniform, kt-Gaussian, and kt-radial. The kt-radial pattern is pseudo-radial sampling, in which radial spokes are rasterized onto a Cartesian k-space grid. Since SDUM and CardioMM require the nominal acceleration factor R as an input, we generated the sampling masks using the same nominal R across different sampling patterns. As described above, differences in ACS coverage can result in different net acceleration factors R_net.",
+   "zh": "采样模式。MRBench 能生成不同的采样掩膜，包括用于静态成像的 1D/2D 掩膜与用于动态成像的 k-t 采样掩膜，也支持用户自带掩膜。本研究中主要评估三种动态采样模式：kt-uniform、kt-Gaussian 与 kt-radial。其中 kt-radial 是伪径向采样：把径向辐条栅格化到笛卡尔 k 空间网格上。由于 SDUM 与 CardioMM 需要把标称加速倍数 R 作为输入，我们在不同采样模式下用同一个标称 R 生成掩膜。如上所述，ACS 覆盖的差异会导致不同的净加速倍数 R_net。"
+  },
+  {
+   "id": "S2.3.1.p3",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "ACS dependence. MRBench allows the size of the fully-sampled ACS to be specified independently of the sampling pattern, and also supports sampling masks without a fully-sampled ACS region, such as VISTA(Ahmad et al., 2015). Since SDUM and CardioMM rely on ACS data for internal coil sensitivity estimation, we progressively reduced the ACS size to evaluate this dependence: n_calib = 20, 15, 10, 5, 1 center lines. We used kt-uniform Cartesian sampling and adjusted the spacing between k-space lines for each ACS size to keep a similar net acceleration factor, R_net ≈ 6. In addition, we tested model compatibility with VISTA sampling, and repeated the reconstruction after adding a fully-sampled ACS region (n_calib = 20 lines) to the same VISTA mask for comparison.",
+   "zh": "ACS 依赖。MRBench 允许全采样 ACS 的尺寸独立于采样模式来设定，也支持不含全采样 ACS 区域的采样掩膜，例如 VISTA(Ahmad et al., 2015)。由于 SDUM 与 CardioMM 依赖 ACS 数据在内部估计线圈敏感度，我们逐步缩小 ACS 尺寸来评估这种依赖：n_calib = 20、15、10、5、1 条中心行。我们使用 kt-uniform 笛卡尔采样，并针对每个 ACS 尺寸调整 k 空间行间距，使净加速倍数大致保持 R_net ≈ 6。此外，我们测试了模型对 VISTA 采样的兼容性，并在同一个 VISTA 掩膜上补入全采样 ACS 区域（n_calib = 20 行）后重复重建，用于对比。"
+  },
+  {
+   "id": "S2.3.1.p4",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Noise. During acquisition, the measured k-space signal is corrupted by thermal noise, mainly from random fluctuations of charges in the patient's conductive tissue and, to a lesser extent, from the receiver coils and preamplifiers. This noise is well modeled as additive, zero-mean, white Gaussian noise in the real and imaginary channels of the retrospectively undersampled multi-coil k-space (Ekanayake et al., 2025; Virtue and Lustig, 2017). To evaluate model robustness to measurement noise, we defined the noise standard deviation σ_c for an undersampled measurement y_0 and a target SNR s [dB] as follows:",
+   "zh": "噪声。采集过程中，测得的 k 空间信号会被热噪声污染，其来源主要是患者导电组织中电荷的随机涨落，接收线圈与前置放大器贡献较小。对回顾性欠采样的多线圈 k 空间，其虚实两个通道上的这种噪声可以被很好地建模为加性、零均值、白高斯噪声 (Ekanayake et al., 2025; Virtue and Lustig, 2017)。为评估模型对测量噪声的鲁棒性，我们针对欠采样测量 y_0 与目标信噪比 s [dB] 定义噪声标准差 σ_c 如下："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "S2.3.1",
+   "latex": "\\sigma_c = \\sqrt{\\frac{1}{N}\\sum_{i\\in\\Omega}|y_{0,i}|^2}\\;10^{-s/20}",
+   "en": "\\sigma_c =\\sqrt{\\frac{1}{N}\\sum_{i\\in\\Omega}|y_{0,i}|^2} 10^{-s/20},  (1)",
+   "zh": "噪声标准差 = 已采样 k 空间样本的均方根幅度 × $10^{-s/20}$。",
+   "note": "第一项 $\\sqrt{\\frac{1}{N}\\sum_{i\\in\\Omega}|y_{0,i}|^2}$ 是已采集样本的平均信号幅度（$\\Omega$ 是所有已采位置，$N=|\\Omega|$）；第二项 $10^{-s/20}$ 把目标信噪比 $s$ 从 dB 换成幅度比。两者相乘，就得到与信号同尺度的噪声标准差——信号越强、目标 SNR 越低，注入的噪声越大。",
+   "aliases": [
+    "eq1"
+   ]
+  },
+  {
+   "id": "S2.3.1.p5",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "where Ω denotes the set of acquired k-space locations across all dimensions, and N=|Ω| is the total number of acquired samples. Independent complex Gaussian noise is then generated as:",
+   "zh": "其中 Ω 表示所有维度上已采集 k 空间位置的集合，N = |Ω| 是已采集样本总数。随后按如下方式生成独立的复高斯噪声："
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "num": 2,
+   "section": "S2.3.1",
+   "latex": "n_i=\\frac{\\sigma_c}{\\sqrt{2}}(u_i+\\mathrm{j}v_i),\\qquad u_i,v_i\\overset{\\mathrm{iid}}{\\sim}\\mathcal{N}(0,1)",
+   "en": "n_i=\\frac{\\sigma_c}{\\sqrt{2}}(u_i+\\mathrm{j}v_i),\\qquad u_i,v_i \\overset{\\mathrm{iid}}{\\sim}\\mathcal{N}(0,1),  (2)",
+   "zh": "第 $i$ 个采样点的复噪声：实部与虚部各取独立标准正态变量，幅度缩放为 $\\sigma_c/\\sqrt{2}$。",
+   "note": "$\\sigma_c/\\sqrt{2}$ 这个因子保证复噪声的总方差恰好是 $\\sigma_c^2$：实部与虚部各占一半。$u_i,v_i$ 独立同分布取标准正态，因此 $n_i$ 是圆对称复高斯噪声，其相位均匀、幅度服从瑞利分布。",
+   "aliases": [
+    "eq2"
+   ]
+  },
+  {
+   "id": "S2.3.1.p6",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "where i is an entry in Ω, j denotes the imaginary unit, u_i and v_i are independent standard normal random variables generating the real and imaginary noise components, and E|n_i|^2=σ_c^2. Noise was added only to the sampled k-space locations. We evaluated target measurement SNRs of 35, 30, and 25 dB, with lower SNR corresponding to higher measurement noise during acquisition.",
+   "zh": "其中 i 是 Ω 中的一个元素，j 是虚数单位，u_i 与 v_i 是生成噪声实部与虚部的独立标准正态随机变量，且 E|n_i|² = σ_c²。噪声只加在已采样的 k 空间位置上。我们考察了 35、30、25 dB 三个目标测量信噪比，SNR 越低对应采集时测量噪声越大。"
+  },
+  {
+   "id": "S2.3.1.p7",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Motion. In gated, segmented acquisitions, residual respiratory motion from incomplete breath-holds, heart-rate variability and bulk motion cause inconsistencies between k-space segments of the same cardiac phase. The binned data therefore violate the quasi-periodicity assumption, which leads to residual aliasing and temporal blurring. In this work, we simulated two representative motion sources: cardiac mistriggering and respiratory motion.",
+   "zh": "运动。在门控、分段采集中，屏气不彻底带来的残余呼吸运动、心率变异以及整体运动，会造成同一心动相位的 k 空间分段之间不一致。分箱后的数据因此违反准周期性假设，导致残余混叠与时间模糊。本文模拟了两类代表性运动来源：心脏触发错误与呼吸运动。"
+  },
+  {
+   "id": "S2.3.1.p8",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "To simulate cardiac phase inconsistencies, we model electrocardiogram (ECG) mistriggering, in which k-space data acquired at one cardiac phase are assigned to a different phase because of erroneous trigger detection. We hence randomly selected a fraction f of the sampled phase-encoding lines in each slice and cardiac phase, and replaced them with the corresponding k_y lines from a different randomly selected cardiac phase. We evaluated fractions f = 0, 0.1, 0.2, 0.3, with f = 0 representing no added motion.",
+   "zh": "为模拟心脏相位不一致，我们对心电图（ECG）触发错误建模：由于触发检测出错，在某一心动相位采集的 k 空间数据被归到了另一个相位。具体做法是，在每层、每个心动相位中随机抽取已采样相位编码行的一个比例 f，用另一随机选取的心动相位中对应的 k_y 行替换它们。我们考察 f = 0、0.1、0.2、0.3，其中 f = 0 表示不加入运动。"
+  },
+  {
+   "id": "S2.3.1.p9",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Cardiac cine MRI is commonly acquired as a stack of 2D slices, with each slice (or a small group of slices) acquired in a separate breath-hold to minimize the impact of respiratory motion. However, imperfect breath-holding or diaphragmatic drift can still displace the heart within a breath-hold, potentially causing k-space lines to be collected at different respiratory positions (Larson et al., 2005). In our cardiac cine acquisition, x is the frequency-encoding direction, oriented superior-inferior, whereas y denotes the phase-encoding direction, oriented anterior-posterior. Without loss of generality, we modeled respiratory motion as an in-plane translation along the x direction, with the displacement varying sinusoidally across phase-encoding k_y lines. The displacement assigned to the i-th k_y line was:",
+   "zh": "心脏电影 MRI 通常按 2D 层堆栈采集，每层（或一小组层）在一次单独的屏气中采完，以尽量减小呼吸运动的影响。但屏气不完美或膈肌漂移，仍可能在一次屏气内使心脏发生位移，从而使 k 空间行在不同呼吸位置上被采集 (Larson et al., 2005)。在我们的心脏电影采集中，x 是频率编码方向（头脚方向），y 是相位编码方向（前后方向)。不失一般性，我们把呼吸运动建模为沿 x 方向的平面内平移，位移随相位编码行 k_y 呈正弦变化。赋给第 i 条 k_y 行的位移为："
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "num": 3,
+   "section": "S2.3.1",
+   "latex": "\\Delta_x(i)=A\\sin\\left(2\\pi q\\frac{i}{N_y}\\right)",
+   "en": "\\Delta_x(i)=A\\sin\\left(2\\pi q\\frac{i}{N_y}\\right),  (3)",
+   "zh": "第 $i$ 条相位编码行的位移：幅度 $A$、沿 $k_y$ 方向走 $q=4$ 个正弦周期。",
+   "note": "$A$ 是以像素为单位的最大位移；$i/N_y$ 把行号归一化到 $[0,1)$；$q=4$ 表示整个 $k_y$ 网格上铺四个正弦周期。因此相邻行之间的位移是平滑变化的，模拟的是呼吸造成的缓慢空间位移，而非逐行独立的抖动。",
+   "aliases": [
+    "eq3"
+   ]
+  },
+  {
+   "id": "S2.3.1.p10",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "where i denotes the index of k_y lines, N_y is the total number of k_y lines, A is the maximum displacement in pixels, and q=4 specifies the number of sinusoidal cycles across the full k_y grid. The translation was implemented in k-space through the corresponding phase modulation along k_x and for various phase-encodings k_y:",
+   "zh": "其中 i 是 k_y 行的索引，N_y 是 k_y 行总数，A 是以像素为单位的最大位移，q = 4 指定整个 k_y 网格上的正弦周期数。该平移是在 k 空间里、通过对不同相位编码 k_y 沿 k_x 施加相应的相位调制来实现的："
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "num": 4,
+   "section": "S2.3.1",
+   "latex": "\\tilde{K}_{z,t}(\\nu_x,i,c)=K_{z,t}(\\nu_x,i,c)\\exp\\left[-2\\pi\\mathrm{j}\\nu_x\\Delta_x(i)\\right]",
+   "en": "\\tilde{K} _{z,t}(\\nu_x,i,c)=K_{z,t}(\\nu_x,i,c)\\exp\\left[-2\\pi\\mathrm{j}\\nu_x\\Delta_x(i)\\right],  (4)",
+   "zh": "k 空间实现：图像域平移 $\\Delta_x$ 等价于沿 $k_x$ 乘一个线性相位。",
+   "note": "这是傅里叶平移定理：图像域把整幅图沿 $x$ 移动 $\\Delta_x$ 个像素，在 k 空间就等价于给每条读出线乘上 $e^{-2\\pi\\mathrm{j}\\nu_x\\Delta_x(i)}$，其中 $\\nu_x$ 是以「周期/像素」为单位的中心化空间频率。所以作者不需要真的搬动图像，只改相位。",
+   "aliases": [
+    "eq4"
+   ]
+  },
+  {
+   "id": "S2.3.1.p11",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "where z, t, c denote the slice, cardiac phase, and coil, respectively; ν_x denotes the centered spatial frequency along k_x, expressed in cycles per pixel. We evaluated displacement amplitudes of A = 0, 2, 5, 10 pixels, with A = 0 corresponding to no added respiratory motion.",
+   "zh": "其中 z、t、c 分别表示层、心动相位与线圈；ν_x 是沿 k_x 的中心化空间频率，以「周期/像素」为单位。我们考察位移幅度 A = 0、2、5、10 像素，其中 A = 0 对应不加入呼吸运动。"
+  },
+  {
+   "id": "S2.3.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3.2",
+   "en": "2.3.2. Signal fidelity",
+   "zh": "2.3.2. 信号保真度"
+  },
+  {
+   "id": "S2.3.2.p1",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "Global scaling. The numerical scale of MRI measurements can vary across datasets and preprocessing pipelines. To evaluate the sensitivity to the input scale range, we scaled the input k-space data globally by a constant factor α:",
+   "zh": "全局缩放。MRI 测量的数值尺度会随数据集与预处理流程而变化。为评估模型对输入尺度范围的敏感性，我们把输入 k 空间数据整体乘上一个常数因子 α："
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "num": 5,
+   "section": "S2.3.2",
+   "latex": "\\widetilde{y}=\\alpha y",
+   "en": "\\widetilde{y}=\\alpha y,  (5)",
+   "zh": "整体缩放：输入 k 空间乘以常数 $\\alpha$，形状不变。",
+   "note": "这是最朴素的一种扰动：不改掩膜、不加噪声，只把整份测量按比例放大或缩小。它检验的是模型内部是否依赖某个绝对数值范围——如果模型里存在固定阈值的归一化或重标定，这一项就会暴露出来。",
+   "aliases": [
+    "eq5"
+   ]
+  },
+  {
+   "id": "S2.3.2.p2",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "where y is the original k-space and α denotes the global scaling factor. Five scaling factors were tested: α = 0.01, 0.1, 1, 10, 100, with α = 1 representing the original signal.",
+   "zh": "其中 y 是原始 k 空间，α 是全局缩放因子。共测试五个缩放因子：α = 0.01、0.1、1、10、100，α = 1 表示原始信号。"
+  },
+  {
+   "id": "S2.3.2.p3",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "Magnitude-derived synthetic k-space. MRI datasets are sometimes only available as magnitude images, from which synthetic k-space under a zero-phase assumption may be generated. Hence, the resulting non-zero phase in k-space does not reflect the true k-space phase information. To evaluate model sensitivity to this difference, we generated synthetic k-space from the magnitude of the reference image.",
+   "zh": "由幅度图导出的合成 k 空间。有时 MRI 数据集只提供幅度图，于是只能在「相位为零」的假设下生成合成 k 空间。此时 k 空间中出现的非零相位并不反映真实的 k 空间相位信息。为评估模型对这一点差异的敏感性，我们由参考图像的幅度生成合成 k 空间。"
+  },
+  {
+   "id": "S2.3.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S2.3.3",
+   "en": "2.3.3. Domain generalization",
+   "zh": "2.3.3. 域泛化"
+  },
+  {
+   "id": "S2.3.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3.3",
+   "en": "In- and out-of-domain (OOD) behavior was evaluated across data sources, cardiac views, and imaging anatomies. In this study, in-domain refers to imaging characteristics consistent with the model's training data, while OOD refers to imaging characteristics not encountered during training, such as unseen anatomies or data from a different center. We tested all three models on in-house short-axis cardiac cine MRI, CMRxRecon 2024 cine data including short-axis and long-axis (2-chamber, 3-chamber, and 4-chamber) views (Wang et al., 2025b), and multi-coil fastMRI brain and knee data (Zbontar et al., 2018). These datasets represented different degrees of domain shift for each model. For RAM, cardiac cine and fastMRI knee data represented unseen anatomies, while multi-coil fastMRI brain shared the training anatomy but differed from the single-coil data used during training. For SDUM and CardioMM, brain and knee were out-of-domain anatomies, whereas the in-house cine data belonged to the familiar cardiac imaging domain but were acquired from a different center.",
+   "zh": "我们从数据来源、心脏切面与成像解剖三个方向评估域内与域外（OOD）表现。本研究中，域内指与模型训练数据一致的成像特征，域外指训练中未遇到过的成像特征，例如未见的解剖部位或来自不同中心的数据。我们在自建短轴心脏电影 MRI、CMRxRecon 2024 cine 数据（含短轴与长轴 2 腔、3 腔、4 腔切面)(Wang et al., 2025b) 以及多线圈 fastMRI 脑与膝数据 (Zbontar et al., 2018) 上测试了全部三个模型。这些数据集对每个模型代表的域偏移程度各不相同。对 RAM 而言，心脏电影与 fastMRI 膝数据属于未见解剖，而多线圈 fastMRI 脑虽与训练解剖相同，却与训练时用的单线圈数据不同。对 SDUM 与 CardioMM 而言，脑与膝属于域外解剖，自建 cine 数据虽属于熟悉的心脏成像域，却来自不同中心。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.4",
+   "en": "2.4. Datasets",
+   "zh": "2.4. 数据集"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "For evaluation, we used a combination of in-house data and publicly available datasets: CMRxRecon (Wang et al., 2025b) and fastMRI (Zbontar et al., 2018). The in-house 2D cardiac cine MRI includes 65 patients (demographic characteristics in Table 1), acquired on a 1.5T scanner (MAGNETOM Aera, Siemens Healthineers, Erlangen, Germany) using a balanced steady-state free precession (bSSFP) sequence. Short-axis cine images covering the left ventricle were acquired under multiple breath-holds. The imaging parameters were TE / TR = 1.06 / 2.12 ms, flip angle = 52°, bandwidth = 915 Hz/px, spatial resolution = 1.9 × 1.9 mm², slice thickness = 8 mm, and temporal resolution = 40 ms. Each cine series contained 25 cardiac phases. The study was approved by the Ethik-Kommission an der Medizinischen Fakultät der Eberhard-Karls-Universität und am Universitätsklinikum Tübingen (approval no. 426/2021BO1), and written informed consent was obtained from all participants.",
+   "zh": "评测使用自建数据与公开数据集的组合：CMRxRecon (Wang et al., 2025b) 与 fastMRI (Zbontar et al., 2018)。自建 2D 心脏电影 MRI 包含 65 名患者（人口学特征见表 1），在 1.5T 扫描仪（MAGNETOM Aera，Siemens Healthineers，德国埃尔朗根）上用平衡稳态自由进动（bSSFP）序列采集。覆盖左心室的短轴电影图像在多次屏气下采集。成像参数为 TE / TR = 1.06 / 2.12 ms，翻转角 52°，带宽 915 Hz/px，空间分辨率 1.9 × 1.9 mm²，层厚 8 mm，时间分辨率 40 ms。每个电影序列包含 25 个心动相位。本研究经 Eberhard-Karls-Universität 医学院与 Tübingen 大学医院伦理委员会批准（批件号 426/2021BO1），所有受试者均签署书面知情同意。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "section": "S2.4",
+   "num": 1,
+   "en": "Table 1. Demographic characteristics of the in-house cardiac cine study cohort.",
+   "zh": "表 1：自建心脏电影研究队列的人口学特征。"
+  },
+  {
+   "id": "S2.4.p2",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "Coil sensitivity maps were estimated from 24 central k-space calibration lines using ESPIRiT (Uecker et al., 2014) and compressed to 15 channels using the Berkeley Advanced Reconstruction Toolbox (BART) (Uecker et al., 2015). These sensitivity maps were provided only to reconstruction models that require external coil sensitivity information, such as RAM.",
+   "zh": "线圈敏感度图由 24 条中心 k 空间校准行用 ESPIRiT (Uecker et al., 2014) 估计，再用 Berkeley Advanced Reconstruction Toolbox(BART)(Uecker et al., 2015) 压缩到 15 个通道。这些敏感度图只提供给需要外部线圈敏感度信息的重建模型，例如 RAM。"
+  },
+  {
+   "id": "S2.4.p3",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "The selected CMRxRecon 2024 data were acquired in short-axis and long-axis using a bSSFP sequence on a 3T Siemens MAGNETOM Vida scanner. The fastMRI knee example shown in the results was acquired using a coronal proton density-weighted turbo spin echo (TSE) sequence with fat suppression on a 3T Siemens MAGNETOM Prisma fit scanner, and the brain example was acquired using an axial fluid-attenuated inversion recovery (FLAIR) turbo spin-echo sequence on a 3T Siemens MAGNETOM Skyra scanner. For these publicly available datasets, the coil sensitivity maps required by RAM were estimated from 20 central k-space calibration lines using ESPIRiT (Uecker et al., 2014). This sensitivity map estimation method is also available as a configurable option offered by MRBench.",
+   "zh": "所选 CMRxRecon 2024 数据在 3T Siemens MAGNETOM Vida 扫描仪上用 bSSFP 序列采集，覆盖短轴与长轴。结果中展示的 fastMRI 膝示例，是在 3T Siemens MAGNETOM Prisma fit 扫描仪上用冠状位质子密度加权、带脂肪抑制的快速自旋回波（TSE）序列采集；脑示例则是在 3T Siemens MAGNETOM Skyra 扫描仪上用轴位液体衰减反转恢复（FLAIR）快速自旋回波序列采集。对这些公开数据集，RAM 所需的线圈敏感度图由 20 条中心 k 空间校准行用 ESPIRiT (Uecker et al., 2014) 估计。该方法也作为 MRBench 提供的一个可配置选项。"
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.5",
+   "en": "2.5. Evaluation metrics",
+   "zh": "2.5. 评估指标"
+  },
+  {
+   "id": "S2.5.p1",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "Reconstruction quality was evaluated using normalized root mean squared error (NRMSE), peak signal-to-noise ratio (PSNR), and structural similarity index measure (SSIM). NRMSE was normalized by the L2 norm of the reference image, while PSNR and SSIM used a fixed data range of 1. SSIM was calculated using a 7 × 7 window with uniform weights. Before metric calculation, the reconstructed and reference cine data were converted to magnitude images and independently normalized by their respective 99.5th percentile intensities without clipping values above 1. Metrics were calculated for each 2D frame and were equally averaged to obtain one value per subject. Cohort-level distributions were summarized using these subject-level metrics.",
+   "zh": "重建质量用归一化均方根误差（NRMSE)、峰值信噪比（PSNR）与结构相似性（SSIM）评估。NRMSE 以参考图像的 L2 范数归一化；PSNR 与 SSIM 使用固定数据范围 1。SSIM 用 7 × 7 窗口、均匀权重计算。计算指标之前，重建与参考的电影数据先转成幅度图，并各自按自身的 99.5 百分位强度独立归一化，不对超过 1 的值做截断。指标逐 2D 帧计算，再等权平均得到每个受试者的一个值。队列层面的分布用这些受试者级指标汇总。"
+  },
+  {
+   "id": "S2.6-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.6",
+   "en": "2.6. Implementation details",
+   "zh": "2.6. 实现细节"
+  },
+  {
+   "id": "S2.6.p1",
+   "kind": "paragraph",
+   "section": "S2.6",
+   "en": "All three models were evaluated in MRBench using pretrained weights without task-specific fine-tuning. All RAM results reported in this study were obtained using the RAM implementation in DeepInverse 0.3.5 (Tachella et al., 2025). Since RAM is designed for 2D images, each slice and cardiac phase of the cine MRI was reconstructed independently. SDUM provides three model variants of increasing capacity: “Small”, “Base”, and “Large” (Wang et al., 2026). We used the “Base” variant for all results reported in this study to balance reconstruction performance and computational efficiency. All three variants are incorporated into MRBench and can be selected through the model configuration. Similar to RAM, CardioMM also performs 2D reconstruction for each slice and cardiac phase independently. For SDUM and CardioMM, the required sampling and acquisition information was provided as additional inputs following their original implementations.",
+   "zh": "三个模型均以预训练权重在 MRBench 中评测，不做任务特定微调。本文报告的所有 RAM 结果，均使用 DeepInverse 0.3.5 (Tachella et al., 2025) 中的 RAM 实现。由于 RAM 面向 2D 图像设计，电影 MRI 的每一层、每个心动相位都是独立重建的。SDUM 提供三个容量递增的变体：「Small」「Base」「Large」(Wang et al., 2026)。为在重建性能与计算效率间取得平衡，本文所有结果都使用「Base」变体。三个变体都已集成进 MRBench，可通过模型配置选用。与 RAM 类似，CardioMM 也对每一层、每个心动相位独立做 2D 重建。对 SDUM 与 CardioMM，所需的采样与采集信息按其原始实现作为额外输入提供。"
+  },
+  {
+   "id": "S2.6.p2",
+   "kind": "paragraph",
+   "section": "S2.6",
+   "en": "The MRBench repository and interactive dashboard are available at https://github.com/lab-midas/MRBench and https://lab-midas.github.io/MRBench/, respectively. Additional implementation details and results are available in the public dashboard.",
+   "zh": "MRBench 的代码仓库与交互式看板分别位于 https://github.com/lab-midas/MRBench 与 https://lab-midas.github.io/MRBench/。更多实现细节与结果见公开看板。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3. Results",
+   "zh": "3. 结果"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "3.1. Acceleration robustness",
+   "zh": "3.1. 加速鲁棒性"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "section": "S3.1",
+   "num": 2,
+   "en": "Figure 2. Reconstruction performance across different acceleration factors. (a) Raincloud plots showing NRMSE, PSNR, and SSIM for SDUM, CardioMM, and RAM across 65 patients from an in-house cardiac cine MRI dataset using kt-uniform undersampling at nominal acceleration factors of R=8, 16, and 24. The plots combine individual data points, distribution densities, and boxplots. (b) Representative results from one patient, including the fully-sampled reference, zero-filled reconstructions, and reconstructed images from the three models, along with their corresponding absolute error maps. The yellow lines in the x-y images indicate the corresponding y-t planes. Effective net acceleration factors (R_net) are indicated in parentheses above each reconstruction.",
+   "zh": "图 2：不同加速倍数下的重建性能。(a) 雨云图（raincloud plot）：自建心脏电影 MRI 数据、65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8、16、24 下，SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。图同时给出个体数据点、分布密度与箱线图。(b) 一名患者的代表性结果：全采样参考、补零重建，以及三个模型的重建图像与各自的绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。括号内标注实际净加速倍数 R_net。"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "As shown in Fig. 2, we evaluated reconstruction performance using kt-uniform undersampling at nominal acceleration factors of R=8, 16, 24. The same sampling mask was applied to all three models. We observed that all three models showed progressively decreased reconstruction quality as acceleration increased. SDUM showed the most pronounced change between R=8 and R=16, with mean SSIM decreasing from 0.932 to 0.861. At R=8, SDUM showed the best performance, with the lowest NRMSE and the highest PSNR and SSIM, but this advantage narrowed as acceleration increased. At R=24, SDUM retained a higher SSIM compared to CardioMM (0.848 vs. 0.818), but had a slightly higher NRMSE (0.163 vs. 0.155) and lower PSNR (28.8 vs. 29.0 dB).",
+   "zh": "如图 2 所示，我们在标称加速倍数 R = 8、16、24 下用 kt-uniform 欠采样评估重建性能，三个模型使用同一张采样掩膜。可以看到，随着加速倍数上升，三个模型的重建质量都在逐步下降。SDUM 在 R = 8 到 R = 16 之间的变化最明显，平均 SSIM 从 0.932 降到 0.861。在 R = 8 时 SDUM 表现最好，NRMSE 最低、PSNR 与 SSIM 最高，但这一优势随加速倍数上升而收窄。到 R = 24 时，SDUM 的 SSIM 仍高于 CardioMM(0.848 对 0.818），但 NRMSE 略高（0.163 对 0.155)、PSNR 略低（28.8 对 29.0 dB)。"
+  },
+  {
+   "id": "S3.1.p2",
+   "kind": "paragraph",
+   "section": "S3.1",
+   "en": "Qualitatively, Fig. 2(b) shows representative reconstructions from one patient with clinically diagnosed dilated cardiomyopathy and a dilated left ventricle. RAM exhibited overall blurring and loss of anatomical detail, whereas SDUM and CardioMM better preserved overall anatomy. However, residual artifacts became more apparent as acceleration increased. In the SDUM reconstruction at R=16, concentric residual artifacts were visible around the myocardial boundary. Fine anatomical structures such as papillary muscles also became blurrier in both SDUM and CardioMM reconstructions.",
+   "zh": "定性来看，图 2(b) 给出一名临床诊断为扩张型心肌病、左心室扩大的患者的代表性重建。RAM 整体偏模糊、丢失解剖细节；SDUM 与 CardioMM 对整体解剖的保持更好。但随着加速倍数上升，残余伪影变得更明显：在 R = 16 的 SDUM 重建中，心肌边界周围可以看到同心圆状的残余伪影；乳头肌这类细小解剖结构，在 SDUM 与 CardioMM 的重建中也变得更模糊。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "3.2. Sampling pattern sensitivity",
+   "zh": "3.2. 采样模式敏感性"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "section": "S3.2",
+   "num": 3,
+   "en": "Figure 3. Reconstruction performance across different sampling patterns. (a) Raincloud plots showing NRMSE, PSNR, and SSIM for SDUM, CardioMM, and RAM across 65 patients from an in-house cardiac cine MRI dataset, using kt-uniform, kt-Gaussian, and pseudo kt-radial undersampling for an investigated nominal acceleration factor of R=16. (b) Representative results from one patient, including the fully-sampled reference, zero-filled reconstructions, and reconstructed images from the three models, along with their corresponding absolute error maps. The yellow lines in the x-y images indicate the corresponding y-t planes. Effective net acceleration factors (R_net) are indicated in parentheses above each sampling pattern.",
+   "zh": "图 3：不同采样模式下的重建性能。(a) 雨云图：自建心脏电影 MRI 数据、65 名患者，在考察用的标称加速倍数 R = 16 下，kt-uniform、kt-Gaussian 与伪 kt-radial 欠采样下 SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。(b) 一名患者的代表性结果：全采样参考、补零重建，以及三个模型的重建与绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。括号内标注每种采样模式的实际净加速倍数 R_net。"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "Fig. 3 shows reconstruction results using kt-uniform, kt-Gaussian, and kt-radial undersampling, all with the same nominal acceleration factor of R=16. Across all models, kt-radial yielded the best quantitative results, despite having the highest effective acceleration R_net among the three patterns. SDUM was the most sensitive to changes in sampling pattern, with mean SSIM increasing from 0.866 with kt-uniform sampling to 0.924 with kt-Gaussian sampling and 0.963 with kt-radial sampling. CardioMM and RAM showed smaller differences between kt-uniform and kt-Gaussian sampling, while both still showed clear improvements with kt-radial sampling.",
+   "zh": "图 3 给出 kt-uniform、kt-Gaussian 与 kt-radial 三种欠采样下的重建结果，标称加速倍数统一为 R = 16。对三个模型来说，kt-radial 的定量结果都最好——尽管它的实际净加速倍数 R_net 在三种模式中最高。SDUM 对采样模式变化最敏感：平均 SSIM 从 kt-uniform 的 0.866 升到 kt-Gaussian 的 0.924、再到 kt-radial 的 0.963。CardioMM 与 RAM 在 kt-uniform 与 kt-Gaussian 之间的差异较小，但两者在 kt-radial 下也都有明显提升。"
+  },
+  {
+   "id": "S3.2.p2",
+   "kind": "paragraph",
+   "section": "S3.2",
+   "en": "The qualitative evaluation in Fig. 3(b) presented the reconstructions of a patient with a clinically reported intramyocardial mass suspicious for malignancy. The results showed the same sampling-dependent differences. With SDUM and CardioMM, kt-radial sampling enabled better reconstructions with reduced residual artifacts. RAM also improved with kt-radial sampling, although its reconstructions remained visibly blurred.",
+   "zh": "图 3(b) 的定性评估展示了一名临床报告为心肌内肿块、疑恶性的患者的重建结果，呈现出同样的采样依赖差异。在 SDUM 与 CardioMM 上，kt-radial 采样给出了更好的重建、残余伪影更少。RAM 在 kt-radial 下也有所改善，但重建结果仍明显偏模糊。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "3.3. ACS dependence",
+   "zh": "3.3. ACS 依赖"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "section": "S3.3",
+   "num": 4,
+   "en": "Figure 4. Reconstruction performance under different ACS conditions. (a) Controlled reduction of the fully-sampled autocalibration signal (ACS) region using kt-uniform undersampling. ACS sizes of n_calib = 20, 15, 10, 5, and 1 lines were evaluated (R_net ≈ 6). For each ACS size, the corresponding sampling mask and zero-filled reconstruction are shown together with the CardioMM, SDUM, and RAM reconstructions and their respective absolute error maps. (b) Reconstruction using VISTA sampling (R=8) and after adding a fully-sampled ACS region with n_calib = 20 lines. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 4：不同 ACS 条件下的重建性能。(a) 用 kt-uniform 欠采样对全采样自校准信号（ACS）区域做受控缩小，考察 n_calib = 20、15、10、5、1 行（R_net ≈ 6)。每个 ACS 尺寸下，给出对应的采样掩膜与补零重建，以及 CardioMM、SDUM、RAM 的重建和各自绝对误差图。(b) VISTA 采样（R = 8）下的重建，以及在同一个掩膜上补入 n_calib = 20 行全采样 ACS 区域之后的重建。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "S3.3.p1",
+   "kind": "paragraph",
+   "section": "S3.3",
+   "en": "Fig. 4 shows that reducing the fully-sampled ACS region has a clear impact on reconstruction performance. The effect is more pronounced for SDUM and CardioMM, both of which rely on the ACS region for their internal coil sensitivity estimation. At n_calib = 20 and 15 lines, CardioMM maintained relatively good reconstruction quality, whereas SDUM showed more variable behavior, with visible artifacts in the right ventricle already present at n_calib = 20 lines. When n_calib was reduced to 10 lines, degradation became clearer, and at n_calib = 5 lines, both models showed substantial degradation with noticeable residual artifacts. At n_calib = 1 line, CardioMM could no longer recover the overall cardiac anatomy, while SDUM failed during inference. Although RAM could perform reconstructions across all tested ACS sizes, the reconstructed image quality was poor. The images became increasingly blurred as the ACS region was reduced, with progressive loss of anatomical delineation.",
+   "zh": "图 4 表明，缩小全采样 ACS 区域会明显影响重建性能，而且对 SDUM 与 CardioMM 的影响更显著——两者都依赖 ACS 区域在内部估计线圈敏感度。在 n_calib = 20 与 15 行时，CardioMM 仍保持相对较好的重建质量；SDUM 的行为波动更大，即便 n_calib = 20 行，右心室里也已有可见伪影。当 n_calib 降到 10 行时，退化变得更清楚；到 n_calib = 5 行时，两个模型都出现明显退化与可见的残余伪影。n_calib = 1 行时，CardioMM 已无法恢复整体心脏解剖，而 SDUM 直接在推理阶段失败。RAM 虽然在所有测试的 ACS 尺寸下都能完成重建，但图像质量很差：随着 ACS 区域缩小，图像越来越模糊，解剖轮廓逐步丢失。"
+  },
+  {
+   "id": "S3.3.p2",
+   "kind": "paragraph",
+   "section": "S3.3",
+   "en": "This dependence on ACS size was further demonstrated using VISTA sampling, which does not contain a fully-sampled calibration region for each cardiac phase or slice (Fig. 4(b)). Under VISTA sampling (R=8), both SDUM and CardioMM failed during inference. RAM remained executable, but the resulting reconstruction was dominated by severe residual aliasing and was of limited diagnostic use. In contrast, when a fully-sampled ACS region was added to this VISTA mask, both SDUM and CardioMM were able to reconstruct images with markedly improved reconstruction quality. An appropriate calibration region hence not only affects reconstruction quality, but is also important for reliable inference. These findings show that current foundation models are very sensitive to the existence of a fully-sampled k-space center, i.e., to their sampling mask type seen during training.",
+   "zh": "这种对 ACS 尺寸的依赖，还用 VISTA 采样进一步演示了：VISTA 在每个心动相位或每层上都不含全采样校准区域（图 4(b))。在 VISTA 采样（R = 8）下，SDUM 与 CardioMM 都在推理阶段失败。RAM 仍能运行，但重建结果被严重的残余混叠主导，诊断价值有限。相反，给这张 VISTA 掩膜补入全采样 ACS 区域后，SDUM 与 CardioMM 都能重建出质量显著提高的图像。可见一个合适的校准区域不仅影响重建质量，也是可靠推理的前提。这些发现说明，当前基础模型对 k 空间中心是否存在全采样区域——也就是对训练时见过的采样掩膜类型——极为敏感。"
+  },
+  {
+   "id": "S3.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.4",
+   "en": "3.4. Noise robustness",
+   "zh": "3.4. 噪声鲁棒性"
+  },
+  {
+   "id": "S3.4.p1",
+   "kind": "paragraph",
+   "section": "S3.4",
+   "en": "The robustness of the three models to measurement noise is shown in Supplementary Fig. S1. SDUM was the most sensitive to changes in measurement SNR, with mean SSIM increasing from 0.85 at 25 dB to 0.92 at 35 dB. CardioMM showed smaller changes over the same range (mean SSIM from 0.83 to 0.87), while RAM remained comparatively stable at a mean SSIM of 0.82 but had lower overall reconstruction quality. Visual differences across the tested noise levels were subtle for all three models.",
+   "zh": "三个模型对测量噪声的鲁棒性见补充图 S1。SDUM 对测量 SNR 变化最敏感：平均 SSIM 从 25 dB 的 0.85 升到 35 dB 的 0.92。CardioMM 在同一区间的变化较小（平均 SSIM 从 0.83 到 0.87）；RAM 相对稳定，平均 SSIM 一直约 0.82，但整体重建质量更低。就目视而言，三个模型在测试的各噪声水平之间差异都很细微。"
+  },
+  {
+   "id": "S3.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.5",
+   "en": "3.5. Motion sensitivity",
+   "zh": "3.5. 运动敏感性"
+  },
+  {
+   "id": "S3.5.p1",
+   "kind": "paragraph",
+   "section": "S3.5",
+   "en": "Supplementary Fig. S2(a) shows the SSIM distributions of the reconstructed images at different mistriggering fractions. We observed a slight but consistent decline in reconstruction quality as the fraction of corrupted k-space lines increased. The representative qualitative results (Fig. S2(b)-(f)) show reconstructions from a patient with suspected acute myocarditis. The temporal effects of mistriggering were more obvious in the reconstructed y-t plane images. At mistriggering fractions of 0.2 and 0.3, SDUM and CardioMM still preserved the overall anatomy reasonably well in the x-y images, but temporal inconsistencies were clearly visible in the temporal dynamics (y-t plane). RAM reconstructions remained blurred, and temporal inconsistencies were also not eliminated. Since the corrupted k-space lines were selected randomly across k-space, the severity of spatial artifacts in individual x-y images was not necessarily monotonic with the mistriggering fraction, as illustrated in Supplementary Fig. S2(b).",
+   "zh": "补充图 S2(a) 给出不同触发错误比例下重建图像的 SSIM 分布。可以看到，随着被污染 k 空间行比例上升，重建质量出现轻微但一致的下降。代表性定性结果（图 S2(b)–(f)）展示一名疑似急性心肌炎患者的重建。触发错误的时间效应在重建出的 y-t 平面图上更明显：在触发错误比例 0.2 与 0.3 下，SDUM 与 CardioMM 的 x-y 图像仍能较好地保持整体解剖，但在时间动态（y-t 平面）上可以清楚看到时间不一致。RAM 的重建始终模糊，时间不一致也没有被消除。由于被污染的 k 空间行是在整个 k 空间里随机挑选的，单张 x-y 图像中空间伪影的严重程度未必随触发错误比例单调变化，如补充图 S2(b) 所示。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "section": "S3.5",
+   "num": 5,
+   "en": "Figure 5. Reconstruction performance under simulated respiratory motion. (a) Raincloud plots showing SSIM distributions for SDUM, CardioMM, and RAM across 65 patients using kt-uniform undersampling at a nominal acceleration factor of R=8, with respiratory motion amplitudes of 2, 5, and 10 pixels. (b) Fully-sampled images with simulated respiratory motion. (c-f) Representative results from one patient, including zero-filled reconstructions and reconstructions from CardioMM, SDUM, and RAM, respectively, along with their corresponding absolute error maps. The respiratory motion amplitude denotes the maximum in-plane displacement, which varied sinusoidally across the phase-encoding lines. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 5：模拟呼吸运动下的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8 下，呼吸运动幅度为 2、5、10 像素时 SDUM、CardioMM、RAM 的 SSIM 分布。(b) 加入模拟呼吸运动后的全采样图像。(c–f) 一名患者的代表性结果：补零重建，以及 CardioMM、SDUM、RAM 各自的重建与对应绝对误差图。呼吸运动幅度指最大平面内位移，该位移随相位编码行呈正弦变化。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "S3.5.p2",
+   "kind": "paragraph",
+   "section": "S3.5",
+   "en": "Fig. 5 shows the effect of simulated respiratory motion on reconstruction performance. For all three models, SSIM noticeably decreased as motion amplitude increased. At A=10 pixels, the mean SSIM dropped below 0.4. In Fig. 5(b), the fully-sampled images illustrate the simulated respiratory artifacts, which became more severe as displacement increased. We assumed that motion aliasing, which appeared visually similar to undersampling-related artifacts, might be suppressed by the visual encoders or regularizers of the foundation models. However, these motion-induced artifacts remained visible after reconstruction with each investigated model. At A=5 and 10 pixels, SDUM and CardioMM showed error map patterns similar to those present in the fully-sampled images, indicating that the reconstructions remained consistent with the underlying motion-corrupted measurements. RAM remained blurred across all motion levels and degraded further as motion amplitude increased.",
+   "zh": "图 5 展示模拟呼吸运动对重建性能的影响。三个模型的 SSIM 都随运动幅度上升而明显下降；A = 10 像素时，平均 SSIM 降到 0.4 以下。图 5(b) 的全采样图像展示了模拟出的呼吸伪影：位移越大，伪影越重。我们原本假设，这种「目视上与欠采样伪影相似」的运动混叠或许会被基础模型的视觉编码器或正则项压制。但事实上，用每个被考察的模型重建后，运动引入的伪影依然可见。在 A = 5 与 10 像素时，SDUM 与 CardioMM 的误差图呈现出与全采样图像中相似的结构，说明重建结果与底层被运动污染的测量保持了一致。RAM 在所有运动水平下都模糊，且随幅度上升进一步退化。"
+  },
+  {
+   "id": "S3.6-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.6",
+   "en": "3.6. Signal fidelity sensitivity",
+   "zh": "3.6. 信号保真度敏感性"
+  },
+  {
+   "id": "S3.6.p1",
+   "kind": "paragraph",
+   "section": "S3.6",
+   "en": "The evaluated models showed limited sensitivity to global signal scaling in the in-house cine MR data (Supplementary Fig. S3). Across the tested scaling factors, the reconstructed images remained similar for all models. However, a different behavior was observed for RAM in a separate fastMRI brain experiment (Supplementary Fig. S4). In this experiment, we converted the multi-coil fastMRI brain data to single-coil data using virtual coil combination (VCC), following the processing pipeline used for RAM (Terris et al., 2025). Without additional scaling (α=1), RAM failed to produce a meaningful reconstruction. However, when we increased the input scale by α=200, RAM could produce a valid reconstruction with anatomical details. This dataset-specific scaling sensitivity warrants concern and triggered an in-depth model analysis if a systemic error persists or model-specific internal preprocessing pipelines require adjustments.",
+   "zh": "在自建 cine MR 数据上，被评测的模型对全局信号缩放并不敏感（补充图 S3）：在测试的各缩放因子下，所有模型的重建图像都保持相近。但 RAM 在一次独立的 fastMRI 脑实验中表现出不同的行为（补充图 S4)。该实验中，我们按 RAM (Terris et al., 2025) 的处理流程，用虚拟线圈合并（VCC）把多线圈 fastMRI 脑数据转成单线圈数据。在不额外缩放（α = 1）时，RAM 无法给出有意义的重建；而把输入尺度放大 α = 200 后，RAM 能给出带有解剖细节的合理重建。这种与数据集相关的尺度敏感值得警惕：如果存在系统性错误，或需要调整模型特定的内部预处理流程，就应触发更深入的模型分析。"
+  },
+  {
+   "id": "F6",
+   "kind": "figure",
+   "section": "S3.6",
+   "num": 6,
+   "en": "Figure 6. Reconstruction performance using original and magnitude-derived k-space. (a) Raincloud plots showing SSIM distributions for SDUM, CardioMM, and RAM across 65 patients using kt-uniform undersampling at a nominal acceleration factor of R=8, 16, 24, comparing reconstructions from the original k-space and magnitude-derived synthetic k-space. (b, c) Representative reconstructions and corresponding absolute error maps obtained from the original k-space (b) and magnitude-derived synthetic k-space (c). Effective acceleration factors (R_net) are indicated in parentheses above each reconstruction. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 6：使用原始 k 空间与由幅度导出的 k 空间时的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8、16、24 下，SDUM、CardioMM、RAM 的 SSIM 分布，比较来自原始 k 空间与来自由幅度导出的合成 k 空间的重建。(b, c) 代表性重建与对应的绝对误差图：分别来自原始 k 空间 (b) 与由幅度导出的合成 k 空间 (c)。括号内标注实际加速倍数 R_net。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "S3.6.p2",
+   "kind": "paragraph",
+   "section": "S3.6",
+   "en": "Further inspection found that the RAM implementation in DeepInverse determines whether to rescale the input using a fixed threshold on the maximum component of the k-space measurement. For the original multi-coil fastMRI brain input, the maximum value was 0.00437, below the internal threshold of 0.025, which triggered an amplification (α = 1/0.00437 ≈ 229) and increased the p99 value of the corresponding input image from 1.70 × 10^-4 to 3.90 × 10^-2. However, after virtual coil combination, the single-coil k-space exceeded the threshold and therefore bypassed this rescaling, although its image-domain input remained small (p99 value = 1.06 × 10^-3), resulting in failed reconstruction. As the exact VCC implementation used for RAM training was not publicly available, we adopted the VCC implementation from a previous study by Comby et al. (Comby et al., 2025).",
+   "zh": "进一步检查发现，DeepInverse 中的 RAM 实现是依据 k 空间测量最大分量上的一个固定阈值来决定是否对输入重标定。对原始多线圈 fastMRI 脑输入，最大值为 0.00437，低于内部阈值 0.025，于是触发了放大（α = 1/0.00437 ≈ 229），把对应输入图像的 p99 值从 1.70 × 10⁻⁴ 提高到 3.90 × 10⁻²。但经过虚拟线圈合并之后，单线圈 k 空间超过了该阈值，因而跳过了这次重标定——尽管其图像域输入仍然很小（p99 值 = 1.06 × 10⁻³），结果重建失败。由于 RAM 训练时所用的确切 VCC 实现并未公开，我们采用了 Comby 等人此前一项研究中的 VCC 实现 (Comby et al., 2025)。"
+  },
+  {
+   "id": "S3.6.p3",
+   "kind": "paragraph",
+   "section": "S3.6",
+   "en": "Fig. 6 compares reconstruction performance using the original acquired k-space and magnitude-derived k-space at nominal acceleration factors of R=8, 16, 24. Across all three models, magnitude-derived k-space resulted in a better reconstruction with higher SSIM values. SDUM and CardioMM showed relatively modest changes, while RAM showed a pronounced improvement with magnitude-derived k-space. This difference was also evident qualitatively. The reconstructed images of RAM were sharper, particularly at R=8, with better preservation of anatomical boundaries and fewer residual artifacts.",
+   "zh": "图 6 在标称加速倍数 R = 8、16、24 下，比较了使用原始采集 k 空间与由幅度导出的 k 空间时的重建性能。三个模型在使用由幅度导出的 k 空间时，SSIM 都更高、重建都更好。SDUM 与 CardioMM 的变化相对温和，而 RAM 的提升非常显著。这一差异在定性上也看得出来：RAM 的重建图像更锐利，尤其在 R = 8 时，解剖边界保持得更好、残余伪影更少。"
+  },
+  {
+   "id": "S3.7-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.7",
+   "en": "3.7. Generalization across datasets",
+   "zh": "3.7. 跨数据集泛化"
+  },
+  {
+   "id": "F7",
+   "kind": "figure",
+   "section": "S3.7",
+   "num": 7,
+   "en": "Figure 7. Generalization across datasets, anatomies, and cardiac views. Representative reconstruction results for SDUM, CardioMM, and RAM across in-house cardiac cine MRI, CMRxRecon cardiac cine MRI, fastMRI fat-suppressed PD-weighted TSE knee, and FLAIR TSE brain data. The cardiac cine examples include short-axis imaging from the in-house and CMRxRecon datasets, as well as CMRxRecon long-axis 2-chamber, 3-chamber, and 4-chamber views. Dynamic cardiac data were retrospectively undersampled using kt-uniform sampling, whereas the static fastMRI knee and brain data used Cartesian uniform undersampling, all at a nominal acceleration factor of R=8. Effective acceleration factors (R_net) are indicated in parentheses. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 7：跨数据集、跨解剖、跨心脏切面的泛化。SDUM、CardioMM、RAM 在自建心脏电影 MRI、CMRxRecon 心脏电影 MRI、fastMRI 脂肪抑制 PD 加权 TSE 膝数据与 FLAIR TSE 脑数据上的代表性重建结果。心脏电影示例包括自建与 CMRxRecon 的短轴成像，以及 CMRxRecon 的 2 腔、3 腔、4 腔长轴切面。动态心脏数据用 kt-uniform 采样回顾性欠采样，静态的 fastMRI 膝与脑数据用笛卡尔均匀欠采样，标称加速倍数均为 R = 8。括号内标注实际加速倍数 R_net。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "S3.7.p1",
+   "kind": "paragraph",
+   "section": "S3.7",
+   "en": "Fig. 7 shows representative reconstructions across different datasets, cardiac views, and anatomies. RAM removed some artifacts compared to the zero-filled input images, but its reconstruction remained noticeably blurred across all datasets. Similar blurring was also observed in the brain reconstructions with substantial loss of fine anatomical detail, even though brain MRI was included in the training data. SDUM and CardioMM preserved the overall cardiac anatomy across both the in-house and CMRxRecon cine datasets, including different cardiac views. When applied to out-of-domain anatomies, both models were still able to recover the anatomical structures. However, the reconstructed images contained spurious structures that did not exist in the reference images. Some of these structures appeared to result from enhanced aliasing artifacts.",
+   "zh": "图 7 展示跨不同数据集、心脏切面与解剖的代表性重建。相比补零输入图像，RAM 去掉了部分伪影，但在所有数据集上重建仍明显模糊；脑重建中同样出现模糊、细小解剖细节大量丢失——尽管脑 MRI 本来就在它的训练数据里。SDUM 与 CardioMM 在自建与 CMRxRecon 电影数据集上都保持了整体心脏解剖，也包括不同心脏切面。当用于域外解剖时，两个模型仍能恢复出解剖结构，但重建图像中出现了参考图像里并不存在的伪结构，其中一些看上去像是被放大的混叠伪影。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4. Discussion",
+   "zh": "4. 讨论"
+  },
+  {
+   "id": "S4.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "In this work, we developed MRBench as a standardized and extensible framework for evaluating pretrained foundation models for MRI reconstruction. Recent reconstruction foundation models have been developed using different datasets, preprocessing strategies, and network architectures, making their reported performance difficult to compare directly. MRBench provides a common evaluation environment in which different datasets and test conditions can be applied across models while preserving the model-specific inference procedures. Together with the public implementation and interactive dashboard, MRBench provides a reproducible basis for characterizing the practical applicability of reconstruction foundation models before broader deployment. The framework is designed to be extensible, allowing additional reconstruction models and datasets to be incorporated through future integrations.",
+   "zh": "本文把 MRBench 发展成一个标准化、可扩展的框架，用于评测预训练的 MRI 重建基础模型。近期的重建基础模型各自采用不同的数据集、预处理策略与网络结构开发，使得它们报告的性能难以直接比较。MRBench 提供一个共同评测环境：不同的数据集与测试条件可以跨模型施加，同时保留各模型自己的推理流程。连同公开实现与交互式看板，MRBench 为在广泛部署之前刻画重建基础模型的实际适用性提供了一个可复现的基础。该框架被设计成可扩展的，未来可通过增加集成来纳入更多重建模型与数据集。"
+  },
+  {
+   "id": "S4.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Using MRBench, we found that the generalization of reconstruction foundation models depends strongly on the test conditions. The three evaluated models showed different operating boundaries when acquisition and signal conditions were varied. Some changes, such as increasing acceleration, led to gradual degradation in reconstruction quality, as also a-priori expected. However, models also turned out to be very sensitive to some other inference settings (as observed for SDUM and CardioMM with VISTA sampling without a fully-sampled central calibration region; or for global scaling in RAM), which in some scenarios also resulted in failed inference.",
+   "zh": "借助 MRBench，我们发现重建基础模型的泛化性强烈依赖测试条件。当采集与信号条件变化时，三个被评测模型呈现出不同的工作边界。有些变化，例如提高加速倍数，带来了重建质量的逐渐下降，这在预期之内。但模型对另一些推理设置也高度敏感（例如 SDUM 与 CardioMM 遇到不含全采样中心校准区域的 VISTA 采样，或 RAM 遇到全局缩放），在某些情形下甚至直接导致推理失败。"
+  },
+  {
+   "id": "S4.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Among successful reconstructions, the most accurate models were not always the most robust. SDUM achieved the best reconstruction quality at R=8, but showed the largest performance change as acceleration increased (Fig. 2). SDUM was also more sensitive to changes in SNR than RAM, which was more stable across noise levels but yielded lower reconstruction quality (Supplementary Fig. S1). Therefore, our benchmark is intended not only to compare reconstruction quality across models, but also to characterize how each model performs as the operating conditions change. To facilitate such comparison, MRBench provides an interactive dashboard with a continuously updated leaderboard, allowing users to select experimental conditions and evaluation metrics of interest and compare model performance accordingly.",
+   "zh": "在成功的重建之中，最准的模型并不总是最稳的。SDUM 在 R = 8 时重建质量最好，但随着加速倍数上升，其性能变化幅度也最大（图 2)。SDUM 对 SNR 变化的敏感度也高于 RAM；RAM 在各噪声水平下更稳定，但重建质量更低（补充图 S1)。因此，我们的基准不止是比较各模型的重建质量，更是刻画每个模型在工作条件变化时的表现。为便于这种比较，MRBench 提供一个带持续更新排行榜的交互式看板，用户可以自行选择实验条件与关注的评估指标，据此比较模型性能。"
+  },
+  {
+   "id": "S4.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The sampling experiments highlight the importance of acquisition compatibility with the reconstruction foundation models. Different sampling patterns resulted in variations in reconstruction quality (Fig. 3). More importantly, the absence of a fully-sampled ACS region in sampling patterns, such as VISTA sampling, led to failed inference in SDUM and CardioMM (Fig. 4). Both models incorporate coil sensitivity estimation into the reconstruction pipelines, reducing the need for users to provide sensitivity maps separately, but this also imposes limitations on the sampling scheme. Therefore, broader generalization may require future foundation models to support diverse sampling and calibration configurations. For instance, by allowing the model to estimate sensitivity maps internally when calibration data is available and supplying them externally when it is not.",
+   "zh": "采样实验凸显了「采集方式与重建基础模型兼容」的重要性。不同采样模式会带来重建质量的差异（图 3)。更重要的是，像 VISTA 这样不含全采样 ACS 区域的采样模式，会让 SDUM 与 CardioMM 的推理直接失败（图 4)。两个模型都把线圈敏感度估计内嵌进了重建流程，减少了用户单独提供敏感度图的需求，但这也给采样方案加上了限制。因此，要获得更广的泛化，未来的基础模型可能需要支持多样的采样与校准配置——例如在有校准数据时允许模型内部估计敏感度图，没有时则接受外部提供。"
+  },
+  {
+   "id": "S4.p5",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The scaling sensitivity experiments revealed a scale-dependent failure mode in RAM. Although global scaling of k-space had little effect on the in-house cardiac cine data over the tested range (Supplementary Fig. S3), RAM failed to produce a meaningful reconstruction for the single-coil fastMRI brain data without scaling (Supplementary Fig. S4). The in-house cine data did not show the same failure over the tested scaling range because the inputs did not fall into the same unfavorable numerical regime, in which the k-space measurement exceeds the rescaling threshold while the corresponding image-domain input remains too small for effective reconstruction. SDUM avoids this scaling failure by applying complex z-score normalization to the input image before reconstruction and recovering the original scale afterward. Similarly, CardioMM performs z-score normalization to each sample within the network and rescales the output back to the original scale after reconstruction. These results show that numerical scale handling is an important part of the inference pipeline.",
+   "zh": "缩放敏感性实验揭示了 RAM 一种与尺度相关的失效模式。虽然在测试范围内，k 空间全局缩放对自建心脏电影数据几乎没有影响（补充图 S3），但在不做缩放时，RAM 对单线圈 fastMRI 脑数据无法给出有意义的重建（补充图 S4)。自建 cine 数据在测试的缩放范围内没有出现同样的失败，是因为其输入没有落入同样不利的数值区间——即 k 空间测量超过重标定阈值、而对应的图像域输入又小到无法有效重建。SDUM 通过先对输入图像做复数 z-score 归一化、重建后再恢复原始尺度，规避了这种缩放失败。CardioMM 同样在网络内部对每个样本做 z-score 归一化，重建后再把输出缩放回原尺度。这些结果表明，数值尺度的处理是推理流程中很重要的一环。"
+  },
+  {
+   "id": "S4.p6",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Such pre-processing steps, however, may not be apparent to end-users, particularly when the implementation is not openly accessible. Users may therefore assume that a pretrained foundation model can handle the input data properly, only to encounter unexpected failures when hidden preprocessing assumptions are violated. Future foundation models may therefore benefit from a transparent preprocessing pipeline and from considering image normalization that adapts to each input rather than relying on fixed absolute thresholds.",
+   "zh": "然而，这类预处理步骤对终端用户未必可见，特别是当实现并不公开时。于是用户可能默认预训练基础模型能妥善处理输入数据，结果在隐藏的预处理假设被违反时遭遇意外失败。因此，未来的基础模型或可从透明的预处理流程中受益，并考虑采用随每个输入自适应的图像归一化，而不是依赖固定的绝对阈值。"
+  },
+  {
+   "id": "S4.p7",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The models reconstructed magnitude images more accurately from magnitude-derived k-space than from acquired k-space, with the largest gain observed for RAM (Fig. 6). Whether this gain reflects the preprocessing used during training remains unknown. Publicly documenting how training inputs are generated would help assess this possibility. All three models process the real and imaginary components in two channels using real-valued layers. This representation retains phase information, while the layers can learn how to combine the channels without the constraints of complex-valued linear operations. RAM was trained with a weighted L1 loss on complex-valued images, whereas SDUM and CardioMM used magnitude-domain losses. Our metrics assess magnitude reconstruction quality, the clinical target in cardiac cine MRI. They cannot establish whether removing the acquired image phase caused the observed gains or how accurately the models recover phase from acquired k-space.",
+   "zh": "三个模型从「由幅度导出的 k 空间」重建出来的幅度图像，都比从真实采集 k 空间重建得更准，其中 RAM 的提升最大（图 6)。这一提升是否反映了训练时所用的预处理，仍然未知；公开记录训练输入的生成方式，会有助于评估这种可能。三个模型都用实值网络层把实部与虚部作为两个通道处理：这种表示保留了相位信息，同时网络层可以自己学习如何组合通道，而不受复数线性运算的约束。RAM 在复数图像上用加权 L1 损失训练，而 SDUM 与 CardioMM 使用幅度域损失。我们的指标评估的是幅度重建质量，也就是心脏电影 MRI 的临床目标。这些指标无法判定观测到的提升是否由「去掉了采集图像的相位」造成，也无法判定模型从采集 k 空间恢复相位的准确度。"
+  },
+  {
+   "id": "S4.p8",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The motion experiments further showed that successful reconstruction does not necessarily imply correction of acquisition-induced corruptions. Temporal inconsistency from mistriggering (Supplementary Fig. S2) and ghosting from respiratory motion (Fig. 5) remained visible after reconstruction. Although these artifacts were visually similar to undersampling artifacts, the learned image network components did not simply remove them. In other words, the applied data consistency preserved the motion artifacts in the acquired k-space. This behavior also reflects fidelity to structures already encoded in the acquired measurements. A related stability experiment by Antun et al. (Antun et al., 2020) showed that reconstruction networks should be able to preserve structural changes inserted into the input images. A dedicated structural fidelity experiment would require a separate evaluation design and quantitative measures of feature preservation, and is therefore left for future work.",
+   "zh": "运动实验进一步表明，重建成功并不必然意味着采集引入的破坏被纠正。触发错误带来的时间不一致（补充图 S2）与呼吸运动带来的鬼影（图 5），在重建之后仍然可见。这些伪影虽然与欠采样伪影在目视上相似，但学到的图像网络部分并没有把它们简单去掉。换句话说，所施加的数据一致性把运动伪影保留在了采集到的 k 空间里。这种行为也体现了对采集测量中已经编码的结构的忠实。Antun 等人 (Antun et al., 2020) 的一项相关稳定性实验指出，重建网络应当能够保留插入输入图像中的结构变化。要做一次专门的结构保真实验，需要单独的评测设计与特征保持的量化指标，因此留待未来工作。"
+  },
+  {
+   "id": "S4.p9",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Generalization across anatomies remains a challenge for the evaluated models. SDUM and CardioMM preserved overall cardiac anatomy across the evaluated cine datasets, including in-house data acquired at a different center than the training data and multiple cardiac views from the CMRxRecon dataset. However, when applied to OOD brain and knee anatomies, both models can still reconstruct the anatomical structures but introduce additional structural artifacts (Fig. 7). It should be noted that both models were developed specifically for cardiac MRI, so brain and knee data represent extrapolations beyond their intended application domain. RAM further showed that anatomical similarity alone does not necessarily yield effective reconstruction. Although brain MRI was included in its training data, reconstruction of the multi-coil fastMRI brain data remained substantially blurred, with loss of fine anatomical detail. Again, a mismatch between training and test data (i.e., the preprocessing pipelines) may explain the poor reconstruction quality, as RAM was trained on virtual coil-combined single-coil fastMRI data, whereas our evaluation used the original multi-coil measurements. Overall, these results suggest that model performance is more reliable when the test data remains close to the development and training domains. In this context, domain similarity depends not only on anatomy but also on other factors, such as input representation and acquisition settings.",
+   "zh": "跨解剖泛化仍是被评测模型的一大挑战。SDUM 与 CardioMM 在已评测的电影数据集上都保持了整体心脏解剖，包括与训练数据来自不同中心的自建数据，以及 CMRxRecon 数据集的多个心脏切面。但当用于域外的脑与膝解剖时，两个模型虽然仍能重建出解剖结构，却引入了额外的结构性伪影（图 7)。需要指出，这两个模型都是专门为心脏 MRI 开发的，因此脑与膝数据已超出了它们预期的应用域，属于外推。RAM 则进一步表明，仅靠解剖相似并不足以带来有效重建：尽管脑 MRI 就在它的训练数据中，多线圈 fastMRI 脑数据的重建仍然显著模糊、丢失细小解剖细节。这同样可以用训练与测试数据（即预处理流程）不匹配来解释——RAM 是在经虚拟线圈合并的单线圈 fastMRI 数据上训练的，而我们的评测用的是原始多线圈测量。总体而言，这些结果说明：当测试数据接近开发与训练域时，模型性能更可靠。在这个意义上，域相似性不仅取决于解剖，还取决于输入表示、采集设置等其他因素。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5. Limitations",
+   "zh": "5. 局限"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Several limitations of this study should be acknowledged. First, although the evaluated models represent different network designs and development domains, the current version of MRBench includes only three foundation models. Therefore, MRBench was designed to be extensible, and a future version will incorporate additional models, such as the latest version of RAM 2 (Blur Labs, 2026). Additionally, the current study focuses primarily on foundation models. Incorporating task-specific reconstruction models would provide an important reference for determining whether broader generalization comes at the cost of reconstruction performance.",
+   "zh": "本研究有几项局限需要说明。第一，虽然被评测模型代表了不同的网络设计与开发域，MRBench 当前版本只包含三个基础模型。因此 MRBench 被设计为可扩展，未来版本将纳入更多模型，例如最新版的 RAM 2 (Blur Labs, 2026)。此外，当前研究主要聚焦基础模型；纳入任务特定的重建模型，将为判断「更广的泛化是否以重建性能为代价」提供重要参照。"
+  },
+  {
+   "id": "S5.p2",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Second, the current study focuses primarily on cardiac cine MRI, but MRBench also supports other MRI datasets. Future extensions will include datasets covering diverse anatomies, imaging contrasts, acquisition protocols, and data sources. These extensions will not only enable broader evaluation of model generalization, but also further establish the applicability and reproducibility of MRBench.",
+   "zh": "第二，当前研究主要聚焦心脏电影 MRI，但 MRBench 也支持其他 MRI 数据集。未来扩展将纳入覆盖多样解剖、成像对比度、采集协议与数据来源的数据集。这些扩展不仅能更广泛地评测模型泛化，也会进一步确立 MRBench 的适用性与可复现性。"
+  },
+  {
+   "id": "S5.p3",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Third, all experiments conducted in this study were performed using retrospectively undersampled data to enable systematic and controlled evaluation across models and acquisition conditions. While this design facilitates reproducible comparisons, prospective evaluation on clinically acquired accelerated data will still be necessary to assess model performance. Furthermore, the current evaluation primarily focuses on image quality metrics. Clinically relevant evaluation, such as ventricular volume and function measurements, should be incorporated to assess diagnostic accuracy. The benchmark will also be extended to evaluate complex-valued signal fidelity for applications where phase information matters, such as flow imaging. The public MRBench dashboard will be updated as new reconstruction models, datasets, and evaluation tasks become available.",
+   "zh": "第三，本研究的所有实验都基于回顾性欠采样数据，以便对模型与采集条件做系统、受控的评测。这种设计有利于可复现的比较，但要评估模型的真实表现，仍需要在临床采集的加速数据上做前瞻性评测。此外，当前评估主要聚焦图像质量指标；应当纳入与临床相关的评估，例如心室容积与功能测量，以考察诊断准确性。基准还将扩展，用于评估相位信息重要的应用（如血流成像）上的复数信号保真度。随着新的重建模型、数据集与评估任务出现，公开的 MRBench 看板将持续更新。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "6. Conclusion",
+   "zh": "6. 结论"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "In this study, we introduced MRBench, a standardized and reproducible framework for evaluating the performance, robustness, and generalization of pretrained MRI reconstruction foundation models. Through a set of controlled experimental conditions implemented in MRBench, we found that the evaluated models exhibited distinct operating boundaries. Changes in acquisition conditions, signal fidelity, and data domains could lead to performance variation or even failed reconstruction. MRBench provides a systematic way to identify the strengths, limitations, and deployment constraints of each model. Future extensions will provide additional models, datasets, and evaluations to support a more reliable translation of reconstruction foundation models into clinical workflows.",
+   "zh": "本研究提出 MRBench：一个标准化、可复现的框架，用于评测预训练 MRI 重建基础模型的性能、鲁棒性与泛化性。通过 MRBench 中实现的一组受控实验条件，我们发现被评测模型呈现出各不相同的工作边界：采集条件、信号保真度与数据域的变化，都可能带来性能波动，甚至重建失败。MRBench 提供了系统识别各模型长处、局限与部署约束的方法。未来的扩展将提供更多模型、数据集与评估，以支撑重建基础模型更可靠地向临床工作流迁移。"
+  },
+  {
+   "id": "S7-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S7",
+   "en": "Acknowledgments",
+   "zh": "致谢"
+  },
+  {
+   "id": "S7.p1",
+   "kind": "paragraph",
+   "section": "S7",
+   "en": "The work was supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under Germany's Excellence Strategy - EXC 2064/1 - Project number 390727645, and by the de.NBI Cloud within the German Network for Bioinformatics Infrastructure (de.NBI) and ELIXIR-DE (Forschungszentrum Jülich and W-de.NBI-001, W-de.NBI-004, W-de.NBI-008, W-de.NBI-010, W-de.NBI-013, W-de.NBI-014, W-de.NBI-016, W-de.NBI-022).",
+   "zh": "本工作受德国研究基金会（DFG)「德国卓越战略」EXC 2064/1(项目号 390727645）资助，并得到德国生物信息学基础设施网络（de.NBI）与 ELIXIR-DE 中 de.NBI Cloud 的支持（Forschungszentrum Jülich 及 W-de.NBI-001、W-de.NBI-004、W-de.NBI-008、W-de.NBI-010、W-de.NBI-013、W-de.NBI-014、W-de.NBI-016、W-de.NBI-022)。"
+  },
+  {
+   "id": "S8-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S8",
+   "en": "CRediT authorship contribution statement",
+   "zh": "作者贡献（CRediT)"
+  },
+  {
+   "id": "S8.p1",
+   "kind": "paragraph",
+   "section": "S8",
+   "en": "Siying Xu: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing - original draft, Writing - review & editing, Project administration. Sergios Gatidis: Supervision, Writing - review & editing. Thomas Küstner: Conceptualization, Supervision, Writing - review & editing, Funding acquisition.",
+   "zh": "Siying Xu：概念构思、方法、软件、验证、形式分析、调查、数据整理、可视化、原稿撰写、审阅与编辑、项目管理。Sergios Gatidis：监督、审阅与编辑。Thomas Küstner：概念构思、监督、审阅与编辑、经费获取。"
+  },
+  {
+   "id": "S9-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S9",
+   "en": "Availability of data and materials",
+   "zh": "数据与材料可得性"
+  },
+  {
+   "id": "S9.p1",
+   "kind": "paragraph",
+   "section": "S9",
+   "en": "The in-house cardiac cine MRI data are not publicly available due to patient privacy and ethical restrictions. The CMRxRecon and fastMRI datasets used in this study are publicly available. The MRBench source code is publicly available at https://github.com/lab-midas/MRBench, and the interactive benchmark dashboard is available at https://lab-midas.github.io/MRBench/.",
+   "zh": "自建心脏电影 MRI 数据因患者隐私与伦理限制不公开。本研究使用的 CMRxRecon 与 fastMRI 数据集均公开可得。MRBench 源码公开于 https://github.com/lab-midas/MRBench，交互式基准看板位于 https://lab-midas.github.io/MRBench/。"
+  },
+  {
+   "id": "S10-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S10",
+   "en": "Declaration of Generative AI and AI-assisted technologies in the writing process",
+   "zh": "写作过程中生成式 AI 与 AI 辅助技术声明"
+  },
+  {
+   "id": "S10.p1",
+   "kind": "paragraph",
+   "section": "S10",
+   "en": "During the preparation of this work, the authors used ChatGPT and Codex (OpenAI) to assist with language editing, improving the clarity of the manuscript, and code debugging. The scientific analyses, results, interpretations, and conclusions were determined by the authors. The authors reviewed and edited the content as needed and take full responsibility for the content of the published article.",
+   "zh": "在本文准备过程中，作者使用 ChatGPT 与 Codex(OpenAI）辅助语言编辑、提升稿件表述清晰度以及代码调试。科学分析、结果、解释与结论均由作者确定。作者按需审阅并编辑了内容，并对发表文章的内容承担全部责任。"
+  },
+  {
+   "id": "S11-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S11",
+   "en": "Supplementary Material",
+   "zh": "补充材料"
+  },
+  {
+   "id": "S11.p1",
+   "kind": "paragraph",
+   "section": "S11",
+   "en": "The supplementary material contains four figures: reconstruction performance under different measurement noise levels (Fig. S1), under simulated mistriggering motion (Fig. S2), under different global scaling factors (Fig. S3), and the sensitivity of RAM to global input scaling in fastMRI brain data (Fig. S4). No additional tables, algorithms or text sections are included in the supplementary material.",
+   "zh": "补充材料包含四张图：不同测量噪声水平下的重建性能（图 S1)、模拟触发错误运动下的重建性能（图 S2)、不同全局缩放因子下的重建性能（图 S3），以及 RAM 在 fastMRI 脑数据上对全局输入缩放的敏感性（图 S4)。补充材料不含额外的表格、算法或正文小节。"
+  },
+  {
+   "id": "F8",
+   "kind": "figure",
+   "section": "S11",
+   "num": 8,
+   "en": "Figure S1. Reconstruction performance under different measurement noise levels. (a) Raincloud plots showing NRMSE, PSNR, and SSIM for SDUM, CardioMM, and RAM across 65 patients from an in-house cardiac cine MRI dataset using kt-uniform undersampling at a nominal acceleration factor of R=8. Complex Gaussian noise was added to the acquired multi-coil k-space to achieve target measurement SNRs of 25, 30, and 35 dB. The plots combine individual data points, distribution densities, and boxplots. (b) Representative results from one patient at the three target SNR levels and under the corresponding no-added-noise condition, including zero-filled reconstructions and reconstructed images from the three models along with their corresponding absolute error maps. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 S1：不同测量噪声水平下的重建性能。(a) 雨云图：自建心脏电影 MRI 数据、65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8，SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。向采集到的多线圈 k 空间加入复高斯噪声，以达到 25、30、35 dB 的目标测量 SNR。图同时给出个体数据点、分布密度与箱线图。(b) 一名患者在三个目标 SNR 以及对应未加噪声条件下的代表性结果，包括补零重建与三个模型的重建及各自绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "F9",
+   "kind": "figure",
+   "section": "S11",
+   "num": 9,
+   "en": "Figure S2. Reconstruction performance under simulated mistriggering motion. (a) Raincloud plots showing SSIM distributions for SDUM, CardioMM, and RAM across 65 patients using kt-uniform undersampling at a nominal acceleration factor of R=8, with mistriggering fractions of 0.1, 0.2, and 0.3. (b) Fully-sampled images with simulated motion, illustrating the motion corruption before undersampling. (c-f) Representative results from one patient, including zero-filled reconstructions and reconstructions from CardioMM, SDUM, and RAM, respectively, along with their corresponding absolute error maps. The mistriggering fraction denotes the proportion of k-space lines corrupted by cardiac phase mismatch. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 S2：模拟触发错误运动下的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8，触发错误比例 0.1、0.2、0.3 下 SDUM、CardioMM、RAM 的 SSIM 分布。(b) 加入模拟运动的全采样图像，展示欠采样之前的运动破坏。(c–f) 一名患者的代表性结果：补零重建，以及 CardioMM、SDUM、RAM 各自的重建与对应绝对误差图。触发错误比例指被心脏相位失配污染的 k 空间行所占比例。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "F10",
+   "kind": "figure",
+   "section": "S11",
+   "num": 10,
+   "en": "Figure S3. Reconstruction performance under different global scaling factors. Representative results from one patient using kt-uniform undersampling at a nominal acceleration factor of R=8. Global scaling factors of α=0.01, 0.1, 1, 10, and 100 were applied to the input k-space before reconstruction with SDUM, CardioMM, and RAM. The fully-sampled reference and zero-filled reconstruction are shown along with the reconstructed images from each model and their corresponding absolute error maps. The yellow lines in the x-y images indicate the corresponding y-t planes.",
+   "zh": "图 S3：不同全局缩放因子下的重建性能。一名患者、kt-uniform 欠采样、标称加速倍数 R = 8 的代表性结果。在重建之前，对输入 k 空间施加 α = 0.01、0.1、1、10、100 的全局缩放。图中给出全采样参考、补零重建，以及各模型的重建与对应绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。"
+  },
+  {
+   "id": "F11",
+   "kind": "figure",
+   "section": "S11",
+   "num": 11,
+   "en": "Figure S4. Sensitivity of RAM to global input scaling in fastMRI brain data. A representative multi-coil fastMRI brain slice was converted to a complex single-coil image using virtual coil combination and retrospectively undersampled with a Cartesian uniform mask at a nominal acceleration factor of R=4 (R_net = 3.27 with n_calib = 24). Reconstructions are shown for global scaling factors of α=1 and α=200, along with the corresponding absolute error maps.",
+   "zh": "图 S4：RAM 在 fastMRI 脑数据上对全局输入缩放的敏感性。一个代表性多线圈 fastMRI 脑切片经虚拟线圈合并转成复数单线圈图像，再用笛卡尔均匀掩膜做回顾性欠采样，标称加速倍数 R = 4(n_calib = 24 时 R_net = 3.27)。图中给出 α = 1 与 α = 200 两种全局缩放下的重建及对应绝对误差图。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "MRBench 框架总览：数据、受控实验、模型推理与评估四段",
+   "caption": "图 1：MRBench 框架总览。(a) 支持多样的 MRI 数据集，本文以心脏电影 MRI 为主。(b) 用于评估采集条件、信号保真度与域泛化的受控实验设计。(c) 标准化基准：通过模型专属适配器、标准化数据接口与统一推理流程，考察三个预训练 MRI 重建模型（RAM、SDUM、CardioMM）。(d) 定性与定量评估（NRMSE、PSNR、SSIM），并用交互式看板可视化各实验条件下的重建性能与推理失败。",
+   "image": "mrbench-assets/figure-01.webp",
+   "original": "mrbench-assets/figure-01.webp",
+   "labels": [
+    {
+     "en": "(a) Dataset support",
+     "zh": "数据集接入：自建 cine、CMRxRecon、fastMRI 走同一个规范数据接口"
+    },
+    {
+     "en": "(b) Controlled experiments",
+     "zh": "受控实验：采集条件 / 信号保真度 / 域泛化三组，每组再分若干扰动"
+    },
+    {
+     "en": "(c) Model adapters",
+     "zh": "模型适配器：把规范格式转成 RAM / SDUM / CardioMM 各自的输入，含线圈图与文本提示"
+    },
+    {
+     "en": "(d) Evaluation",
+     "zh": "评估：NRMSE / PSNR / SSIM 三个指标 + 交互式看板"
+    },
+    {
+     "en": "Dashboard",
+     "zh": "看板：可选实验条件与指标、按模型对比，含失败案例"
+    }
+   ],
+   "read": [
+    "先看 (c) 这一行：三个模型的差异被压进「适配器」里，主干、预处理与推理流程都保留各自原样，这是整篇评测公平性的来源。",
+    "再看 (b)：三组扰动不是并列的能力清单，而是三层「可能出错的地方」——采集成什么样、数值信号长什么样、数据来自哪个域。",
+    "最后看 (d)：指标只有三个、且都在幅度图上算，这一选择直接决定了后面「相位对不对」无法被评测（见讨论第 7 段）。"
+   ],
+   "takeaway": "整篇的核心不是新方法，而是把「评测条件」变成一个可配置、可复现、可扩展的对象；适配器层是让不同预处理管线的模型能放进同一个表格的关键工程。",
+   "boundary": "图里画的四段是框架结构，不是数据量或算力；它不说明任何一个模型的好坏，也不含作者的性能结论。",
+   "gallery": false
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "加速鲁棒性：R=8/16/24 下的三重指标与示例重建",
+   "caption": "图 2：不同加速倍数下的重建性能。(a) 雨云图（raincloud plot）：自建心脏电影 MRI 数据、65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8、16、24 下，SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。图同时给出个体数据点、分布密度与箱线图。(b) 一名患者的代表性结果：全采样参考、补零重建，以及三个模型的重建图像与各自的绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。括号内标注实际净加速倍数 R_net。",
+   "image": "mrbench-assets/figure-02.webp",
+   "original": "mrbench-assets/figure-02.webp",
+   "labels": [
+    {
+     "en": "Raincloud plot",
+     "zh": "雨云图：散点 + 半边小提琴 + 箱线，同时显示个体分布与汇总统计"
+    },
+    {
+     "en": "NRMSE",
+     "zh": "归一化均方根误差，越低越好"
+    },
+    {
+     "en": "PSNR",
+     "zh": "峰值信噪比，越高越好"
+    },
+    {
+     "en": "SSIM",
+     "zh": "结构相似性，越接近 1 越好"
+    },
+    {
+     "en": "R_net",
+     "zh": "实际净加速倍数，因 ACS 全采样区域而低于标称 R"
+    },
+    {
+     "en": "y-t plane",
+     "zh": "沿 y 方向切开、横轴为时间的时空平面，用来看时间连续性"
+    },
+    {
+     "en": "Absolute error",
+     "zh": "绝对误差图：重建与参考的逐像素差，越暗越准"
+    }
+   ],
+   "read": [
+    "先横向读 (a) 三列：同一模型在三列里相对位置一致，说明加速确实同时压低了幅度精度与结构相似性。",
+    "再纵向读同一个模型的三行：SDUM 从 R=8 到 R=16 的落差最大（SSIM 0.932→0.861），这是全文「最准不等于最稳」的主要证据。",
+    "最后看 (b) 的误差图与 y-t 平面：SDUM 与 CardioMM 在 R=16 时心肌边界出现同心环状残余伪影，这类伪影在 PSNR 上只体现为几个 dB，但目视很明显。"
+   ],
+   "takeaway": "三个模型都会随加速单调退化，但退化速率不同：SDUM 的绝对水平最高、斜率也最陡；RAM 起点低、斜率平缓；CardioMM 居中。",
+   "boundary": "图 (a) 的点是「每名患者一个值」再汇总，不是逐帧；括号里的 R_net 每名患者不同，因此「同一标称 R」并不等于「同一实际加速」。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "采样模式敏感性：kt-uniform / kt-Gaussian / kt-radial",
+   "caption": "图 3：不同采样模式下的重建性能。(a) 雨云图：自建心脏电影 MRI 数据、65 名患者，在考察用的标称加速倍数 R = 16 下，kt-uniform、kt-Gaussian 与伪 kt-radial 欠采样下 SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。(b) 一名患者的代表性结果：全采样参考、补零重建，以及三个模型的重建与绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。括号内标注每种采样模式的实际净加速倍数 R_net。",
+   "image": "mrbench-assets/figure-03.webp",
+   "original": "mrbench-assets/figure-03.webp",
+   "labels": [
+    {
+     "en": "kt-uniform",
+     "zh": "k-t 均匀欠采样：每帧按固定间隔抽行，沿时间规律"
+    },
+    {
+     "en": "kt-Gaussian",
+     "zh": "k-t 高斯欠采样：抽行密度在 k 空间中心高、边缘低"
+    },
+    {
+     "en": "kt-radial",
+     "zh": "伪径向：把径向辐条栅格化到笛卡尔网格上"
+    },
+    {
+     "en": "R_net",
+     "zh": "实际净加速倍数；三种模式在同一标称 R 下并不相同"
+    },
+    {
+     "en": "ACS",
+     "zh": "全采样自校准区域，位于 k 空间中心"
+    }
+   ],
+   "read": [
+    "先看 (a) 里的 R_net 标注：kt-radial 的实际加速反而最高，却在三个模型上都拿到最好的指标，说明「径向式」采样对这类模型更友好。",
+    "再看 SDUM 那一行：0.866 → 0.924 → 0.963，跨度近 0.1 个 SSIM，是三个模型里对采样模式最敏感的一个——这与它训练时见过 uniform / Gaussian / pseudo-radial 三类采样有关。",
+    "最后看 (b)：采样模式造成的差异在心肌边界与心室内膜上最明显，kt-uniform 的残余混叠最重。"
+   ],
+   "takeaway": "采样模式不是中性的实验设置：同一个模型、同一个标称 R，仅换掩膜形状就能带来 0.1 量级的 SSIM 差异，而且这个差异的方向与各模型训练时的采样暴露直接相关。",
+   "boundary": "伪径向是把辐条栅格化到笛卡尔网格，不是真正的非笛卡尔重建；因此它不代表在真实径向采集上的表现。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "ACS 依赖：从 20 行缩到 1 行，以及无 ACS 的 VISTA",
+   "caption": "图 4：不同 ACS 条件下的重建性能。(a) 用 kt-uniform 欠采样对全采样自校准信号（ACS）区域做受控缩小，考察 n_calib = 20、15、10、5、1 行（R_net ≈ 6）。每个 ACS 尺寸下，给出对应的采样掩膜与补零重建，以及 CardioMM、SDUM、RAM 的重建和各自绝对误差图。(b) VISTA 采样（R = 8）下的重建，以及在同一个掩膜上补入 n_calib = 20 行全采样 ACS 区域之后的重建。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-04.webp",
+   "original": "mrbench-assets/figure-04.webp",
+   "labels": [
+    {
+     "en": "n_calib",
+     "zh": "全采样中心行的数量，用于内部估计线圈敏感度"
+    },
+    {
+     "en": "R_net ≈ 6",
+     "zh": "各 ACS 尺寸下通过调整行间距，把净加速控制在 6 左右"
+    },
+    {
+     "en": "VISTA",
+     "zh": "可变密度非相干时空采集：每层/每相位都不含全采样中心区"
+    },
+    {
+     "en": "ACS added",
+     "zh": "在 VISTA 掩膜上人为补 20 行全采样中心区"
+    },
+    {
+     "en": "failed inference",
+     "zh": "推理直接报错/无输出，而不是输出一张差图"
+    }
+   ],
+   "read": [
+    "先看 (a) 的行阶梯：CardioMM 在 20/15 行尚可，10 行开始掉，1 行彻底失解剖；SDUM 在 20 行时右心室就已有可见伪影，1 行时推理失败。",
+    "再看 (b)：同一个 VISTA 掩膜，只在中心补 20 行全采样数据，SDUM 与 CardioMM 就从「推理失败」变成「可用重建」——这是全文最强的因果式证据。",
+    "RAM 这一列要单独读：它在所有 ACS 尺寸下都不崩，但图像一直模糊，说明「能跑」与「有用」是两件事。"
+   ],
+   "takeaway": "对内部估计线圈敏感度的模型，全采样中心区不是可选项而是硬依赖；缺了它不是精度下降，而是推理中断。这是部署时最容易踩、也最容易在论文指标里看不到的坑。",
+   "boundary": "图 4 只用一个患者做定性展示，ACS 缩小后的定量曲线在正文中没有给出完整数值；VISTA 实验也只报告了「失败 / 成功」而非指标。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "呼吸运动敏感性：位移 2/5/10 像素",
+   "caption": "图 5：模拟呼吸运动下的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8 下，呼吸运动幅度为 2、5、10 像素时 SDUM、CardioMM、RAM 的 SSIM 分布。(b) 加入模拟呼吸运动后的全采样图像。(c–f) 一名患者的代表性结果：补零重建，以及 CardioMM、SDUM、RAM 各自的重建与对应绝对误差图。呼吸运动幅度指最大平面内位移，该位移随相位编码行呈正弦变化。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-05.webp",
+   "original": "mrbench-assets/figure-05.webp",
+   "labels": [
+    {
+     "en": "A = 2/5/10 px",
+     "zh": "沿 x（频率编码）方向的最大平面内位移，单位为像素"
+    },
+    {
+     "en": "q = 4 cycles",
+     "zh": "整个 k_y 网格上铺 4 个正弦周期"
+    },
+    {
+     "en": "Fully-sampled (c)",
+     "zh": "未欠采样但已注入运动的全采样图像，是「带伪影的真值」"
+    },
+    {
+     "en": "y-t plane",
+     "zh": "时空平面，呼吸鬼影在这里最明显"
+    },
+    {
+     "en": "Error map",
+     "zh": "绝对误差图"
+    }
+   ],
+   "read": [
+    "先看 (b)：全采样图像本身就已经带鬼影，这说明伪影来自采集而不是重建；后面的所有重建都在与一个「已经坏掉的参考」比对。",
+    "再看 (a)：三个模型的 SSIM 都随 A 单调下降，A=10 时平均 SSIM 跌破 0.4——幅度量级远超加速带来的下降。",
+    "最后看 (c–f) 的误差图形态：SDUM 与 CardioMM 的误差图与全采样图像中的伪影结构相似，说明重建「忠实保留」了被污染的测量，而不是把伪影去掉。"
+   ],
+   "takeaway": "运动伪影与欠采样伪影在目视上相似，但学到的图像先验并不会自动去掉它：数据一致性反而让重建忠于被污染的测量。这是「重建成功 ≠ 伪影纠正」的最直接证据。",
+   "boundary": "运动是合成的：k 空间相位调制实现平面内平移，没有模拟心脏形变、旋转或吞吐式（through-plane）运动，也没有真实呼吸门控失败数据。"
+  },
+  {
+   "id": "F6",
+   "num": 6,
+   "title": "信号保真度：原始 k 空间 vs 由幅度导出的合成 k 空间",
+   "caption": "图 6：使用原始 k 空间与由幅度导出的 k 空间时的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8、16、24 下，SDUM、CardioMM、RAM 的 SSIM 分布，比较来自原始 k 空间与来自由幅度导出的合成 k 空间的重建。(b, c) 代表性重建与对应的绝对误差图：分别来自原始 k 空间 (b) 与由幅度导出的合成 k 空间 (c)。括号内标注实际加速倍数 R_net。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-06.webp",
+   "original": "mrbench-assets/figure-06.webp",
+   "labels": [
+    {
+     "en": "Original k-space",
+     "zh": "真实采集得到的复数 k 空间，含真实相位"
+    },
+    {
+     "en": "Magnitude-derived",
+     "zh": "由参考幅度图在零相位假设下 FFT 得到的合成 k 空间"
+    },
+    {
+     "en": "SSIM",
+     "zh": "结构相似性"
+    },
+    {
+     "en": "Zero-phase assumption",
+     "zh": "合成 k 空间只保留幅度信息，相位被强制为零"
+    }
+   ],
+   "read": [
+    "先看方向：三个模型在「幅度导出 k 空间」上都更好，RAM 的提升最大，这与它训练时使用的是虚拟线圈合并后的单线圈数据高度一致。",
+    "再看 (b)(c) 的差别：RAM 在 (c) 里明显更锐利、边界更清楚，说明它的一部分「模糊」可能来自对输入相位/预处理的失配，而不是网络容量。",
+    "最后记住一条：这不是「输入越多信息越好」的反例，而是「测试输入与训练输入表示不一致」的代价。"
+   ],
+   "takeaway": "把真实相位扔掉反而让三个模型都变好，最可能的解释是它们在训练时用的就是幅度/零相位派生的输入；这暴露了重建基础模型的输入表示是隐式契约。",
+   "boundary": "指标全在幅度图上算，所以「更好」只说明幅度更接近参考，无法判断相位是否被正确恢复；作者也明确说这一点无法由本实验回答。"
+  },
+  {
+   "id": "F7",
+   "num": 7,
+   "title": "跨数据集、跨解剖、跨切面的泛化",
+   "caption": "图 7：跨数据集、跨解剖、跨心脏切面的泛化。SDUM、CardioMM、RAM 在自建心脏电影 MRI、CMRxRecon 心脏电影 MRI、fastMRI 脂肪抑制 PD 加权 TSE 膝数据与 FLAIR TSE 脑数据上的代表性重建结果。心脏电影示例包括自建与 CMRxRecon 的短轴成像，以及 CMRxRecon 的 2 腔、3 腔、4 腔长轴切面。动态心脏数据用 kt-uniform 采样回顾性欠采样，静态的 fastMRI 膝与脑数据用笛卡尔均匀欠采样，标称加速倍数均为 R = 8。括号内标注实际加速倍数 R_net。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-07.webp",
+   "original": "mrbench-assets/figure-07.webp",
+   "labels": [
+    {
+     "en": "In-house SAX",
+     "zh": "自建短轴 cine（与训练同模态、不同中心）"
+    },
+    {
+     "en": "CMRxRecon SAX / LAX",
+     "zh": "公开 CMRxRecon 的短轴与长轴（2/3/4 腔）"
+    },
+    {
+     "en": "fastMRI knee",
+     "zh": "膝：脂肪抑制 PD 加权 TSE"
+    },
+    {
+     "en": "fastMRI brain",
+     "zh": "脑：FLAIR TSE"
+    },
+    {
+     "en": "R_net",
+     "zh": "实际加速倍数；静态与动态数据的掩膜不同"
+    }
+   ],
+   "read": [
+    "按列读：前两列是「换中心、同解剖」，中间两列是「换切面、同解剖」，最后两列是「换解剖」。",
+    "SDUM 与 CardioMM 在前四列都稳，到膝与脑时虽然还能出结构，但出现了参考图像里不存在的伪结构（被放大的混叠）。",
+    "RAM 这一行最值得注意：脑 MRI 本来就在它的训练数据里，重建却仍然模糊——说明域相似性不只看解剖，还看输入表示与预处理。"
+   ],
+   "takeaway": "对这两个心脏专用模型，跨中心与跨切面基本可接受；跨解剖时「能重建」不等于「可信」，伪结构是更危险的失效形态，因为它看起来像解剖。",
+   "boundary": "每列只展示一个代表性切片/相位，没有对应的定量表；脑与膝对心脏专用模型属于外推，不能当作其能力上限。"
+  },
+  {
+   "id": "F8",
+   "num": 8,
+   "title": "补充图 S1：测量噪声 25/30/35 dB",
+   "caption": "图 S1：不同测量噪声水平下的重建性能。(a) 雨云图：自建心脏电影 MRI 数据、65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8，SDUM、CardioMM、RAM 的 NRMSE、PSNR 与 SSIM。向采集到的多线圈 k 空间加入复高斯噪声，以达到 25、30、35 dB 的目标测量 SNR。图同时给出个体数据点、分布密度与箱线图。(b) 一名患者在三个目标 SNR 以及对应未加噪声条件下的代表性结果，包括补零重建与三个模型的重建及各自绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-08.webp",
+   "original": "mrbench-assets/figure-08.webp",
+   "labels": [
+    {
+     "en": "SNR 25/30/35 dB",
+     "zh": "目标测量信噪比，越低噪声越大"
+    },
+    {
+     "en": "σ_c",
+     "zh": "按式 (1) 由目标 SNR 反推的噪声标准差"
+    },
+    {
+     "en": "Raincloud",
+     "zh": "散点 + 密度 + 箱线的组合图"
+    },
+    {
+     "en": "Error map",
+     "zh": "绝对误差图"
+    }
+   ],
+   "read": [
+    "先看 (a) 的纵向跨度：SDUM 从 0.85 到 0.92 变化最大，CardioMM 0.83→0.87 居中，RAM 几乎平在 0.82。",
+    "再对比「水平」与「斜率」：SDUM 起点高、斜率也最陡；RAM 起点低但最稳。这与图 2 的结论一致——精度与鲁棒性是两件事。",
+    "最后看 (b)：三个模型在 25 与 35 dB 的目视差异都很细，说明这个区间内的噪声变化对 cine 的视觉质量影响有限。"
+   ],
+   "takeaway": "噪声鲁棒的排序与精度排序相反：最准的 SDUM 对噪声最敏感，最不准的 RAM 最稳。这正是作者主张「排行榜要按条件分开看」的理由。",
+   "boundary": "噪声按式 (1)(2) 直接加到已欠采样的 k 空间上，属于合成扰动；没有模拟真实扫描仪噪声的相关结构或预白化处理。"
+  },
+  {
+   "id": "F9",
+   "num": 9,
+   "title": "补充图 S2：触发错误比例 0.1/0.2/0.3",
+   "caption": "图 S2：模拟触发错误运动下的重建性能。(a) 雨云图：65 名患者、kt-uniform 欠采样、标称加速倍数 R = 8，触发错误比例 0.1、0.2、0.3 下 SDUM、CardioMM、RAM 的 SSIM 分布。(b) 加入模拟运动的全采样图像，展示欠采样之前的运动破坏。(c–f) 一名患者的代表性结果：补零重建，以及 CardioMM、SDUM、RAM 各自的重建与对应绝对误差图。触发错误比例指被心脏相位失配污染的 k 空间行所占比例。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-09.webp",
+   "original": "mrbench-assets/figure-09.webp",
+   "labels": [
+    {
+     "en": "Mistrigger fraction f",
+     "zh": "被随机替换成其他心动相位的 k_y 行比例"
+    },
+    {
+     "en": "Fully-sampled (b)",
+     "zh": "未欠采样但已注入相位错配的图像"
+    },
+    {
+     "en": "y-t plane",
+     "zh": "时间-相位平面，相位错配在这里表现为时间跳变"
+    },
+    {
+     "en": "Error map",
+     "zh": "绝对误差图"
+    }
+   ],
+   "read": [
+    "先看 (a)：SSIM 随 f 下降但幅度很小（SDUM 0.915→0.891），远小于呼吸运动的跌幅。",
+    "再看 (b)：全采样图像在 x-y 平面上就已经有伪影，与图 5 同理，重建是在与「已坏的参考」比。",
+    "最后看 (c–f) 的 y-t 平面：在 f=0.2/0.3 时 SDUM 与 CardioMM 的 x-y 图看着还行，但时间动态上有明显的相位跳变——静态指标会掩盖这类失效。"
+   ],
+   "takeaway": "相位错配对单帧指标的影响温和，但会破坏时间一致性；只看 x-y 的 SSIM/PSNR 会严重低估这类运动伪影。",
+   "boundary": "触发错误是把整条 k_y 行换成另一相位的行，属于离散替换；真实 ECG 误触发还伴随节律不齐与部分 k 空间缺失，未在此模拟。"
+  },
+  {
+   "id": "F10",
+   "num": 10,
+   "title": "补充图 S3：全局缩放 0.01–100",
+   "caption": "图 S3：不同全局缩放因子下的重建性能。一名患者、kt-uniform 欠采样、标称加速倍数 R = 8 的代表性结果。在重建之前，对输入 k 空间施加 α = 0.01、0.1、1、10、100 的全局缩放。图中给出全采样参考、补零重建，以及各模型的重建与对应绝对误差图。x-y 图中的黄线指示对应的 y-t 平面。",
+   "image": "mrbench-assets/figure-10.webp",
+   "original": "mrbench-assets/figure-10.webp",
+   "labels": [
+    {
+     "en": "α",
+     "zh": "输入 k 空间的全局缩放因子"
+    },
+    {
+     "en": "Zero-filled",
+     "zh": "补零重建：只做 IFFT 与线圈合并"
+    },
+    {
+     "en": "Error map",
+     "zh": "绝对误差图"
+    }
+   ],
+   "read": [
+    "按列读：α 跨了四个数量级，三个模型的重建几乎不变——这说明在自建 cine 数据的数值范围上，它们都不依赖绝对尺度。",
+    "这与补充图 S4 形成对照：同一批模型在 fastMRI 脑数据上，RAM 就因为尺度掉进了「k 空间超阈值、图像又太小」的区间而彻底失败。",
+    "所以「对缩放不敏感」是条件性的结论，只在自建 cine 这一数值范围内成立。"
+   ],
+   "takeaway": "全局缩放对自建 cine 数据无害，但这不能推出模型普遍尺度鲁棒；能否暴露问题取决于输入是否恰好落在内部的阈值边界上。",
+   "boundary": "只展示一个患者的定性结果，正文没有给出 α 与指标的曲线；α = 100 之外的范围未测试。"
+  },
+  {
+   "id": "F11",
+   "num": 11,
+   "title": "补充图 S4：RAM 在 fastMRI 脑数据上的尺度失效",
+   "caption": "图 S4：RAM 在 fastMRI 脑数据上对全局输入缩放的敏感性。一个代表性多线圈 fastMRI 脑切片经虚拟线圈合并转成复数单线圈图像，再用笛卡尔均匀掩膜做回顾性欠采样，标称加速倍数 R = 4（n_calib = 24 时 R_net = 3.27）。图中给出 α = 1 与 α = 200 两种全局缩放下的重建及对应绝对误差图。",
+   "image": "mrbench-assets/figure-11.webp",
+   "original": "mrbench-assets/figure-11.webp",
+   "labels": [
+    {
+     "en": "VCC",
+     "zh": "虚拟线圈合并：把多线圈数据压成一张复数单线圈图"
+    },
+    {
+     "en": "α = 1",
+     "zh": "原始尺度，未做额外缩放"
+    },
+    {
+     "en": "α = 200",
+     "zh": "人为放大 200 倍后输入"
+    },
+    {
+     "en": "Threshold 0.025",
+     "zh": "DeepInverse 中 RAM 实现用来判断是否重标定的固定阈值"
+    }
+   ],
+   "read": [
+    "先看两列：α=1 时重建基本无结构，α=200 时突然出现清晰解剖——同一个模型、同一份数据，只差一个常数因子。",
+    "再看原因链：多线圈脑 k 空间最大值 0.00437 < 阈值 0.025，触发放大；但经过 VCC 后单线圈 k 空间超过阈值，重标定被跳过，而图像域输入仍然很小（p99 = 1.06×10⁻³），于是失败。",
+    "这条链是整篇最值得记住的工程教训：失败不是来自网络，而是来自一个隐藏的、基于绝对阈值的预处理分支。"
+   ],
+   "takeaway": "「预训练模型直接拿来用」的前提是输入恰好落在它的隐式数值契约里；这个契约既不在论文里，也通常不在文档里，只能靠像这样的跨数据源测试才暴露。",
+   "boundary": "这是单一病例的定性示例；阈值 0.025 属于 DeepInverse 中 RAM 实现的具体行为，是否同样出现在原始 RAM 仓库或其他版本，本文未逐一验证。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "自建心脏电影研究队列的人口学特征",
+   "caption": "表 1：自建心脏电影研究队列的人口学特征。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "特征",
+      "研究队列"
+     ],
+     "rows": [
+      [
+       "受试者人数，n",
+       "65"
+      ],
+      [
+       "年龄，岁，均值 ± 标准差（范围）",
+       "45.9 ± 17.6（17 至 83）"
+      ],
+      [
+       "女性，n（%）",
+       "24（36.9%）"
+      ],
+      [
+       "男性，n（%）",
+       "41（63.1%）"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这张表只有四行，但它确定了全文所有定量结果的样本量：65 名患者、单中心、成人为主（最小 17 岁）。",
+    "「患者」而不是「健康志愿者」这一点很重要：队列里包含扩张型心肌病、疑似心肌炎、心肌内肿块等病例，解剖形态本身就更难重建。",
+    "没有列出 BMI、心率、屏气能力等信息，因此无法判断这 65 人对真实人群的代表性。"
+   ],
+   "takeaway": "定量结论的统计单位是「患者」而不是「层/帧」：每个患者先按帧平均得到一个值，再在 65 个值上汇总，因此 n=65 是有效样本量。",
+   "note": "表中只给出人口学信息，没有给出各实验实际纳入的患者数；正文亦未按实验分别报告。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "三个基础模型的开发域、采集暴露与推理假设",
+   "caption": "表 2：被评测重建基础模型的开发域、采集暴露与推理假设。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "特征",
+      "RAM",
+      "SDUM",
+      "CardioMM"
+     ],
+     "rows": [
+      [
+       "模型范围",
+       "通用计算成像重建模型",
+       "通用 CMR 重建模型",
+       "通用多模态 CMR 重建模型"
+      ],
+      [
+       "训练数据",
+       "MRI：fastMRI 脑；CT：LIDC-IDRI；其他：LSDIR",
+       "MRI：CMRxRecon 2024、CMRxRecon 2025、fastMRI（仅脑专用变体）",
+       "MRI：MMCMR-427K"
+      ],
+      [
+       "训练解剖",
+       "脑",
+       "心脏",
+       "心脏"
+      ],
+      [
+       "训练线圈设置",
+       "单线圈（虚拟线圈合并）",
+       "多线圈",
+       "多线圈"
+      ],
+      [
+       "采样暴露",
+       "笛卡尔（具体模式未报告）",
+       "均匀、高斯、伪径向",
+       "均匀、随机、伪径向"
+      ],
+      [
+       "加速暴露",
+       "4×、8×",
+       "8×、16×、24×",
+       "4×、8×、16×、24×"
+      ],
+      [
+       "必需输入",
+       "欠采样 k 空间、欠采样掩膜、线圈敏感度图",
+       "欠采样 k 空间、欠采样掩膜、采样信息",
+       "欠采样 k 空间、欠采样掩膜、采样信息、扫描元数据"
+      ],
+      [
+       "敏感度图",
+       "外部提供",
+       "内部估计",
+       "内部估计"
+      ],
+      [
+       "是否需要 ACS",
+       "否",
+       "是",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "按行读最有效：先看「训练解剖」，就能预判图 7 里谁能跨解剖；再看「敏感度图 + 是否需要 ACS」，就能预判图 4 里谁会因缺 ACS 而失败。",
+    "「加速暴露」这一行解释了图 2 的趋势：SDUM 与 CardioMM 在 8–24× 都训练过，RAM 只见过 4×/8×，所以 R=24 时它掉得最狠。",
+    "RAM 的「采样暴露」标了「未报告」——这是全文里少数几处作者坦诚承认信息缺失的地方，也直接影响复现时的掩膜选择。"
+   ],
+   "takeaway": "三个模型的差异大多可以在部署前从这张表预测出来：训练解剖决定跨域上限，是否需要 ACS 决定采样约束，线圈图是内部还是外部决定输入契约。",
+   "note": "表注给出：fastMRI 只用于训练一个独立的 SDUM 变体以评估跨解剖泛化；RAM 的具体笛卡尔采样模式在论文与已发布代码中均未报告。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "en": "Ahmad, R., Xue, H., Giri, S., Ding, Y., Craft, J., Simonetti, O.P., 2015. Variable density incoherent spatiotemporal acquisition (vista) for highly accelerated cardiac mri. Magnetic resonance in medicine 74, 1266–1278.",
+   "zhTitle": "可变密度非相干时空采集（VISTA）用于高度加速的心脏 MRI"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "en": "Antun, V., Renna, F., Poon, C., Adcock, B., Hansen, A.C., 2020. On instabilities of deep learning in image reconstruction and the potential costs of ai. Proceedings of the National Academy of Sciences 117, 30088–30095.",
+   "zhTitle": "论深度学习图像重建的不稳定性与人工智能的潜在代价"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "en": "Armato III, S.G., McLennan, G., Bidaut, L., McNitt-Gray, M.F., Meyer, C.R., Reeves, A.P., Zhao, B., Aberle, D.R., Henschke, C.I., Hoffman, E.A., et al., 2011. The lung image database consortium (lidc) and image database resource initiative (idri): a completed reference database of lung nodules on ct scans. Medical physics 38, 915–931.",
+   "zhTitle": "肺图像数据库联盟（LIDC）与图像数据库资源计划（IDRI）：一个完整的胸部 CT 肺结节参考数据库"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "en": "Blur Labs, . Reconstruct anything model 2. https://www.blurlabs.ai/ram2/. Accessed: 2026-11-22.",
+   "zhTitle": "Reconstruct Anything Model 2（RAM 2）"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "en": "Comby, P.A., Lapostolle, B., Terris, M., Ciuciu, P., 2025. Robust plug-and-play methods for highly accelerated non-cartesian mri reconstruction, in: 2025 IEEE 22nd International Symposium on Biomedical Imaging (ISBI), IEEE. pp. 1–5.",
+   "zhTitle": "用于高度加速非笛卡尔 MRI 重建的稳健即插即用方法"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "en": "Darestani, M.Z., Liu, J., Heckel, R., 2022. Test-time training can close the natural distribution shift performance gap in deep learning based compressed sensing, in: International conference on machine learning, PMLR. pp. 4754–4776.",
+   "zhTitle": "测试时训练可弥合深度学习压缩感知中的自然分布偏移性能差距"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "en": "Donoho, D.L., 2006. Compressed sensing. IEEE Transactions on information theory 52, 1289–1306.",
+   "zhTitle": "压缩感知"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "en": "Ekanayake, M., Chen, Z., Harandi, M., Egan, G., Chen, Z., 2025. Cl-mri: Self-supervised contrastive learning to improve the accuracy of undersampled mri reconstruction. Biomedical Signal Processing and Control 100, 107185.",
+   "zhTitle": "CL-MRI：用自监督对比学习提高欠采样 MRI 重建精度"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "en": "Griswold, M.A., Jakob, P.M., Heidemann, R.M., Nittka, M., Jellus, V., Wang, J., Kiefer, B., Haase, A., 2002. Generalized autocalibrating partially parallel acquisitions (grappa). Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine 47, 1202–1210.",
+   "zhTitle": "广义自动校准部分并行采集（GRAPPA）"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "en": "He, X., Rofena, A., Feng, R., Liao, H., Zhou, Z., Jang, A., Liu, F., 2025. Omnimri: A unified vision–language foundation model for generalist mri interpretation. arXiv preprint arXiv:2508.17524 .",
+   "zhTitle": "OmniMRI：面向通用 MRI 解读的统一视觉—语言基础模型"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "en": "Knoll, F., Hammernik, K., Kobler, E., Pock, T., Recht, M.P., Sodickson, D.K., 2019. Assessment of the generalization of learned image reconstruction and the potential for transfer learning. Magnetic resonance in medicine 81, 116–128.",
+   "zhTitle": "评估学习式图像重建的泛化性与迁移学习的潜力"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "en": "Larson, A.C., Kellman, P., Arai, A., Hirsch, G.A., McVeigh, E., Li, D., Simonetti, O.P., 2005. Preliminary investigation of respiratory self-gating for free-breathing segmented cine mri. Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine 53, 159–168.",
+   "zhTitle": "用于自由呼吸分段电影 MRI 的呼吸自门控初步研究"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "en": "Li, Y., Zhang, K., Liang, J., Cao, J., Liu, C., Gong, R., Zhang, Y., Tang, H., Liu, Y., Demandolx, D., et al., 2023. Lsdir: A large scale dataset for image restoration, in: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), IEEE. pp. 1775–1787.",
+   "zhTitle": "LSDIR：一个大规模图像复原数据集"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "en": "Lustig, M., Donoho, D., Pauly, J.M., 2007. Sparse mri: The application of compressed sensing for rapid mr imaging. Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine 58, 1182–1195.",
+   "zhTitle": "稀疏 MRI：压缩感知在快速 MR 成像中的应用"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "en": "Lustig, M., Donoho, D.L., Santos, J.M., Pauly, J.M., 2008. Compressed sensing mri. IEEE signal processing magazine 25, 72–82.",
+   "zhTitle": "压缩感知 MRI"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "en": "Lustig, M., Pauly, J.M., 2010. Spirit: iterative self-consistent parallel imaging reconstruction from arbitrary k-space. Magnetic resonance in medicine 64, 457–471.                                                                                                     Page 16 of 18",
+   "zhTitle": "SPIRiT：基于任意 k 空间的自一致迭代并行成像重建"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "en": "Lyu, D., Staring, M., Lamb, H.J., Doneva, M., 2025. Crunet-mr-univ: A foundation model for diverse cardiac mri reconstruction, in: International Workshop on Statistical Atlases and Computational Models of the Heart, Springer. pp. 311–322.",
+   "zhTitle": "Crunet-MR-Univ：面向多样心脏 MRI 重建的基础模型"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "en": "Pruessmann, K.P., Weiger, M., Scheidegger, M.B., Boesiger, P., 1999. Sense: sensitivity encoding for fast mri. Magnetic Resonance in Medicine: An Official Journal of the International Society for Magnetic Resonance in Medicine 42, 952–962.",
+   "zhTitle": "SENSE：快速 MRI 的敏感度编码"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "en": "Shimron, E., Tamir, J.I., Wang, K., Lustig, M., 2022. Implicit data crimes: Machine learning bias arising from misuse of public data. Proceedings of the National Academy of Sciences 119, e2117203119.",
+   "zhTitle": "隐式数据原罪：误用公开数据导致的机器学习偏差"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "en": "Tachella, J., Terris, M., Hurault, S., Wang, A., Chen, D., Nguyen, M.H., Song, M., Davies, T., Davy, L., Dong, J., et al., 2025. Deepinverse: A python package for solving imaging inverse problems with deep learning. arXiv preprint arXiv:2505.20160 .",
+   "zhTitle": "DeepInverse：用深度学习求解成像逆问题的 Python 包"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "en": "Tavakoli, N., Li, M., López-Tapia, S., Rahsepar, A.A., Katsaggelos, A.K., Kim, D., 2025. Vtransformer: A deep unrolled foundation model for multi-center multimodal accelerated cardiac mri reconstruction, in: International Workshop on Statistical Atlases and Computational Models of the Heart, Springer. pp. 332–343.",
+   "zhTitle": "VTransFormer：面向多中心多模态加速心脏 MRI 重建的深度展开基础模型"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "en": "Terris, M., Hurault, S., Song, M., Tachella, J., 2025. Reconstruct anything model: a lightweight general model for computational imaging. arXiv preprint arXiv:2503.08915 .",
+   "zhTitle": "Reconstruct Anything Model：面向计算成像的轻量通用模型"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "en": "Uecker, M., Lai, P., Murphy, M.J., Virtue, P., Elad, M., Pauly, J.M., Vasanawala, S.S., Lustig, M., 2014. Espirit—an eigenvalue approach to autocalibrating parallel mri: where sense meets grappa. Magnetic resonance in medicine 71, 990–1001.",
+   "zhTitle": "ESPIRiT——自动校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "en": "Uecker, M., Ong, F., Tamir, J.I., Bahri, D., Virtue, P., Cheng, J.Y., Zhang, T., Lustig, M., 2015. Berkeley advanced reconstruction toolbox, in: Proc. Intl. Soc. Mag. Reson. Med, ISMRM. p. 9.",
+   "zhTitle": "Berkeley 高级重建工具箱（BART）"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "en": "Virtue, P., Lustig, M., 2017. The empirical effect of gaussian noise in undersampled mri reconstruction. Tomography 3, 211.",
+   "zhTitle": "高斯噪声在欠采样 MRI 重建中的经验效应"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "en": "Wang, P., Guo, P., Chai, K., Zhou, J., Xu, D., Jiang, S., 2026. Sdum: A scalable deep unrolled model for universal cardiac mri reconstruction, in: European Conference on Computer Vision, Springer. pp. 383–401.",
+   "zhTitle": "SDUM：面向通用心脏 MRI 重建的可扩展深度展开模型"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "en": "Wang, Z., Huang, M., Shi, Z., Hu, H., Lan, L., Zhang, H., Li, Y., Hu, X., Lu, Q., Zhu, Z., et al., 2025a. Enabling ultra-fast cardiovascular imaging across heterogeneous clinical environments with a generalist foundation model and multimodal database. arXiv preprint arXiv:2512.21652 .",
+   "zhTitle": "以通用基础模型与多模态数据库实现异构临床环境下的超快心血管成像"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "en": "Wang, Z., Wang, F., Qin, C., Lyu, J., Ouyang, C., Wang, S., Li, Y., Yu, M., Zhang, H., Guo, K., et al., 2025b. Cmrxrecon2024: a multimodality, multiview k-space dataset boosting universal machine learning for accelerated cardiac mri. Radiology: Artificial Intelligence 7, e240443.",
+   "zhTitle": "CMRxRecon2024：一个多模态、多视图 k 空间数据集，推动加速心脏 MRI 的通用机器学习"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "en": "Xu, D., 2025. CMRxRecon2025. https://www.synapse.org/Synapse:syn59814210/wiki/628454. Accessed: 2025-11-05.",
+   "zhTitle": "CMRxRecon2025（Synapse 数据集）"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "en": "Zbontar, J., Knoll, F., Sriram, A., Murrell, T., Huang, Z., Muckley, M.J., Defazio, A., Stern, R., Johnson, P., Bruno, M., et al., 2018. fastmri: An open dataset and benchmarks for accelerated mri. arXiv preprint arXiv:1811.08839 .",
+   "zhTitle": "fastMRI：一个面向加速 MRI 的开放数据集与基准"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "en": "Zhang, C., Loecher, M., Alkan, C., Yurt, M., Vasanawala, S.S., Ennis, D.B., 2024. On the foundation model for cardiac mri reconstruction, in: International Workshop on Statistical Atlases and Computational Models of the Heart, Springer. pp. 226–235.                                                                                                    Page 17 of 18",
+   "zhTitle": "论心脏 MRI 重建的基础模型"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话把四个结构化段落串起来",
+   "text": "摘要的四段各自回答一个问题：为什么难比（背景）→ 做了什么（方法）→ 看到了什么（结果）→ 结论。真正的新信息在「结果」里的半句：**在同一条件下更准的模型未必更稳**。这是整篇唯一一个无法从各模型自己的论文里读出来的判断，也是它值得作为独立一篇来读的原因。"
+  },
+  {
+   "after": "abstract.p3",
+   "title": "「推理失败」这个词要按字面理解",
+   "text": "作者在多处区分「指标下降」与「推理失败」（failed inference）。后者在代码里表现为模型适配器抛错或返回不可用输出，例如 SDUM 在 VISTA 掩膜下、CardioMM 在 n_calib=1 时。这个区分很重要：**指标表里的「差」和「没有结果」是两类风险**，后者在临床流程里意味着流水线中断，而不是画质不佳。"
+  },
+  {
+   "after": "S1.p3",
+   "title": "基础模型在这里的定义",
+   "text": "本文没有给「基础模型」下严格定义，实际按三条操作性特征选取：在**大规模、多样**数据上预训练；**单一模型**覆盖多种采集/序列/加速；**不做微调**直接用于新数据。第三条是整篇评测设计的支点——正因为不微调，适配器层的输入契约才变成决定成败的关键。"
+  },
+  {
+   "after": "S2.1.p3",
+   "title": "适配器承担了哪些隐藏工作",
+   "text": "按照仓库的 `docs/extending.md` 与 `cmrbench/models/adapters/`，适配器不只做格式转换：它还负责把掩膜、线圈图、采样信息、文本提示组装成模型要的形态，并做模型私有的张量约定（虚实两通道、维度顺序、归一化）。**论文里一句「model-specific adapter」，在代码里是一整套输入契约**。"
+  },
+  {
+   "after": "S2.2.p2",
+   "title": "RAM 的训练解剖是脑，这一点决定了很多结论",
+   "text": "表 2 写明 RAM 的 MRI 训练数据只有 fastMRI 脑，且经虚拟线圈合并成单线圈。因此图 7 里 RAM 重建心脏与膝都属于跨解剖外推，而重建**脑**虽然解剖相同，却因为输入从单线圈变成多线圈而仍然模糊。作者对此的解释是预处理/输入表示失配，而不是解剖失配——这条解释与补充图 S4 的阈值失效互相印证。"
+  },
+  {
+   "after": "S2.3.1.p1",
+   "title": "标称 R 与净 R_net：一个必须分清的量",
+   "text": "标称 R 是「设定值」，模型与文本提示都按它来；净 R_net 是「实际保留比例」，因为要额外采全采样 ACS 中心行，所以总是低于标称值。从仓库 `website/data/main_metrics.csv` 可以核实：标称 R=16 的 kt-uniform 掩膜，实际 R_net 均值约 5.57（范围 5.22–6.29）。**论文表格里的所有「R=16」都是标称值**，不同采样模式之间的 R_net 并不相同（kt-radial 反而最高）。"
+  },
+  {
+   "after": "S2.3.1.p4",
+   "title": "式 (1) 的 SNR 是以「已采样样本」为基准的",
+   "text": "噪声标准差按已采集位置的均方根幅度计算，而不是按全 k 空间或图像域。这意味着**同一目标 SNR 在不同掩膜下对应不同的绝对噪声水平**：采得越少，平均幅度可能越低，注入的噪声也越小。比较不同加速倍数下的噪声鲁棒性时，这一点需要记住。"
+  },
+  {
+   "after": "S2.4.p1",
+   "title": "自建数据的关键参数",
+   "text": "1.5T、bSSFP、1.9×1.9 mm²、层厚 8 mm、40 ms 时间分辨率、25 个心动相位、多次屏气短轴。与 CMRxRecon 的 3T 数据相比，**场强与厂商都不同**，所以「自建 vs CMRxRecon」这一组既是跨中心也是跨场强的比较，作者在正文中没有把这两个因素拆开。"
+  },
+  {
+   "after": "S2.5.p1",
+   "title": "指标口径：为什么是 99.5 百分位归一化",
+   "text": "重建与参考各自按自身 99.5 百分位归一化、且不截断超过 1 的值。仓库 `website/docs/protocol-verification.md` 记录了实现：`np.percentile(abs(volume), 99.5)` 在完整 `[S,T,X,Y]` 上取一个标量，各自独立。SSIM 用 `skimage` 的 `win_size=7`、`gaussian_weights=False`、`data_range=1`，K1/K2 取库默认 0.01/0.03。**这个口径下 PSNR 的绝对数值不能与别的论文直接比**。"
+  },
+  {
+   "after": "S2.6.p1",
+   "title": "RAM 走的是 DeepInverse 而不是原仓库",
+   "text": "正文明确：所有 RAM 结果来自 **DeepInverse 0.3.5** 的 RAM 实现，不是作者原始 GitHub 仓库。而补充图 S4 的阈值失效（0.025）正是 DeepInverse 实现内部的行为。仓库里的 `configs/models/` 同时保留了 `ram_deepinv.yaml`（DeepInv 0.3.5）与 `ram.yaml`（原仓库 pin 到 commit `0de1617`，DeepInv 0.3.0）两套配置——**换后端可能换掉结论**，复现时要注意区分。"
+  },
+  {
+   "after": "S3.1.p1",
+   "title": "这三个数字可以直接从公开数据核验",
+   "text": "仓库 `website/data/main_metrics.csv` 共 1755 行、全部 `status=passed`。按 (模型, 采样=kt_uniform, 标称 R) 分组、对 65 名患者求均值，得到的 SSIM 与正文完全一致：SDUM 0.932 / 0.866 / 0.848，CardioMM 0.874 / 0.833 / 0.818，RAM 0.822 / 0.786 / 0.776（R=8/16/24）。对应的平均 NRMSE 与 PSNR 亦可复算，例如 R=24 时 SDUM 0.163 / 28.8 dB、CardioMM 0.155 / 29.0 dB，与正文一致〔代码事实，本站复算〕。"
+  },
+  {
+   "after": "S3.3.p1",
+   "title": "「推理失败」在代码里的含义",
+   "text": "对 SDUM 与 CardioMM，适配器在推理前会做采样预检（仓库 `cmrbench/sampling/preflight.py`），检查是否存在可用的全采样 ACS 支撑；不满足就拒绝推理。因此图 4 里的「failed inference」是**设计上的显式拒绝**，而不是模型默默输出一张坏图——这比静默失败好，但也意味着这类模型对采集协议有硬性前置条件。"
+  },
+  {
+   "after": "S3.4.p1",
+   "title": "噪声数字与公开数据对得上",
+   "text": "用 `website/data/noise_metrics.csv` 按患者先平均、再在 65 人上平均，得到 SDUM 0.855 / 0.894 / 0.917（25/30/35 dB），CardioMM 0.832 / 0.855 / 0.867，RAM 0.822 / 0.822 / 0.822。正文写的是 0.85→0.92、0.83→0.87、稳定在 0.82，四舍五入后一致〔代码事实，本站复算〕。"
+  },
+  {
+   "after": "S3.5.p2",
+   "title": "呼吸运动的数字也已经公开",
+   "text": "`website/data/respiratory_metrics.csv` 按患者平均后：A=2/5/10 像素时 SDUM 0.742 / 0.533 / 0.361，CardioMM 0.688 / 0.500 / 0.346，RAM 0.721 / 0.560 / 0.400。A=10 时三者都低于 0.4，与正文「mean SSIM dropped below 0.4」一致〔代码事实，本站复算〕。注意 RAM 在 A=10 时反而略高于两个心脏专用模型，但它起点也最低、且始终模糊。"
+  },
+  {
+   "after": "S3.6.p2",
+   "title": "阈值 0.025 的具体机制",
+   "text": "作者给出的是可复核的因果链：多线圈脑 k 空间最大值 0.00437 < 0.025 → 触发放大 α≈229 → 图像 p99 从 1.70×10⁻⁴ 升到 3.90×10⁻²；而 VCC 后单线圈 k 空间超过阈值 → 不放大 → 图像 p99 仍只有 1.06×10⁻³ → 重建失败。**这是「绝对阈值式归一化」在跨数据源时的典型失效**，也是本站认为最值得带走的一条工程教训。"
+  },
+  {
+   "after": "S4.p3",
+   "title": "「精度 vs 鲁棒性」的量化读法",
+   "text": "可以把每个模型看成两点：R=8 的 SSIM（精度）与从 R=8 到 R=24 的跌幅（鲁棒性）。SDUM 是 (0.932, −0.084)、CardioMM (0.874, −0.056)、RAM (0.822, −0.046)（数字由公开 CSV 复算）。**三者在这两个维度上的排序几乎完全相反**，这比任何单一排行榜都更能说明作者的主张。"
+  },
+  {
+   "after": "S5.p1",
+   "title": "作者自己列出的三条局限",
+   "text": "(1) 只有三个模型，且都是基础模型，没有任务特定模型作对照；(2) 以心脏 cine 为主；(3) 全部是回顾性欠采样、且只评图像质量指标，没有前瞻性数据、没有心室容积/功能这类临床指标。**这三条恰好对应读者最该自己补的实验**：加一个任务特定基线、加一个非 cine 模态、加一项下游临床指标。"
+  },
+  {
+   "after": "S11.p1",
+   "title": "补充材料只有图，没有表",
+   "text": "补充材料是四张图（S1–S4），分别对应噪声、触发错误、全局缩放与 RAM 的尺度失效。**没有补充表、没有算法框、没有额外正文**；正文中「Supplementary Fig. S1/S2」的引用都能对应到这里的图 8/图 9。本页按原文编号 S1–S4 翻译，同时给出连续图号 8–11 以便页内跳转。"
+  },
+  {
+   "after": "S3.6.p3",
+   "title": "幅度导出 k 空间的增益可以量化",
+   "text": "用 `website/data/magnitude_metrics.json` 按患者平均后，SSIM 从「原始 k 空间」到「幅度导出 k 空间」的变化是：RAM 0.822→0.904（R=8）、0.786→0.859（R=16）、0.776→0.833（R=24）；SDUM 0.932→0.963、0.866→0.930、0.848→0.908；CardioMM 0.874→0.906、0.833→0.866、0.818→0.843〔代码事实，本站复算〕。**RAM 的增益约 +0.06 到 +0.08，明显大于两个心脏专用模型的 +0.03 上下**，这与它在训练时用的是虚拟线圈合并的单线圈数据相吻合。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "基础模型（foundation model）",
+    "在大规模、多样数据上预训练、可用单一模型覆盖多种采集/序列/加速的重建网络。本文把它操作化为「不做任何微调、直接用预训练权重推理」，因此评测的重点落在输入契约而不是再训练。"
+   ],
+   [
+    "标称加速 R 与净加速 $R_{\\mathrm{net}}$",
+    "标称 $R$ 是设定值，也是模型与文本提示看到的数；净 $R_{\\mathrm{net}}$ 是实际保留的采样比例，因为要额外采全采样 ACS 中心行，所以总是低于标称值。本文表格里的「R=16」都是标称值。"
+   ],
+   [
+    "ACS（自校准信号）区域",
+    "k 空间中心一小块全采样行。传统上用于并行成像校准；本文里它成了分水岭：内部估计线圈敏感度的 SDUM 与 CardioMM 依赖它，缺了就拒绝推理。"
+   ],
+   [
+    "适配器（adapter）",
+    "把 MRBench 的规范数据格式转成某个模型要求的输入：掩膜、线圈图、采样信息、文本提示、虚实两通道与归一化约定都在这一层完成。论文里一句话，代码里是一整套契约。"
+   ],
+   [
+    "雨云图（raincloud plot）",
+    "散点 + 半边密度 + 箱线图的组合。它同时显示 65 名患者的个体分布形状与汇总统计，避免只看均值而忽略双峰或离群。"
+   ],
+   [
+    "NRMSE / PSNR / SSIM",
+    "本文的三个指标，全部在幅度图上算。NRMSE 以参考的 L2 范数归一化；PSNR 用固定数据范围 1；SSIM 用 7×7 均匀权重窗口。指标逐帧算再按患者平均，患者级才是统计单位。"
+   ],
+   [
+    "域内 / 域外（in-domain / OOD）",
+    "本文按「与训练数据一致与否」定义。对 RAM 而言心脏与膝是未见解剖、脑是同解剖但不同线圈设置；对 SDUM/CardioMM 而言脑与膝是域外解剖、自建 cine 是同域但不同中心。"
+   ],
+   [
+    "推理失败（failed inference）",
+    "模型没有产出可用重建，而不是产出一张质量差的图。代码里由采样预检显式拒绝，或适配器抛错。它与「指标下降」是两类不同的风险。"
+   ],
+   [
+    "k-t 与 y-t 平面",
+    "k-t 是沿时间展开的 k 空间；y-t 是固定 x 后沿相位编码方向与时间切开的平面。伪影在 y-t 上表现为时间跳变或拖影，x-y 单帧指标看不出。"
+   ],
+   [
+    "VISTA",
+    "可变密度非相干时空采集：每层、每个心动相位都不含全采样中心区。本文用它检验「模型是否硬依赖 ACS」。"
+   ]
+  ]
+ }
+}

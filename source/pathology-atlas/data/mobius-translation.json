@@ -1,0 +1,1118 @@
+{
+ "meta": {
+  "title": "Detecting Clinical Hallucinations in LVLMs via Counterfactual Visual Grounding Uncertainty",
+  "titleZh": "用反事实视觉定位不确定性检测 LVLM 的临床幻觉",
+  "subtitleZh": "Detecting Clinical Hallucinations in LVLMs via Counterfactual Visual Grounding Uncertainty",
+  "doi": "10.1007/978-3-032-38079-1_19",
+  "arxiv": "2606.28520v1",
+  "arxivDate": "2026-06-26（唯一版本，cs.CV）",
+  "pages": 10,
+  "venue": "MICCAI 2026 主会（Springer LNCS，pp. 见 DOI 10.1007/978-3-032-38079-1_19；MICCAI 2026 开放获取页 0266-Paper4284）",
+  "affiliation": "南京大学智能科学与技术学院（苏州）/ 南京大学国家健康医疗大数据研究院 / 南京大学生物医学工程学院",
+  "authors": [
+   {
+    "name": "Xiao Song",
+    "zh": "宋啸（音译，未核实）"
+   },
+   {
+    "name": "Haonan Qin",
+    "zh": "秦浩楠（音译，未核实）"
+   },
+   {
+    "name": "Zhaoxu Zhang",
+    "zh": "张兆旭（音译，未核实）"
+   },
+   {
+    "name": "Jiong Zhang",
+    "zh": "张炯（音译，未核实）"
+   },
+   {
+    "name": "Yuqi Fang",
+    "zh": "方宇琪（音译，未核实）"
+   },
+   {
+    "name": "Caifeng Shan",
+    "zh": "单彩峰（音译，未核实）"
+   }
+  ],
+  "license": "MICCAI 2026 开放获取版（版权归作者；Watermark 版）；arXiv 为非独占许可；代码仓库 MIT",
+  "links": [
+   {
+    "label": "MICCAI 2026 开放获取页",
+    "href": "https://papers.miccai.org/miccai-2026/0266-Paper4284.html"
+   },
+   {
+    "label": "Springer（DOI）",
+    "href": "https://doi.org/10.1007/978-3-032-38079-1_19"
+   },
+   {
+    "label": "arXiv 摘要页（2606.28520v1）",
+    "href": "https://arxiv.org/abs/2606.28520"
+   },
+   {
+    "label": "官方代码（GitHub）",
+    "href": "https://github.com/TrustClinAI/CounterVHD"
+   },
+   {
+    "label": "校验器权重（Hugging Face）",
+    "href": "https://huggingface.co/Agentic-CliniAI/Counterfactual-Hallucination-Detect"
+   },
+   {
+    "label": "IMed-361M 图像",
+    "href": "https://huggingface.co/datasets/General-Medical-AI/IMed-361M"
+   }
+  ],
+  "provenance": "来源与版本：本页读的是 MICCAI 2026 开放获取的 camera-ready（`papers.miccai.org/miccai-2026/paper/4284_paper.pdf`，10 页，2026-08-26 生成），并用 arXiv 源码包（`Paper-4284.tex`、`figs/{fig0,fig1,ablation,vis}.pdf`）核对正文、公式 (1)–(7)、图 1–4 与 18 条参考文献；arXiv 版与 camera-ready 的正文文本逐行一致，唯一差别是 arXiv 版多了 `arXiv:2606.28520v1 [cs.CV] 26 Jun 2026` 一行页眉。4 张图由源码包里的矢量 PDF 按 300 dpi 渲染成 WebP（图内文字未翻译、未重绘）。录用状态已核实：MICCAI 2026 开放获取页与 Springer DOI 均指向本文。"
+ },
+ "stats": {
+  "units": 60,
+  "prose": 48,
+  "headings": 16,
+  "paragraphs": 32,
+  "equations": 7,
+  "figures": 4,
+  "tables": 1,
+  "algorithms": 0,
+  "references": 18,
+  "footnotes": 1,
+  "notes": 11,
+  "figureLabels": 22,
+  "tableRows": 8
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Large vision-language models (LVLMs) are increasingly used for clinical image understanding, yet they remain vulnerable to hallucinations–producing textual findings or attributes not supported by the image. We present a vision-traceable hallucination detection framework that audits arbitrary LVLM responses via visual evidence grounding, requiring neither modification nor internal access to the hidden states of LVLMs. Given an LVLM response, we extract visually verifiable entities and use a medical-domain-adapted Qwen-VL grounding verifier to localize each entity on the input image. To enhance the robustness of our detection method, we introduce a counterfactual entity perturbation method and estimate visual evidence uncertainty by contrasting factual and counterfactual grounding results. Specifically, we compute an entity-level uncertainty score from the positive confidence, counterfactual confidence, and their grounding overlap for binary hallucination decision-making. Experiments on multiple medical imaging modalities and LVLM backbones demonstrate that our method consistently improves hallucination detection performance over recent baselines, while providing interpretable localization evidence and strong cross-model transferability. Code and dataset are available at this https URL.",
+   "zh": "大型视觉语言模型（LVLM）正越来越多地用于临床图像理解，但它们仍然容易产生幻觉——写出图像并不支持的文本发现或属性。我们提出一个视觉可追溯的幻觉检测框架：它通过视觉证据定位来审计任意 LVLM 的回答，既不需要修改模型，也不需要访问 LVLM 内部的隐藏状态。给定一条 LVLM 回答，我们抽取其中可视觉核验的实体，并用一个针对医学领域适配的 Qwen-VL 定位校验器把每个实体在输入图像上定位出来。为增强检测的鲁棒性，我们引入反事实实体扰动方法，通过对比事实与反事实的定位结果来估计视觉证据不确定性。具体地，我们由正向置信度、反事实置信度及其定位重叠度计算实体级不确定性分数，用于二值的幻觉判定。在多种医学影像模态与多个 LVLM 主干上的实验表明，我们的方法相对近期基线持续提升幻觉检测性能，同时提供可解释的定位证据与很强的跨模型迁移性。代码与数据集已公开（链接见原文）。",
+   "footnoteRefs": [
+    1
+   ]
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: Hallucination Detection · Large Vision-Language Models · Uncertainty Estimation · Counterfactual · Visual Grounding",
+   "zh": "关键词：幻觉检测；大型视觉语言模型；不确定性估计；反事实；视觉定位"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Medical large vision–language models (LVLMs) have demonstrated impressive capability in interpreting images and generating free-form responses for a wide range of clinical tasks, such as visual question answering, report generation, and decision support. Despite rapid progress, LVLMs remain prone to hallucinations [7, 9, 2, 17, 13]: they may describe findings, anatomy, or devices that are not supported by the input image or assign incorrect attributes (e.g., laterality, location, severity). In safety-critical medical scenarios, such errors can mislead clinicians and undermine trust, motivating reliable auditing tools.",
+   "zh": "医学大型视觉-语言模型（LVLM）在解读图像、为视觉问答、报告生成、决策支持等广泛临床任务生成自由文本方面已经展现出很强的能力。但尽管进展迅速，LVLM 仍然容易产生幻觉 [7, 9, 2, 17, 13]：它们可能描述输入图像并不支持的发现、解剖结构或器械，也可能给出错误的属性（例如侧别、位置、严重程度）。在安全攸关的医学场景中，这类错误会误导临床医生、侵蚀信任，因此需要可靠的审计工具。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Recent research on hallucination detection in LVLMs can be grouped into two paradigms [9], as depicted in Fig. 1 (a) and (b). (a) Hidden state-based methods [5, 8, 18] apply LVLM's internal hidden state for predictive uncertainty as a proxy for hallucination rate, where higher uncertainty signals higher likelihood of erroneous generation. While effective, their applicability is often constrained by the black-box nature of most commercial models, which do not grant users access to their internal states. (b) External verifier-based methods [2, 6, 15, 10] deploy well-performed LVLMs or specifically trained expert models to verify whether the outputs align faithfully with both the query and visual evidence. However, beyond binary detection conclusions, explicitly localizing the corresponding visual evidence is essential for validating findings and ensuring diagnostic tracing, which is a critical capability that existing methods neglected.",
+   "zh": "近期关于 LVLM 幻觉检测的研究可以归为两类范式 [9]，如图 1(a)(b) 所示。(a) 基于隐藏状态的方法 [5, 8, 18] 用 LVLM 内部的隐藏状态做预测不确定性，把它当作幻觉率的代理量：不确定性越高，说明生成出错的概率越大。这类方法有效，但适用性常受制于商业模型的封闭性——用户拿不到它们的内部状态。(b) 基于外部校验器的方法 [2, 6, 15, 10] 用一个表现良好的 LVLM 或专门训练的专家模型，核查输出是否与查询和视觉证据一致。然而，除了二值的检测结论之外，把对应的视觉证据显式定位出来，对验证发现、保证诊断可追溯至关重要，而这正是现有方法忽略的能力。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S1",
+   "en": "Figure 1: Comparison of hallucination detection paradigms. (a) Hidden state-based methods: access LVLM's internal hidden states. (b) External verifier-based methods: rely on external expert models. (c) Ours: identifies hallucinations by aligning responses to visual regions, improving interpretability via visual evidence.",
+   "zh": "图 1：三类幻觉检测范式的比较。(a) 基于隐藏状态的方法：需要访问 LVLM 的内部隐藏状态。(b) 基于外部校验器的方法：依赖外部专家模型。(c) 本文：通过把回答对齐到视觉区域来识别幻觉，借助视觉证据提升可解释性。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To tackle this problem, in this paper, we propose a vision-aware hallucination detection method via Counterfactual-driven Visual Grounding Uncertainty Estimation (see Fig. 1 (c) and Fig. 2). Specifically, we extract entity mentions from responses and localize them using a Qwen-VL visual grounding verifier fine-tuned specifically for the medical domain. Furthermore, to enhance robustness of our method, we introduce a counterfactual entity perturbation branch that prompts the verifier to ground a hard negative counterpart that is semantically related yet spatially non-overlapping from the original factual entity. Subsequently, we derive a vision-aware uncertainty score by comparing the IoU-reweighted grounding confidences of factual and counterfactual bounding boxes, thereby enabling robust and accurate hallucination detection.",
+   "zh": "为解决这个问题，本文提出一种视觉感知的幻觉检测方法，即反事实驱动的视觉定位不确定性估计（图 1(c) 与图 2）。具体地，我们从回答中抽取实体提及，并用一个专门针对医学领域微调的 Qwen-VL 视觉定位校验器把它们定位出来。此外，为增强方法的鲁棒性，我们引入一条反事实实体扰动分支：提示校验器去定位一个「困难负例」对应物——它在语义上与原事实实体相关，但在空间上不应与后者重叠。随后，我们比较事实框与反事实框经 IoU 重加权的定位置信度，得到视觉感知的不确定性分数，从而实现稳健而准确的幻觉检测。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Extensive experiments across diverse medical imaging modalities and LVLM backbones demonstrate that our method achieves superior performance with robust generalizability over recent baselines, while our vision-aware design simultaneously provides interpretable visual evidence for clinical auditing. Our main contributions are threefold:",
+   "zh": "在多种医学影像模态与多个 LVLM 主干上的大量实验表明，我们的方法相对近期基线取得了更优性能与稳健的泛化能力；同时，视觉感知的设计为临床审计提供了可解释的视觉证据。我们的主要贡献有三点："
+  },
+  {
+   "id": "S1.c1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We introduce a vision-aware hallucination detection method for LVLMs in clinical scenarios. By leveraging visual grounding, the method provides clinicians with both hallucination decisions and precise entity-level localization.",
+   "zh": "我们提出面向临床场景的、视觉感知的 LVLM 幻觉检测方法。借助视觉定位，该方法同时给临床医生提供幻觉判定与实体级精确定位。"
+  },
+  {
+   "id": "S1.c2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We propose a counterfactual-driven uncertainty estimation method that identifies spurious evidence by contrasting factual and counterfactual grounding, ensuring robust hallucination identification.",
+   "zh": "我们提出反事实驱动的不确定性估计方法：通过对比事实定位与反事实定位来识别虚假证据，从而保证幻觉识别的稳健性。"
+  },
+  {
+   "id": "S1.c3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Experiments across diverse medical modalities and LVLM backbones demonstrate that our method achieves superior performance while ensuring robust generalizability and visual interpretability.",
+   "zh": "跨多种医学模态与多个 LVLM 主干的实验表明，本方法在取得更优性能的同时，具备稳健的泛化性与视觉可解释性。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Methodology",
+   "zh": "2 方法"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1 Problem Setup and Overview",
+   "zh": "2.1 问题设定与总览"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "In this paper, we study plug-and-play detection of hallucinations in the responses of arbitrary LVLMs in clinical scenarios. Given an image I and a black-box LVLM M, the model generates a response R = M(I, Q) to a user query Q. Our goal is to decide whether R contains visual-grounded claims that contradict the visual facts in I. To this end, we introduce an external visual grounding verifier G (instantiated by a fine-tuned Qwen3-VL-2B [1] model), which is decoupled from M and thus generalizes across arbitrary LVLMs.",
+   "zh": "本文研究临床场景下对任意 LVLM 回答的即插即用幻觉检测。给定图像 $I$ 与一个黑箱 LVLM $\\mathcal{M}$，模型针对用户查询 $Q$ 生成回答 $R=\\mathcal{M}(I,Q)$。目标是判定 $R$ 中是否包含与 $I$ 的视觉事实相矛盾的、可视觉定位的主张。为此，我们引入一个外部视觉定位校验器 $\\mathcal{G}$（由一个微调过的 Qwen3-VL-2B [1] 实现），它与 $\\mathcal{M}$ 解耦，因此可以泛化到任意 LVLM 上。"
+  },
+  {
+   "id": "S2.1.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The key idea is to convert hallucination detection into visual evidence alignment: As illustrated in Fig. 2, we extract entity mentions from R, ground them onto I to obtain factual evidence, and additionally construct counterfactual entity descriptions that should not visually overlap with the original entity. We then estimate a test-time uncertainty by contrasting the factual and counterfactual grounding results, yielding a hallucination probability.",
+   "zh": "核心思路是把幻觉检测转化为视觉证据对齐：如图 2 所示，我们从 $R$ 中抽取实体提及，把它们定位到 $I$ 上得到事实证据，并另外构造在视觉上不应与原实体重叠的反事实实体描述。然后对比事实与反事实的定位结果，估计测试时的不确定性，得到幻觉概率。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S2.1",
+   "en": "Figure 2: Pipeline of the proposed Counterfactual-driven Visual Grounding Uncertainty Estimation method. (1) Given a response R from an arbitrary LVLM, we extract entities E and construct counterfactual entities using radiological knowledge. (2) Constructing the factual and counterfactual queries. (3) A trained grounding verifier predicts bounding boxes (b_e^+, b_e^-) and confidence scores (s_e^+, s_e^-). (4) Uncertainty estimation and the final decision is made by comparing the aggregated score against threshold.",
+   "zh": "图 2：反事实驱动的视觉定位不确定性估计流水线。① 给定任意 LVLM 的回答 $R$，抽取实体集合 $\\mathcal{E}$，并借助放射学知识构造反事实实体集合 $\\tilde{\\mathcal{E}}$。② 分别构造事实查询与反事实查询。③ 训练好的定位校验器预测边界框（$b_e^{+}$、$b_e^{-}$）与置信度（$s_e^{+}$、$s_e^{-}$）。④ 估计不确定性，并把聚合分数与阈值比较，给出最终判定。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2 Entity Extraction from LVLM Responses",
+   "zh": "2.2 从 LVLM 回答中抽取实体"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We first extract a set of entity mentions from R corresponding to visually verifiable concepts in medical images (e.g., anatomy, lesions):",
+   "zh": "我们首先从 $R$ 中抽取一组实体提及，它们对应医学图像中可视觉核验的概念（如解剖结构、病灶）："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "S2.2",
+   "latex": "\\mathcal{E}(R)=\\{e_{\\mathrm{m}}\\}_{\\mathrm{m}=1}^{\\mathrm{M}}",
+   "en": "$\\mathcal{E}(R)=\\{e_{\\mathrm{m}}\\}_{\\mathrm{m}=1}^{\\mathrm{M}}$ (1)",
+   "zh": "把回答 $R$ 解析成一个实体列表，$\\mathrm{M}$ 是抽出的实体个数。这一步不做判断，只把自由文本切成「可定位的名词短语」，后续每个实体各自走一遍事实与反事实定位。",
+   "aliases": [
+    "eq1"
+   ]
+  },
+  {
+   "id": "S2.2.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "where M is the number of extracted entities. In practice, we prompt the GPT-4.1-mini model via API as a sophisticated text parser.",
+   "zh": "其中 $\\mathrm{M}$ 是抽出的实体个数。实践中，我们通过 API 调用 GPT-4.1-mini 作为高能力的文本解析器。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "2.3 Visual Grounding Verifier",
+   "zh": "2.3 视觉定位校验器"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "For each entity e in E(R), we prompt the grounding model G to return a bounding box and a confidence score:",
+   "zh": "对 $\\mathcal{E}(R)$ 中的每个实体 $e$，我们提示定位模型 $\\mathcal{G}$ 返回一个边界框与一个置信度："
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "num": 2,
+   "section": "S2.3",
+   "latex": "(b^{+}_e, s^{+}_e)=\\mathcal{G}(I, \\mathrm{prompt}(e))",
+   "en": "$(b^{+}_e, s^{+}_e)=\\mathcal{G}(I, \\mathrm{prompt}(e))$ (2)",
+   "zh": "给定图像 $I$ 与实体文本拼成的查询，校验器同时输出框 $b_e^{+}\\in\\mathbb{R}^{4}$ 与置信度 $s_e^{+}\\in[0,1]$。框来自一次确定性推理，置信度才是后面干预的对象。",
+   "aliases": [
+    "eq2"
+   ]
+  },
+  {
+   "id": "S2.3.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "where b_e^+ in R^4 denotes the predicted box and s_e^+ in [0,1] indicates grounding confidence. Specifically, the grounding prediction b_e^+ is obtained from a single deterministic inference of G. To compute s_e^+, we consider two alternative algorithms: (a) Monte-Carlo Sampling: Under elevated temperature and stochastic sampling, G generates N diverse candidate boxes {b_e^{+(n)}}_{n=1}^N; s_e^+ is defined as their pairwise mIoU:",
+   "zh": "其中 $b^{+}_e\\in\\mathbb{R}^{4}$ 是预测框，$s^{+}_e\\in[0,1]$ 表示定位置信度。具体地，定位预测 $b^{+}_e$ 由 $\\mathcal{G}$ 的一次确定性推理得到。为计算 $s^{+}_e$，我们考虑两种可选算法：(a) 蒙特卡洛采样：在较高温度下做随机采样，让 $\\mathcal{G}$ 生成 $\\mathrm{N}$ 个候选框 $\\{b^{+ (n)}_e\\}_{n=1}^{\\mathrm{N}}$；$s^{+}_e$ 定义为它们两两之间的 mIoU："
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "num": 3,
+   "section": "S2.3",
+   "latex": "s^{+}_e=\\frac{2}{\\mathrm{N}(\\mathrm{N}-1)}\\sum_{1\\leq i<j\\leq\\mathrm{N}}\\mathrm{IoU}(b^{+(i)}_e,b^{+(j)}_e)",
+   "en": "$s^{+}_e=\\tfrac{2}{\\mathrm{N}(\\mathrm{N}-1)}\\sum_{1\\leq i<j\\leq\\mathrm{N}}\\mathrm{IoU}(b^{+(i)}_e,b^{+(j)}_e)$ (3)",
+   "zh": "同一提示采样 $\\mathrm{N}$ 次，若每次框的位置都差不多，两两 IoU 的均值就高，说明校验器「心里有底」；若框四处漂移，均值就低。它衡量的是定位的自洽性，而不是与真值的接近程度。",
+   "aliases": [
+    "eq3"
+   ]
+  },
+  {
+   "id": "S2.3.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "(b) Internal Logit Probability: Compute s_e^+ by averaging the softmax probabilities of the predicted box logits via the hidden state of G. Note that different from hidden state-based methods that require internal LVLM access, our method leverages the internal states of G while remaining model-agnostic, thereby ensuring generalizability across various LVLMs.",
+   "zh": "(b) 内部 logit 概率：用 $\\mathcal{G}$ 的隐藏状态，对预测框各 token 的 logits 求 softmax 概率并取平均，得到 $s^{+}_e$。注意，与需要访问被检 LVLM 内部状态的隐藏状态法不同，本方法只读取校验器 $\\mathcal{G}$ 的内部状态，因而对被测模型保持无关，可泛化到各种 LVLM。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.4",
+   "en": "2.4 Counterfactual Entity Construction",
+   "zh": "2.4 反事实实体构造"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Grounding confidence alone is insufficient. Obstacles, including poor image quality or insufficient grounding capability of verifier, may result in misidentification of hallucinations. To enhance the robustness of our method, we therefore introduce a counterfactual branch. Specifically, for each entity e, we generate a counterfactual description e~ that is intended not to be visually co-located with e:",
+   "zh": "仅有定位置信度还不够。图像质量差、校验器定位能力不足等障碍，都可能导致幻觉被误判。为提升方法的鲁棒性，我们因此引入一条反事实分支。具体地，对每个实体 $e$，我们生成一个在视觉上刻意不与 $e$ 共位的反事实描述 $\\tilde{e}$："
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "num": 4,
+   "section": "S2.4",
+   "latex": "\\tilde{e}=\\mathcal{C}(e,\\mathcal{K})",
+   "en": "$\\tilde{e}=\\mathcal{C}(e,\\mathcal{K})$ (4)",
+   "zh": "$\\mathcal{C}$ 是受放射学知识 $\\mathcal{K}$ 约束的反事实扰动函数：要么换到对侧（左肾↔右肾），要么换到另一类器官（肺↔肝），要么否定原属性。$\\mathcal{K}$ 在构造时就写死了「严格空间互斥」规则——凡是可能在同一切片上与其它实体框重叠的候选都会被丢弃。",
+   "aliases": [
+    "eq4"
+   ]
+  },
+  {
+   "id": "S2.4.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "where C is a counterfactual perturbation function supported by the radiological knowledge K. We design C to satisfy the constraint of non-overlapping: e~ refers to a mutually exclusive perturbation (e.g., contralateral side, different organ class, or negated attribute) that should not share the same visual evidence region with e. For instance, \"left kidney\" versus \"right kidney\", as shown in Fig. 2. This non-overlap guarantee is specifically built into K's construction: we apply a strict spatial exclusion rule that discards any entity whose bounding box could overlap with others on identical imaging slices. We then ground the counterfactual as:",
+   "zh": "其中 $\\mathcal{C}$ 是由放射学知识 $\\mathcal{K}$ 支撑的反事实扰动函数。我们把 $\\mathcal{C}$ 设计为满足「不重叠」约束：$\\tilde{e}$ 指向一个互斥的扰动（例如对侧、不同器官类别、或被否定的属性），它不应与 $e$ 共享同一块视觉证据区域。例如图 2 中的「左肾」对「右肾」。这一不重叠保证被直接写进了 $\\mathcal{K}$ 的构造：我们采用严格的空间排除规则，凡是边界框可能与同一切片上其它实体重叠的实体一律丢弃。然后我们对反事实做定位："
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "num": 5,
+   "section": "S2.4",
+   "latex": "(b^{-}_e,s^{-}_e)=\\mathcal{G}(I,\\mathrm{prompt}(\\tilde{e}))",
+   "en": "$(b^{-}_e,s^{-}_e)=\\mathcal{G}(I,\\mathrm{prompt}(\\tilde{e}))$ (5)",
+   "zh": "同一条校验器、同一张图，只把提示里的实体换掉，得到反事实框 $b_e^{-}$ 与反事实置信度 $s_e^{-}$。两次调用之间除了文本没有任何差别，这是后面能做「相减」的前提。",
+   "aliases": [
+    "eq5"
+   ]
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.5",
+   "en": "2.5 Counterfactual–driven Uncertainty Estimation Algorithm",
+   "zh": "2.5 反事实驱动的不确定性估计算法"
+  },
+  {
+   "id": "S2.5.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We first quantify the overlap between factual and counterfactual grounding:",
+   "zh": "我们首先量化事实定位与反事实定位之间的重叠："
+  },
+  {
+   "id": "eq6",
+   "kind": "equation",
+   "num": 6,
+   "section": "S2.5",
+   "latex": "\\mathrm{IoU}_e=\\mathrm{IoU}(b^{+}_e,b^{-}_e)",
+   "en": "$\\mathrm{IoU}_e=\\mathrm{IoU}(b^{+}_e,b^{-}_e)$ (6)",
+   "zh": "两个框的交并比。如果校验器真的能区分两个互斥概念，这个值应当接近 0；如果它其实没在看提示、只按图像显著区域乱框，两次会给到同一块地方，IoU 就会高。",
+   "aliases": [
+    "eq6"
+   ]
+  },
+  {
+   "id": "S2.5.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Intuitively, if the response is correct and the entity e is truly present, the factual grounding should be confident and localized, while the counterfactual should either have low confidence or localize elsewhere. Conversely, if the LVLM model hallucinates e or the grounding verifier G is confused by the aforementioned obstacles in Sec. 2.4, both prompts might locate the same spatial region, yielding high overlap that confuses the hallucination decision-making. To address this issue, we novelly combine these signals into an IoU-reweighted uncertainty score U_e, which directly measures the likelihood of hallucination:",
+   "zh": "直观上，如果回答正确、实体 $e$ 确实存在，事实定位应当既有把握又位置明确，而反事实要么置信度低、要么定到别处。反过来，如果 LVLM 幻觉了 $e$，或者校验器 $\\mathcal{G}$ 被 2.4 节所说的障碍搞糊涂了，两个提示可能都落到同一块空间区域，产生高重叠，从而干扰幻觉判定。为解决这个问题，我们把这几路信号组合成一个 IoU 重加权的不确定性分数 $U_e$，直接度量幻觉的可能性："
+  },
+  {
+   "id": "eq7",
+   "kind": "equation",
+   "num": 7,
+   "section": "S2.5",
+   "latex": "U_e=1-(s^{+}_e-\\mathrm{IoU}_e\\cdot s^{-}_e)",
+   "en": "$U_e=1-\\left(s^{+}_e-\\mathrm{IoU}_e\\cdot s^{-}_e\\right)$ (7)",
+   "zh": "括号内可以读成「事实置信度减去被重叠度打折的反事实置信度」：重叠越高，$s_e^{-}$ 扣得越多。事实有把握且与反事实分得开时，括号接近 1，$U_e$ 接近 0；两个提示落到同一块地方、反事实还很自信时，括号被压下去，$U_e$ 抬高。",
+   "aliases": [
+    "eq7"
+   ]
+  },
+  {
+   "id": "S2.5.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "This algorithm ensures U_e remains low when factual grounding is confident and spatially distinct from the counterfactual. However, if the LVLM hallucinates e or G is confused, it may confidently localize to spurious regions, risking missed detection. Here, the counterfactual branch acts as a safeguard: significant overlap penalizes s_e^+ via the IoU_e * s_e^- term, thereby increasing U_e to flag the hallucination. We then classify e as hallucinated if U_e > tau, where tau is a tunable threshold.",
+   "zh": "该算法保证：当事实定位有把握、且与反事实在空间上分得开时，$U_e$ 保持较低。但如果 LVLM 幻觉了 $e$，或者 $\\mathcal{G}$ 被搞糊涂，它可能很自信地定到虚假区域，带来漏检风险。这时反事实分支起兜底作用：显著的重叠通过 $\\mathrm{IoU}_e\\cdot s^{-}_e$ 这一项惩罚 $s^{+}_e$，从而抬高 $U_e$、把幻觉标出来。最后，若 $U_e>\\tau$ 就判 $e$ 为幻觉，$\\tau$ 是可调阈值。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Experiments",
+   "zh": "3 实验"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "3.1 Experimental Setup",
+   "zh": "3.1 实验设置"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Datasets. We construct both training and testing datasets sourced from IMIS-Bench [4], a collection of 80 medical image segmentation datasets covering diverse anatomical regions, where this broad coverage significantly ensures robust generalization. For verifier training, we extract bounding boxes from segmentation masks and form grounding queries in Qwen3-VL format, resulting in 33,266 pairs. For hallucination detection testing, we collect 1,904 image-report pairs (958 supporting, 946 hallucinated) generated by four LVLMs: MedGemma-27B [12], GPT-5.1 [11], Gemini-3-Flash [14], and Grok-4-Fast [16], where the hallucinations are induced via mutually exclusive counterfactual labels. This test set spans 1,129 CT and 775 MRI scans.",
+   "zh": "数据集。训练集与测试集都来自 IMIS-Bench [4]——它汇集了 80 个医学图像分割数据集，覆盖多种解剖区域，这种覆盖面显著保证了泛化能力。用于校验器训练时，我们从分割掩膜中提取边界框，按 Qwen3-VL 格式组织成定位查询，共 33,266 对。用于幻觉检测测试时，我们收集了 1,904 对图像-报告（958 条支持、946 条幻觉），由四个 LVLM 生成：MedGemma-27B [12]、GPT-5.1 [11]、Gemini-3-Flash [14] 与 Grok-4-Fast [16]；其中的幻觉是通过互斥的反事实标签诱导出来的。该测试集覆盖 1,129 例 CT 与 775 例 MRI。"
+  },
+  {
+   "id": "S3.1.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Baselines and Metrics. As external verifier-based detection is still in its nascent stage, competing methods are limited. Many existing approaches require specialized training on curated datasets or rely on closed-source parameters, rendering direct reproduction infeasible. Consequently, we compare our approach with leading hallucination detection methods, including a GPT-5.1-based prompting method, UniHD [3] and Faithscore [6], where the former two methods are pure API-based and Faithscore relies on trained external expert. We report the hallucination detection rate (HDR/recall) and precision in Tab. 1.",
+   "zh": "基线与指标。基于外部校验器的检测仍处于起步阶段，可比的竞争方法很有限。许多现有方法需要在精心整理的数据集上专门训练，或依赖闭源参数，直接复现不可行。因此，我们与若干领先的幻觉检测方法比较，包括一个基于 GPT-5.1 的提示方法、UniHD [3] 与 Faithscore [6]；前两者是纯 API 方案，Faithscore 依赖训练过的外部专家模型。表 1 报告幻觉检测率（HDR/召回率）与精确率。"
+  },
+  {
+   "id": "S3.1.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Implementation Details. We fine-tune a Qwen3-VL-2B model to act as the verifier with LoRA. Specifically, the model is optimized with the AdamW optimizer, using a learning rate of 0.0001 and a weight decay of 0.0001. A CosineLR scheduler is adopted, with the warmup phase accounting for 3% of the total training steps. The per-device batch size is 16, and gradients are accumulated over 8 steps. Training is conducted for 5 epochs on 2 × NVIDIA A100 GPUs.",
+   "zh": "实现细节。我们用 LoRA 微调 Qwen3-VL-2B 作为校验器。具体地，用 AdamW 优化，学习率 $0.0001$，权重衰减 $0.0001$；采用 CosineLR 调度器，预热阶段占总训练步数的 3%。单卡批大小为 16，梯度累积 8 步。在 2 块 NVIDIA A100 GPU 上训练 5 个 epoch。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "3.2 Main Experimental Results",
+   "zh": "3.2 主要实验结果"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "To evaluate hallucination detection performance and plug-and-play reusability, we benchmark our detector across multiple LVLM backbones (spanning both general and medical domains) and diverse imaging modalities (CT and MRI), as detailed in Tab. 1. Our method demonstrates robust detection capabilities and consistently outperforms recent baselines across the evaluated backbones and modalities. Notably, on MRI data, our approach achieves superior results on both detection rate and precision. While UniHD reports a higher detection rate on the CT modality, it exhibits the lowest precision among all compared methods, indicating a high rate of false positives (i.e., misidentifying non-hallucinated samples). In contrast, our method maintains the highest precision across all modalities, providing a more reliable balance between sensitivity and accuracy. Therefore, the consistent performance across multiple LVLMs validates the plug-and-play capability of our method without requiring access to internal states, which significantly enhances the applicability in real-world clinical settings. Moreover, our method is more lightweight than FaithScore (2B vs. 13B), demonstrating superior computational efficiency.",
+   "zh": "为评估幻觉检测性能与即插即用性，我们在多个 LVLM 主干（覆盖通用与医学领域）与多种影像模态（CT 与 MRI）上对检测器做了基准测试，详见表 1。我们的方法表现出稳健的检测能力，在被评估的所有主干与模态上持续优于近期基线。值得注意的是，在 MRI 数据上，本方法在检测率与精确率两项上都取得更优结果。UniHD 在 CT 模态上报告了更高的检测率，但它是所有比较方法中精确率最低的，说明误报率很高（即把非幻觉样本误判为幻觉）。相比之下，我们的方法在所有模态上都保持最高精确率，在灵敏度与准确性之间给出了更可靠的平衡。因此，跨多个 LVLM 的一致表现验证了本方法无需访问内部状态即可即插即用的能力，这显著提升了它在真实临床场景中的适用性。此外，本方法比 FaithScore 更轻量（2B 对 13B），计算效率更高。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S3.2",
+   "en": "Table 1: Main experimental results: hallucination detection rate (HDR) and precision (Prec.) across LVLM backbones and imaging modalities (%).",
+   "zh": "表 1：主要实验结果——不同 LVLM 主干与影像模态下的幻觉检测率（HDR）与精确率（Prec.），单位 %。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "3.3 Ablation Studies",
+   "zh": "3.3 消融实验"
+  },
+  {
+   "id": "S3.3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Effect of Different Confidence Scoring Mechanisms. We compare the proposed two confidence scoring mechanisms to evaluate their effectiveness in hallucination detection: MCS and ILP. As shown in Fig. 3 (a), both methods achieve high performance, with AUC values of 0.8811 and 0.8763. The MCS method slightly outperforms the ILP, suggesting that evaluating the semantic consistency of multiple outputs is more robust for detecting hallucinations than relying solely on the model's internal logit probability based confidence scores.",
+   "zh": "不同置信度打分机制的影响。我们比较提出的两种置信度打分机制在幻觉检测上的效果：MCS 与 ILP。如图 3(a) 所示，两者都取得很高性能，AUC 分别为 $0.8811$ 与 $0.8763$。MCS 略优于 ILP，说明评估多次输出的语义一致性，比仅依赖模型内部 logit 概率的置信度更稳健。"
+  },
+  {
+   "id": "S3.3.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Effect of Counterfactual–driven Uncertainty Algorithm (CUA). To investigate the contribution of each component within our proposed CUA framework, we conduct an ablation study as illustrated in Fig. 3 (b). The results demonstrate that the inclusion of counterfactual (CF) branch is critical for both scoring mechanisms. Specifically, removing the CF component leads to a severe performance degradation and a notable score-direction inversion for the MCS: the raw AUC drops to 0.3572, which falls below the random guess level. This below-random performance indicates an anti-correlation between the predicted scores and the ground-truth labels. However, when applying a sign flip to correct the prediction direction, the MCS-only baseline achieves a reasonable standalone AUC of 0.6428. This mathematically confirms that while the MCS inherently possesses discriminative capability, the CF branch is indispensable for rectifying the prediction direction and substantially boosting the overall AUC from 0.6428 to 0.8811. Meanwhile, for the ILP, removing the CF component results in a direct performance decrease from 0.8763 to 0.8404. This suggests that CF samples effectively expose the model's underlying uncertainty by creating challenging decision boundaries. Furthermore, we evaluate the role of IoU-based method that reweights the confidence of CF by computing the overlapping of two branches. Removing this filtering step (w/o IoU) results in a moderate decrease in AUC (to 0.8595 for MCS and 0.8539 for ILP), which confirms that filtering out spatially irrelevant samples helps refine the reliability of the uncertainty scores.",
+   "zh": "反事实驱动不确定性算法（CUA）的影响。为考察 CUA 框架内各组件的贡献，我们做了如图 3(b) 的消融。结果显示，反事实（CF）分支对两种打分机制都是关键的。具体地，去掉 CF 会让 MCS 严重退化并出现明显的分数方向反转：原始 AUC 掉到 $0.3572$，低于随机猜测水平。这种低于随机的表现说明预测分数与真值标签呈反相关。不过，若翻转符号以纠正预测方向，仅用 MCS 的基线能达到尚可的独立 AUC $0.6428$。这在数学上确认了：MCS 本身具有判别能力，但 CF 分支对于纠正预测方向、并把整体 AUC 从 $0.6428$ 大幅抬到 $0.8811$ 是不可或缺的。对 ILP 而言，去掉 CF 使性能直接从 $0.8763$ 降到 $0.8404$，说明 CF 样本通过制造困难判决边界，有效暴露了模型的潜在不确定性。此外，我们评估了基于 IoU 的重加权——它用两条分支的重叠度给 CF 置信度加权。去掉这一步过滤（w/o IoU）会带来中等幅度的 AUC 下降（MCS 降到 $0.8595$，ILP 降到 $0.8539$），这证实过滤掉空间上无关的样本有助于提升不确定性分数的可靠性。"
+  },
+  {
+   "id": "S3.3.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Sensitiveness to Threshold τ. We further analyze how the selection of the threshold τ impacts the hallucination detection performance. As shown in Fig. 3 (c), as τ increases from 0.1 to 0.9, the hallucination detection rate for both MCS and ILP exhibits a steady decline. Conversely, the precision of both methods shows a consistent upward trend, reaching its peak at higher τ values. This reflects a typical trade-off in anomaly detection: a lower threshold allows for the identification of more potential hallucinations, while a higher threshold ensures that the identified instances are more likely to be genuine hallucinations. The intersection of the detection rate and precision curves around τ = 0.6 suggests an optimal balance point for general applications.",
+   "zh": "阈值 $\\tau$ 的敏感性。我们进一步分析阈值 $\\tau$ 的取值如何影响幻觉检测性能。如图 3(c)，当 $\\tau$ 从 0.1 升到 0.9 时，MCS 与 ILP 的幻觉检测率都稳步下降；相反，两者的精确率持续上升，并在较高 $\\tau$ 处达到峰值。这体现了异常检测中典型的权衡：较低的阈值能识别出更多潜在幻觉，较高的阈值则保证被识别出的实例更可能是真幻觉。检测率与精确率曲线在 $\\tau=0.6$ 附近相交，提示这可能是通用应用下的最佳平衡点。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S3.3",
+   "en": "Figure 3: Ablation studies on hallucination detection. (a) Performance comparison of two confidence scoring mechanisms: Monte-Carlo Sampling (MCS) and Internal Logit Probability (ILP). (b) Ablation analysis of the components in Counterfactual-driven Uncertainty Estimation Algorithm (CUA), highlighting the impact of the counterfactual branch (w/CF vs. w/o CF) and IoU-based reweighting (w/CF vs. w/CF & w/o IoU). (c) Sensitivity analysis of the threshold τ with respect to HDR and Prec.",
+   "zh": "图 3：幻觉检测的消融实验。(a) 两种置信度打分机制的性能比较：蒙特卡洛采样（MCS）与内部 logit 概率（ILP）。(b) CUA 各组件的消融分析，突出反事实分支（w/CF 对 w/o CF）与基于 IoU 的重加权（w/CF 对 w/CF & w/o IoU）的影响。(c) 阈值 $\\tau$ 对 HDR 与 Prec 的敏感性分析。"
+  },
+  {
+   "id": "S3.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.4",
+   "en": "3.4 Qualitative Analysis",
+   "zh": "3.4 定性分析"
+  },
+  {
+   "id": "S3.4.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Fig. 4 shows two hallucination detection cases. Specifically, for the non-hallucinated response \"a tumor in the brain\" in Fig. 4(a), our method performs factual and counterfactual grounding. The verifier accurately localizes the tumor (blue box) with high confidence (0.839), while the counterfactual query \"a normal brain\" yields no detection, consistent with pathological fact. This contrast produces a low uncertainty score (0.161), confirming factual accuracy. In Fig. 4(b), for \"a normal right kidney\", the verifier fails confident localization (0.536), whereas the counterfactual \"thoracic cavity\" yields high confidence (0.954). This discrepancy gives U_e = 0.815, indicating hallucination. Beyond binary detection, our method provides interpretable visual evidence, justifying detection and facilitating targeted rectification for precise response generation.",
+   "zh": "图 4 给出两个幻觉检测案例。具体地，图 4(a) 中非幻觉回答「脑内有一处肿瘤」，我们对其做事实定位与反事实定位。校验器以高置信度（$0.839$）准确框出肿瘤（蓝框），而反事实查询「一个正常的大脑」则没有检测到目标，与病理事实一致。这种对比产生较低的不确定性分数（$0.161$），确认事实陈述准确。图 4(b) 中，对「一个正常的右肾」，校验器定位把握不足（$0.536$），而反事实「胸腔」却给出了高置信度（$0.954$）。这一差异使 $U_e=0.815$，判定为幻觉。除二值检测外，本方法还提供可解释的视觉证据，为判定提供依据，也便于定向纠错、生成更精确的回答。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "num": 4,
+   "section": "S3.4",
+   "en": "Figure 4: Visualization of hallucination detection. (a) Non-hallucination case where factual branch detects grounded visual evidence and makes correct decision. (b) Hallucination case missed by factual branch but successfully detected by our algorithm.",
+   "zh": "图 4：幻觉检测的可视化。(a) 非幻觉案例：事实分支检测到可定位的视觉证据并作出正确判定。(b) 幻觉案例：事实分支没有察觉，但被我们的算法成功检出。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Conclusion",
+   "zh": "4 结论"
+  },
+  {
+   "id": "S4.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "We propose a plug-and-play, vision-traceable clinical hallucination detection method for LVLMs via visual grounding experts. To enhance robustness, we introduce a counterfactual entity perturbation branch for uncertainty estimation. This enables robust uncertainty estimation, effectively distinguishing hallucinations by suppressing spurious visual alignments from a single factual branch. Experiments across medical imaging modalities and LVLM backbones demonstrate superior detection performance and provide clinicians with interpretable, entity-level visual localization evidence. Future work will integrate this into hallucination mitigation, extend to complex spatiotemporal relationships in medical imaging, and overcome static, spatially exclusive priors by developing dynamic knowledge bases for visually entangled concepts. Ultimately, this research explores ways for reliable, safety-critical multimodal AI in the clinical domain.",
+   "zh": "我们提出一种即插即用、视觉可追溯的临床 LVLM 幻觉检测方法，借助视觉定位专家完成检测。为增强鲁棒性，我们引入反事实实体扰动分支来做不确定性估计。这实现了稳健的不确定性估计：通过抑制单条事实分支带来的虚假视觉对齐，有效地把幻觉区分出来。跨医学影像模态与 LVLM 主干的实验展示了更优的检测性能，并为临床医生提供可解释的实体级视觉定位证据。未来工作将把它整合进幻觉缓解，扩展到医学图像中复杂的时空关系，并通过为视觉上纠缠的概念构建动态知识库，来克服静态、空间互斥的先验。最终，本研究探索的是临床领域中可靠、安全攸关的多模态 AI 的实现路径。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "Acknowledgements",
+   "zh": "致谢"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "This study was funded by the New Generation Artificial Intelligence-National Science and Technology Major Project (2025ZD0123502).",
+   "zh": "本研究由新一代人工智能国家科技重大专项（2025ZD0123502）资助。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "Disclosure of Interests",
+   "zh": "利益冲突声明"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "The authors have no competing interests to declare that are relevant to the content of this article.",
+   "zh": "作者声明，不存在与本文内容相关的竞争性利益。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "三种幻觉检测范式的定位差异",
+   "section": "S1",
+   "caption": "图 1：幻觉检测范式的比较。(a) 基于隐藏状态的方法：访问 LVLM 的内部隐藏状态。(b) 基于外部校验器的方法：依赖外部专家模型。(c) 本文：通过把回答对齐到视觉区域来识别幻觉，借助视觉证据提升可解释性。",
+   "labels": [
+    {
+     "en": "Hidden state-based",
+     "zh": "基于隐藏状态：读被检模型内部"
+    },
+    {
+     "en": "External verifier-based",
+     "zh": "基于外部校验器：另训一个专家模型判一致性"
+    },
+    {
+     "en": "Ours",
+     "zh": "把回答中的实体定位到图像上，用定位结果反推幻觉"
+    }
+   ],
+   "image": "mobius-assets/figure-fig0.webp",
+   "original": "mobius-assets/figure-fig0.webp",
+   "read": [
+    "三格的差别只在「证据从哪里来」：(a) 从被检模型的隐藏状态来，(b) 从另一个专家模型的判断来，(c) 从被检模型自己写出的实体在被检图像上的位置来。",
+    "本文明确定位在 (c)：它不碰被测 LVLM 的权重与激活，因此 GPT-5.1、Gemini、Grok 这类闭源模型也能检。",
+    "(a) 的代价是接口不可得；(b) 的代价是专家模型自身也会错，而且结论通常只有是/否，不指位置。"
+   ],
+   "takeaway": "这篇的方法论卖点是「可审计的对象从标量分数变成空间区域」：你不只被告知这句话可疑，还能看到校验器把「右肾」框到了哪里。",
+   "boundary": "图只是范式示意，没有画任何真实检测结果；真实框与置信度见图 2 与图 4。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "反事实视觉定位不确定性估计流水线",
+   "section": "S2.1",
+   "caption": "图 2：所提反事实驱动视觉定位不确定性估计方法的流水线。① 给定任意 LVLM 的回答 $R$，抽取实体 $\\mathcal{E}$ 并借助放射学知识构造反事实实体 $\\tilde{\\mathcal{E}}$。② 构造事实查询与反事实查询。③ 训练好的定位校验器预测边界框（$b_e^{+}$、$b_e^{-}$）与置信度（$s_e^{+}$、$s_e^{-}$）。④ 估计不确定性，把聚合分数与阈值比较后给出最终判定。",
+   "labels": [
+    {
+     "en": "Image I / Query Q / Response R",
+     "zh": "图像 $I$、用户查询 $Q$、任意 LVLM 的回答 $R$"
+    },
+    {
+     "en": "Entity Extraction",
+     "zh": "实体抽取：$\\mathcal{E}(R)=\\{e_1,\\dots,e_M\\}$"
+    },
+    {
+     "en": "Radiological Knowledge K",
+     "zh": "放射学知识库：决定哪些实体互为反事实"
+    },
+    {
+     "en": "Counterfactual Entity Construction",
+     "zh": "反事实实体构造：$\\tilde{\\mathcal{E}}(R)$"
+    },
+    {
+     "en": "Factual / Counterfactual Query",
+     "zh": "双提示：同一张图、同一校验器，只换实体文本"
+    },
+    {
+     "en": "Visual grounding verifier G",
+     "zh": "医学领域微调的 Qwen3-VL-2B 定位校验器"
+    },
+    {
+     "en": "box / confidence",
+     "zh": "两路输出：框与置信度"
+    },
+    {
+     "en": "Compute Overlap / Uncertainty Score / Final decision",
+     "zh": "IoU → $U_e$ → 与 $\\tau$ 比较得 Yes/No"
+    }
+   ],
+   "image": "mobius-assets/figure-fig1.webp",
+   "original": "mobius-assets/figure-fig1.webp",
+   "read": [
+    "左侧方框是 ①：一篇回答先被切成实体列表，再对每个实体生成一个「语义相近但空间互斥」的反事实实体；知识库 $\\mathcal{K}$ 同时约束这两步。",
+    "中间是 ②③：事实查询与反事实查询只差实体文本，图与校验器完全不变，所以两次输出可以直接相减。",
+    "右侧是 ④：先算两个框的 IoU，再算 $U_e=1-(s_e^{+}-\\mathrm{IoU}_e\\times s_e^{-})$，最后与阈值 $\\tau$ 比较。",
+    "注意图里画的是「右肾 → 左肾」这一种反事实；论文正文与代码还要求反事实框与事实框在空间上不重叠，构造阶段就把可能重叠的候选剔掉。"
+   ],
+   "takeaway": "整条流水线没有任何训练在检测阶段发生：检测时唯一的可学习部件是离线微调好的 2B 校验器，检测本身只是两次前向加一次算术。",
+   "boundary": "图中只画了一个实体的一次判定；真实数据里一篇回答可能有多个实体、每个实体各自给一个 $U_e$，论文报告的是实体级判定而不是整篇回答的聚合（见 §5 的审计说明）。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "消融：打分机制、CUA 组件与阈值敏感性",
+   "section": "S3.3",
+   "caption": "图 3：幻觉检测的消融研究。(a) 两种置信度打分机制的性能比较：蒙特卡洛采样（MCS）与内部 logit 概率（ILP）。(b) 反事实驱动不确定性估计算法（CUA）各组件的消融分析，突出反事实分支（w/CF 对 w/o CF）与基于 IoU 的重加权（w/CF 对 w/CF & w/o IoU）的影响。(c) 阈值 $\\tau$ 对 HDR 与 Prec 的敏感性分析。",
+   "labels": [
+    {
+     "en": "TPR / FPR",
+     "zh": "真阳性率 / 假阳性率（ROC 两轴）"
+    },
+    {
+     "en": "MCS (w/CF) AUC=0.8811",
+     "zh": "蒙特卡洛采样 + 反事实，AUC 0.8811"
+    },
+    {
+     "en": "ILP (w/CF) AUC=0.8763",
+     "zh": "内部 logit 概率 + 反事实，AUC 0.8763"
+    },
+    {
+     "en": "MCS (w/o CF) AUC=0.3572",
+     "zh": "去掉反事实分支后 AUC 0.3572（低于随机）"
+    },
+    {
+     "en": "MCS (w/o CF & w/o IoU) AUC=0.8595",
+     "zh": "保留反事实、去掉 IoU 重加权，AUC 0.8595"
+    },
+    {
+     "en": "HDR / Prec. vs τ",
+     "zh": "检测率与精确率随阈值 $\\tau$ 的变化"
+    }
+   ],
+   "image": "mobius-assets/figure-ablation.webp",
+   "original": "mobius-assets/figure-ablation.webp",
+   "read": [
+    "(a) 两条 ROC 几乎重合（0.8811 与 0.8763），说明在这批数据上「采样一致性」与「logit 概率」给出几乎等价的不确定性排序——MCS 要采样 5 次，ILP 只要一次前向。",
+    "(b) 是关键：去掉 CF 后 MCS 的 AUC 掉到 0.3572，低于 0.5，说明分数方向翻了；论文对此的处理是把符号翻过来重算，得到 0.6428 作为「纯 MCS」的真实水平。",
+    "(b) 里 w/o IoU 的两条曲线紧贴 w/CF 的两条，AUC 只降 2–3 个点，说明 IoU 重加权是精修而非主力。",
+    "(c) 是典型的 P-R 权衡：$\\tau$ 升高，HDR 单调降、Prec 单调升，交点在 $\\tau\\approx0.6$。论文正文与仓库脚本的默认值都是 0.6。"
+   ],
+   "takeaway": "全文最重要的一个数字是 0.3572：它暴露了「只用置信度」时分数方向是反的，反事实分支真正修的是方向而不是幅度。",
+   "boundary": "图 (b) 的 o CF 曲线没有标出「符号翻转」这一步，0.6428 是正文给的数，图上无法直接读出；此外三条曲线的评测集没有说明是否与表 1 的 1,904 例相同（正文只说 Fig. 3 是消融）。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "两个定性案例：命中与漏检补救",
+   "section": "S3.4",
+   "caption": "图 4：幻觉检测的可视化。(a) 非幻觉案例：事实分支检测到可定位的视觉证据并作出正确决策。(b) 幻觉案例：被事实分支漏掉，但被我们的算法成功检出。",
+   "labels": [
+    {
+     "en": "LVLM Response",
+     "zh": "被测 LVLM 的回答（含完整报告正文）"
+    },
+    {
+     "en": "Entity / Counterfactual Entity",
+     "zh": "事实实体与反事实实体"
+    },
+    {
+     "en": "Confidence",
+     "zh": "校验器给出的定位置信度"
+    },
+    {
+     "en": "IoU, U_e, τ",
+     "zh": "重叠度、不确定性分数、判定阈值"
+    },
+    {
+     "en": "Non-hallucinated / Hallucinated",
+     "zh": "最终判定"
+    }
+   ],
+   "image": "mobius-assets/figure-vis.webp",
+   "original": "mobius-assets/figure-vis.webp",
+   "read": [
+    "(a) 蓝色框是事实定位（肿瘤，置信度 0.839），反事实「一个正常的大脑」没有检出（灰色框表示无），IoU 为 0，$U_e=0.161<0.6$，判为非幻觉。",
+    "(b) 事实「正常的右肾」置信度只有 0.536，反事实「胸腔」却有 0.954，两框 IoU 为 0.368，$U_e=0.815>0.6$，判为幻觉。",
+    "两个例子的差别在于「谁更自信」：(a) 事实赢，(b) 反事实赢。判据不是事实置信度的绝对值，而是它与反事实的相对关系。",
+    "每格右侧的 Metrics 面板把 IoU、$U_e$、$\\tau$ 与判定结果并排列出，这正是本文主张的「可审计」形态。"
+   ],
+   "takeaway": "(b) 是全文方法价值的唯一直接证据：单看事实分支（0.536）会漏检，加上反事实分支才判对。",
+   "boundary": "两个案例都是作者挑选的示意图，没有给出这两个样本在 1,904 例里是否属于难例；图中报告正文被裁切，无法核对实体抽取是否完整。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "主结果：四个 LVLM 主干 × 两种模态的 HDR 与精确率",
+   "caption": "表 1：主要实验结果——不同 LVLM 主干与影像模态下的幻觉检测率（HDR）与精确率（Prec.），单位 %。",
+   "grids": [
+    {
+     "title": "CT（1,129 例）",
+     "headers": [
+      "方法",
+      "参数量",
+      "MedGemma HDR",
+      "MedGemma Prec.",
+      "GPT-5.1 HDR",
+      "GPT-5.1 Prec.",
+      "Gemini-3 HDR",
+      "Gemini-3 Prec.",
+      "Grok-4 HDR",
+      "Grok-4 Prec."
+     ],
+     "rows": [
+      [
+       "GPT-5.1-based",
+       "–",
+       "67.84",
+       "61.57",
+       "71.07",
+       "63.43",
+       "71.13",
+       "64.71",
+       "56.74",
+       "53.49"
+      ],
+      [
+       "UniHD [3]",
+       "–",
+       "94.33",
+       "56.84",
+       "82.01",
+       "58.16",
+       "78.87",
+       "58.95",
+       "87.86",
+       "52.56"
+      ],
+      [
+       "Faithscore [6]",
+       "13B",
+       "58.16",
+       "61.19",
+       "48.92",
+       "64.76",
+       "52.11",
+       "64.35",
+       "55.00",
+       "65.81"
+      ],
+      [
+       "Ours",
+       "2B",
+       "63.12",
+       "64.03",
+       "61.15",
+       "68.00",
+       "62.68",
+       "60.14",
+       "60.00",
+       "59.57"
+      ]
+     ]
+    },
+    {
+     "title": "MRI（775 例）",
+     "headers": [
+      "方法",
+      "参数量",
+      "MedGemma HDR",
+      "MedGemma Prec.",
+      "GPT-5.1 HDR",
+      "GPT-5.1 Prec.",
+      "Gemini-3 HDR",
+      "Gemini-3 Prec.",
+      "Grok-4 HDR",
+      "Grok-4 Prec."
+     ],
+     "rows": [
+      [
+       "GPT-5.1-based",
+       "–",
+       "65.64",
+       "59.33",
+       "80.20",
+       "75.00",
+       "77.49",
+       "69.77",
+       "68.75",
+       "62.00"
+      ],
+      [
+       "UniHD [3]",
+       "–",
+       "91.58",
+       "48.33",
+       "65.66",
+       "45.46",
+       "79.79",
+       "45.18",
+       "86.46",
+       "47.43"
+      ],
+      [
+       "Faithscore [6]",
+       "13B",
+       "46.32",
+       "67.69",
+       "44.44",
+       "65.67",
+       "34.04",
+       "66.67",
+       "41.67",
+       "63.49"
+      ],
+      [
+       "Ours",
+       "2B",
+       "95.79",
+       "91.92",
+       "91.93",
+       "92.00",
+       "96.81",
+       "90.10",
+       "95.83",
+       "93.88"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看列：每一列是一种被测 LVLM。检测器不知道被测模型是谁，所以同一行的方法在四列上的差异，读的是「换一个被测模型后是否还成立」。",
+    "CT 与 MRI 是两套完全不同的数字：本文在 CT 上是 63.12/64.03（MedGemma 列），在 MRI 上是 95.79/91.92。模态之间的差距远大于方法之间的差距。",
+    "UniHD 的 HDR 在 CT 上高达 94.33，但精确率只有 56.84，是典型的「多报」。本文的精确率在 CT 上也只有 60–68，说明这个场景本身难。",
+    "MRI 上本文的 HDR 与 Prec 同时高于所有基线，这是全文最强的结果。CT 上要逐列数：HDR 四列中三列低于 GPT-5.1-based 提示法（只有 Grok-4 列 60.00 对 56.74 略高），Prec. 则是三列更高、Gemini-3 列更低（60.14 对 64.71）。所以「全面领先」只在 MRI 成立。"
+   ],
+   "takeaway": "表 1 真正说明的是「同一套 2B 校验器可以套在不同闭源 LVLM 上」，而不是「检测器全面领先」：CT 上 HDR 三列输、Prec. 三列赢，MRI 上才四项全胜。",
+   "note": "论文没有给 HDR/Prec 的混淆矩阵，也没有给按被测模型分组的方差；表里的数字是单一阈值 $\\tau$ 下的点估计，阈值敏感性见图 3(c)。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "Qwen3-VL 技术报告",
+   "en": "Qwen3-vl technical report",
+   "zhTitle": "Qwen3-VL 技术报告"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "检测与评估大型视觉语言模型中的医学幻觉",
+   "en": "Detecting and evaluating medical hallucinations in large vision language models",
+   "zhTitle": "检测与评估大型视觉语言模型中的医学幻觉"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "面向多模态大语言模型的统一幻觉检测",
+   "en": "Unified hallucination detection for multimodal large language models",
+   "zhTitle": "面向多模态大语言模型的统一幻觉检测"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "交互式医学图像分割：基准数据集与基线",
+   "en": "Interactive medical image segmentation: a benchmark dataset and baseline",
+   "zhTitle": "交互式医学图像分割：基准数据集与基线"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "ReXTrust：面向 AI 生成放射报告的细粒度幻觉检测模型",
+   "en": "ReXTrust: a model for fine-grained hallucination detection in AI-generated radiology reports",
+   "zhTitle": "ReXTrust：面向 AI 生成放射报告的细粒度幻觉检测模型"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "Faithscore：大型视觉语言模型幻觉的细粒度评估",
+   "en": "Faithscore: fine-grained evaluations of hallucinations in large vision-language models",
+   "zhTitle": "Faithscore：大型视觉语言模型幻觉的细粒度评估"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "面向胃肠道图像分析、带幻觉意识的大型视觉语言模型多模态基准",
+   "en": "Hallucination-aware multimodal benchmark for gastrointestinal image analysis with large vision-language models",
+   "zhTitle": "面向胃肠道图像分析、带幻觉意识的大型视觉语言模型多模态基准"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "面向大型视觉语言模型的无参考幻觉检测",
+   "en": "Reference-free hallucination detection for large vision-language models",
+   "zhTitle": "面向大型视觉语言模型的无参考幻觉检测"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "用于医学视觉问答幻觉检测的视觉增强语义熵",
+   "en": "Vision-amplified semantic entropy for hallucination detection in medical visual question answering",
+   "zhTitle": "用于医学视觉问答幻觉检测的视觉增强语义熵"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "UniVRSE：面向医学视觉语言模型幻觉检测的统一视觉条件回答语义熵",
+   "en": "UniVRSE: unified vision-conditioned response semantic entropy for hallucination detection in medical vision-language models",
+   "zhTitle": "UniVRSE：面向医学视觉语言模型幻觉检测的统一视觉条件回答语义熵"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "GPT-5 发布介绍",
+   "en": "Introducing GPT-5",
+   "zhTitle": "GPT-5 发布介绍"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "MedGemma 技术报告",
+   "en": "Medgemma technical report",
+   "zhTitle": "MedGemma 技术报告"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "以因果启发的反事实增广重新审视放射报告生成",
+   "en": "Rethinking radiology report generation via causal inspired counterfactual augmentation",
+   "zhTitle": "以因果启发的反事实增广重新审视放射报告生成"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "Gemini：一族能力极强的多模态模型",
+   "en": "Gemini: a family of highly capable multimodal models",
+   "zhTitle": "Gemini：一族能力极强的多模态模型"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "Amber：无需 LLM 的多维度 MLLM 幻觉评估基准",
+   "en": "Amber: an LLM-free multi-dimensional benchmark for MLLMs hallucination evaluation",
+   "zhTitle": "Amber：无需 LLM 的多维度 MLLM 幻觉评估基准"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "Grok 4",
+   "en": "Grok 4",
+   "zhTitle": "Grok 4"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "通过细粒度 AI 反馈检测并缓解大型视觉语言模型中的幻觉",
+   "en": "Detecting and mitigating hallucination in large vision language models via fine-grained AI feedback",
+   "zhTitle": "通过细粒度 AI 反馈检测并缓解大型视觉语言模型中的幻觉"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "不确定性感知的医学诊断短语识别与定位",
+   "en": "Uncertainty-aware medical diagnostic phrase identification and grounding",
+   "zhTitle": "不确定性感知的医学诊断短语识别与定位"
+  }
+ ],
+ "footnotes": [
+  {
+   "en": "X. Song and H. Qin—Contributed Equally.",
+   "zh": "X. Song 与 H. Qin 为共同第一作者，贡献相同。"
+  }
+ ],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话结论与证据强度",
+   "text": "方法上只有一件新东西：把「幻觉检测」换成「同一张图上事实实体与反事实实体的定位对比」，于是检测变成两次前向加一次算术，完全不需要被测模型的权重或激活。证据面是 4 个闭源/医学 LVLM × CT/MRI 两种模态，主指标是作者自己构造的 1,904 例测试集；MRI 上的提升非常干净（HDR 与 Prec 同时 90+），但 CT 上 HDR 在四列中有三列低于最简单的 GPT-5.1 提示基线（只有 Grok-4 列 60.00 对 56.74 略高），精确率则是四列中的三列更高。这一点论文正文只用一句「在 MRI 上两项都更好」带过。"
+  },
+  {
+   "after": "S1.p2",
+   "title": "两类范式各自的死穴",
+   "text": "隐藏状态法要拿被检模型的激活，这在 GPT-5.1、Gemini、Grok 这类 API 模型上根本不可行；外部校验器法能绕开这一点，但大多数只输出是/否，不指位置。本文的定位点很准：把「可审计的证据」从标量分数变成空间区域，这既是可解释性的来源，也是它能跨模型迁移的原因。"
+  },
+  {
+   "after": "S2.1.p2",
+   "title": "为什么反事实能修方向",
+   "text": "单看 $s_e^{+}$ 时，一个被幻觉写出来的器官如果恰好在图上有相似结构，校验器也会给出不低的置信度；而一个真实存在的器官，如果图像质量差，置信度也可能偏低。反事实分支提供的是一个「同分布对照」：只要校验器能区分两个互斥概念，$s_e^{+}$ 与 $s_e^{-}$ 的相对大小就比绝对值稳定得多。§3.3 里去掉反事实后 AUC 掉到 0.3572（方向反转），正是这个论证的实证。"
+  },
+  {
+   "after": "S2.3.p2",
+   "title": "两条置信度路线在代码里的对应",
+   "text": "仓库里 MCS 对应 `cal_sample_uncertainty()`：`temperature=0.7, top_p=0.9`，采 `num_samples` 次（`TestArguments` 默认 5，测试脚本显式给 5），每次解析 bbox，再算所有两两 IoU 的均值。ILP 对应 `cal_logits_uncertainty()`：用 token id 508（`\" [\"`）与 1125（`\"],\"`）定位框区间，对区间内每个位置的 logits 做 softmax 后取生成 token 的概率并平均。论文式 (3) 写的是 $\\mathrm{N}$ 个样本，代码默认 5，正文没有写明这个数。"
+  },
+  {
+   "after": "S2.4.p1",
+   "title": "「空间互斥」这个约束在多器官切片上会失效",
+   "text": "论文要求反事实实体与事实实体在空间上不重叠，构造阶段用严格排除规则丢掉可能重叠的候选。但腹部 CT 上肝、右肾、十二指肠常常相互贴近甚至压边，这条规则会把可用反事实压到很少。数据里大量反事实其实是「另一个器官名」，而不是论文举例的对侧器官；换句话说，$\\mathcal{K}$ 的实际形态比正文描述的更接近「换一个类别」。这是复现时最容易被忽略的实现差异。"
+  },
+  {
+   "after": "S2.5.p2",
+   "title": "这个分数不是概率",
+   "text": "$U_e$ 的名字叫不确定性分数，但它是两个置信度与一个 IoU 的算术组合，既不归一也不校准；$\\tau=0.6$ 是在测试集上选的，换一个校验器或换一批图像就需要重选。仓库的 `cal_uncertainty_score()` 还定义了三个论文没提的缺省分支：只有事实框时返回 1.0（即 $U_e=0$，判非幻觉），只有反事实框时返回 0.0（$U_e=1$，判幻觉），两路都没解析出框时同样返回 0.0（也判幻觉）。最后一支意味着「校验器什么都没框出来」会被当成幻觉，而不是「无法判断」。"
+  },
+  {
+   "after": "S3.1.p1",
+   "title": "测试集的幻觉是「换标签」换出来的",
+   "text": "论文说幻觉由互斥反事实标签诱导。只读核对 `datasets/HalluEsti_test.json` 可见，每条样本带 `is_hallu`、`sup_phrase`、`con_phrase` 与同一组 `bbox`；被判为幻觉时，`test.py` 把 con 对话当作事实分支、sup 对话当作反事实分支。也就是说，被检的「幻觉」是报告里写了一个实际不存在的器官/侧别，而不是报告写错了大小、位置或严重程度。评测的其实是一个很窄的幻觉类型。"
+  },
+  {
+   "after": "S3.1.p3",
+   "title": "算力与训练规模",
+   "text": "校验器是 LoRA 微调的 2B 模型，2×A100、5 epoch、批 16、梯度累积 8；LoRA 秩 16、alpha 32。训练数据 33,266 对（正文数字），仓库里三个 json 分别为 29,613 + 3,590 + 1,000 = 34,203 条，与正文的 33,266 不一致，差 937 条——最可能是训练脚本启用的组合与正文口径不同。推理侧代价是每个实体 2 次前向（事实 + 反事实），若用 MCS 则每次再乘 5。"
+  },
+  {
+   "after": "S3.2.p1",
+   "title": "CT 与 MRI 的差距需要解释",
+   "text": "同一套检测器，MRI 上 90+，CT 上 60 上下。论文只写「在 MRI 上两项都更好」，没有给原因。按表 1 逐列读，CT 上本文的 HDR 在 MedGemma、GPT-5.1、Gemini-3 三列都低于 GPT-5.1 提示基线，只在 Grok-4 列（60.00 对 56.74）略高；Prec. 则是三列更高、Gemini-3 列更低（60.14 对 64.71）。从数据构图看，MRI 部分主要是 BraTS 系列的脑肿瘤/水肿，类别少、解剖位置固定；CT 部分来自 AbdomenCT1K、AMOS、MSD、KiTS 等 50 多个数据集，器官多、切片差异大。定位校验器在「类别多、样本少」的器官上更不稳定，是合理的解释，但论文没有做这个分析。"
+  },
+  {
+   "after": "S3.3.p2",
+   "title": "方向反转这件事该被更认真地对待",
+   "text": "去掉反事实后 AUC=0.3572 < 0.5，然后论文「翻转符号」得到 0.6428。这个操作本身合理（说明分数有判别力但方向反了），但它同时说明：如果部署时没有反事实分支，$U_e$ 的默认判读方向是错的。任何只看式 (7) 就实现、并且只跑事实分支的复现，都会得到系统性反向的结果。"
+  },
+  {
+   "after": "S4.p1",
+   "title": "未来工作里最值得抄的一句",
+   "text": "作者把局限写成「静态、空间互斥的先验」，并提出用动态知识库处理视觉上纠缠的概念。对我们而言，这句话正好指向心脏：cine 里左右心室相邻、时相连续，任何「空间互斥」的反事实都很难只靠静态器官表构造出来——这也是本文的框架不可能直接迁到 cine 的原因。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "LVLM",
+    "Large Vision-Language Model，大型视觉语言模型。本文的被检对象，包括 MedGemma-27B、GPT-5.1、Gemini-3-Flash、Grok-4-Fast。"
+   ],
+   [
+    "Grounding（视觉定位）",
+    "输入图像与一句名词短语，输出该短语在图像上的边界框。本文把它当作「视觉证据是否存在」的探针。"
+   ],
+   [
+    "$\\mathcal{G}$",
+    "定位校验器，本文用 LoRA 微调的 Qwen3-VL-2B 实现；检测时它是唯一可学习部件，且与被告模型完全解耦。"
+   ],
+   [
+    "事实 / 反事实分支",
+    "同一张图、同一校验器，分别去定位「回答里说的实体」与「一个语义相近但空间互斥的实体」。"
+   ],
+   [
+    "$\\mathrm{IoU}_e$",
+    "事实框与反事实框的交并比；高 IoU 意味着校验器没在看提示、只是照着显著区域乱框。"
+   ],
+   [
+    "MCS",
+    "Monte-Carlo Sampling，温度 0.7 下采样 $\\mathrm{N}=5$ 次，用两两 IoU 的均值当作置信度。"
+   ],
+   [
+    "ILP",
+    "Internal Logit Probability，把预测框各 token 的 softmax 概率取平均当作置信度。"
+   ],
+   [
+    "HDR / Prec.",
+    "幻觉检测率（=召回率）与精确率；本文把「是幻觉」当正类，$\\tau=0.6$ 时报告。"
+   ],
+   [
+    "IMIS-Bench",
+    "交互式医学图像分割基准，80 个分割数据集；本文用它派生 33,266 条定位训练对与 1,904 条测试样本。"
+   ]
+  ],
+  "derivation": {
+   "latex": "\\mathrm{HDR}=\\frac{\\mathrm{TP}}{\\mathrm{TP}+\\mathrm{FN}},\\qquad \\mathrm{Prec.}=\\frac{\\mathrm{TP}}{\\mathrm{TP}+\\mathrm{FP}},\\qquad \\hat{y}_e=\\mathbb{1}[U_e>\\tau]",
+   "steps": [
+    "正类是「这条回答里的这个实体是幻觉」。$U_e>\\tau$ 判正，$\\tau=0.6$ 是正文与仓库脚本的默认值。",
+    "HDR 的分母是全部真幻觉（946 条），Prec. 的分母是全部被检出的样本。两者此消彼长，单看一个数没有意义。",
+    "这解释了表 1 里 UniHD 的高 HDR 低 Prec.：把阈值压低、多报，召回自然高。本文在 MRI 上能同时高，是因为它的分数排序本身更好（AUC 0.88）。",
+    "也解释了为什么 §3.3 要用 AUC 而不是 HDR/Prec 做消融：AUC 与阈值无关，才能在同一个尺度上比较 MCS、ILP、w/o CF、w/o IoU 四种变体。"
+   ],
+   "caution": "HDR/Prec 是在「作者构造的测试集」上算的：幻觉由互斥反事实标签诱导，正负样本几乎各半（946/958），这比真实临床报告的幻觉先验（远低于 50%）宽松得多。把 95.79 的 HDR 读成「临床可用」是越界。"
+  }
+ }
+}

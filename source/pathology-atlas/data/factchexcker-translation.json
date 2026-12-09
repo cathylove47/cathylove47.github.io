@@ -1,0 +1,2616 @@
+{
+ "meta": {
+  "title": "FactCheXcker: Mitigating Measurement Hallucinations in Chest X-ray Report Generation Models",
+  "titleZh": "FactCheXcker：缓解胸片报告生成模型中的测量幻觉",
+  "subtitleZh": "FactCheXcker: Mitigating Measurement Hallucinations in Chest X-ray Report Generation Models",
+  "arxiv": "2411.18672",
+  "arxivDate": "2024-11-27（v1）；CVPR 2025 正式版（CVF 开放获取，pp. 30787–30796）",
+  "pages": 10,
+  "venue": "CVPR 2025（IEEE/CVF Conference on Computer Vision and Pattern Recognition），CVF 开放获取正式版",
+  "affiliation": "Stanford University（Alice Heiman）；Harvard University（Xiaoman Zhang、Emma Chen、Sung Eun Kim、Pranav Rajpurkar）",
+  "license": "CVF 开放获取版（出版方声明版权归作者或其他权利人所有，非 CC 许可）；代码仓库为 MIT",
+  "authors": [
+   {
+    "name": "Alice Heiman",
+    "zh": "Alice Heiman"
+   },
+   {
+    "name": "Xiaoman Zhang",
+    "zh": "Xiaoman Zhang"
+   },
+   {
+    "name": "Emma Chen",
+    "zh": "Emma Chen"
+   },
+   {
+    "name": "Sung Eun Kim",
+    "zh": "Sung Eun Kim"
+   },
+   {
+    "name": "Pranav Rajpurkar",
+    "zh": "Pranav Rajpurkar"
+   }
+  ],
+  "links": [
+   {
+    "label": "CVF 开放获取页面",
+    "href": "https://openaccess.thecvf.com/content/CVPR2025/html/Heiman_FactCheXcker_Mitigating_Measurement_Hallucinations_in_Chest_X-ray_Report_Generation_Models_CVPR_2025_paper.html"
+   },
+   {
+    "label": "CVF 正式版 PDF",
+    "href": "https://openaccess.thecvf.com/content/CVPR2025/papers/Heiman_FactCheXcker_Mitigating_Measurement_Hallucinations_in_Chest_X-ray_Report_Generation_Models_CVPR_2025_paper.pdf"
+   },
+   {
+    "label": "补充材料 PDF",
+    "href": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Heiman_FactCheXcker_Mitigating_Measurement_CVPR_2025_supplemental.pdf"
+   },
+   {
+    "label": "arXiv 摘要页（v3）",
+    "href": "https://arxiv.org/abs/2411.18672"
+   },
+   {
+    "label": "作者代码仓库（MIT）",
+    "href": "https://github.com/rajpurkarlab/FactCheXcker"
+   }
+  ],
+  "provenance": "来源与版本：本页读的是 CVF 开放获取正式版（CVPR 2025，pp. 30787–30796，共 10 页正文）与同一会议的补充材料 PDF；arXiv 上同一篇为 arXiv:2411.18672（v1 2024-11-27，v2/v3 2025-05-30/06-02，注释「Accepted to CVPR 2025」）。正文、5 张图、10 张表与 48 条参考文献取自 CVF 版；图 1–4 由 PDF 矢量页按 300 dpi 渲染后裁切为 WebP，图 5 是 PDF 内嵌位图的直接提取，均未重绘、未改内容。作者单位以 PDF 首页为准（Stanford / Harvard）。代码仓库 github.com/rajpurkarlab/FactCheXcker 于 2026-12-09 只读克隆核对（MIT，commit c2e1025，2025-12-30 最后推送），未运行任何代码、未下载权重。注意：arXiv v3 摘要写「improves the performance of 10/11 models」，CVF 版摘要写「all 11 models」——本页按所读 CVF 版翻译，并在笔记中标注这一差异。"
+ },
+ "stats": {
+  "units": 120,
+  "prose": 77,
+  "headings": 27,
+  "paragraphs": 77,
+  "equations": 1,
+  "figures": 5,
+  "tables": 10,
+  "algorithms": 0,
+  "references": 48,
+  "footnotes": 0,
+  "notes": 0,
+  "figureLabels": 37,
+  "tableRows": 61
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Medical vision-language models often struggle with generating accurate quantitative measurements in radiology reports, leading to hallucinations that undermine clinical reliability. We introduce FactCheXcker, a modular framework that de-hallucinates radiology report measurements by leveraging an improved query-code-update paradigm. Specifically, FactCheXcker employs specialized modules and the code generation capabilities of large language models to solve measurement queries generated based on the original report. After extracting measurable findings, the results are incorporated into an updated report. We evaluate FactCheXcker on endotracheal tube placement, which accounts for an average of 78% of report measurements, using the MIMIC-CXR dataset and 11 medical report-generation models. Our results show that FactCheXcker significantly reduces hallucinations, improves measurement precision, and maintains the quality of the original reports. Specifically, FactCheXcker improves the performance of all 11 models and achieves an average improvement of 135.0% in reducing measurement hallucinations measured by mean absolute error. Code is available at https://github.com/rajpurkarlab/FactCheXcker.",
+   "zh": "医学视觉语言模型常常难以在放射报告中生成准确的定量测量，由此产生的幻觉削弱了临床可信度。我们提出 FactCheXcker：一个模块化框架，它借助改进后的「查询—代码—更新」范式（query-code-update）消除放射报告测量中的幻觉。具体而言，FactCheXcker 使用专门的模块与大语言模型的代码生成能力，去求解那些依据原始报告生成的测量查询。抽取出可测量的发现之后，结果被写入一份更新后的报告。我们在气管插管位置上评估 FactCheXcker——该测量平均占报告测量总数的 78%——使用 MIMIC-CXR 数据集与 11 个医学报告生成模型。结果显示，FactCheXcker 显著减少幻觉、提升测量精度，同时保持原始报告的质量。具体来说，FactCheXcker 改善了全部 11 个模型的表现，在以平均绝对误差衡量的「减少测量幻觉」上平均改善 135.0%。代码见 https://github.com/rajpurkarlab/FactCheXcker。"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1. Introduction",
+   "zh": "1. 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Medical vision-language models have shown significant potential in assisting with everyday clinical tasks, such as interpreting chest X-rays for radiology report generation [2, 15, 36, 48]. Recent surveys of radiologists' expectations regarding AI systems in clinical practice have revealed a preference for medical models on more functional, tedious tasks such as calculating medical scores and assessing organ sizes, volumes, or density over general-purpose interpreters [46]. However, current medical report generation models often struggle with such quantitative measurements, including determining the size of a lung nodule or measuring the distance from an endotracheal tube (ETT) to the carina [47]. Incorrect or missing measurements can lead to adverse clinical outcomes since many reporting guidelines rely on precise thresholds. This phenomenon, usually referred to as \"hallucination\" in the context of AI models, limits their reliability and potential for clinical deployment.",
+   "zh": "医学视觉语言模型在辅助日常临床任务上展现出显著潜力，例如解读胸片以生成放射报告 [2, 15, 36, 48]。近期针对放射科医生对临床 AI 系统期待的调查显示：相比通用型「解读器」，他们更希望医学模型承担更偏功能性的、繁琐的任务，例如计算医学评分、评估器官大小、体积或密度 [46]。然而，当前的医学报告生成模型往往做不好这类定量测量，包括确定肺结节的大小，或测量气管插管（endotracheal tube, ETT）尖端到隆突的距离 [47]。错误或缺失的测量会导致不良临床结局，因为许多报告指南依赖精确的阈值。这一现象在 AI 模型语境下通常被称为「幻觉」，它限制了模型的可靠性与临床部署潜力。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "num": 1,
+   "section": "S1",
+   "en": "An illustration of FactCheXcker pipeline, which uses a query-code-update approach to alleviate measurement hallucinations in chest X-ray report generation models.",
+   "zh": "图 1"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "These hallucinations primarily stem from the inherent complexity of tasks that require precise measurements. Effective measurement requires a model to excel at multiple subtasks simultaneously: identifying measurable findings, confirming their presence in images, localizing these findings, pinpointing crucial anatomical landmarks, and performing accurate dimensional calculations. Without explicit instruction or specialized architectures for quantitative reasoning, most current report generation models struggle to achieve the precision required for clinical measurements. However, enhancing these capabilities becomes more feasible by integrating existing specialized vision models for each specific task, thus leveraging their expertise to improve overall measurement accuracy.",
+   "zh": "这些幻觉主要源于「要求精确测量」这一任务的内在复杂性。有效的测量要求模型同时擅长若干子任务：识别可测量的发现、确认其在图像中确实存在、定位这些发现、指出关键解剖标志，并完成准确的尺寸换算。在没有明确指令、也没有为定量推理专门设计的架构时，多数现有报告生成模型都难以达到临床测量所需的精度。不过，如果为每个具体任务接入已有的专用视觉模型，从而利用这些模型各自的专长来提升整体测量精度，增强这项能力就变得可行得多。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Motivated by this, we present FactCheXcker. This extensible tool-based pipeline reevaluates and updates measurements in model-generated radiology reports without retraining or modifying the original model. FactCheXcker follows a query-code-update paradigm. Specifically, the framework automatically generates measurement queries based on the original radiology report, such as \"measure [XYZ]\". It generates executable code based on a domain-specific API that solves the measurement query and returns a result. Furthermore, we extend the pipeline to automatically incorporate the results into an updated report. Thus, the FactCheXcker pipeline can iteratively improve any radiology report without retraining the original model. The flexible format allows FactCheXcker to solve a wide range of measurement queries by combining modular methods to perform more complex tasks, such as finding the distance between two anatomies or counting the number of nodules.",
+   "zh": "受此启发，我们提出 FactCheXcker。这条可扩展的、基于工具的流水线在不重训、不修改原模型的前提下，重新评估并更新模型生成的放射报告中的测量。FactCheXcker 遵循「查询—代码—更新」范式。具体而言，框架自动基于原始放射报告生成测量查询，例如「测量 [XYZ]」；再基于一套领域专用 API 生成可执行代码，由代码求解该测量查询并返回结果。此外，我们把「将结果写入更新后的报告」也做成了流水线的一步。因此，FactCheXcker 可以迭代地改进任何一份放射报告，而无需重训原模型。这种灵活的格式使 FactCheXcker 能通过组合模块化方法来求解范围很广的测量查询，甚至完成更复杂的任务，例如求两个解剖结构之间的距离、或数结节的数量。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Our investigation begins with analyzing the most common measurable findings mentioned in radiology reports across 11 report generation models and real-world data. Figure 2 shows that endotracheal tubes comprise most concrete measurements. ETTs assist patients with mechanical ventilation but require regular monitoring through chest X-rays to ensure proper positioning, thereby minimizing the risk of faulty intubations. Accurate placement is critical, as an improperly positioned ETT can result in complications such as hypoxia, pneumothorax, or even death [12]. Radiologists typically measure the distance between the carina and the tip of the ETT in centimeters and recommend repositioning if it is outside the optimal range. Precise measurement is, therefore, crucial to ensuring proper patient care. Table 1 lists measurements seen in radiology reports.",
+   "zh": "我们的研究从分析开始：在 11 个报告生成模型的输出与真实世界数据中，放射报告里最常出现的可测量发现是哪些。图 2 显示，气管插管构成了绝大多数具体测量。ETT 帮助患者接受机械通气，但需要通过胸片定期监测以确保位置正确，从而把插管失误的风险降到最低。准确的位置至关重要，因为位置不当的 ETT 可能导致缺氧、气胸甚至死亡等并发症 [12]。放射科医生通常以厘米为单位测量隆突与 ETT 尖端之间的距离，若超出最佳范围就建议重新调整位置。因此，精确测量对保障患者诊疗质量至关重要。表 1 列出了放射报告中出现的各类测量。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "num": 2,
+   "section": "S2",
+   "en": "Distribution of measurable findings across different models. The radial axis shows the percentage of each finding type relative to the total measurable findings for each model. Notably, endotracheal tubes (shown in red) represent, on average, 78% of measurements across all models. The remaining categories account for an average of 12.1%, 8.4%, 0.7%, and 0.5% of measurements, respectively.",
+   "zh": "图 2"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "num": 1,
+   "section": "S2",
+   "en": "Examples of specific measurements of various objects in radiology reports.",
+   "zh": "表 1"
+  },
+  {
+   "id": "S1.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To evaluate the effectiveness of FactCheXcker, we apply it to the task of assessing ETT placement. We evaluate FactCheXcker on the MIMIC-CXR dataset [17] for the ETT placement task using 11 different report-generation models. Our results demonstrate that FactCheXcker significantly reduces measurement hallucinations and improves ETT detection and placement precision, all while preserving the overall quality of the original reports. In summary, our main contributions are as follows:",
+   "zh": "为评估 FactCheXcker 的效果，我们把它应用到「评估 ETT 位置」这一任务上。我们在 MIMIC-CXR 数据集 [17] 上、用 11 个不同的报告生成模型评估 FactCheXcker 在 ETT 位置任务上的表现。结果表明，FactCheXcker 显著减少了测量幻觉，提升了 ETT 检出与位置判断的精度，同时保持了原始报告的整体质量。总结起来，我们的主要贡献如下："
+  },
+  {
+   "id": "S1.b1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We propose FactCheXcker, an extensible and modular framework to mitigate measurement hallucinations in chest X-ray reports.",
+   "zh": "我们提出 FactCheXcker：一个可扩展、模块化的框架，用于缓解胸片报告中的测量幻觉。"
+  },
+  {
+   "id": "S1.b2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We evaluate FactCheXcker on the task of endotracheal tube placement, a crucial part of chest X-ray interpretation in intensive care units, demonstrating its ability to reduce false positives and improve measurement accuracy.",
+   "zh": "我们在气管插管位置这一任务上评估 FactCheXcker——这是重症监护病房胸片解读中的关键一环——并展示它降低假阳性、提升测量精度的能力。"
+  },
+  {
+   "id": "S1.b3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We show that applying FactCheXcker improves the performance of all models and significantly reduces hallucinated ETT placement measurements, achieving an average improvement of 135% in mean absolute error.",
+   "zh": "我们证明应用 FactCheXcker 能改善所有模型的表现，显著减少被幻觉出来的 ETT 位置测量，在平均绝对误差上平均改善 135%。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2. Related Work",
+   "zh": "2. 相关工作"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "Medical Report Generation Models.",
+   "zh": "医学报告生成模型"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Medical report generation has seen significant advances with the emergence of large language models. Early approaches utilized CNN-RNN architectures to generate reports from medical images [35, 44]. At the same time, more recent works have adopted transformer-based architectures for improved performance [4, 19, 39, 40]. These models typically combine vision encoders, such as Vision Transformer [9] and Swin Transformer [24], with text decoders to generate detailed clinical descriptions. For instance, CheXpertPlus baseline models [3] integrates Swinv2 [25] architecture with a two-layer BERT decoder [18] for medical report generation. In addition, more versatile foundation models have emerged, such as MedVersa [48] which coordinates multimodal inputs and outputs for varying tasks, RadFM [42] which supports both 2D and 3D scans with visual-language interleaving, and CheXagent [5] which takes an instruction-tuned approach with a specialized vision encoder bridged with language modalities. Recently, MAIRA-2 [2] combines radiology-specific image encoders with large language models (LLMs) for grounded report generation. Despite these architectural advancements, critical limitations remain: the models often struggle with accurately interpreting fine-grained quantitative information and spatial relationships within medical images, highlighting the need for specialized approaches.",
+   "zh": "随着大语言模型的出现，医学报告生成取得了显著进展。早期方法使用 CNN-RNN 架构从医学图像生成报告 [35, 44]；与此同时，更新的工作采用基于 Transformer 的架构以提升性能 [4, 19, 39, 40]。这些模型通常把视觉编码器（如 Vision Transformer [9] 与 Swin Transformer [24]）与文本解码器组合，生成详细的临床描述。例如，CheXpertPlus 基线模型 [3] 把 Swinv2 [25] 架构与两层 BERT 解码器 [18] 结合来做医学报告生成。此外还出现了一批更通用的基础模型，如 MedVersa [48]（为不同任务协调多模态输入与输出）、RadFM [42]（支持 2D 与 3D 扫描、图文交错），以及 CheXagent [5]（采用指令微调路线，用专门的视觉编码器桥接语言模态）。最近，MAIRA-2 [2] 把放射专用图像编码器与大语言模型（LLM）结合，做有定位依据的报告生成。尽管有这些架构进步，关键局限依然存在：模型往往难以准确解读医学图像中细粒度的定量信息与空间关系，这说明需要专门的方法。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "Enhancing LLM Capabilities with External APIs.",
+   "zh": "用外部 API 增强 LLM 能力"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Integrating LLMs with external APIs has become popular for expanding action spaces and tackling complex tasks [20, 22, 33]. For instance, HuggingGPT [34] utilizes models from the HuggingFace platform to dynamically call specialized models and address diverse user needs. Similarly, ViperGPT [38] uses Codex, an LLM designed to convert text descriptions into executable Python code, allowing the model to complete tasks by directly running generated code.",
+   "zh": "将 LLM 与外部 API 集成，已成为扩展动作空间、处理复杂任务的流行做法 [20, 22, 33]。例如，HuggingGPT [34] 调用 HuggingFace 平台上的模型，动态地调用专用模型来满足多样的用户需求。类似地，ViperGPT [38] 使用 Codex——一个把文本描述转成可执行 Python 代码的 LLM——让模型通过直接运行生成的代码来完成任务。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2",
+   "en": "Fact-Checking and Mitigating Hallucination in LLMs.",
+   "zh": "LLM 中的事实核查与幻觉缓解"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Hallucinations represent a significant challenge in LLMs, where the models generate content that is not grounded in the input signal but instead relies on their internal knowledge [16]. This issue has increased focus on fact-checking and mitigating hallucinations across multiple modalities [1, 11, 23]. One line of research to address this problem has focused on hallucination detection frameworks and fact-checking mechanisms for LLM outputs. FacTool [6] proposes a task- and domain-agnostic framework that leverages GPT for extracting and verifying claims. ProgramFC [30] and FActScore [28] both approached complex fact-checking by breaking down statements into simpler subtasks or atomic statements that could be individually verified against a knowledge source. In multimodal LLMs, approaches [21, 27, 41] have been proposed that include using binary questions to assess object presence in visual inputs or leveraging Visual Question Answering (VQA) methods to generate negative statements indicating the absence of particular objects in visual scenes.",
+   "zh": "幻觉是 LLM 的一大挑战：模型生成的内容并不扎根于输入信号，而是依赖其内部知识 [16]。这一问题使跨模态的事实核查与幻觉缓解受到更多关注 [1, 11, 23]。其中一条研究路线聚焦于幻觉检测框架与针对 LLM 输出的事实核查机制。FacTool [6] 提出一个与任务和领域无关的框架，用 GPT 抽取并核验陈述。ProgramFC [30] 与 FActScore [28] 都把复杂的事实核查拆解成更简单的子任务或原子陈述，从而可以逐条对照知识源核验。在多模态 LLM 中，已有工作 [21, 27, 41] 提出用二分类问题判断视觉输入中对象是否存在，或利用视觉问答（VQA）方法生成否定陈述，指出视觉场景中某些对象并不存在。"
+  },
+  {
+   "id": "S2.3.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Despite progress, a significant gap remains in the medical domain for real-life clinical usage. Medical imaging requires precise measurements, such as identifying the size of lesions or the exact positioning of medical devices. Inspired by these works, we propose leveraging LLMs and APIs to mitigate measurement hallucination. Our method uses specialized medical tools for accurate anatomical calculations, and automatically updates verified measurements in the report. This approach has two main advantages: no assumption of model weight access and portability to resource-limited and/or privacy-centered hospital settings. Small and locally deployable tool modules can serve multiple models while maintaining data compliance, avoiding the need for extensive model tuning or external data transfer.",
+   "zh": "尽管取得进展，在医学领域面向真实临床应用仍存在显著空缺。医学影像需要精确测量，例如确定病灶大小或医疗设备的准确位置。受这些工作启发，我们提出用 LLM 与 API 来缓解测量幻觉。我们的方法使用专用医学工具完成准确的解剖学计算，并把核验后的测量自动更新进报告。这一路线有两个主要优势：不假设能访问模型权重；以及可移植到资源受限和/或强调隐私的医院环境。体积小、可本地部署的工具模块能同时服务多个模型，既满足数据合规要求，又免去大规模模型调优或数据外传。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3. Method",
+   "zh": "3. 方法"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In this section, we introduce FactCheXcker, an extensible and modularized pipeline designed to eliminate hallucinated measurements in radiology reports. As illustrated in Figure 1, FactCheXcker consists of three main components: Query Generator, Code Generator, and Report Updater. When provided with a medical image and its corresponding model-generated report that may contain hallucinated measurements, the Query Generator identifies potential measurement discrepancies in the report, the Code Generator creates and executes specialized code to obtain precise measurements from the image, and the Report Updater integrates these verified measurements into the report.",
+   "zh": "本节介绍 FactCheXcker——一条可扩展、模块化的流水线，用于消除放射报告中被幻觉出来的测量。如图 1 所示，FactCheXcker 由三个主要组件构成：查询生成器（Query Generator）、代码生成器（Code Generator）与报告更新器（Report Updater）。给定一张医学图像及其对应的、可能含有幻觉测量的模型生成报告，查询生成器指出报告中可能存在偏差的测量；代码生成器生成并执行专门代码，从图像中取得精确测量；报告更新器把这些核验过的测量整合进报告。"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.1. Task Definition",
+   "zh": "3.1 任务定义"
+  },
+  {
+   "id": "S3.1.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We define hallucination as making an erroneous measurement of the presence of a tube when it does not exist or making the wrong measurement. We categorize hallucinations in medical report generation models into two types: object hallucination and measurement hallucination. Object hallucination occurs when the model erroneously predicts the presence of specific diseases in particular anatomical structures, such as incorrectly identifying pneumonia in the right lung lobe. On the other hand, measurement hallucination refers to inaccurate predictions of numerical values related to quantifiable findings, such as the size of lesions or distances between devices and anatomical structures. The extensible design of FactCheXcker allows it to address both categories of hallucinations. However, in this paper, we primarily focus on detecting and correcting measurement hallucinations in model-generated radiology reports, as this issue is more prevalent and critically requires our approach.",
+   "zh": "我们把幻觉定义为：在管子并不存在时错误地声称其存在并给出测量，或者给出了错误的测量值。我们把医学报告生成模型中的幻觉分为两类：对象幻觉与测量幻觉。对象幻觉指模型错误地预测某些疾病存在于特定解剖结构中，例如把右肺下叶错误判为肺炎。测量幻觉则指模型对可量化发现所对应的数值预测不准，例如病灶大小，或器械与解剖结构之间的距离。FactCheXcker 的可扩展设计可以同时处理这两类幻觉。但在本文中，我们主要专注于检测与纠正模型生成放射报告中的测量幻觉，因为这类问题更普遍，也更迫切需要我们的方法。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.2. FactCheXcker Framework",
+   "zh": "3.2 FactCheXcker 框架"
+  },
+  {
+   "id": "S3.2.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Query Generator. This module receives the original report and infers what information needs to be re-measured and verified. It then generates a list of measurement queries that guide subsequent steps. For instance, if the original report was \"The endotracheal tube terminates 2.3 cm above the carina. There is a new dense right central opacity measuring about 6 cm x 3 cm\"; the framework would produce the queries \"measure the distance between the endotracheal tube and the carina\" and \"measure the dimensions of the right central opacity\". For this purpose, we utilize GPT-4o mini [14] as the query generator, and details on the prompt used can be found in the Supplementary Material. These queries are then passed on to the Code Generator module.",
+   "zh": "**查询生成器。** 该模块接收原始报告，推断哪些信息需要重新测量与核验，然后生成一组测量查询以指导后续步骤。例如，若原始报告是「气管插管终止于隆突上方 2.3 cm。右中区新出现一片致密影，大小约 6 cm × 3 cm」，框架将生成查询「测量气管插管与隆突之间的距离」和「测量右中区致密影的尺寸」。为此，我们使用 GPT-4o mini [14] 作为查询生成器，所用提示词的细节见补充材料。这些查询随后被送入代码生成器模块。"
+  },
+  {
+   "id": "S3.2.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Code Generator. This module receives the measurement query and a high-level API description. It dynamically generates Python code to answer the query based on the methods provided by the API. We have designed a comprehensive toolbox for identifying and correcting measurement hallucinations in radiology reports, as detailed below:",
+   "zh": "**代码生成器。** 该模块接收测量查询与一份高层 API 描述，基于 API 提供的方法动态生成 Python 代码来回答查询。我们为识别与纠正放射报告中的测量幻觉设计了一套完整的工具箱，具体如下："
+  },
+  {
+   "id": "S3.2.api1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "exists(object): Returns True if the object is found in the image, and False otherwise.",
+   "zh": "exists(object)：若在图像中找到该对象则返回 True，否则返回 False。"
+  },
+  {
+   "id": "S3.2.api2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "find(object): Returns a list of the bounding box or segmentation map of the matched objects in the image.",
+   "zh": "find(object)：返回图像中匹配对象的边界框或分割图列表。"
+  },
+  {
+   "id": "S3.2.api3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "distance(object a, object b): Returns the distance (in cm) between the center of two objects in the image.",
+   "zh": "distance(object a, object b)：返回图像中两个对象中心之间的距离（单位 cm）。"
+  },
+  {
+   "id": "S3.2.api4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "width(object): Returns the largest width (in cm) of the object.",
+   "zh": "width(object)：返回对象的最大宽度（单位 cm）。"
+  },
+  {
+   "id": "S3.2.api5",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "height(object): Returns the largest height (in cm) of the object.",
+   "zh": "height(object)：返回对象的最大高度（单位 cm）。"
+  },
+  {
+   "id": "S3.2.api6",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "diameter(object): Returns the largest diameter (in cm) of the object, namely MAX(WIDTH, HEIGHT).",
+   "zh": "diameter(object)：返回对象的最大直径（单位 cm），即 MAX(WIDTH, HEIGHT)。"
+  },
+  {
+   "id": "S3.2.api7",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "dimensions(object): Returns the dimensions (in cm) of the object according to major axis x minor axis.",
+   "zh": "dimensions(object)：按「长轴 × 短轴」返回对象的尺寸（单位 cm）。"
+  },
+  {
+   "id": "S3.2.api8",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "within(object a, object b): Returns True if the object a (typically a specific finding)'s center is within the object b (typically an anatomical structure)'s bounding box or segmentation map, False otherwise.",
+   "zh": "within(object a, object b)：若对象 a（通常是某个具体发现）的中心位于对象 b（通常是某个解剖结构）的边界框或分割图之内，则返回 True，否则返回 False。"
+  },
+  {
+   "id": "S3.2.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Each method is implemented using specialized tool modules that can be swapped out without changing the API interface. We use a mixture of plug-and-play open-source and fine-tuned models. See Experiments for the specific tools used for the results in this paper.",
+   "zh": "每个方法都由专门的工具模块实现，这些模块可以在不改动 API 接口的前提下被替换。我们混用即插即用的开源模型与微调模型。本文结果所用的具体工具见实验部分。"
+  },
+  {
+   "id": "S3.2.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Report Updater. This module takes the original report together with all the results of the measurement queries to update the report. Specifically, it updates a sentence if a new value is presented, or removes a phrase entirely if the object was hallucinated. Moreover, since the old interpretation may be outdated in light of new evidence, the module references measurement guidelines for each result to determine if the ETT placement should be updated. The pipeline concludes with returning the updated report. For instance, in the case of ETT placement, where the ideal position is 5 ± 2 cm above the carina [10], if the updated measurement falls outside this range, the Report Updater will flag this discrepancy and update the report to indicate the need for repositioning.",
+   "zh": "**报告更新器。** 该模块接收原始报告以及全部测量查询的结果，据此更新报告。具体而言：若出现了新的数值，就改写相应句子；若某个对象本就是幻觉，则整条短语删除。此外，由于旧解读在新的证据下可能已经过时，模块会为每个结果参照测量指南，判断 ETT 位置是否应当更新。流水线最后返回更新后的报告。例如在 ETT 位置的场景中，理想位置是隆突上方 5 ± 2 cm [10]；若更新后的测量超出该范围，报告更新器会指出这一偏差，并改写报告以说明需要重新调整位置。"
+  },
+  {
+   "id": "S3.2.p5",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We notice that the numeric reasoning of GPT-4o mini [14] is currently insufficient to reliably extract the inference. For instance, the language model fails to identify if a measurement is below or above a threshold value. Therefore, in this version of the pipeline, we implement a strict rule-based approach to infer the placement category of the endotracheal tube. If the distance is between 3-7 centimeters, the placement is deemed as \"correct\". Otherwise, the placement is updated to \"incorrect\".",
+   "zh": "我们注意到 GPT-4o mini [14] 的数值推理目前还不足以可靠地完成这一推断。例如，模型无法判断某个测量值是低于还是高于阈值。因此，在本版流水线中，我们用严格的规则方法来判断气管插管的位置类别：若距离落在 3–7 cm 之间，则判为「正确」；否则把位置更新为「不正确」。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4. Experiments",
+   "zh": "4. 实验"
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.1. Datasets and Tasks",
+   "zh": "4.1 数据集与任务"
+  },
+  {
+   "id": "S4.1.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Datasets. We utilize MIMIC-CXR 2.0.0 [17], a public and de-identified chest X-ray dataset containing 377,110 images from 227,835 radiographic studies performed at the Beth Israel Deaconess Medical Center. Each study includes both the radiographic images and corresponding free-text radiology reports. For pipeline development, we use the training- and validation sets. For the final evaluation and analysis, we use the test set, which comprises 2288 studies, including 182 cases with ETT mentions.",
+   "zh": "**数据集。** 我们使用 MIMIC-CXR 2.0.0 [17]——一个公开、去标识的胸片数据集，包含来自贝斯以色列女执事医疗中心（Beth Israel Deaconess Medical Center）227,835 次放射检查的 377,110 张图像。每次检查同时包含影像与对应的自由文本放射报告。流水线开发使用训练集与验证集；最终评估与分析使用测试集，共 2,288 次检查，其中 182 例提及 ETT。"
+  },
+  {
+   "id": "S4.1.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Tasks. We evaluate our approach on a critical clinical task: Endotracheal Tube Placement. Accurate measurement of these tasks is essential for ensuring patient safety and facilitating timely clinical interventions. To delve deeper into the endotracheal tube positions, we categorize the mention of endotracheal tubes into three categories: presence, measurement, and placement. Presence is a binary classification that is True if the report mentions that the image contains an endotracheal tube, and False otherwise. Measurement is a real-valued number that is the distance between the endotracheal tube tip and the carina. The placement category is the inference made about the position – namely if the endotracheal tube position is correct, or incorrect (either too high or too low) and thus requires attendance.",
+   "zh": "**任务。** 我们在一项关键临床任务上评估本方法：气管插管位置。准确测量这类目标对保障患者安全、促成及时的临床干预至关重要。为更深入地分析气管插管位置，我们把对 ETT 的提及分为三类：存在（presence）、测量（measurement）与位置（placement）。存在是二分类：若报告称图像中有气管插管则为 True，否则为 False。测量是一个实数值，即气管插管尖端到隆突的距离。位置类别则是对位置作出的推断——即气管插管位置是否正确，还是不正确（过高或过低）因而需要处理。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.2. Tool Modules",
+   "zh": "4.2 工具模块"
+  },
+  {
+   "id": "S4.2.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Here are the experiment details of the tools used for the API methods in this paper.",
+   "zh": "以下是本文 API 方法所用工具的实验细节。"
+  },
+  {
+   "id": "S4.2.b1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "exists(\"endotracheal tube\"): We fine-tune a ResNet-50 model [13] pre-trained on ImageNet [8] on the task of endotracheal tube binary classification, which we call ResNet-50+. We extract 5,000 negative and 5,000 positive samples from the MIMIC-CXR train dataset using GPT-4o mini based on mentions of endotracheal tubes in the ground truth report. We train using PyTorch Lightning, for 30 epochs, with OneCycleLR [37]. See Table 3 for the performance on the MIMIC-CXR test set.",
+   "zh": "exists(\"endotracheal tube\")：我们在 ImageNet [8] 预训练的 ResNet-50 [13] 上微调，做气管插管二分类，称为 ResNet-50+。我们借助 GPT-4o mini，根据真值报告中对气管插管的提及，从 MIMIC-CXR 训练集中抽取 5,000 个负样本与 5,000 个正样本。用 PyTorch Lightning 训练 30 个 epoch，学习率调度为 OneCycleLR [37]。在 MIMIC-CXR 测试集上的表现见表 3。"
+  },
+  {
+   "id": "S4.2.b2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "find(\"carina\", \"endotracheal tube\"): We fine-tune CarinaNet [29] on a diverse private dataset from 22 hospitals. The CarinaNet module, which we call CarinaNet+, outputs an (x, y)-coordinate for both the carina and the endotracheal tube along with confidence scores. See Table 2 for the MIMIC-CXR test set performance.",
+   "zh": "find(\"carina\", \"endotracheal tube\")：我们在一个来自 22 家医院的多样私有数据集上微调 CarinaNet [29]。该模块称为 CarinaNet+，为隆突与气管插管各输出一个 (x, y) 坐标及置信度分数。在 MIMIC-CXR 测试集上的表现见表 2。"
+  },
+  {
+   "id": "S4.2.b3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "find(\"heart\", \"left lung\", etc.): We use the ChestX-Det Segmentation Model from TorchXRayVision [7] to generate segmentation maps for 14 anatomical regions, such as the heart, lungs, mediastinum, and diaphragm.",
+   "zh": "find(\"heart\", \"left lung\") 等：我们使用 TorchXRayVision [7] 中的 ChestX-Det 分割模型，为 14 个解剖区域（如心脏、双肺、纵隔、膈肌）生成分割图。"
+  },
+  {
+   "id": "S4.2.b4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "distance(), diameter(), dimensions(): We use the pixel spacing metadata of the MIMIC-CXR images as well as the original- and model-specific image dimensions to convert pixel distances into physical distances in cm.",
+   "zh": "distance()、diameter()、dimensions()：我们使用 MIMIC-CXR 图像的像素间距元数据，以及原图与各模型特定输入尺寸，把像素距离换算为以 cm 为单位的物理距离。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "num": 2,
+   "section": "S4",
+   "en": "Performance of the CarinaNet+ Module for the function find(\"endotracheal tube\", \"carina\").",
+   "zh": "表 2"
+  },
+  {
+   "id": "T3",
+   "kind": "table",
+   "num": 3,
+   "section": "S4",
+   "en": "Performance of the ResNet-50+ Module for the function exists(\"endotracheal tube\").",
+   "zh": "表 3"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.3. Baselines and Implementation Details",
+   "zh": "4.3 基线与实现细节"
+  },
+  {
+   "id": "S4.3.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Baseline Models. We demonstrate FactCheXcker's effectiveness across 11 different medical report generation models, including CheXagent [5], CheXpertPlus [3], GPT-4V [45], LLM-CXR [19], MAIRA-2 [2], MedVersa [48], RadFM [42], RaDialog [31], RGRG [39], VLCI [4]. For all models, we follow the official protocols to generate reports on the MIMIC-CXR test set. Detailed descriptions and implementation specifications are provided in the Supplementary Material.",
+   "zh": "**基线模型。** 我们在 11 个不同的医学报告生成模型上展示 FactCheXcker 的效果，包括 CheXagent [5]、CheXpertPlus [3]、GPT-4V [45]、LLM-CXR [19]、MAIRA-2 [2]、MedVersa [48]、RadFM [42]、RaDialog [31]、RGRG [39]、VLCI [4]。对所有模型，我们都遵循官方协议在 MIMIC-CXR 测试集上生成报告。详细描述与实现细节见补充材料。"
+  },
+  {
+   "id": "S4.3.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Measurement Extraction. We implement a systematic extraction process to extract labels of the concrete measurements made in the ground truth- and model-generated reports. To optimize API usage, we first filter reports containing specific measurements using keywords: \"cm\", \"mm\", \"centimeter(s)\", \"millimeter(s)\", \"measure(s)\". We then utilize GPT-4o mini to extract object names with associated concrete measurements from both ground truth and model-generated reports. The detailed extraction prompt is provided in the Supplementary Material. We categorize the identified measurements into five main categories: Endotracheal tube, Other tubes/catheters (e.g., PICC, central venous line), Lesion (e.g., opacity, mass, nodule), Pneumothorax, and Others (e.g., calcification, balloon pump). Notably, endotracheal tubes account for the most significant proportion of measurements, with an average mention percentage of 78.3% across all models.",
+   "zh": "**测量抽取。** 我们实现了一套系统化的抽取流程，用来抽取真值报告与模型生成报告中具体测量的标签。为节省 API 调用，我们先用关键词筛选含具体测量的报告：\"cm\"、\"mm\"、\"centimeter(s)\"、\"millimeter(s)\"、\"measure(s)\"。随后用 GPT-4o mini 从真值报告与模型生成报告中抽取「对象名 + 对应具体测量」。详细抽取提示词见补充材料。我们把识别出的测量归入五个主要类别：气管插管、其他管/导管（如 PICC、中心静脉导管）、病灶（如致密影、肿块、结节）、气胸、其他（如钙化、球囊反搏泵）。值得注意的是，气管插管占测量的比例最大，在所有模型上平均提及比例为 78.3%。"
+  },
+  {
+   "id": "S4.3.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Endotracheal Tube Annotation. After extraction of the measurements from the MIMIC-test set, there remained 45 reports where the ground truth report mentioned an endotracheal tube as present, but did not give a concrete measurement. To give more opportunity for comparisons, a trained radiologist annotated the location of the carina and the endotracheal tube tip in the 45 images. Then, we computed the distance between the centers of the annotated bounding boxes as the distance between the carina and the endotracheal tube. This result was passed to the Report Updater-module of our framework, and thus the result was \"injected\" into the ground truth reports for later comparisons.",
+   "zh": "**气管插管标注。** 从 MIMIC 测试集抽取测量后，仍有 45 份报告的真值提到气管插管存在，却未给出具体测量。为增加可比对的机会，一名受训放射科医生在 45 张图像上标注了隆突与气管插管尖端的位置。随后我们计算所标注边界框中心之间的距离，作为隆突与气管插管之间的距离。该结果被送入框架的报告更新器模块，从而被「注入」真值报告，供后续比较使用。"
+  },
+  {
+   "id": "S4.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4",
+   "en": "4.4. Evaluation Metrics",
+   "zh": "4.4 评估指标"
+  },
+  {
+   "id": "S4.4.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Previous work has introduced several metrics for measuring hallucinations in image captioning, such as CHAIR [32] and POPE [21]. However, CHAIR assumes complete ground truth labels and only handles binary hallucinations and POPE requires direct model querying which is unavailable in our setup. Furthermore, existing metrics place less emphasis on false negatives, which are critical in medical contexts where missing observations could be fatal. Thus, to comprehensively assess the performance of our model, we propose to evaluate it from three perspectives: presence (object) hallucination, measurement hallucination, and placement hallucination.",
+   "zh": "已有工作为图像描述中的幻觉提出了若干指标，如 CHAIR [32] 与 POPE [21]。但 CHAIR 假设真值标签完整，且只处理二值幻觉；POPE 需要对模型直接提问，而我们的设置无法做到。此外，现有指标对假阴性的强调不足，而在医学场景中漏掉观察可能是致命的。因此，为全面评估我们的模型，我们提出从三个角度评估：存在（对象）幻觉、测量幻觉与位置幻觉。"
+  },
+  {
+   "id": "S4.4.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Presence Hallucination. To evaluate hallucinations related to the identification of findings or devices, we employ Precision, Recall, F1-Score and Balanced Accuracy. These metrics measure the model's ability to identify the ETT presence accurately without introducing false mentions. Since the FactCheXcker pipeline does not address false positive rate, we focus on the precision score. All the result metrics are included in the Supplementary Material.",
+   "zh": "**存在幻觉。** 为评估与「发现或器械识别」相关的幻觉，我们采用精确率、召回率、F1 分数与平衡准确率。这些指标衡量模型准确识别 ETT 存在、且不引入虚假提及的能力。由于 FactCheXcker 流水线并不处理假阳性率，我们重点关注精确率。全部结果指标见补充材料。"
+  },
+  {
+   "id": "S4.4.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Measurement Hallucination. To evaluate measurement hallucinations, we use the mean absolute error (MAE). Specifically, we compute the mean absolute error between samples with a ground truth measurement. A perfect error of zero means that the model correctly identified the presence of an ETT tube and made the perfect measurement. If the ground truth contains a measurement but not the model, the model value is set to 0 to penalize missed ETT detections and measurements. Finally, we also introduce a Composite metric that combines MAE and the F1-Score into one number. Specifically, we compute the Composite score using the following formula:",
+   "zh": "**测量幻觉。** 为评估测量幻觉，我们使用平均绝对误差（MAE）。具体而言，我们在具有真值测量的样本上计算平均绝对误差。误差为零意味着模型正确识别出 ETT 存在并给出了完全准确的测量。若真值含测量而模型没有，则把模型值设为 0，以惩罚漏检 ETT 与漏测。最后，我们还引入一个 Composite 指标，把 MAE 与 F1 分数合为一个数。具体地，Composite 分数按下列公式计算："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "S4",
+   "latex": "\\mathrm{COMPOSITE} = \\frac{\\mathrm{MAE}}{\\mathrm{F1\\text{-}SCORE}}",
+   "note": "Composite 把 MAE 除以 F1 分数。当 F1 = 1（全部提及都判对）时它就退化为 MAE；F1 越低，分母越小，同样的测量误差会被放大得越多——于是「测不准」与「说不全」被合成一个惩罚项，越低越好。",
+   "en": "COMPOSITE = MAE / F1-SCORE (1)",
+   "zh": "Composite 把 MAE 除以 F1 分数。当 F1 = 1（全部提及都判对）时它就退化为 MAE；F1 越低，分母越小，同样的测量误差会被放大得越多——于是「测不准」与「说不全」被合成一个惩罚项，越低越好。",
+   "aliases": [
+    "eq1"
+   ]
+  },
+  {
+   "id": "S4.4.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "A lower Composite score is better. For example, if the model makes all measurements perfectly, the Composite score would be zero. If the F1-Score is perfect (namely an F1-Score of 1), the Composite score becomes the MAE. However, any imperfect F1-Score would essentially become a multiplier of the MAE score.",
+   "zh": "Composite 分数越低越好。例如，若模型所有测量都完全正确，Composite 就为零；若 F1 分数是完美的（即 F1 = 1），Composite 就等于 MAE；而任何不完美的 F1 分数，本质上都会成为 MAE 的乘数（放大项）。"
+  },
+  {
+   "id": "S4.4.p5",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Placement Hallucination. In the current setting, we use a rule-based approach to interpret ETT placement as \"correct\" or \"incorrect\" based on ETT measurement. In cases where a model-generated report identifies an ETT but lacks details of its placement or measurement, we assume by default that the placement is deemed correct. We base this on the assumption that the report should explicitly mention any notable finding that needs attending. Then, we compute Precision, Recall, F1-Score, and Balanced Accuracy. The Supplementary Material includes all result metrics.",
+   "zh": "**位置幻觉。** 在当前设置下，我们采用基于规则的方法，依据 ETT 测量把位置解读为「正确」或「不正确」。若模型生成的报告识别出 ETT 却缺少位置或测量的细节，我们默认其位置判为正确——依据的假设是：报告应显式提及任何需要注意的显著发现。随后我们计算精确率、召回率、F1 分数与平衡准确率。全部结果指标见补充材料。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5. Results",
+   "zh": "5. 结果"
+  },
+  {
+   "id": "S5.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "5.1. Analysis of Measurement Hallucinations",
+   "zh": "5.1 测量幻觉分析"
+  },
+  {
+   "id": "S5.1.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We first examine the distribution of measurable findings presented in Figure 2, ETT measurements constitute a substantial portion of these findings, accounting for an average of 78% of total measurements across model predictions and 61% of measurements in the ground truth data. This high prevalence underscores the critical importance of accurate ETT measurements in clinical settings, as even minor positional errors can lead to severe complications in intensive care situations. Thus, the occurrence of hallucinated ETT measurements in model-generated reports highlights a concerning trend, as these hallucinations could mislead critical interventions. Addressing these hallucinations is crucial for ensuring safe and effective management of intensive care interventions.",
+   "zh": "我们先考察图 2 所示的可测量发现分布。ETT 测量在这些发现中占相当大的比例：在跨模型的预测里平均占全部测量的 78%，在真值数据中占 61%。如此高的占比凸显了准确 ETT 测量在临床中的关键性——哪怕是微小的位置误差，在重症监护情境下也可能导致严重并发症。因此，模型生成报告中出现的被幻觉出来的 ETT 测量揭示了一个令人担忧的趋势：这些幻觉可能误导关键干预。处理这些幻觉，对保障重症监护干预的安全与有效至关重要。"
+  },
+  {
+   "id": "S5.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "5.2. FactCheXcker for ETT Presence",
+   "zh": "5.2 FactCheXcker 对 ETT 存在的效果"
+  },
+  {
+   "id": "S5.2.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We evaluate FactCheXcker's capability in improving ETT presence detection, which is a binary classification task determining whether an endotracheal tube is present in the chest X-ray image. Notably, we consider all false positives as object hallucinations, regardless if the model report contains an accompanied measurement. Table 4 presents a comparison between the original and updated models on the Precision score. The results demonstrate that FactCheXcker consistently enhances the ETT detection performance across all models. Model LLM-CXR shows the most significant improvement in precision with an increase of 1024%. MedVersa and CheXagent achieved the highest precision scores after enhancement (0.80 and 0.76 respectively), demonstrating FactCheXcker's ability to further improve models with strong baseline performance. These improvements indicate that FactCheXcker effectively enhances models' ability to accurately identify the presence of endotracheal tubes while reducing false detections.",
+   "zh": "我们评估 FactCheXcker 在改进 ETT 存在检测上的能力——这是一个二分类任务，判断胸片图像中是否存在气管插管。需要说明的是，我们把所有假阳性都视为对象幻觉，无论模型报告是否附带测量。表 4 比较了原始模型与更新模型在精确率上的表现。结果显示，FactCheXcker 一致地提升了所有模型的 ETT 检测表现。LLM-CXR 的精确率提升最显著，增幅为 1024%。增强后精确率最高的是 MedVersa 与 CheXagent（分别为 0.80 与 0.76），说明 FactCheXcker 也能进一步改进基线表现本已很强的模型。这些改进表明，FactCheXcker 有效增强了模型准确识别气管插管存在的能力，同时减少了误检。"
+  },
+  {
+   "id": "T4",
+   "kind": "table",
+   "num": 4,
+   "section": "S5",
+   "en": "Performance Comparison between the Original Model and the Updated Model with FactCheXcker in the tasks of ETT Presence, Measurement and Placement. For Precision metrics, higher values indicate better performance. For MAE and Composite metrics, lower values indicate better performance. The Improvement percentage shows the relative performance gain. Bold values indicate better performance between Original and Updated models for each metric.",
+   "zh": "表 4"
+  },
+  {
+   "id": "S5.2.p2",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Note that in our current pipeline configuration, edits are made to the original report only if it mentions an endotracheal tube. Consequently, our analysis focuses on precision rather than recall, as the pipeline is not designed to address false negatives. A potential approach to mitigate this limitation involves running FactCheXcker on every image, independent of the report mentions. The results in the Supplementary Materials show that although this approach improves false negatives, the precision score significantly drops. The false positive rate depends on the \"exists\" modules. Further refinement of these modules could enhance results by reducing false positives and improving accuracy.",
+   "zh": "需要注意，在当前的流水线配置下，只有当原始报告提及气管插管时才会修改报告。因此我们的分析聚焦于精确率而非召回率，因为流水线并不设计用来处理假阴性。缓解这一局限的一个可能做法是：不论报告是否提及，都对每张图像运行 FactCheXcker。补充材料中的结果显示，这种做法虽改善了假阴性，却使精确率显著下降。假阳性率取决于 exists 模块；进一步改进这些模块，可以通过降低假阳性、提升准确率来改善结果。"
+  },
+  {
+   "id": "S5.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "5.3. FactCheXcker for ETT Measurement",
+   "zh": "5.3 FactCheXcker 对 ETT 测量的效果"
+  },
+  {
+   "id": "S5.3.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "To evaluate FactCheXcker's effectiveness in mitigating measurement hallucinations, we analyze the measurement error on the instances where ETT is mentioned in both the original model-generated report and the ground truth report. As shown in Table 4, for all models, FactCheXcker achieves significant improvement in MAE score and the composite scoring that combines MAE and precision. FactCheXcker obtains an average improvement of 135% in the MAE score and an average improvement of 186% in the composite score. Specifically, models like VLCI, Cvt2distilgpt2, and LLM-CXR show remarkable improvements. The results demonstrate a significant reduction in measurement errors across all metrics, indicating FactCheXcker's effectiveness in improving measurement accuracy for both correctly and incorrectly identified ETT cases.",
+   "zh": "为评估 FactCheXcker 缓解测量幻觉的效果，我们在「原始模型生成报告与真值报告都提及 ETT」的样本上分析测量误差。如表 4 所示，在所有模型上，FactCheXcker 都在 MAE 与「MAE 与精确率合成的 Composite」上取得显著改进。FactCheXcker 在 MAE 上平均改善 135%，在 Composite 上平均改善 186%。具体来说，VLCI、Cvt2distilgpt2 与 LLM-CXR 等模型提升显著。结果表明测量误差在所有指标上大幅下降，说明 FactCheXcker 无论对「原本正确识别」还是「原本错误识别」的 ETT 病例，都能提升测量精度。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "num": 3,
+   "section": "S5",
+   "en": "Distribution of absolute measurement errors for ETT placement across different models before and after using FactCheXcker. For each model, violin plots illustrate the error distribution, with scattered points representing individual cases. The blue median line in each violin plot indicates the central tendency, and errors are capped at 10 cm for visualization clarity. * indicates statistical significance with a p-value < 0.1. Note that smaller measurement errors indicate better performance in ETT placement assessment.",
+   "zh": "图 3"
+  },
+  {
+   "id": "S5.3.p2",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "To better understand the improvements from FactCheXcker, Figure 3 visualizes the distribution of absolute measurement errors across all models. The violin plots reveal that FactCheXcker substantially reduces measurement errors, with most models showing significantly lower median values after enhancement. GPT4V and LLM-CXR demonstrate the most dramatic error reductions, with their distributions becoming more concentrated around more minor errors. However, it is possible in some cases for the framework to make the measurement worse due to the imperfect nature of the modules. Pipeline improvements to address this limitation include intelligent use of module predictions and confidence scores to mitigate or express uncertainty.",
+   "zh": "为更好理解 FactCheXcker 带来的改进，图 3 可视化了所有模型的绝对测量误差分布。小提琴图显示 FactCheXcker 大幅降低了测量误差，多数模型在增强后的中位数显著更低。GPT4V 与 LLM-CXR 的误差下降最剧烈，其分布更加集中在较小的误差上。不过，由于各模块本身并不完美，框架在某些情况下也可能把测量改得更差。针对这一局限的流水线改进方向包括：更智能地使用模块预测与置信度分数，以缓解或显式表达不确定性。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "num": 4,
+   "section": "S5",
+   "en": "Comparison of failure rates for ETT placement across different models before and after using FactCheXcker. A case is considered failed if the ETT placement measurement error exceeds 1.5 cm. Note that smaller failure rates indicate better performance.",
+   "zh": "图 4"
+  },
+  {
+   "id": "S5.3.p3",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Figure 4 presents the failure rates across models, where a failure is defined as a measurement error exceeding 1.5 cm. Across all models, FactCheXcker demonstrates a clear improvement, significantly reducing the number of failed cases—nearly halving the failures on average. FactCheXcker achieved the most dramatic reduction with GPT4V, lowering the failure rate from 77.5% to 22.5%. Notably, FactCheXcker's impact was particularly strong for models with high initial failure rates (above 70%), such as GPT4V, CheXagent, and LLM-CXR, reducing their failure rates to below 20%. This consistent reduction in error demonstrates FactCheXcker's effectiveness in mitigating measurement hallucinations across diverse model architectures, establishing it as a valuable tool for enhancing the reliability of quantitative assessments in medical imaging models.",
+   "zh": "图 4 给出各模型的失败率，失败定义为测量误差超过 1.5 cm。在所有模型上，FactCheXcker 都显示出明确改进，显著减少失败病例数——平均几乎减半。其中 GPT4V 的下降最剧烈，失败率从 77.5% 降到 22.5%。值得注意的是，对初始失败率很高的模型（高于 70%，如 GPT4V、CheXagent 与 LLM-CXR），FactCheXcker 的作用尤其强，把它们的失败率降到 20% 以下。这种一致的误差下降表明，FactCheXcker 能跨越不同的模型架构缓解测量幻觉，是提升医学影像模型定量评估可靠性的一项有价值工具。"
+  },
+  {
+   "id": "S5.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "5.4. FactCheXcker for ETT Placement",
+   "zh": "5.4 FactCheXcker 对 ETT 位置判断的效果"
+  },
+  {
+   "id": "S5.4.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We evaluate FactCheXcker's effectiveness in assessing ETT placement correctness, which classifies whether an endotracheal tube is positioned correctly or requires adjustment due to being too high or too low. Table 4 compares the performance between the original and updated models and shows significant improvements in placement precision for all models with FactCheXcker, with an average improvement in placement precision from 0.84 to 0.94. Notably, for the LLM-CXR model, FactCheXcker increases placement precision from 0.74 to 0.97.",
+   "zh": "我们评估 FactCheXcker 在判断 ETT 位置正确性上的效果——该任务分类气管插管位置是否正确，还是因过高或过低而需要调整。表 4 比较了原始模型与更新模型的表现，显示 FactCheXcker 让所有模型的位置精确率都显著提升，平均从 0.84 升到 0.94。特别地，对 LLM-CXR 模型，FactCheXcker 把位置精确率从 0.74 提高到 0.97。"
+  },
+  {
+   "id": "S5.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "5.5. Discussion",
+   "zh": "5.5 讨论"
+  },
+  {
+   "id": "S5.5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Case Studies. In Figure 5 we present examples illustrating FactCheXcker's performance in a successful case and in four failure cases. Specifically, in the successful case, FactCheXcker detects and corrects the faulty ETT measurement from 6 cm to about 4 cm above the carina. Our radiologist team manually reviewed all failure cases (20 in total, 1.95% of all measurements). They identified three failure modes: tube misidentification (60%), obscured carina landmarks due to haziness (35%), and rotated images (5%). Training is needed for complex cases with multiple tubes.",
+   "zh": "**案例研究。** 图 5 给出示例，展示 FactCheXcker 在一个成功案例与四个失败案例中的表现。具体地，在成功案例中，FactCheXcker 检测出错误的 ETT 测量，并将其从 6 cm 纠正为隆突上方约 4 cm。我们的放射科团队人工复核了所有失败案例（共 20 例，占全部测量的 1.95%），识别出三种失败模式：管子误识别（60%）、因影像发雾导致隆突标志被遮蔽（35%）、图像旋转（5%）。对含多根管子的复杂病例还需要额外训练。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "num": 5,
+   "section": "S5",
+   "en": "FactCheXcker Case Studies. (Left) Given an input image and an initial model-generated report, FactCheXcker generates queries for the code generator, which synthesizes a program. This program is then executed using a Python interpreter to produce the output. The update module leverages this output to generate an updated report with accurate measurements. (Right) Failure cases include tube misidentifications and obscured carina landmarks.",
+   "zh": "图 5"
+  },
+  {
+   "id": "S5.5.p2",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Future Development. A promising enhancement would be the integration of a module to detect and segment lesions, opacities, and nodules. Thus, the framework would be able to answer queries such as \"measure the cardiac-thoracic ratio\", or \"get the diameter of the largest nodule in the posterior right lung base\". Moving forward, we will continually integrate additional tool modules into the framework to support an expanding range of diagnostic tasks.",
+   "zh": "**未来开发。** 一个有前景的改进方向是接入「检测并分割病灶、致密影与结节」的模块。如此，框架就能回答诸如「测量心胸比」或「取右肺后基底段最大结节的直径」之类的查询。今后我们将持续把更多工具模块接入框架，以支持范围不断扩大的诊断任务。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "6. Conclusion",
+   "zh": "6. 结论"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "This study introduces the challenge of detecting and mitigating measurement hallucinations in generated radiology reports. We present FactCheXcker, an extensible and modularized pipeline for leveraging existing open-source or quickly trainable modules to solve specific quantified tasks without having to retrain the original report generation model. Our evaluations demonstrate that FactCheXcker significantly reduces the occurrence of hallucinations, enhances the precision of measurements, and preserves the integrity and readability of the original reports.",
+   "zh": "本研究提出了「检测与缓解生成式放射报告中的测量幻觉」这一挑战。我们提出 FactCheXcker——一条可扩展、模块化的流水线，用已有的开源模块或可快速训练的模块来解决特定的定量任务，而不必重训原始报告生成模型。评估表明，FactCheXcker 显著降低了幻觉的发生、提升了测量精度，并保持了原始报告的完整性与可读性。"
+  },
+  {
+   "id": "S6.ack",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "Acknowledgment. Part of this effort was supported by the Harvard Medical School–Seoul National University Hospital–Seoul National University College of Medicine Collaborative Research Program (HMS-SNUH-SNUCM Collaborative Research Award). This award is part of the Boston-Korea Innovative Research Project, funded by the Korea Health Industry Development Institute (KHIDI) and the Ministry of Health and Welfare, Republic of Korea (Grant No. RS-2024-00403047).",
+   "zh": "**致谢。** 本工作部分受哈佛医学院—首尔大学医院—首尔大学医学院合作研究计划（HMS-SNUH-SNUCM Collaborative Research Award）支持。该奖项属于「波士顿—韩国创新研究项目」的一部分，由韩国保健产业振兴院（KHIDI）与韩国保健福祉部资助（Grant No. RS-2024-00403047）。"
+  },
+  {
+   "id": "SA-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SA",
+   "en": "A. Prompts",
+   "zh": "A. 提示词"
+  },
+  {
+   "id": "SA.p1",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Generate Queries from Report Prompt. You are an intelligent radiologist tasked with verifying key measurements in radiology reports. Task: Given a radiology report, your responsibility is to identify if it mentions any of [endotracheal tube] and formulate a measurement query to verify the results in the report. Examples: \"Measure the distance between the carina and the endotracheal tube.\" / \"Measure the diameter of the lung nodules in the upper left lung.\" / \"Are there any lung masses present in the image?\" Output Requirements: Make sure the object is present in the image (positive examples). \"No pneumothorax\" and \"The patient has been extubated\" are two negative examples. Only output measurement queries, and no validation queries. Format each query as a numbered list with no new lines between the queries. If there are no relevant queries, output an empty string \"\".",
+   "zh": "**从报告生成查询（Generate Queries from Report Prompt）。** 原文见右侧「English original」，此处为逐句译述。系统提示要求模型扮演「负责核验放射报告中关键测量的放射科医生」：任务是根据给定报告，判断是否提及 [endotracheal tube]，并据此构造一条测量查询去核实报告中的结论。给出的示例包括「测量隆突与气管插管之间的距离」「测量左上肺肺结节的直径」「图像中是否存在肺肿块？」。输出要求有三条：只针对图像中确实存在的对象提问（「无气胸」与「患者已拔管」是两个反例）；只输出测量查询、不输出核验类查询；每条查询占一行编号列表、查询之间不留空行；若没有相关查询则输出空字符串。"
+  },
+  {
+   "id": "SA.p2",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Generate Code from Queries Prompt. You are an intelligent code generation agent responsible for transforming user queries into executable Python code using a specified API reference. Task: When given a query, generate Python code that addresses the query using the provided API. Output Requirements: The generated code must be encapsulated in a function named 'get_result,' which takes a parameter 'cxr_image' of type 'CXRImage.' If the method 'find' returns an empty list, the code must return the object that is not found like this: \"[object_name] not present in the image.\" After executing the code, return a string that answers the original query based on the results obtained. Code Template: use the structure def get_result(cxr_image: CXRImage): ... return result, followed by the API reference for the CXRObject, CXRImage and CXRSegmentation classes.",
+   "zh": "**从查询生成代码（Generate Code from Queries Prompt）。** 系统提示把模型定义为「把用户查询转成可执行 Python 代码的代码生成代理」，并要求严格按给定 API 参考写代码：输出必须封装在名为 `get_result` 的函数里，参数为 `cxr_image`（类型 `CXRImage`）；若 `find` 返回空列表，必须返回「[object_name] not present in the image.」这种句式；代码执行后要返回一个字符串来回答原查询。模板给出了 `def get_result(cxr_image: CXRImage): … return result` 的骨架，并附上 `CXRObject`、`CXRImage`、`CXRSegmentation` 三个类的方法说明（`exists`、`find`、`segment`、`within`、`distance`、`diameter`、`dimensions`、`width`、`height`、`filter` 以及坐标与像素间距字段）。"
+  },
+  {
+   "id": "SA.p3",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Update Report Prompt. You are a highly skilled radiologist responsible for updating an existing radiology report based on a list of new results. Task: Using the provided list of new results, carefully revise the original report to reflect the new information. Requirements: You must use all results in the list. If any of the new results contradict details in the original report, update those details to align with the new results. Retain the formatting, tone, and language of the original report as much as possible. If the new results indicate that any sentence or phrase in the original report is incorrect, omit it from the updated version. If the results contain no new measurements, you must keep the measurements in the original report. Output Format: Updated report: \"{updated-report-here}\".",
+   "zh": "**更新报告（Update Report Prompt）。** 系统提示要求以资深放射科医生身份，依据一组新结果改写既有报告。硬性要求五条：必须用上列表里的全部结果；新结果与原报告细节冲突时，以新结果为准改写；尽量保持原报告的格式、语气与措辞；若新结果表明某句或某短语是错的，就在更新版中删去；若结果中没有新测量，则必须保留原报告中的测量。输出格式固定为 `Updated report: \"…\"`。"
+  },
+  {
+   "id": "SA.p4",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Extract ETT Mentions Prompt. You are an experienced radiologist responsible for finding information on endotracheal tube (ET) placement in radiology reports. Steps: 1. Identify ET Tube Present: determine if the report explicitly states that an ET tube is present; mentions of removal or extubation indicate it is no longer present. 2. Extract ET Tube Measurement: if present, extract its relative distance to the carina in cm; positive values indicate above the carina, negative below. 3. Determine ET Tube Placement: if present, decide whether the report deems placement correct or incorrect; if incorrect, categorize as \"too low\" or \"too high\" when possible. Rules: interpret \"less than [x] cm\" as \"[x] cm\"; interpret \"[x]-[y] cm\" as the higher value \"[y] cm\"; interpret \"2. 0 cm\" as \"2.0 cm\"; interpret \"stable\" and \"unchanged\" as \"correct\"; if the report does not clarify above/below the carina, assume above and give a positive value; if no cm/mm measurement is found, never infer or approximate, output null. Finally output a JSON object with ET_present, ET_measurement and ET_placement.",
+   "zh": "**抽取 ETT 提及（Extract ETT Mentions Prompt）。** 该提示分三步要求模型：① 判断报告是否显式说明存在 ET 管（提到拔管或「已拔管」意味着不再存在）；② 若存在，抽取其相对隆突的距离（cm，正值表示在隆突上方、负值在下方）；③ 若存在，判断报告认为位置正确还是不正确，若可判断则进一步标注「过低」或「过高」。另有一组归一化规则：「小于 [x] cm」按「[x] cm」读、「[x]–[y] cm」取较大值 [y]、「2. 0 cm」按「2.0 cm」读、「稳定」「无变化」按「正确」读；报告未说明在上方还是下方时默认按上方给正值；找不到 cm/mm 数值时绝不推断或近似，直接输出 null。最后按 `ET_present`、`ET_measurement`、`ET_placement` 三个字段输出 JSON。"
+  },
+  {
+   "id": "SA.p5",
+   "kind": "paragraph",
+   "section": "SA",
+   "en": "Extract Measurement Mentions Prompt. You are an experienced radiologist responsible for finding information on object measurements in radiology reports. Step 1: list all objects that the reports include measurements for using concrete measurements in centimeters (cm) and/or millimeters (mm). Rule: do not include objects specified in qualitative descriptions or anatomical landmarks, such as \"incorrect position\" and \"projects into the stomach.\" First, write one sentence of reasoning, then answer as a comma-separated string: Reasoning: [...] Answer: object 1, object 2, ... or an empty string. Two examples are provided: a report with only a tracheostomy tube measurement answers \"tracheostomy tube\"; a report measuring both a nodule and an endotracheal tube tip answers \"nodule, endotracheal tube\".",
+   "zh": "**抽取测量提及（Extract Measurement Mentions Prompt）。** 该提示要求列出报告中以 cm 和/或 mm 给出具体测量的全部对象，并明确排除只在定性描述或解剖标志里出现的对象（如「位置不正确」「突入胃内」）。输出格式为先写一句推理、再给出逗号分隔的答案，空则给空字符串。补充材料给两个例子：只测了气管造口管的报告答案为「tracheostomy tube」；同时测了结节与气管插管尖端的报告答案为「nodule, endotracheal tube」。"
+  },
+  {
+   "id": "SB-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SB",
+   "en": "B. Baseline Models",
+   "zh": "B. 基线模型"
+  },
+  {
+   "id": "SB.p1",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "CheXagent [5]. CheXagent is an instruction-tuned foundation model specifically designed for chest X-ray interpretation. The model consists of a vision encoder for representing CXR images, and a network to bridge the vision and language modalities. This model is trained on CheXinstruct, a large-scale instruction-tuning dataset curated from 28 publicly-available datasets.",
+   "zh": "**CheXagent [5]。** 一个专门为胸片解读设计的指令微调基础模型，由表示 CXR 图像的视觉编码器与一个桥接视觉—语言模态的网络组成；训练数据 CheXinstruct 汇集自 28 个公开数据集。"
+  },
+  {
+   "id": "SB.p2",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "CheXpertPlus [3]. CheXpertPlus, introduced in the CheXpert Plus paper, utilizes a Swinv2 [25] architecture with a two-layer BERT decoder [18] for medical report generation.",
+   "zh": "**CheXpertPlus [3]。** 采用 Swinv2 [25] 架构加两层 BERT 解码器 [18] 做医学报告生成。"
+  },
+  {
+   "id": "SB.p3",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "GPT-4V [45]. GPT-4V (GPT-4 with vision) is a multimodal LLM released by OpenAI, which enables users to instruct GPT-4 to analyze image inputs provided by the user. In our evaluation, we used the API of model \"gpt4o05132024\" and followed the official evaluation protocols to assess its performance. The prompt we used is \"You are a helpful assistant. Please generate a report for the given images, including both findings and impressions. Return the report in the following format: Findings: {} Impression: {}. \"",
+   "zh": "**GPT-4V [45]。** OpenAI 发布的多模态 LLM，可让用户指示 GPT-4 分析输入图像。评估中我们使用模型 API「gpt4o05132024」，按官方评测协议评估；所用提示为「你是一位乐于助手的助手，请为给定图像生成报告，包含 findings 与 impression 两部分，并按 `Findings: {} Impression: {}` 的格式返回」。"
+  },
+  {
+   "id": "SB.p4",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "LLM-CXR [19]. LLM-CXR is a multimodal large language model that utilizes VQ-GAN to tokenize images, integrating both image and text tokens as input to its base LLM architecture. This model enables CXR-to-report generation, report-to-CXR generation, and CXR-related VQA.",
+   "zh": "**LLM-CXR [19]。** 用 VQ-GAN 把图像离散成 token 的多模态大语言模型，把图像 token 与文本 token 一并喂给基础 LLM；支持「CXR→报告」「报告→CXR」以及与 CXR 相关的 VQA。"
+  },
+  {
+   "id": "SB.p5",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "RGRG [39]. RGRG (Region-Guided Radiology Report Generation) employs object detection to extract localized visual features from 29 anatomical regions in chest X-rays. It uses binary classifiers to select salient features and encode abnormalities, followed by a language model generating sentences for each selected region. RGRG was trained on the Chest ImaGenome dataset [43].",
+   "zh": "**RGRG [39]。** 先用目标检测在胸片上抽取 29 个解剖区域的局域视觉特征，用二分类器挑选显著特征并对异常编码，再由语言模型为每个被选中的区域生成句子；训练数据为 Chest ImaGenome [43]。"
+  },
+  {
+   "id": "SB.p6",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "MAIRA-2 [2]. MAIRA-2 is a large multimodal model that combines a radiology-specific image encoder with a Large Language Model (LLM), trained for grounded report generation from chest X-rays. For input, the model accepts X-ray images along with indication, comparison, and technique information. For studies containing both frontal and lateral views, we input the technique that \"PA and lateral views of the chest were obtained.\" For studies with only frontal views, we use \"PA view of the chest was obtained.\"",
+   "zh": "**MAIRA-2 [2]。** 把放射专用图像编码器与 LLM 结合、面向「有定位依据的胸片报告生成」训练的大模型；输入除图像外还包括检查指征、对照与投照技术。含正侧位的检查输入技术描述「PA and lateral views of the chest were obtained.」，只有正位的输入「PA view of the chest was obtained.」。"
+  },
+  {
+   "id": "SB.p7",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "MedVersa [48]. MedVersa is a compound medical AI system that can coordinate multimodal inputs, orchestrate models and tools for varying tasks, and generate multimodal outputs. MedVersa was trained on the MIMIC-CXR train and valid dataset for medical report generation tasks.",
+   "zh": "**MedVersa [48]。** 一个复合式医学 AI 系统，能协调多模态输入、为不同任务编排模型与工具、并生成多模态输出；在报告生成任务上使用 MIMIC-CXR 的训练集与验证集训练。"
+  },
+  {
+   "id": "SB.p8",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "RadFM [42]. RadFM is a versatile radiology foundation model trained on large-scale multi-modal datasets. It supports both 2D and 3D scans, multi-image input, and visual-language interleaving cases. The model's training included the MIMIC-CXR dataset.",
+   "zh": "**RadFM [42]。** 在大规模多模态数据上训练的通用放射基础模型，支持 2D 与 3D 扫描、多图输入与图文交错；训练包含 MIMIC-CXR。"
+  },
+  {
+   "id": "SB.p9",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "RaDialog [31]. RaDialog is a large vision-language model for radiology report generation and interactive dialogue. It integrates visual image features and structured pathology findings with a large language model (LLM), adapted to radiology using parameter-efficient fine-tuning. RaDialog was trained on the MIMIC-CXR.",
+   "zh": "**RaDialog [31]。** 面向放射报告生成与交互式对话的大视觉语言模型，把视觉特征与结构化病理发现同 LLM 结合，并用参数高效微调适配放射领域；训练数据为 MIMIC-CXR。"
+  },
+  {
+   "id": "SB.p10",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "VLCI [4]. VLCI (Visual-Linguistic Causal Intervention) combines Visual linguistic pre-training using a multiway transformer for cross-modal alignment with Visual-linguistic causal intervention, integrating a pre-trained transformer and Visual and linguistic de-confounding Modules to mitigate cross-modal bias through local and global visual sampling and linguistic estimation using a vocabulary dictionary and visual features.",
+   "zh": "**VLCI [4]。** 把「用多路 Transformer 做跨模态对齐」的视觉—语言预训练，与「视觉—语言因果干预」结合：在预训练 Transformer 之上加入视觉与语言的去混杂模块，通过局部/全局视觉采样，以及基于词表与视觉特征的语言估计，来缓解跨模态偏差。"
+  },
+  {
+   "id": "SB.note",
+   "kind": "paragraph",
+   "section": "SB",
+   "en": "Note: the Supplementary Material lists RGRG twice; the duplicate entry is omitted here. The paper's main text lists 10 model names for \"11 models\" — the eleventh is Cvt2distilgpt2, which appears only in Table 4 and is not described in the supplement.",
+   "zh": "说明：补充材料中 RGRG 的条目重复出现了一次，此处只保留一条。正文写「11 个模型」但只点名 10 个；第 11 个是 Cvt2distilgpt2，它只出现在表 4 中，补充材料未给模型说明。"
+  },
+  {
+   "id": "SC-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SC",
+   "en": "C. CarinaNet Fine-tuning",
+   "zh": "C. CarinaNet 微调"
+  },
+  {
+   "id": "SC.p1",
+   "kind": "paragraph",
+   "section": "SC",
+   "en": "We fine-tuned CarinaNet to develop CarinaNet+, leveraging a private dataset of 1,100 chest X-rays collected from intensive care units across 22 hospitals. The dataset was split into 770 images for training and 330 for validation, with final testing performed on the MIMIC-CXR test set (Table 2). Training was conducted using the AdamW optimizer [26] with OneCycleLR scheduling [37]. The hyperparameters were configured with a batch size of 32, initial learning rate of 7.28e-5, weight decay of 0.044323, maximum learning rate of 3.74e-4, and percentage start of 0.48062. The model was trained for 1,000 total steps with early stopping patience of 6 epochs.",
+   "zh": "我们微调 CarinaNet 得到 CarinaNet+，使用一个来自 22 家医院重症监护病房的私有胸片数据集，共 1,100 张。划分为 770 张训练、330 张验证，最终在 MIMIC-CXR 测试集上测试（表 2）。训练用 AdamW [26] 优化器与 OneCycleLR 调度 [37]，超参为：批大小 32、初始学习率 $7.28\\times10^{-5}$、权重衰减 $0.044323$、最大学习率 $3.74\\times10^{-4}$、percentage start $0.48062$；共训练 1,000 步，早停耐心 6 个 epoch。"
+  },
+  {
+   "id": "SD-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SD",
+   "en": "D. Additional Pipeline Metrics",
+   "zh": "D. 补充流水线指标"
+  },
+  {
+   "id": "SD.p1",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Table 5. Performance statistics for the tasks of ETT Presence, Measurement, and Placement using the original reports.",
+   "zh": "表 5：使用原始报告时，ETT 存在、测量与位置三项任务的性能统计。"
+  },
+  {
+   "id": "T5",
+   "kind": "table",
+   "num": 5,
+   "section": "SD",
+   "en": "Performance statistics for the tasks of ETT Presence, Measurement, and Placement using the original reports.",
+   "zh": "表 5"
+  },
+  {
+   "id": "SD.p2",
+   "kind": "paragraph",
+   "section": "SD",
+   "en": "Table 6. Performance statistics for the tasks of ETT Presence, Measurement, and Placement using the updated reports.",
+   "zh": "表 6：使用更新报告时，ETT 存在、测量与位置三项任务的性能统计。"
+  },
+  {
+   "id": "T6",
+   "kind": "table",
+   "num": 6,
+   "section": "SD",
+   "en": "Performance statistics for the tasks of ETT Presence, Measurement, and Placement using the updated reports.",
+   "zh": "表 6"
+  },
+  {
+   "id": "SE-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "SE",
+   "en": "E. Robustness Analysis",
+   "zh": "E. 鲁棒性分析"
+  },
+  {
+   "id": "SE.p1",
+   "kind": "paragraph",
+   "section": "SE",
+   "en": "We stratify our analysis by patient demographics (sex, age groups) and clinical contexts (presence of comparison studies, clinical indications). We filter for the most common clinical indications when an endotracheal tube is present and categorize them into respiratory, intubation, or other. We report the average performance of 11 models in Table 7.",
+   "zh": "我们按患者人口学特征（性别、年龄段）与临床情境（是否有对照检查、临床指征）对分析分层。对存在气管插管时最常见的临床指征做筛选，并归为呼吸系统、插管、其他三类。表 7 给出 11 个模型的平均表现。"
+  },
+  {
+   "id": "T7",
+   "kind": "table",
+   "num": 7,
+   "section": "SE",
+   "en": "Performance for the tasks of ETT Presence, Measurement, and Placement using the updated reports stratified by clinical context.",
+   "zh": "表 7"
+  },
+  {
+   "id": "SE.p2",
+   "kind": "paragraph",
+   "section": "SE",
+   "en": "We validate our approach on the CheXpert Plus (Stanford-CXR) test set. The average results of 11 models are summarized in Table 8. However, note that the number of cases with endotracheal tubes is significantly fewer than for MIMIC-CXR 2.0.0, with overlapping model predictions and ground truths only ranging from 4-18 reports.",
+   "zh": "我们在 CheXpert Plus（Stanford-CXR）测试集上验证本方法，11 个模型的平均结果汇总在表 8。但要注意，该数据集中含气管插管的病例数远少于 MIMIC-CXR 2.0.0——模型预测与真值重叠的报告数只有 4–18 份。"
+  },
+  {
+   "id": "T8",
+   "kind": "table",
+   "num": 8,
+   "section": "SE",
+   "en": "Average performance for the tasks of ETT Presence, Measurement, and Placement using the updated reports of CheXpert Plus.",
+   "zh": "表 8"
+  },
+  {
+   "id": "SE.p3",
+   "kind": "paragraph",
+   "section": "SE",
+   "en": "We conduct an ablation study using MedKLIP backbones for the ResNet-50+ endotracheal tube detection module. Since the original ImageNet backbone outperforms MedKLIP (Table 9), we use ImageNet in the final pipeline.",
+   "zh": "我们对 ResNet-50+ 气管插管检测模块做了以 MedKLIP 为骨干的消融。由于原始 ImageNet 骨干优于 MedKLIP（表 9），最终流水线采用 ImageNet。"
+  },
+  {
+   "id": "T9",
+   "kind": "table",
+   "num": 9,
+   "section": "SE",
+   "en": "Performance of the ResNet-50+ Module using ImageNet and MedKLIP backbones.",
+   "zh": "表 9"
+  },
+  {
+   "id": "SE.p4",
+   "kind": "paragraph",
+   "section": "SE",
+   "en": "Table 10 shows the performance of running the FactCheXcker pipeline on all reports regardless of the mention of ETT. Although this approach improves false negatives, the precision score significantly drops.",
+   "zh": "表 10 展示「不论是否提及 ETT 都对全部报告运行 FactCheXcker」的表现。这种做法虽然改善了假阴性，但精确率显著下降。"
+  },
+  {
+   "id": "T10",
+   "kind": "table",
+   "num": 10,
+   "section": "SE",
+   "en": "Performance comparison between the Original Model and the Updated Model with the FactCheXcker modules applied to all reports, regardless of ETT mention.",
+   "zh": "表 10"
+  },
+  {
+   "id": "bib-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "BIB",
+   "en": "References",
+   "zh": "参考文献"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "FactCheXcker 总览：报告→查询→代码→更新",
+   "caption": "图 1：FactCheXcker 流水线示意图，它用「查询—代码—更新」的方式缓解胸片报告生成模型中的测量幻觉。",
+   "labels": [
+    {
+     "en": "Original Report",
+     "zh": "原始报告（模型生成的、可能含幻觉测量的那份）"
+    },
+    {
+     "en": "Chest X-Ray",
+     "zh": "胸片（图像同时进入工具模块与代码执行环境）"
+    },
+    {
+     "en": "1 Query Generator",
+     "zh": "① 查询生成器：从报告里找出需要重新测量的对象"
+    },
+    {
+     "en": "+ API Reference",
+     "zh": "+ API 参考：把可用函数清单一起喂给代码生成器"
+    },
+    {
+     "en": "2 Code Generator",
+     "zh": "② 代码生成器：写出调用工具函数的 Python 程序"
+    },
+    {
+     "en": "3 Report Updater",
+     "zh": "③ 报告更新器：把新数值写回报告，必要时删除幻觉短语"
+    },
+    {
+     "en": "+ Medical Guidelines",
+     "zh": "+ 医学指南：判断 5 ± 2 cm 之类阈值，决定要不要提示重新调整"
+    },
+    {
+     "en": "Executable Code: def get_result(cxr_image) ...",
+     "zh": "可执行代码：find 隆突、find ETT、distance 求差、返回字符串"
+    },
+    {
+     "en": "Tool Modules T1 ... Tn",
+     "zh": "工具模块 T1…Tn：可替换的检测/分割模型"
+    },
+    {
+     "en": "Updated Report",
+     "zh": "更新后的报告：6 cm → 2.7 cm 并附「建议调整至最佳位置」"
+    }
+   ],
+   "section": "S1",
+   "source": "page 1, right column (vector, redrawn from the original PDF page render)",
+   "image": "factchexcker-assets/figure-01.webp",
+   "original": "factchexcker-assets/figure-01.webp",
+   "read": [
+    "左侧竖排是三步力作的主干：报告先过查询生成器，再带着 API 参考过代码生成器，最后过报告更新器。",
+    "中间的深色框是「可执行代码」：它不是伪代码，而是真的由 LLM 写出来、被 Python 解释器执行的函数；里面三次调用工具（两次 find、一次 distance），返回值直接拼成一句话。",
+    "右侧红框内的 T1…Tn 是工具层：接口固定、实现可换，这正是全文「模块化」主张的可视化。",
+    "注意底部示例把 5.4 cm 改写成 2.7 cm，并在同一句里加了「adjust for optimal placement」——数值改写与临床判读是同步发生的。"
+   ],
+   "takeaway": "整张图要传达的是：语言模型在这个系统里只做两件事——把报告翻译成计算需求、把计算结果翻译回报告；测量本身完全交给确定性工具。",
+   "boundary": "图里的例子是示意图，不是论文实际输出的完整报告；图中的 5.4→2.7 cm 不对应任何具体病例。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "11 个模型的可测量发现分布（雷达图）",
+   "caption": "图 2：不同模型的可测量发现分布。径向轴表示各类发现占该模型全部可测量发现的百分比。值得注意的是，气管插管（红线）在所有模型上平均占测量的 78%；其余四类平均分别为 12.1%、8.4%、0.7% 与 0.5%。",
+   "labels": [
+    {
+     "en": "Endotracheal tube (red)",
+     "zh": "气管插管（红线）：均 78%"
+    },
+    {
+     "en": "Other tubes/catheters (blue squares)",
+     "zh": "其他管/导管（蓝色方块）：均 12.1%"
+    },
+    {
+     "en": "Lesion (yellow stars)",
+     "zh": "病灶（黄色星形）：均 8.4%"
+    },
+    {
+     "en": "Pneumothorax (blue triangles)",
+     "zh": "气胸（蓝色三角）：均 0.7%"
+    },
+    {
+     "en": "Others (pink diamonds)",
+     "zh": "其他（粉色菱形）：均 0.5%"
+    },
+    {
+     "en": "GroundTruth",
+     "zh": "真值报告（雷达图上的一个顶点，而不是另一张图）"
+    },
+    {
+     "en": "Cvt2distilgpt2 / RaDialog / CheXpertPlus ...",
+     "zh": "11 个报告生成模型各占一个顶点"
+    }
+   ],
+   "section": "S2",
+   "source": "page 2, left column (vector plot from the original PDF)",
+   "image": "factchexcker-assets/figure-02.webp",
+   "original": "factchexcker-assets/figure-02.webp",
+   "read": [
+    "这张图的顶点不是「类别」而是「模型」，每个模型所在的径向方向上画了五条曲线——所以它是一个「按模型分瓣」的雷达图。",
+    "红线（气管插管）在 GPT4V、CheXagent、MedVersa 三个顶点上几乎贴到 100%，在 VLCI、RadFM 上掉到 30–45%；这与表 4 的顺序吻合——ETT 占比高不等于测得准，只说明「有大量数值可以测」。",
+    "黄线（病灶）在 VLCI 与 RadFM 两个顶点上外扩到约 40%，明显高于其他模型：这两个模型大量谈论病灶尺寸而少谈管子，正是它们 ETT 指标差于平均的原因。",
+    "GroundTruth 也是一个顶点，它的红线落在约 61%——比多数模型低，说明模型比真值报告更「偏爱」写管子测量。"
+   ],
+   "takeaway": "选择 ETT 作为唯一任务，是数据驱动的决定，而不是任意挑一个：它是报告里最常见、也最容易用确定性工具测量的发现；但「常见」与「测得准」是两件事，图上的红圈大小并不预言表 4 的成绩。",
+   "boundary": "雷达图各顶点间距不等、外圈半径固定，不能从图上读取绝对值；78%、61% 这些数字来自正文，不是从图上量出来的；图中没有给出各类别的样本数。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "测量误差分布：原始 vs. 更新（小提琴图）",
+   "caption": "图 3：使用 FactCheXcker 前后，各模型 ETT 位置测量绝对误差的分布。每个模型一对小提琴图，散点代表单个病例；蓝色中位线表示集中趋势；为便于观察，误差在 10 cm 处截断。* 表示 p 值 < 0.1 的统计显著性。注意：测量误差越小越好。",
+   "labels": [
+    {
+     "en": "Error (cm)",
+     "zh": "误差（cm），纵轴截断于 10"
+    },
+    {
+     "en": "Original (orange)",
+     "zh": "原始模型（橙色）"
+    },
+    {
+     "en": "Updated (blue)",
+     "zh": "加 FactCheXcker 后（蓝色）"
+    },
+    {
+     "en": "* at pair top",
+     "zh": "该模型一对分布差异显著（p < 0.1）"
+    }
+   ],
+   "section": "S5",
+   "source": "page 7, top (vector plot from the original PDF)",
+   "image": "factchexcker-assets/figure-03.webp",
+   "original": "factchexcker-assets/figure-03.webp",
+   "read": [
+    "每一对里橙色是原始、蓝色是更新；比较的是同一个模型的同一批病例，所以是配对比较而不是跨模型比较。",
+    "横轴从左到右是 CheXpertPlus、GPT4V、MAIRA-2、CheXagent、RaDialog、Cvt2distilgpt2、MedVersa、LLM-CXR、RadFM、VLCI、RGRG；这一顺序与图 4 的柱状图一致。",
+    "橙色分布都拖出长长的上尾（部分病例误差到 10 cm 以上被截断），蓝色分布明显压缩到 0–2 cm，说明改进主要发生在「原本错得离谱」的病例上，而不是整体平移。",
+    "每一对上方都有一个星号，即 11 个模型全部达到 p < 0.1；RadFM 一对内部还有一个额外的星号，因为它的蓝色分布反而更宽——与表 4 中 RadFM 是唯一 MAE 变差的模型一致。"
+   ],
+   "takeaway": "改进不是「整体微微平移」，而是「消除长尾」——这正是临床最关心的部分，因为小误差无害、大误差致命。",
+   "boundary": "p < 0.1 的阈值偏宽松；图中每对小提琴内的散点数量不等，说明部分病例在某个模型上缺测量值，配对并不完整；误差在 10 cm 处截断，长尾被隐藏。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "失败率：原始 vs. 更新（柱状图）",
+   "caption": "图 4：使用 FactCheXcker 前后，各模型 ETT 位置失败率的对比。若 ETT 位置测量误差超过 1.5 cm 则计为失败。注意：失败率越低越好。",
+   "labels": [
+    {
+     "en": "Failure Rate (%)",
+     "zh": "失败率（%），阈值 1.5 cm"
+    },
+    {
+     "en": "Original (orange)",
+     "zh": "原始模型（橙色）"
+    },
+    {
+     "en": "Updated (blue)",
+     "zh": "加 FactCheXcker 后（蓝色）"
+    },
+    {
+     "en": "CheXpertPlus 67.4% → 13.8%",
+     "zh": "CheXpertPlus：67.4% → 13.8%"
+    },
+    {
+     "en": "GPT4V 90.0% → 12.5%",
+     "zh": "GPT4V：90.0% → 12.5%"
+    },
+    {
+     "en": "LLM-CXR 75.3% → 15.5%",
+     "zh": "LLM-CXR：75.3% → 15.5%"
+    }
+   ],
+   "section": "S5",
+   "source": "page 7, middle (vector plot from the original PDF)",
+   "image": "factchexcker-assets/figure-04.webp",
+   "original": "factchexcker-assets/figure-04.webp",
+   "read": [
+    "1.5 cm 这个阈值与正文的「5 ± 2 cm」指南不同：它是「多错才算失败」的操作性定义，不是临床阈值。",
+    "橙色柱从 18.8%（RaDialog）到 90.0%（GPT4V）跨度极大，说明原始模型的测量能力差异极大；蓝色柱全部压到 10–23% 的窄带内，说明更新后剩下的是同一批工具误差。",
+    "注意正文 §5.3 写「GPT4V 从 77.5% 降到 22.5%」，而图中标注是 90.0% → 12.5%：正文那组数字与图不一致。",
+    "蓝色柱最低的是 CheXagent（10.6%）与 RadFM（11.1%）、RGRG（11.8%）——它们原本的失败率分别高达 68.2%、44.4%、59.9%，正是「下降幅度最大」的那一组；而原本最低的 RaDialog（18.8%）只降到 13.3%，改善空间本来就小。"
+   ],
+   "takeaway": "失败率几乎减半乃至更多，且模型之间的差距被抹平——这正是「把测量从语言模型手里拿走」的直接后果。",
+   "boundary": "正文与图的数字不一致（77.5/22.5 vs 90.0/12.5），本文只按图与仓库 CSV 引用；1.5 cm 阈值本身是人为设定，换阈值会改变排序；图中「Updated」一栏的统一水平说明剩余失败主要来自工具精度而非原模型。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "成功案例与四类失败案例",
+   "caption": "图 5：FactCheXcker 案例研究。（左）给定输入图像与初始模型生成报告，FactCheXcker 为代码生成器生成查询，后者合成一段程序；该程序由 Python 解释器执行得到输出，更新模块再据此生成含准确测量的更新报告。（右）失败案例包括管子误识别与隆突标志被遮蔽。",
+   "labels": [
+    {
+     "en": "Example Successful Case",
+     "zh": "成功案例"
+    },
+    {
+     "en": "Original Report",
+     "zh": "原始报告：「ET 管终止于隆突上方 6 cm」"
+    },
+    {
+     "en": "1 Query Generator",
+     "zh": "① 查询生成器：生成「测量隆突与气管插管距离」"
+    },
+    {
+     "en": "2 Code Generator & Execution",
+     "zh": "② 代码生成与执行：含空列表检查，输出 4.24 cm"
+    },
+    {
+     "en": "Guideline / Inference",
+     "zh": "指南与推断：5 ± 2 cm，判为 correct"
+    },
+    {
+     "en": "3 Report Updater",
+     "zh": "③ 报告更新器：改写为 4.24 cm、stable position"
+    },
+    {
+     "en": "Ground Truth Reference",
+     "zh": "真值参照：「约 4 cm」"
+    },
+    {
+     "en": "Tube Misidentification",
+     "zh": "失败模式一：管子误识别（上排两图）"
+    },
+    {
+     "en": "Obscured Carina Landmarks",
+     "zh": "失败模式二：隆突被发雾遮蔽（下排两图）"
+    },
+    {
+     "en": "Carina Prediction / ETT Prediction",
+     "zh": "绿点=隆突预测、红点=ETT 预测"
+    }
+   ],
+   "section": "S5",
+   "source": "page 8, full width (raster figure embedded in the original PDF)",
+   "image": "factchexcker-assets/figure-05.webp",
+   "original": "factchexcker-assets/figure-05.webp",
+   "read": [
+    "左侧成功案例完整展示了三段式：查询是自然语言、代码是带空列表防御的真实 Python、更新报告保留了原报告其余句子（球囊泵、NG 管、心影）。",
+    "代码片段里有两处 `if not carina_objects: return \"carina not present in the image.\"`——这是补充材料提示词要求的「找不到就说找不到」，它让「对象不存在」和「测量为零」不会被混淆。",
+    "右侧四个失败案例都是「点画错了」：上排是 ETT 尖端被点到气管以上或更低处，下排是隆突被点到椎体或气管侧壁。标注的差值 1.57–5.0 cm 就是由此产生的误差。",
+    "注意成功案例的原始值是 6 cm，而真值参照是「约 4 cm」：这说明更新并不是「往真值靠」，而是「用工具重测」，只是这一次工具测对了。"
+   ],
+   "takeaway": "失败案例里没有一个是因为「代码写错」或「报告改写错」，全部是「工具定位错」——这界定了这条流水线的能力边界在视觉工具，而不在语言模型。",
+   "boundary": "四个失败面板是人工挑选的代表性案例，不代表 20 例失败案例的分布；图中差值标注来自作者，本站未能复算。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "放射报告中各类对象的具体测量示例",
+   "caption": "表 1：放射报告中各种对象的具体测量示例。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "测量类别",
+      "报告原文示例"
+     ],
+     "rows": [
+      [
+       "气管插管（Endotracheal Tube）",
+       "“Endotracheal tube tip measures approximately 4.3 cm above the carina.”"
+      ],
+      [
+       "病灶（Lesion）",
+       "“The lesion is larger since the prior examination where it measured 11 mm.”"
+      ],
+      [
+       "其他管/导管（Other tubes/catheters）",
+       "“A right PICC has its tip terminating in the proximal right atrium, which should be retracted 2 cm.”"
+      ],
+      [
+       "气胸（Pneumothorax）",
+       "“Moderate right apical pneumothorax measuring 2.3 cm at the apex.”"
+      ],
+      [
+       "其他（Others）",
+       "“The balloon pump lies 2.3 cm from the apex of the aortic arch.”"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这张表不是结果表，而是全文的「任务范围声明」：它用五行说明「可测量」意味着什么——一个数值加一个解剖参照（距离、尺寸、长度）。",
+    "看两类参照的差别：气管插管是「到隆突的距离」，病灶是「自身尺寸」，PICC 是「需要回撤多少」，气胸是「顶点处的高度」，球囊泵是「到主动脉弓顶的距离」。同一套 API 要同时覆盖「两点距离」与「物体尺寸」，这就是后文 $\\mathrm{distance}$ 与 $\\mathrm{dimensions}$ 分开的原因。",
+    "注意每种测量都隐含一个必须先找到的解剖标志（隆突、主动脉弓顶、肺尖）。测量的误差实际上由「找标志」的误差主导——这也正是后文 60% 失败来自「管子误识别」的原因。"
+   ],
+   "takeaway": "这张表定义了「测量幻觉」的操作性边界：只统计带具体数值（cm/mm）的测量，不统计「位置不正确」这类定性判断。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "CarinaNet+ 在 find(“endotracheal tube”, “carina”) 上的表现",
+   "caption": "表 2：CarinaNet+ 模块在 find(“endotracheal tube”, “carina”) 上的表现。",
+   "grids": [
+    {
+     "title": "单位：cm",
+     "headers": [
+      "模块",
+      "MAE",
+      "MSE",
+      "Max",
+      "Min",
+      "Avg",
+      "Std"
+     ],
+     "rows": [
+      [
+       "CarinaNet+",
+       "0.94",
+       "2.57",
+       "12.15",
+       "0.00",
+       "0.94",
+       "1.30"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这是整个流水线的「测量精度天花板」：查询与代码生成再完美，最终距离也只能精确到这个水平。",
+    "MAE 0.94 cm 与 Avg 0.94 cm 相同，说明平均绝对误差就是误差的均值；Std 1.30 说明分布偏斜——多数病例误差小，少数病例误差很大（Max 12.15 cm）。",
+    "把它与表 4 对照：更新后各模型的 MAE 落在 0.39–1.04 cm，多数已经贴近这 0.94 cm 的下限，说明剩下的误差主要是模块误差而非语言模型误差。"
+   ],
+   "takeaway": "这组数字是「工具本身有多准」的基准；后文所有 MAE 都包含它，不能被读成「FactCheXcker 把测量做到了零误差」。"
+  },
+  {
+   "id": "T3",
+   "num": 3,
+   "title": "ResNet-50+ 在 exists(“endotracheal tube”) 上的表现",
+   "caption": "表 3：ResNet-50+ 模块在 exists(“endotracheal tube”) 上的表现。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模块",
+      "ACC",
+      "BACC",
+      "F1",
+      "Prec.",
+      "Rec.",
+      "AUC"
+     ],
+     "rows": [
+      [
+       "ResNet-50+",
+       "0.94",
+       "0.97",
+       "0.73",
+       "0.57",
+       "0.99",
+       "0.97"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "看 Precision 0.57 与 Recall 0.99 的落差：这个模块几乎不放过任何一根管子，代价是大量假阳性。",
+    "AUC 0.97 说明排序能力很好，问题出在阈值：0.5 阈值下偏向「报有」。这解释了为什么正文说「流水线不处理假阳性率」。",
+    "最右列的 BACC 0.97 是在类别不平衡（2,288 例里只有约 180 例有管子）下的平衡准确率，光看 ACC 0.94 会被多数类掩盖。"
+   ],
+   "takeaway": "检测模块「宁可错报」的特性，是后文把存在任务只看 Precision、并用「只在报告提及 ETT 时才改写」这一门控的直接原因。"
+  },
+  {
+   "id": "T4",
+   "num": 4,
+   "title": "原始模型 vs. 加上 FactCheXcker 的更新模型：ETT 存在、测量与位置",
+   "caption": "表 4：原始模型与使用 FactCheXcker 的更新模型在 ETT 存在、测量与位置任务上的对比。精确率越高越好；MAE 与 Composite 越低越好。「Improvement」为相对改善百分比；粗体标出每项指标里两者更好的那个。",
+   "grids": [
+    {
+     "title": "ETT 存在（Precision）与 ETT 测量（MAE / Composite）",
+     "headers": [
+      "模型",
+      "存在 Prec. 原始",
+      "存在 Prec. 更新",
+      "MAE 原始",
+      "MAE 更新",
+      "MAE 改善 %",
+      "Composite 原始",
+      "Composite 更新",
+      "Composite 改善 %",
+      "位置 Prec. 原始",
+      "位置 Prec. 更新"
+     ],
+     "rows": [
+      [
+       "CheXagent",
+       "0.70",
+       "0.76",
+       "1.98",
+       "0.68",
+       "191.0",
+       "4.12",
+       "1.39",
+       "196.0",
+       "0.85",
+       "0.90"
+      ],
+      [
+       "CheXpertPlus",
+       "0.64",
+       "0.68",
+       "1.44",
+       "0.66",
+       "118.0",
+       "2.09",
+       "0.92",
+       "127.0",
+       "0.90",
+       "0.94"
+      ],
+      [
+       "Cvt2distilgpt2",
+       "0.71",
+       "0.72",
+       "3.82",
+       "0.89",
+       "329.0",
+       "6.37",
+       "1.46",
+       "336.0",
+       "0.73",
+       "0.88"
+      ],
+      [
+       "GPT4V",
+       "0.20",
+       "0.58",
+       "2.35",
+       "0.39",
+       "503.0",
+       "11.19",
+       "1.22",
+       "817.0",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "LLM-CXR",
+       "0.08",
+       "0.58",
+       "2.41",
+       "0.91",
+       "165.0",
+       "18.54",
+       "1.65",
+       "1024.0",
+       "0.74",
+       "0.97"
+      ],
+      [
+       "MAIRA-2",
+       "0.63",
+       "0.68",
+       "1.43",
+       "0.99",
+       "44.0",
+       "2.01",
+       "1.34",
+       "50.0",
+       "0.76",
+       "0.91"
+      ],
+      [
+       "MedVersa",
+       "0.73",
+       "0.80",
+       "1.07",
+       "0.86",
+       "24.0",
+       "1.49",
+       "1.13",
+       "32.0",
+       "0.84",
+       "0.94"
+      ],
+      [
+       "RGRG",
+       "0.50",
+       "0.60",
+       "1.58",
+       "0.76",
+       "108.0",
+       "2.51",
+       "1.09",
+       "130.0",
+       "0.77",
+       "0.96"
+      ],
+      [
+       "RaDialog",
+       "0.67",
+       "0.69",
+       "0.99",
+       "0.86",
+       "15.0",
+       "1.43",
+       "1.23",
+       "16.0",
+       "0.81",
+       "0.92"
+      ],
+      [
+       "RadFM",
+       "0.28",
+       "0.47",
+       "0.65",
+       "1.04",
+       "-38.0",
+       "8.12",
+       "11.56",
+       "-30.0",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "VLCI",
+       "0.25",
+       "0.54",
+       "3.50",
+       "0.98",
+       "257.0",
+       "21.88",
+       "4.90",
+       "347.0",
+       "0.80",
+       "0.88"
+      ],
+      [
+       "Average",
+       "0.49",
+       "0.65",
+       "1.93",
+       "0.82",
+       "135.0",
+       "7.25",
+       "2.54",
+       "186.0",
+       "0.84",
+       "0.94"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看方向：Precision 各列越高越好，MAE 与 Composite 越低越好。这里的「改善 %」= (原始 − 更新) / 更新，即分母是更新后的值：$\\mathrm{Improvement}=(v_{\\text{orig}}-v_{\\text{upd}})/v_{\\text{upd}}$。代入 CheXagent 验证：$(1.98-0.68)/0.68=191.2\\%$，与表中 191.0% 一致——这就解释了为什么 100% 以上的改善并不奇怪。",
+    "唯一变差的一行是 RadFM：MAE 0.65 → 1.04，Composite 8.12 → 11.56，改善为负（$(0.65-1.04)/1.04=-37.5\\%$）。原因是 RadFM 的精确率只有 0.28，在它几乎不报管子的情况下，FactCheXcker 反而把「原本当作零误差」的假阴性病例填上了测量值——这些值落到真值附近的不多。",
+    "Average 行的 135% 与 186% 分别是 MAE 与 Composite 的十一模型平均改善，不是平均值之比；两者不可混用。",
+    "位置精确率提升到一个「近乎饱和」的区间（0.84 → 0.94），主要因为规则判据把 3–7 cm 之外的距离统一改写为「不正确」，而真值的位置标签本身也是同一条规则生成的。"
+   ],
+   "takeaway": "这张表的核心结论是：不改模型、只改报告中的数字，就能把测量误差压到接近工具本身 0.94 cm 的量级；但它也会在「模型本来就不报」的病例上把误差放大。",
+   "note": "三个指标的分母并不相同。存在任务在全部 2,288 份报告上算；测量 MAE 只在真值含测量（约 181 例）的样本上算，真值有而模型没有时把模型值补 0；位置 Precision 在模型报告提及 ETT 的样本上算。"
+  },
+  {
+   "id": "T5",
+   "num": 5,
+   "title": "使用原始报告时 ETT 三项任务的完整指标",
+   "caption": "表 5：使用原始报告时，ETT 存在、测量与位置三项任务的性能统计。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "存在 Prec.",
+      "存在 Rec.",
+      "存在 F1",
+      "存在 BACC",
+      "MAE",
+      "MSE",
+      "位置 Prec.",
+      "位置 Rec.",
+      "位置 F1",
+      "位置 BACC"
+     ],
+     "rows": [
+      [
+       "CheXagent",
+       "0.70",
+       "0.36",
+       "0.48",
+       "0.67",
+       "1.98",
+       "9.44",
+       "0.85",
+       "1.00",
+       "0.92",
+       "0.50"
+      ],
+      [
+       "CheXpertPlus",
+       "0.64",
+       "0.76",
+       "0.69",
+       "0.86",
+       "1.44",
+       "3.47",
+       "0.90",
+       "0.67",
+       "0.77",
+       "0.70"
+      ],
+      [
+       "Cvt2distilgpt2",
+       "0.71",
+       "0.53",
+       "0.60",
+       "0.75",
+       "3.82",
+       "101.58",
+       "0.73",
+       "0.91",
+       "0.81",
+       "0.48"
+      ],
+      [
+       "GPT4V",
+       "0.20",
+       "0.22",
+       "0.21",
+       "0.57",
+       "2.35",
+       "7.35",
+       "1.00",
+       "0.50",
+       "0.67",
+       "0.50"
+      ],
+      [
+       "LLM-CXR",
+       "0.08",
+       "0.53",
+       "0.13",
+       "0.49",
+       "2.41",
+       "10.38",
+       "0.74",
+       "0.50",
+       "0.60",
+       "0.46"
+      ],
+      [
+       "MAIRA-2",
+       "0.63",
+       "0.82",
+       "0.71",
+       "0.89",
+       "1.43",
+       "3.91",
+       "0.76",
+       "0.97",
+       "0.85",
+       "0.50"
+      ],
+      [
+       "MedVersa",
+       "0.73",
+       "0.72",
+       "0.72",
+       "0.85",
+       "1.07",
+       "2.29",
+       "0.84",
+       "0.94",
+       "0.89",
+       "0.60"
+      ],
+      [
+       "RGRG",
+       "0.50",
+       "0.84",
+       "0.63",
+       "0.88",
+       "1.58",
+       "5.44",
+       "0.77",
+       "0.94",
+       "0.85",
+       "0.50"
+      ],
+      [
+       "RaDialog",
+       "0.67",
+       "0.70",
+       "0.69",
+       "0.84",
+       "0.99",
+       "1.54",
+       "0.81",
+       "0.91",
+       "0.85",
+       "0.60"
+      ],
+      [
+       "RadFM",
+       "0.28",
+       "0.05",
+       "0.08",
+       "0.52",
+       "0.65",
+       "0.64",
+       "1.00",
+       "1.00",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "VLCI",
+       "0.25",
+       "0.12",
+       "0.16",
+       "0.54",
+       "3.50",
+       "58.02",
+       "0.80",
+       "0.89",
+       "0.84",
+       "0.44"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这是表 4 的「未加 FactCheXcker」一栏的完整展开，补充了精确率之外的召回、F1、平衡准确率与 MSE。",
+    "注意 MSE 量级：Cvt2distilgpt2 的 101.58 与 VLCI 的 58.02 来自个别极端错误（例如把 4 cm 报成 20 cm），而 MAE 只有 3.82 与 3.50——MSE 对离群值更敏感，两个指标要一起看。",
+    "位置任务的 BACC 普遍在 0.44–0.70，远低于 ACC；这是因为「位置不正确」的样本很少，多数类（正确）主导了准确率。"
+   ],
+   "takeaway": "补充指标说明：单看 MAE 会低估离群错误，单看 ACC 会掩盖位置任务的类别不平衡。"
+  },
+  {
+   "id": "T6",
+   "num": 6,
+   "title": "使用更新报告时 ETT 三项任务的完整指标",
+   "caption": "表 6：使用更新报告时，ETT 存在、测量与位置三项任务的性能统计。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "存在 Prec.",
+      "存在 Rec.",
+      "存在 F1",
+      "存在 BACC",
+      "MAE",
+      "MSE",
+      "位置 Prec.",
+      "位置 Rec.",
+      "位置 F1",
+      "位置 BACC"
+     ],
+     "rows": [
+      [
+       "CheXagent",
+       "0.76",
+       "0.36",
+       "0.49",
+       "0.68",
+       "0.68",
+       "0.93",
+       "0.90",
+       "0.93",
+       "0.91",
+       "0.66"
+      ],
+      [
+       "CheXpertPlus",
+       "0.68",
+       "0.76",
+       "0.72",
+       "0.86",
+       "0.66",
+       "0.76",
+       "0.94",
+       "0.88",
+       "0.91",
+       "0.84"
+      ],
+      [
+       "Cvt2distilgpt2",
+       "0.72",
+       "0.53",
+       "0.61",
+       "0.75",
+       "0.89",
+       "2.92",
+       "0.88",
+       "0.82",
+       "0.85",
+       "0.76"
+      ],
+      [
+       "GPT4V",
+       "0.58",
+       "0.22",
+       "0.32",
+       "0.60",
+       "0.39",
+       "0.16",
+       "1.00",
+       "1.00",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "LLM-CXR",
+       "0.58",
+       "0.53",
+       "0.55",
+       "0.75",
+       "0.91",
+       "1.95",
+       "0.97",
+       "0.82",
+       "0.89",
+       "0.87"
+      ],
+      [
+       "MAIRA-2",
+       "0.68",
+       "0.82",
+       "0.74",
+       "0.89",
+       "0.99",
+       "3.05",
+       "0.91",
+       "0.83",
+       "0.87",
+       "0.80"
+      ],
+      [
+       "MedVersa",
+       "0.80",
+       "0.72",
+       "0.76",
+       "0.85",
+       "0.86",
+       "1.98",
+       "0.94",
+       "0.85",
+       "0.89",
+       "0.81"
+      ],
+      [
+       "RGRG",
+       "0.60",
+       "0.84",
+       "0.70",
+       "0.89",
+       "0.76",
+       "1.10",
+       "0.96",
+       "0.90",
+       "0.93",
+       "0.88"
+      ],
+      [
+       "RaDialog",
+       "0.69",
+       "0.70",
+       "0.70",
+       "0.84",
+       "0.86",
+       "2.36",
+       "0.92",
+       "0.84",
+       "0.88",
+       "0.81"
+      ],
+      [
+       "RadFM",
+       "0.47",
+       "0.05",
+       "0.09",
+       "0.52",
+       "1.04",
+       "3.49",
+       "1.00",
+       "0.80",
+       "0.89",
+       "0.80"
+      ],
+      [
+       "VLCI",
+       "0.54",
+       "0.12",
+       "0.20",
+       "0.56",
+       "0.98",
+       "1.96",
+       "0.88",
+       "0.78",
+       "0.82",
+       "0.64"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "与表 5 逐列对比，最容易忽略的一点是召回率几乎不动：存在 Recall 逐行与表 5 相同，位置 Recall 也基本不变或略降。",
+    "这证明流水线的作用范围被刻意限制在「已提及 ETT 的报告」：它不会把漏报的管子补回来，因此不改变假阴性。",
+    "位置 BACC 从表 5 的 0.44–0.70 抬到 0.64–1.00，是因为「不正确」这一类的召回提高了（更多病例被规则判为不正确），代价是有时会把真值标为正确的病例改错。"
+   ],
+   "takeaway": "更新后的指标提升主要来自精确率一侧；召回不动是设计使然，而不是失败。"
+  },
+  {
+   "id": "T7",
+   "num": 7,
+   "title": "按临床情境分层的更新报告表现（11 模型平均）",
+   "caption": "表 7：使用更新报告时，按临床情境分层的 ETT 存在、测量与位置表现。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "指标",
+      "性别 女",
+      "性别 男",
+      "性别 未知",
+      "年龄 0–59",
+      "年龄 60+",
+      "年龄 未知",
+      "有对照",
+      "无对照",
+      "呼吸系统指征",
+      "插管指征",
+      "其他指征",
+      "全部"
+     ],
+     "rows": [
+      [
+       "存在 Precision",
+       "0.62",
+       "0.62",
+       "0.78",
+       "0.66",
+       "0.57",
+       "0.78",
+       "0.72",
+       "0.60",
+       "0.67",
+       "0.74",
+       "0.59",
+       "0.64"
+      ],
+      [
+       "测量 MAE",
+       "0.64",
+       "0.72",
+       "1.15",
+       "0.60",
+       "0.90",
+       "1.15",
+       "0.73",
+       "0.78",
+       "0.95",
+       "0.65",
+       "0.87",
+       "0.82"
+      ],
+      [
+       "位置 Precision",
+       "0.96",
+       "0.82",
+       "0.73",
+       "0.95",
+       "0.89",
+       "0.73",
+       "0.76",
+       "0.94",
+       "0.84",
+       "0.83",
+       "0.95",
+       "0.94"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "分层的目的不是找子群 SOTA，而是看结论是否依赖某一类病例。测量 MAE 在「性别未知」「年龄未知」两个子群里明显更差（1.15），说明元数据缺失往往伴随更难的影像。",
+    "位置 Precision 在「女性」上 0.96、在「插管指征」上 0.83，两个子群差异说明规则判据 3–7 cm 与真值标签之间存在系统性偏移，而不是随机噪声。",
+    "每一行的「全部」列（0.64 / 0.82 / 0.94）与表 4 的 Average 行一致，可作为口径核对点。"
+   ],
+   "takeaway": "分层结果显示：结论方向在各子群一致，但绝对数值对元数据完整性与指征类型敏感。"
+  },
+  {
+   "id": "T8",
+   "num": 8,
+   "title": "在 CheXpert Plus（Stanford-CXR）测试集上的平均表现",
+   "caption": "表 8：在 CheXpert Plus 测试集的更新报告上，ETT 存在、测量与位置任务的平均表现（11 模型）。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "任务",
+      "原始",
+      "更新",
+      "相对改善"
+     ],
+     "rows": [
+      [
+       "ETT 存在 Precision",
+       "0.52",
+       "0.68",
+       "—"
+      ],
+      [
+       "ETT 测量 Composite",
+       "5.05",
+       "2.03",
+       "149.0%"
+      ],
+      [
+       "ETT 位置 Precision",
+       "0.58",
+       "0.68",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这是唯一的外部数据集验证：整条流水线没有任何组件在 CheXpert Plus 上训练，工具模块是 MIMIC 上训的。",
+    "改善幅度（149%）与 MIMIC 的 186% 同量级，说明结论不是数据集特异的；但样本量太小——重叠的含管报告只有 4–18 份，任何差异都可能是几例病例造成的。",
+    "Precision 0.52 → 0.68 的绝对提升与 MIMIC 的 0.49 → 0.65 几乎相同，这个巧合更像是工具模块在同一批解剖上稳定工作，而不是语言模型的作用。"
+   ],
+   "takeaway": "跨数据集验证的方向可信、幅度不可信：4–18 例的样本量不足以支撑统计推断。"
+  },
+  {
+   "id": "T9",
+   "num": 9,
+   "title": "ResNet-50+ 的骨干消融：ImageNet vs. MedKLIP",
+   "caption": "表 9：ResNet-50+ 模块分别使用 ImageNet 与 MedKLIP 骨干时的表现。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "预训练骨干",
+      "ACC",
+      "BACC",
+      "F1",
+      "Prec.",
+      "Rec.",
+      "AUC"
+     ],
+     "rows": [
+      [
+       "ImageNet",
+       "0.94",
+       "0.97",
+       "0.73",
+       "0.57",
+       "0.99",
+       "0.97"
+      ],
+      [
+       "MedKLIP",
+       "0.91",
+       "0.94",
+       "0.63",
+       "0.46",
+       "0.99",
+       "0.94"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "这是全文唯一一个「换骨干」的实验，结论是反直觉的：医学预训练的 MedKLIP 反而不如通用 ImageNet。",
+    "两者召回都是 0.99，差别全在精确率（0.57 vs 0.46）。也就是说领域预训练让模型更愿意「多报」，而不是更准。",
+    "样本只有 1 万张（5,000 正 + 5,000 负）、30 个 epoch，这个对比的统计强度有限，不宜当作「医学预训练无用」的证据。"
+   ],
+   "takeaway": "在这样一个小规模二分类任务上，通用骨干 + 充足数据可能已足够；这条消融更像是「我们试过、没更好」的记录。"
+  },
+  {
+   "id": "T10",
+   "num": 10,
+   "title": "不论是否提及 ETT，对所有报告都运行 FactCheXcker",
+   "caption": "表 10：在不论是否提及 ETT 的全部报告上应用 FactCheXcker 模块时，原始模型与更新模型的对比。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "模型",
+      "存在 Prec. 原始",
+      "存在 Prec. 更新",
+      "MAE 原始",
+      "MAE 更新",
+      "MAE 改善 %",
+      "Composite 原始",
+      "Composite 更新",
+      "Composite 改善 %",
+      "位置 Prec. 原始",
+      "位置 Prec. 更新"
+     ],
+     "rows": [
+      [
+       "CheXagent",
+       "0.70",
+       "0.57",
+       "1.98",
+       "0.68",
+       "191.0",
+       "4.12",
+       "0.93",
+       "343.0",
+       "0.85",
+       "0.90"
+      ],
+      [
+       "CheXpertPlus",
+       "0.64",
+       "0.57",
+       "1.44",
+       "0.66",
+       "118.0",
+       "2.09",
+       "0.90",
+       "132.0",
+       "0.90",
+       "0.94"
+      ],
+      [
+       "Cvt2distilgpt2",
+       "0.71",
+       "0.57",
+       "3.82",
+       "0.89",
+       "329.0",
+       "6.37",
+       "1.22",
+       "422.0",
+       "0.73",
+       "0.88"
+      ],
+      [
+       "GPT4V",
+       "0.20",
+       "0.57",
+       "2.35",
+       "0.39",
+       "503.0",
+       "11.19",
+       "0.53",
+       "2011.0",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "LLM-CXR",
+       "0.08",
+       "0.57",
+       "2.41",
+       "0.91",
+       "165.0",
+       "18.54",
+       "1.25",
+       "1383.0",
+       "0.74",
+       "0.97"
+      ],
+      [
+       "MAIRA-2",
+       "0.63",
+       "0.57",
+       "1.43",
+       "0.99",
+       "44.0",
+       "2.01",
+       "1.36",
+       "48.0",
+       "0.76",
+       "0.91"
+      ],
+      [
+       "MedVersa",
+       "0.73",
+       "0.57",
+       "1.07",
+       "0.86",
+       "24.0",
+       "1.49",
+       "1.18",
+       "26.0",
+       "0.84",
+       "0.94"
+      ],
+      [
+       "RGRG",
+       "0.50",
+       "0.57",
+       "1.58",
+       "0.76",
+       "108.0",
+       "2.51",
+       "1.04",
+       "141.0",
+       "0.77",
+       "0.96"
+      ],
+      [
+       "RaDialog",
+       "0.67",
+       "0.57",
+       "0.99",
+       "0.86",
+       "15.0",
+       "1.43",
+       "1.18",
+       "21.0",
+       "0.81",
+       "0.92"
+      ],
+      [
+       "RadFM",
+       "0.28",
+       "0.57",
+       "0.65",
+       "1.04",
+       "-38.0",
+       "8.12",
+       "1.42",
+       "472.0",
+       "1.00",
+       "1.00"
+      ],
+      [
+       "VLCI",
+       "0.25",
+       "0.57",
+       "3.50",
+       "0.98",
+       "257.0",
+       "21.88",
+       "1.34",
+       "1533.0",
+       "0.80",
+       "0.88"
+      ],
+      [
+       "Average",
+       "0.49",
+       "0.57",
+       "1.93",
+       "0.82",
+       "135.0",
+       "7.25",
+       "1.12",
+       "546.0",
+       "0.84",
+       "0.94"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "「更新后」的存在 Precision 一列全部是 0.57——这不是巧合，而是所有人都用了同一个检测模块，于是得到同一个精确率。这正是作者说「精确率显著下降」的含义：从平均 0.49 反而不升，因为对本来没管子的报告也强行改写。",
+    "Composite 的改善被放大到 546%，因为 F1 分母里包含了大量本不该有的提及，惩罚项变得更严苛；这个数字不能与表 4 的 186% 直接比。",
+    "MAE 一行仍与表 4 相同，说明测量模块的表现不依赖门控，只有「提及检测」这一步被门控影响。"
+   ],
+   "takeaway": "这是「放开假阴性」的代价实验：把流水线用到所有图像上会引入系统性假阳性，因此作者保留「只在报告提及 ETT 时改写」的门控。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "多模态大语言模型的幻觉：综述",
+   "en": "Zechen Bai, Pichao Wang, Tianjun Xiao, Tong He, Zongbo Han, Zheng Zhang, and Mike Zheng Shou. Hallucination of multimodal large language models: A survey. arXiv preprint arXiv:2404.18930, 2024.",
+   "zhTitle": "多模态大语言模型的幻觉：综述"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "MAIRA-2：有定位依据的放射报告生成",
+   "en": "Shruthi Bannur, Kenza Bouzid, Daniel C Castro, Anton Schwaighofer, Sam Bond-Taylor, Maximilian Ilse, Fernando Pérez-García, Valentina Salvatelli, Harshita Sharma, Felix Meissen, et al. Maira-2: Grounded radiology report generation. arXiv preprint arXiv:2406.04449, 2024.",
+   "zhTitle": "MAIRA-2：有定位依据的放射报告生成"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "CheXpert Plus：数十万对齐的放射文本、图像与患者",
+   "en": "Pierre Chambon, Jean-Benoit Delbrouck, Thomas Sounack, Shih-Cheng Huang, Zhihong Chen, Maya Varma, Steven QH Truong, Chu The Chuong, and Curtis P Langlotz. Chexpert plus: Hundreds of thousands of aligned radiology texts, images and patients. arXiv preprint arXiv:2405.19538, 2024.",
+   "zhTitle": "CheXpert Plus：数十万对齐的放射文本、图像与患者"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "面向医学报告生成的跨模态因果干预",
+   "en": "Weixing Chen, Yang Liu, Ce Wang, Jiarui Zhu, Shen Zhao, Guanbin Li, Cheng-Lin Liu, and Liang Lin. Cross-modal causal intervention for medical report generation. arXiv preprint arXiv:2303.09117, 2023.",
+   "zhTitle": "面向医学报告生成的跨模态因果干预"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "CheXagent：走向胸片解读的基础模型",
+   "en": "Zhihong Chen, Maya Varma, Jean-Benoit Delbrouck, Magdalini Paschali, Louis Blankemeier, Dave Van Veen, Jeya Maria Jose Valanarasu, Alaa Youssef, Joseph Paul Cohen, Eduardo Pontes Reis, et al. Chexagent: Towards a foundation model for chest x-ray interpretation. arXiv preprint arXiv:2401.12208, 2024.",
+   "zhTitle": "CheXagent：走向胸片解读的基础模型"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "FacTool：生成式 AI 中的事实性检测——面向多任务多领域的工具增强框架",
+   "en": "I Chern, Steffi Chern, Shiqi Chen, Weizhe Yuan, Kehua Feng, Chunting Zhou, Junxian He, Graham Neubig, Pengfei Liu, et al. Factool: Factuality detection in generative ai–a tool augmented framework for multi-task and multi-domain scenarios. arXiv preprint arXiv:2307.13528, 2023.",
+   "zhTitle": "FacTool：生成式 AI 中的事实性检测——面向多任务多领域的工具增强框架"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "TorchXRayVision：胸片数据集与模型库",
+   "en": "Joseph Paul Cohen, Joseph D. Viviano, Paul Bertin, Paul Morrison, Parsa Torabian, Matteo Guarrera, Matthew P. Lungren, Akshay Chaudhari, Rupert Brooks, Mohammad Hashir, and Hadrien Bertrand. TorchXRayVision: A library of chest X-ray datasets and models, 2021. arXiv:2111.00595.",
+   "zhTitle": "TorchXRayVision：胸片数据集与模型库"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "ImageNet：一个大规模层次化图像数据库",
+   "en": "Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei. Imagenet: A large-scale hierarchical image database. In 2009 IEEE conference on computer vision and pattern recognition, pages 248–255. Ieee, 2009.",
+   "zhTitle": "ImageNet：一个大规模层次化图像数据库"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "一张图像胜过 16×16 个词：面向大规模图像识别的 Transformer",
+   "en": "Alexey Dosovitskiy. An image is worth 16x16 words: Transformers for image recognition at scale. arXiv preprint arXiv:2010.11929, 2020.",
+   "zhTitle": "一张图像胜过 16×16 个词：面向大规模图像识别的 Transformer"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "气管插管位置的影像学评估",
+   "en": "L. R. Goodman, P. A. Conrardy, F. Laing, and M. M. Singer. Radiographic evaluation of endotracheal tube position. AJR. American journal of roentgenology, 127(3):433–434, 1976.",
+   "zhTitle": "气管插管位置的影像学评估"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "大视觉语言模型中幻觉的检测与预防",
+   "en": "Anisha Gunjal, Jihan Yin, and Erhan Bas. Detecting and preventing hallucinations in large vision language models. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 18135–18143, 2024.",
+   "zhTitle": "大视觉语言模型中幻觉的检测与预防"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "气道管理中的并发症",
+   "en": "Carin Hagberg, Rainer Georgi, and Claude Krier. Complications of managing the airway. Best Practice & Research Clinical Anaesthesiology, 19(4):641–659, 2005.",
+   "zhTitle": "气道管理中的并发症"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "用于图像识别的深度残差学习",
+   "en": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep Residual Learning for Image Recognition, 2015. arXiv:1512.03385.",
+   "zhTitle": "用于图像识别的深度残差学习"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "GPT-4o 系统卡",
+   "en": "Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. arXiv preprint arXiv:2410.21276, 2024.",
+   "zhTitle": "GPT-4o 系统卡"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "MAIRA-1：用于放射报告生成的专用大型多模态模型",
+   "en": "Stephanie L Hyland, Shruthi Bannur, Kenza Bouzid, Daniel C Castro, Mercy Ranjit, Anton Schwaighofer, Fernando Pérez-García, Valentina Salvatelli, Shaury Srivastav, Anja Thieme, et al. Maira-1: A specialised large multimodal model for radiology report generation. arXiv preprint arXiv:2311.13668, 2023.",
+   "zhTitle": "MAIRA-1：用于放射报告生成的专用大型多模态模型"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "自然语言生成中的幻觉综述",
+   "en": "Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Ye Jin Bang, Andrea Madotto, and Pascale Fung. Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12):1–38, 2023.",
+   "zhTitle": "自然语言生成中的幻觉综述"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "MIMIC-CXR：一个去标识的、公开可用的胸片与自由文本报告数据库",
+   "en": "Alistair EW Johnson, Tom J Pollard, Seth J Berkowitz, Nathaniel R Greenbaum, Matthew P Lungren, Chih-ying Deng, Roger G Mark, and Steven Horng. Mimic-cxr, a de-identified publicly available database of chest radiographs with free-text reports. Scientific data, 6(1):317, 2019.",
+   "zhTitle": "MIMIC-CXR：一个去标识的、公开可用的胸片与自由文本报告数据库"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "BERT：面向语言理解的深度双向 Transformer 预训练",
+   "en": "Jacob Devlin Ming-Wei Chang Kenton and Lee Kristina Toutanova. Bert: Pre-training of deep bidirectional transformers for language understanding. In Proceedings of naacL-HLT, page 2, 2019.",
+   "zhTitle": "BERT：面向语言理解的深度双向 Transformer 预训练"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "LLM-CXR：面向胸片理解与生成的指令微调 LLM",
+   "en": "Suhyeon Lee, Won Jun Kim, Jinho Chang, and Jong Chul Ye. Llm-cxr: Instruction-finetuned llm for cxr image understanding and generation. arXiv preprint arXiv:2305.11490, 2023.",
+   "zhTitle": "LLM-CXR：面向胸片理解与生成的指令微调 LLM"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "API-Bank：工具增强 LLM 的综合基准",
+   "en": "Minghao Li, Yingxiu Zhao, Bowen Yu, Feifan Song, Hangyu Li, Haiyang Yu, Zhoujun Li, Fei Huang, and Yongbin Li. Api-bank: A comprehensive benchmark for tool-augmented llms. arXiv preprint arXiv:2304.08244, 2023.",
+   "zhTitle": "API-Bank：工具增强 LLM 的综合基准"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "评估大型视觉语言模型中的对象幻觉",
+   "en": "Yifan Li, Yifan Du, Kun Zhou, Jinpeng Wang, Wayne Xin Zhao, and Ji-Rong Wen. Evaluating object hallucination in large vision-language models. arXiv preprint arXiv:2305.10355, 2023.",
+   "zhTitle": "评估大型视觉语言模型中的对象幻觉"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "TaskMatrix.AI：通过连接基础模型与数百万 API 完成任务",
+   "en": "Yaobo Liang, Chenfei Wu, Ting Song, Wenshan Wu, Yan Xia, Yu Liu, Yang Ou, Shuai Lu, Lei Ji, Shaoguang Mao, et al. Taskmatrix. ai: Completing tasks by connecting foundation models with millions of apis. Intelligent Computing, 3:0063, 2024.",
+   "zhTitle": "TaskMatrix.AI：通过连接基础模型与数百万 API 完成任务"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "通过稳健指令微调缓解大型多模态模型中的幻觉",
+   "en": "Fuxiao Liu, Kevin Lin, Linjie Li, Jianfeng Wang, Yaser Yacoob, and Lijuan Wang. Mitigating hallucination in large multi-modal models via robust instruction tuning. In The Twelfth International Conference on Learning Representations, 2023.",
+   "zhTitle": "通过稳健指令微调缓解大型多模态模型中的幻觉"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "Swin Transformer：使用移位窗口的层次化视觉 Transformer",
+   "en": "Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo. Swin transformer: Hierarchical vision transformer using shifted windows. In Proceedings of the IEEE/CVF international conference on computer vision, pages 10012–10022, 2021.",
+   "zhTitle": "Swin Transformer：使用移位窗口的层次化视觉 Transformer"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "title": "Swin Transformer V2：扩展容量与分辨率",
+   "en": "Ze Liu, Han Hu, Yutong Lin, Zhuliang Yao, Zhenda Xie, Yixuan Wei, Jia Ning, Yue Cao, Zheng Zhang, Li Dong, et al. Swin transformer v2: Scaling up capacity and resolution. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 12009–12019, 2022.",
+   "zhTitle": "Swin Transformer V2：扩展容量与分辨率"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "title": "解耦的权重衰减正则化",
+   "en": "I Loshchilov. Decoupled weight decay regularization. arXiv preprint arXiv:1711.05101, 2017.",
+   "zhTitle": "解耦的权重衰减正则化"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "title": "负向对象存在性评估（NOPE）：度量视觉语言模型中的对象幻觉",
+   "en": "Holy Lovenia, Wenliang Dai, Samuel Cahyawijaya, Ziwei Ji, and Pascale Fung. Negative object presence evaluation (nope) to measure object hallucination in vision-language models. arXiv preprint arXiv:2310.05338, 2023.",
+   "zhTitle": "负向对象存在性评估（NOPE）：度量视觉语言模型中的对象幻觉"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "title": "FActScore：长文生成中事实精度的细粒度原子级评估",
+   "en": "Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wentau Yih, Pang Wei Koh, Mohit Iyyer, Luke Zettlemoyer, and Hannaneh Hajishirzi. Factscore: Fine-grained atomic evaluation of factual precision in long form text generation. arXiv preprint arXiv:2305.14251, 2023.",
+   "zhTitle": "FActScore：长文生成中事实精度的细粒度原子级评估"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "title": "用带外部验证的深度学习模型在 ICU 胸片上自动测量气管插管—隆突距离并做图像增广",
+   "en": "Matthieu Oliver, Amélie Renou, Nicolas Allou, Lucas Moscatelli, Cyril Ferdynus, and Jérôme Allyn. Image augmentation and automated measurement of endotracheal-tube-to-carina distance on chest radiographs in intensive care unit using a deep learning model with external validation. Critical Care (London, England), 27(1):40, 2023.",
+   "zhTitle": "用带外部验证的深度学习模型在 ICU 胸片上自动测量气管插管—隆突距离并做图像增广"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "title": "用程序引导的推理对复杂陈述做事实核查",
+   "en": "Liangming Pan, Xiaobao Wu, Xinyuan Lu, Anh Tuan Luu, William Yang Wang, Min-Yen Kan, and Preslav Nakov. Fact-checking complex claims with program-guided reasoning. arXiv preprint arXiv:2305.12744, 2023.",
+   "zhTitle": "用程序引导的推理对复杂陈述做事实核查"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "title": "RaDialog：用于放射报告生成与对话辅助的大型视觉语言模型",
+   "en": "Chantal Pellegrini, Ege Özsoy, Benjamin Busam, Nassir Navab, and Matthias Keicher. Radialog: A large vision-language model for radiology report generation and conversational assistance. arXiv preprint arXiv:2311.18681, 2023.",
+   "zhTitle": "RaDialog：用于放射报告生成与对话辅助的大型视觉语言模型"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "title": "图像描述中的对象幻觉",
+   "en": "Anna Rohrbach, Lisa Anne Hendricks, Kaylee Burns, Trevor Darrell, and Kate Saenko. Object hallucination in image captioning. arXiv preprint arXiv:1809.02156, 2018.",
+   "zhTitle": "图像描述中的对象幻觉"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "title": "Toolformer：语言模型可以自学使用工具",
+   "en": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. Toolformer: Language models can teach themselves to use tools. Advances in Neural Information Processing Systems, 36, 2024.",
+   "zhTitle": "Toolformer：语言模型可以自学使用工具"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "title": "HuggingGPT：用 ChatGPT 与 HuggingFace 上的伙伴模型解决 AI 任务",
+   "en": "Yongliang Shen, Kaitao Song, Xu Tan, Dongsheng Li, Weiming Lu, and Yueting Zhuang. Hugginggpt: Solving ai tasks with chatgpt and its friends in hugging face. Advances in Neural Information Processing Systems, 36, 2024.",
+   "zhTitle": "HuggingGPT：用 ChatGPT 与 HuggingFace 上的伙伴模型解决 AI 任务"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "title": "基于 CNN 与 LSTM 注意力机制的自动化放射报告生成",
+   "en": "Mehreen Sirshar, Muhammad Faheem Khalil Paracha, Muhammad Usman Akram, Norah Saleh Alghamdi, Syeda Zainab Yousuf Zaidi, and Tatheer Fatima. Attention based automated radiology report generation using cnn and lstm. Plos one, 17(1):e0262209, 2022.",
+   "zhTitle": "基于 CNN 与 LSTM 注意力机制的自动化放射报告生成"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "title": "自动化放射报告生成：近期进展综述",
+   "en": "Phillip Sloan, Philip Clatworthy, Edwin Simpson, and Majid Mirmehdi. Automated radiology report generation: A review of recent advances. IEEE Reviews in Biomedical Engineering, 2024.",
+   "zhTitle": "自动化放射报告生成：近期进展综述"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "title": "超收敛：用大学习率极快地训练神经网络",
+   "en": "Leslie N. Smith and Nicholay Topin. Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates, 2018. arXiv:1708.07120.",
+   "zhTitle": "超收敛：用大学习率极快地训练神经网络"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "title": "ViperGPT：通过执行 Python 代码做视觉推理",
+   "en": "Dídac Surís, Sachit Menon, and Carl Vondrick. Vipergpt: Visual inference via python execution for reasoning. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 11888–11898, 2023.",
+   "zhTitle": "ViperGPT：通过执行 Python 代码做视觉推理"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "title": "可交互、可解释的区域引导式放射报告生成",
+   "en": "Tim Tanida, Philip Müller, Georgios Kaissis, and Daniel Rueckert. Interactive and explainable region-guided radiology report generation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 7433–7442, 2023.",
+   "zhTitle": "可交互、可解释的区域引导式放射报告生成"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "title": "走向通用的生物医学 AI",
+   "en": "Tao Tu, Shekoofeh Azizi, Danny Driess, Mike Schaekermann, Mohamed Amin, Pi-Chuan Chang, Andrew Carroll, Charles Lau, Ryutaro Tanno, Ira Ktena, et al. Towards generalist biomedical ai. NEJM AI, 1(3):AIoa2300138, 2024.",
+   "zhTitle": "走向通用的生物医学 AI"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "title": "用指令对比解码缓解大型视觉语言模型中的幻觉",
+   "en": "Xintong Wang, Jingheng Pan, Liang Ding, and Chris Biemann. Mitigating hallucinations in large vision-language models with instruction contrastive decoding. arXiv preprint arXiv:2403.18715, 2024.",
+   "zhTitle": "用指令对比解码缓解大型视觉语言模型中的幻觉"
+  },
+  {
+   "id": "bib.r42",
+   "num": 42,
+   "title": "走向放射学通用基础模型",
+   "en": "Chaoyi Wu, Xiaoman Zhang, Ya Zhang, Yanfeng Wang, and Weidi Xie. Towards generalist foundation model for radiology. arXiv preprint arXiv:2308.02463, 2023.",
+   "zhTitle": "走向放射学通用基础模型"
+  },
+  {
+   "id": "bib.r43",
+   "num": 43,
+   "title": "用于临床推理的 Chest ImaGenome 数据集",
+   "en": "Joy T Wu, Nkechinyere N Agu, Ismini Lourentzou, Arjun Sharma, Joseph A Paguio, Jasper S Yao, Edward C Dee, William Mitchell, Satyananda Kashyap, Andrea Giovannini, et al. Chest imagenome dataset for clinical reasoning. arXiv preprint arXiv:2108.00316, 2021.",
+   "zhTitle": "用于临床推理的 Chest ImaGenome 数据集"
+  },
+  {
+   "id": "bib.r44",
+   "num": 44,
+   "title": "用于自动化放射报告生成的多模态注意力循环模型",
+   "en": "Yuan Xue, Tao Xu, L Rodney Long, Zhiyun Xue, Sameer Antani, George R Thoma, and Xiaolei Huang. Multimodal recurrent model with attention for automated radiology report generation. In Medical Image Computing and Computer Assisted Intervention–MICCAI 2018, pages 457–466. Springer, 2018.",
+   "zhTitle": "用于自动化放射报告生成的多模态注意力循环模型"
+  },
+  {
+   "id": "bib.r45",
+   "num": 45,
+   "title": "LMM 的黎明：对 GPT-4V（ision）的初步探索",
+   "en": "Zhengyuan Yang, Linjie Li, Kevin Lin, Jianfeng Wang, Chung-Ching Lin, Zicheng Liu, and Lijuan Wang. The dawn of lmms: Preliminary explorations with gpt-4v (ision). arXiv preprint arXiv:2309.17421, 9(1):1, 2023.",
+   "zhTitle": "LMM 的黎明：对 GPT-4V（ision）的初步探索"
+  },
+  {
+   "id": "bib.r46",
+   "num": 46,
+   "title": "多模态医疗 AI：识别并设计放射学中临床相关的视觉语言应用",
+   "en": "Nur Yildirim, Hannah Richardson, Maria Teodora Wetscherek, Junaid Bajwa, Joseph Jacob, Mark Ames Pinnock, Stephen Harris, Daniel Coelho De Castro, Shruthi Bannur, Stephanie Hyland, et al. Multimodal healthcare ai: identifying and designing clinically relevant vision-language applications for radiology. In Proceedings of the CHI Conference on Human Factors in Computing Systems, pages 1–22, 2024.",
+   "zhTitle": "多模态医疗 AI：识别并设计放射学中临床相关的视觉语言应用"
+  },
+  {
+   "id": "bib.r47",
+   "num": 47,
+   "title": "用知识图谱揭示放射报告生成模型的知识缺口",
+   "en": "Xiaoman Zhang, Julián N Acosta, Hong-Yu Zhou, and Pranav Rajpurkar. Uncovering knowledge gaps in radiology report generation models through knowledge graphs. arXiv preprint arXiv:2408.14397, 2024.",
+   "zhTitle": "用知识图谱揭示放射报告生成模型的知识缺口"
+  },
+  {
+   "id": "bib.r48",
+   "num": 48,
+   "title": "面向多层面医学图像解读的通用学习器",
+   "en": "Hong-Yu Zhou, Subathra Adithan, Julián Nicolás Acosta, Eric J Topol, and Pranav Rajpurkar. A generalist learner for multifaceted medical image interpretation. arXiv preprint arXiv:2405.07988, 2024.",
+   "zhTitle": "面向多层面医学图像解读的通用学习器"
+  }
+ ],
+ "footnotes": [],
+ "notes": [],
+ "study": {
+  "glossary": [
+   [
+    "测量幻觉（measurement hallucination）",
+    "报告给出了一个数值，但该数值与图像不符——包括「对象不存在却报出数值」与「对象存在但数值错」。本文只统计带具体 cm/mm 的测量。"
+   ],
+   [
+    "对象幻觉（object hallucination）",
+    "报告声称某种疾病或器械存在于某个解剖结构中，但它并不存在。本文的存在任务把所有假阳性都算作对象幻觉。"
+   ],
+   [
+    "查询—代码—更新（query-code-update）",
+    "三步范式：从报告生成「测什么」的自然语言查询 → 生成调用工具的 Python 代码并执行 → 把结果写回报告。"
+   ],
+   [
+    "工具模块（tool module）",
+    "实现 exists / find / segment 等 API 的具体模型，可替换而不改接口；本文用 ResNet-50+（检测 ETT 是否存在）、CarinaNet+（定位隆突与 ETT 尖端）、TorchXRayVision 分割（14 个解剖区）。"
+   ],
+   [
+    "Composite 指标",
+    "$\\mathrm{MAE}/\\mathrm{F1}$，把「测不准」与「说不全」合成一个数，越低越好。"
+   ],
+   [
+    "5 ± 2 cm 规则",
+    "放射学指南：ETT 尖端应在隆突上方 5 ± 2 cm（即 3–7 cm）。本文用它把测量转换为「位置正确/不正确」。"
+   ],
+   [
+    "门控（gating）",
+    "只有原始报告提及 ETT 时才会改写报告；因此流水线不影响召回率，只影响精确率与测量值。"
+   ],
+   [
+    "失败率（failure rate）",
+    "测量误差超过 1.5 cm 的病例占比；这是论文自己设定的操作性阈值，不是临床阈值。"
+   ]
+  ],
+  "derivation": {
+   "latex": "\\mathrm{COMPOSITE}=\\frac{\\mathrm{MAE}}{\\mathrm{F1\\text{-}SCORE}},\\qquad \\mathrm{MAE}=\\frac{1}{N}\\sum_{i=1}^{N}\\left|\\hat{m}_i-m_i\\right|",
+   "steps": [
+    "第一个式子是论文的编号公式 (1)：把平均绝对误差除以 F1 分数。F1 = 1 时它退化为 MAE；F1 越低，同样的测量误差被放大得越多。",
+    "第二个式子是 MAE 的定义（论文只给了文字，这里是本站按正文口径重写的）：$N$ 是真值报告含测量的样本数，$\\hat{m}_i$ 是模型（或更新后报告）给出的数值，$m_i$ 是真值数值。",
+    "关键的约定在「模型没给数值」时：正文写明把 $\\hat{m}_i$ 设为 0，因此漏报会被当成「报了 0 cm」，惩罚很重。这与 ROUGE 类指标只统计「重叠部分」的做法不同。",
+    "因为分母是 F1，Composite 对「漏报」是双重惩罚：既让 MAE 变大（零值填充），又让 F1 变小（分母变小）。",
+    "读表 4 时务必看清「改善 %」的定义：$(v_{\\text{orig}}-v_{\\text{upd}})/v_{\\text{upd}}$，分母是更新后的值（用 CheXagent 的 1.98 → 0.68 可验算得 191.2%，表中为 191.0%）。所以 $135\\%$ 只说明「新误差约为旧误差的 $1/2.35$」，不是「降低了 135 个百分点」。"
+   ],
+   "caution": "这三个量（Precision、MAE、Composite）的分母互不相同：Precision 在全部 2,288 份报告上算，MAE 只在真值含测量（$\\approx 181$ 例）的样本上算，位置 Precision 在模型报告提及 ETT 的样本上算。把它们放在同一行比较会得出互相矛盾的数字。"
+  }
+ }
+}

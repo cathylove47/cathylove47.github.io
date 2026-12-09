@@ -1,0 +1,1264 @@
+{
+ "meta": {
+  "title": "Agentic Large Language Models for Training-Free Neuro-Radiological Image Analysis",
+  "titleZh": "面向神经放射影像分析的免训练 Agentic 大语言模型",
+  "subtitleZh": "Agentic Large Language Models for Training-Free Neuro-Radiological Image Analysis",
+  "arxiv": "2604.16729v2",
+  "arxivDate": "2026-09-01（v2；v1 为 2026-04-17）",
+  "pages": 11,
+  "venue": "arXiv 预印本 v2；Springer LNCS 单栏模板（ECCV/MICCAI 风格），录用与正式出版信息未核实",
+  "affiliation": "慕尼黑工业大学（TUM）医学院放射肿瘤学系、医疗与医学 AI 教席、影像引导诊断与治疗 AI 教席、慕尼黑机器学习中心（MCML）；帝国理工学院计算系",
+  "license": "CC BY 4.0（arXiv 页面标注）；代码仓库为 Apache-2.0，论文与图为 CC BY 4.0",
+  "authors": [
+   {
+    "name": "Ayhan Can Erdur",
+    "zh": "Ayhan Can Erdur"
+   },
+   {
+    "name": "Daniel Scholz",
+    "zh": "Daniel Scholz"
+   },
+   {
+    "name": "Jiazhen Pan",
+    "zh": "Jiazhen Pan"
+   },
+   {
+    "name": "Benedikt Wiestler",
+    "zh": "Benedikt Wiestler"
+   },
+   {
+    "name": "Daniel Rueckert",
+    "zh": "Daniel Rueckert"
+   },
+   {
+    "name": "Jan C. Peeken",
+    "zh": "Jan C. Peeken"
+   }
+  ],
+  "links": [
+   {
+    "label": "arXiv 摘要页（v2）",
+    "href": "https://arxiv.org/abs/2604.16729"
+   },
+   {
+    "label": "arXiv HTML 全文（v2）",
+    "href": "https://arxiv.org/html/2604.16729v2"
+   },
+   {
+    "label": "原文 PDF（v2）",
+    "href": "https://arxiv.org/pdf/2604.16729v2"
+   },
+   {
+    "label": "作者代码与基准仓库（Apache-2.0）",
+    "href": "https://github.com/RadOnc-AI-group/brain-mri-agents"
+   },
+   {
+    "label": "数据集说明（仓库内 dataset/README.md）",
+    "href": "https://github.com/RadOnc-AI-group/brain-mri-agents/blob/main/dataset/README.md"
+   },
+   {
+    "label": "CC BY 4.0 许可",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "provenance": "来源与版本：本页读的是 arXiv:2604.16729v2（2026-09-01 修订，11 页；v1 为 2026-04-17），正文、图表与 34 条参考文献全部取自该版本的 arXiv HTML 与 PDF。原文没有编号公式，也没有附录与补充材料；本页的公式卡是本站按原文 §3.4 的评估口径整理，已单独标注。图 1 取自作者仓库 assets/main-figure.png（9564×4081 原始位图），图 2 由 v2 PDF 第 5 页 300 dpi 渲染后裁切；两张图均转 WebP、未重绘、图内文字未译。代码仓库的目录、脚本与许可信息于 2026-12-09 只读核对，本站未安装依赖、未拉取 Docker 分割器、未调用任何 LLM API、未复现任何数字。"
+ },
+ "stats": {
+  "units": 56,
+  "prose": 43,
+  "headings": 13,
+  "paragraphs": 38,
+  "equations": 0,
+  "figures": 2,
+  "tables": 3,
+  "algorithms": 0,
+  "references": 34,
+  "footnotes": 0,
+  "notes": 13,
+  "figureLabels": 11,
+  "tableRows": 19
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "State-of-the-art large language models (LLMs) show high performance in general visual question answering. However, a fundamental limitation remains: current architectures lack the native 3D spatial reasoning required to directly analyze volumetric medical imaging, such as CT or MRI. Emerging agentic AI offers a new solution, eliminating the need for intrinsic 3D processing by enabling LLMs to orchestrate and leverage specialized external tools. Yet, the feasibility of such agentic frameworks in complex, multi-step radiological workflows remains underexplored. In this work, we present a training-free agentic pipeline for automated brain MRI analysis. Validating our methodology on several LLMs (GPT-5.4, Gemini 3.1 Pro, Claude Sonnet 4.6) with off-the-shelf domain-specific tools, our system autonomously executes complex end-to-end workflows, including preprocessing (skull stripping, registration), pathology segmentation (glioma, meningioma, metastases), and volumetric reasoning. We evaluate our framework across increasingly complex radiological tasks, from single-scan tumor and anatomy analysis to longitudinal response assessment requiring multi-timepoint comparisons. We analyze the impact of architectural design by comparing single-agent models against multi-agent \"domain-expert\" collaborations. To support rigorous evaluation of future agentic systems, we release a benchmark dataset of image-prompt-answer tuples derived from public data. Our results demonstrate that agentic AI can solve highly neuro-radiological image analysis tasks through tool use without the need for training or fine-tuning.",
+   "zh": "最先进的大语言模型（LLM）在通用视觉问答上表现很好。但仍存在一个根本限制：当前架构缺乏直接分析 CT 或 MRI 这类三维体积医学影像所需的三维空间推理能力。新兴的 agentic AI 提供了新的解法——让 LLM 编排并利用专门的外部工具，从而不再需要内建的三维处理能力。然而，此类 agentic 框架在复杂、多步的放射工作流中的可行性仍未被充分探索。本文提出一条免训练的 agentic 流水线，用于自动化脑 MRI 分析。我们在多个 LLM（GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6）上搭配现成的领域专用工具验证了该方法；系统可自主执行复杂的端到端工作流，包括预处理（颅骨剥离、配准）、病理分割（胶质瘤、脑膜瘤、转移瘤）与体积推理。我们在复杂度递增的放射任务上评估该框架，从单次扫描的肿瘤与解剖分析，到需要多时间点比较的纵向疗效评估。我们通过比较单 Agent 模型与多 Agent「领域专家」协作，分析架构设计的影响。为支持未来 agentic 系统的严格评测，我们发布一个由公开数据派生的「影像—提示—答案」三元组基准数据集。结果表明，agentic AI 可以仅靠工具使用完成高难度的神经放射影像分析任务，无需训练或微调。"
+  },
+  {
+   "id": "keywords-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "abstract",
+   "en": "Keywords",
+   "zh": "关键词"
+  },
+  {
+   "id": "keywords.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: Large Language Models Agentic Sytems Brain MRI",
+   "zh": "大语言模型；Agentic 系统；脑 MRI（原文关键词写作 “Large Language Models Agentic Sytems Brain MRI”，其中 “Sytems” 为原文拼写，本站照录不改）"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Imaging is central to neurological diagnosis, surgical planning, and treatment monitoring, yet extracting quantitative insights remains highly labor-intensive. Critical downstream tasks require precise delineation of anatomy and lesions across hundreds of slices, making annotation a tedious process that can consume hours of expert labor per scan. While deep learning has enabled rapid delineation through automated segmentation [9], deploying and orchestrating AI models in practice often requires familiarity with coding and infrastructure setup. Furthermore, real-world clinical imaging interpretation rarely ends with a single segmentation output, but demands complex, multi-step workflows, e.g., for assessing therapy response using Response Assessment in Neuro-Oncology (RANO) criteria. Since the burden of orchestrating these pipelines and managing intermediate artifacts falls on the user, the broader clinical adoption of these tools remains limited [15]. Attempting to automate this orchestration via rule-based scripts quickly becomes infeasible to extend, as expanding task domains, input conditions, and user needs inevitably trigger an unmaintainable amount of conditional clauses.",
+   "zh": "成像是神经科诊断、手术规划与治疗监测的核心，但从中提取定量结论仍然极为耗费人力。关键的下游任务要求跨数百层精确勾画解剖结构与病灶，标注因此成为一项繁琐工作，每次扫描可能消耗数小时专家工时。尽管深度学习已通过自动分割实现了快速勾画 [9]，在实践中部署与编排这些 AI 模型往往仍需要熟悉编程与基础设施配置。此外，真实的临床影像判读很少止步于一个分割输出，而是需要复杂、多步的工作流，例如依据神经肿瘤疗效评估（RANO）标准判断治疗反应。由于编排这些流水线与管理中间产物的负担落在用户身上，这些工具在临床上的广泛采用仍然受限 [15]。试图用规则脚本自动化这套编排很快就会难以为继：任务域、输入条件与用户需求的扩张不可避免地带来越来越多条件分支，最终无法维护。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Recently, large language models (LLMs) have demonstrated broad capabilities across diverse tasks, including medicine [29], and have transformed computational workflows by offering a natural-language interface that lowers the barrier to use. This paradigm has been extended to vision [10], and emerging medical variants have achieved robust performance on 2D visual question-answering (VQA) tasks and diagnostic summarization [19, 23].",
+   "zh": "近来，大语言模型（LLM）在包括医学在内的多种任务上展现出广泛能力 [29]，并通过自然语言接口降低了使用门槛，改变了计算工作流。这一范式已扩展到视觉领域 [10]，新兴的医学变体在二维视觉问答（VQA）与诊断总结任务上取得了稳健表现 [19, 23]。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Despite these successes, current LLMs lack native reasoning capabilities for 3D volumetric imaging, leaving critical imaging workflows unsupported. The AI field is shifting toward agentic systems that leverage external algorithms as functional tools [27]. This autonomous orchestration offers a powerful mechanism to bridge the 3D gap by integrating specialized medical image processing into coherent clinical pipelines. Yet, application of such agentic workflows to neuro-radiology remains largely unexplored.",
+   "zh": "尽管有这些进展，当前 LLM 仍缺乏直接推理三维体积影像的原生能力，关键影像工作流因此得不到支持。AI 领域正转向以外部算法作为功能工具的 agentic 系统 [27]。这种自主编排为跨越三维鸿沟提供了有力机制：把专门的医学图像处理整合进连贯的临床流水线。然而，此类 agentic 工作流在神经放射学中的应用仍基本未被探索。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To bridge the gap between LLMs and imaging analysis in clinical practice, we make the following contributions:",
+   "zh": "为弥合 LLM 与临床实践中影像分析之间的差距，我们做出以下贡献："
+  },
+  {
+   "id": "S1.I1.i1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We introduce an end-to-end brain MRI analysis pipeline that orchestrates preprocessing, segmentation, volumetry, and tool-grounded clinical conclusions without any training/fine-tuning.",
+   "zh": "我们提出一条端到端的脑 MRI 分析流水线，在完全不训练、不微调的前提下编排预处理、分割、体积测量与有工具依据的临床结论。"
+  },
+  {
+   "id": "S1.I1.i2.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We design and benchmark multiple agentic architectures, comparing single-agent and multi-agent variants for single- and multi-timepoint volumetric analysis and RANO assessment.",
+   "zh": "我们设计并基准评测多种 agentic 架构，在单时间点与多时间点体积分析以及 RANO 评估上比较单 Agent 与多 Agent 变体。"
+  },
+  {
+   "id": "S1.I1.i3.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Our results demonstrate the robustness of our framework across multiple all-purpose LLMs (GPT-5.4, Gemini 3.1 Pro, Claude Sonnet 4.6), proving that high performance does not require specialized medical experts.",
+   "zh": "我们的结果表明该框架在多个通用 LLM（GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6）上稳健，说明高性能并不依赖专门的医学专家模型。"
+  },
+  {
+   "id": "S1.I1.i4.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We release a brain MRI VQA benchmark dataset to enable reproducible evaluation and future extensions. https://github.com/RadOnc-AI-group/brain-mri-agents",
+   "zh": "我们发布一个脑 MRI VQA 基准数据集，以支持可复现的评测与后续扩展。代码与数据：https://github.com/RadOnc-AI-group/brain-mri-agents"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Related Work",
+   "zh": "2 相关工作"
+  },
+  {
+   "id": "S2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Agentic AI in Medical Imaging Recent LLMs can process 3D medical volumes [3, 33], but native 3D modeling is costly and often imprecise in spatial localization [21]. As a result, the field is moving toward agentic AI, where language models utilize external tools. MedRAX [11] applies this to 2D chest X-ray VQA, TissueLab [20] extends tool-based quantification across pathology and radiology, and MedAgentSim [1] models multi-agent diagnostic dialogue. These systems demonstrate orchestration in 2D imaging, generalized quantification, and dialogue, whereas we focus on training-free LLM orchestration for operational neuro-radiology in multi-step 3D brain MRI workflows.",
+   "zh": "医学影像中的 agentic AI　近期的 LLM 已能处理三维医学体积 [3, 33]，但原生三维建模代价高，且空间定位常常不精确 [21]。因此领域正转向 agentic AI，让语言模型使用外部工具。MedRAX [11] 把这一思路用于二维胸片 VQA，TissueLab [20] 把基于工具的定量分析扩展到病理与放射，MedAgentSim [1] 建模多 Agent 诊断对话。这些系统展示了二维影像中的编排、泛化的定量分析与对话能力；本文关注的则是面向实际神经放射学、在多步三维脑 MRI 工作流中免训练的 LLM 编排。"
+  },
+  {
+   "id": "S2.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Benchmarking in Neuro-Oncology Workflows The application of agentic AI necessitates benchmarks that evaluate task orchestration. Recent benchmarks evaluating language models in this domain, such as OmniBrainBench [24] and BraTS-derived QA [26], measure static, single-step VQA on 2D representations. While they test visual comprehension, they do not assess an agent’s ability to plan or to iteratively invoke tools, nor do they focus on 3D.",
+   "zh": "神经肿瘤工作流中的基准评测　agentic AI 的应用需要能够评测任务编排的基准。近期该领域的语言模型基准，如 OmniBrainBench [24] 与基于 BraTS 的问答 [26]，衡量的都是二维表示上的静态、单步 VQA。它们测试视觉理解，却不评估 Agent 规划与迭代调用工具的能力，也不针对三维。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Materials and Methods",
+   "zh": "3 材料与方法"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We present an agentic framework that operates on 3D MRI volumes in response to natural language queries. Given a clinical prompt and the corresponding imaging data, the LLM agent plans and autonomously executes the required tools, returning intermediate outputs (e.g., segmentation and measurement files) along with the text response for continued interaction (Fig. 1). All tools run locally such that the LLM can interact only via text-based inputs/outputs and object pointers, ensuring sensitive imaging data is never transmitted to commercial servers. The framework is built using the OpenAI Agents SDK. The temperature parameter for the LLM is set to 0.",
+   "zh": "我们提出一个针对自然语言查询、作用于三维 MRI 体积的 agentic 框架。给定临床提示与相应影像数据，LLM Agent 规划并自主执行所需工具，返回中间产物（如分割与测量文件）以及文本回答，供继续交互（图 1）。所有工具都在本地运行，LLM 只能通过文本输入输出与对象指针交互，从而保证敏感影像数据不会被传到商业服务器。框架基于 OpenAI Agents SDK 构建，LLM 的 temperature 设为 0。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "section": "S3",
+   "num": 1,
+   "en": "Figure 1: Overview of the agentic brain MRI analysis pipeline. Only text objects are uploaded to the LLM server; images are kept local. Outputs from segmentation operations (lesion matching, volume extraction) are provided to the agent in an informative text.",
+   "zh": "图 1：Agentic 脑 MRI 分析流水线总览。只有文本对象上传到 LLM 服务器，图像保留在本地。分割操作（病灶匹配、体积提取）的输出以信息性文本的形式交给 Agent。"
+  },
+  {
+   "id": "S3.SS1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.1 Available Tools",
+   "zh": "3.1 可用工具"
+  },
+  {
+   "id": "S3.SS1.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Our toolset consists of 24 tools for the agent’s usage, spanning from specialized neural networks to Python libraries and custom helper functions: Preprocessing: SynthStrip [13] skull stripping; ANTsPy [2] registration (T1 co-registration; atlas registration to SRI24/MNI152); resampling. Segmentation: BraTS winner models (glioma, metastases, meningioma, pediatric) via BraTS Orchestrator [17]; SynthSeg [6] for 32 anatomical regions. Analysis: lesion enumeration (connected components); IoU-based longitudinal lesion matching (Panoptica [16]); lesion-wise sub-volume and geometry (bounding boxes/ centroids) extraction; morphological and textural feature extraction (PyRadiomics [31]); lesion localization (USCLobes atlas [14]). Utilities: registration verification by comparing image headers/metadata across scans and atlas templates; image loading; Retrieval Augmented Generation (RAG) for brain-region classes and labels, and RANO criteria (to reduce default input tokens by on-demand access); and visualization.",
+   "zh": "我们的工具集包含 24 个供 Agent 使用的工具，覆盖专用神经网络、Python 库与自定义辅助函数：预处理——SynthStrip [13] 颅骨剥离；ANTsPy [2] 配准（T1 共配准；配准到 SRI24/MNI152 图谱）；重采样。分割——通过 BraTS Orchestrator [17] 调用 BraTS 优胜模型（胶质瘤、转移瘤、脑膜瘤、儿童肿瘤）；SynthSeg [6] 分割 32 个解剖区域。分析——病灶枚举（连通域）；基于 IoU 的纵向病灶匹配（Panoptica [16]）；逐病灶子体积与几何（包围盒/质心）提取；形态学与纹理特征提取（PyRadiomics [31]）；病灶定位（USCLobes 图谱 [14]）。实用工具——通过比较多次扫描与图谱模板的图像头与元数据做配准校验；图像加载；面向脑区类别与标签、以及 RANO 标准的检索增强生成（RAG，按需取用以减少默认输入 token）；以及可视化。"
+  },
+  {
+   "id": "S3.SS1.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "There are two fundamental ’philosophies’ in tool design: bundling multiple operations into a single tool call to maximize reliability and reduce orchestration overhead, or exposing individual, atomic tools (e.g.,load-image) to let the agent decide what to run and when. We follow the latter, as it avoids redundant actions and unnecessary intermediate products, provides a more faithful stress test for agentic planning, and enables easier future integration of new tools.",
+   "zh": "工具设计有两种根本「哲学」：把多个操作打包进一次工具调用，以最大化可靠性、降低编排开销；或暴露独立的原子工具（如 load-image），让 Agent 自己决定何时运行什么。我们选择后者：它避免冗余动作与不必要的中间产物，为 agentic 规划提供更贴近真实的压力测试，也便于将来接入新工具。"
+  },
+  {
+   "id": "S3.SS1.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "A board-certified radiologist adapted the RANO criteria [32] for RAG by distilling them into a Markdown document focused on image-based rules, omitting corticosteroid dosages and clinical status.",
+   "zh": "一位具有执照的放射科医师为 RAG 改造了 RANO 标准 [32]：把标准提炼成聚焦影像学规则的 Markdown 文档，略去皮质类固醇剂量与临床状态。"
+  },
+  {
+   "id": "S3.SS2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.2 Agent Architectures",
+   "zh": "3.2 Agent 架构"
+  },
+  {
+   "id": "S3.SS2.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We investigate three variants of agent architectures. In the single-agent setting, one agent is responsible for both workflow planning and execution. This requires providing the agent with access to all tools, exposing every tool description to the LLM as input tokens. To reduce the burden on a monolithic agent and inject only task-relevant knowledge at each call, we also consider multi-agent setups with specialized experts for preprocessing, segmentation, and analysis. Coordination between these agents is implemented in two ways: (i) agents-as-tools and (ii) handoffs.",
+   "zh": "我们研究三种 Agent 架构变体。在单 Agent 设置中，一个 Agent 同时负责工作流规划与执行，这要求把所有工具的访问权交给它，也就意味着每次调用都把全部工具描述作为输入 token 暴露给 LLM。为减轻单体 Agent 的负担、每次调用只注入与任务相关的知识，我们还考虑由预处理、分割、分析专家组成的多 Agent 设置。Agent 之间的协调有两种实现方式：(i) agents-as-tools，(ii) handoffs。"
+  },
+  {
+   "id": "S3.SS2.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In agents-as-tools, agents are introduced as callable tools and explicitly dictate tasks to one another, introducing a slight hierarchy. Communication in this setup relies on well-formatted Request and Response schemes rather than free-text messaging. handoffs follows an implicit approach in which control is transferred by passing the full execution context and history to another agent, granting more autonomy to each agent. Figure 2 visualizes the agent dynamics.",
+   "zh": "在 agents-as-tools 中，Agent 被包装成可调用工具，彼此以显式方式下达任务，形成轻度的层级关系。这种设置的通信依赖格式良好的 Request 与 Response 方案，而非自由文本消息。handoffs 走隐式路线：通过把完整执行上下文与历史传给另一个 Agent 来转移控制权，给每个 Agent 更大自主权。图 2 展示了 Agent 动态。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "section": "S3",
+   "num": 2,
+   "en": "Figure 2: Different designs of multi-agent setup.",
+   "zh": "图 2：多 Agent 设置的不同设计。"
+  },
+  {
+   "id": "S3.SS2.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "While tools are naturally assigned based on their primary task space (e.g., segmentation tools to the segmentation agent), other allocations are more nuanced. Specifically, we assign registration-verification to the segmentation agent to enable the local evaluation of network-specific prerequisites. Placing this tool elsewhere would require sharing prerequisite knowledge across agents and increase costs due to extra inter-agent routing. The remaining utility tools are assigned to the analysis agent.",
+   "zh": "工具按其主要任务域自然分配（如分割工具交给分割 Agent），但另一些分配更微妙。具体来说，我们把 registration-verification（配准校验）交给分割 Agent，以便就地评估各网络特有的前置条件。若把它放在别处，就需要在多个 Agent 之间共享前置知识，并因额外的 Agent 间路由增加成本。其余实用工具分配给分析 Agent。"
+  },
+  {
+   "id": "S3.SS3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.3 Dataset",
+   "zh": "3.3 数据集"
+  },
+  {
+   "id": "S3.SS3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We construct a brain MRI VQA dataset to benchmark our agent architectures and LLMs. Each entry comprises a free-text question, an expected tool-call plan, and an expected keyword-value answer. For each of the three architectures, we define a corresponding ground-truth tool sequence that includes agent handoffs and requests.",
+   "zh": "我们构建一个脑 MRI VQA 数据集，用于基准评测 Agent 架构与 LLM。每条记录包含一个自由文本问题、一个期望的工具调用计划，以及一个期望的关键词—值答案。对三种架构，我们分别定义对应的真值工具序列，其中包含 Agent 的 handoff 与 request。"
+  },
+  {
+   "id": "S3.SS3.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We generate multiple QA pairs per patient and partition the dataset into two subtasks of increasing workflow complexity. Queries range from single-field outputs to detailed per-lesion analyses that require reporting up to 40 fields. (Task 1) Single-timepoint assessment: post-segmentation measurements (e.g., volumes, locations); 50 patients / 150 cases (51 preprocessing) / 769 queries. Avg. #actions: single 5.10; agents-as-tools/handoffs 7.63 (Task 2.1) Longitudinal response analysis: multi-timepoint extension of single-timepoint analysis (e.g., volume change, new lesions); 25 patients / 75 cases (21 preprocessing) / 809 queries. Avg. #actions: single 11.67; agents-as-tools/handoffs 13.11 (Task 2.2) RANO assessment: 30 patients / 30 cases / 30 queries.",
+   "zh": "我们为每位患者生成多组问答对，并把数据集划分为两个工作流复杂度递增的子任务。查询范围从单一字段输出，到需要报告多达 40 个字段的逐病灶详细分析。（任务 1）单时间点评估：分割后的测量（如体积、位置）；50 位患者 / 150 个病例（其中 51 个需要预处理）/ 769 条查询。平均动作数：单 Agent 5.10；agents-as-tools / handoffs 7.63。（任务 2.1）纵向反应分析：单时间点分析的多时间点扩展（如体积变化、新病灶）；25 位患者 / 75 个病例（21 个需要预处理）/ 809 条查询。平均动作数：单 Agent 11.67；agents-as-tools / handoffs 13.11。（任务 2.2）RANO 评估：30 位患者 / 30 个病例 / 30 条查询。"
+  },
+  {
+   "id": "S3.SS3.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Our imaging data is a multi-centric cohort comprising patients with pre-operative glioma (n=20) [4, 30, 5, 7], post-operative glioma (n=42) [8, 28], metastasis (n=24) [22, 25, 12], and meningioma (n=7) [18]. All include T1, T2, T1ce, and FLAIR scans. A subset (10, 35, 10, and 0, respectively) includes 2–3 timepoints for longitudinal analysis, comprising 30 patients from the LUMIERE [28] dataset with expert RANO ratings. We randomly sample 2 post-operative image sets to test the follow-up RANO assessment.",
+   "zh": "我们的影像数据是一个多中心队列，包括术前胶质瘤（n=20）[4, 30, 5, 7]、术后胶质瘤（n=42）[8, 28]、转移瘤（n=24）[22, 25, 12] 与脑膜瘤（n=7）[18]。全部包含 T1、T2、T1ce 与 FLAIR。其中一个子集（分别为 10、35、10、0 例）包含 2–3 个时间点用于纵向分析，其中 30 位来自 LUMIERE [28] 数据集的患者带有专家 RANO 评级。我们随机抽取 2 套术后影像用于测试随访 RANO 评估。"
+  },
+  {
+   "id": "S3.SS3.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "While most images are skull-stripped and preprocessed, 11 require registration to the SRI24 atlas. To test our preprocessing pipeline at full capacity, we add unprocessed in-house pre-operative glioma (n=8) and metastasis (n=4) cases from TUM University Hospital (research waiver obtained).",
+   "zh": "多数影像已完成颅骨剥离与预处理，另有 11 例需要配准到 SRI24 图谱。为满负荷测试预处理流水线，我们加入来自 TUM 大学医院未经处理的院内术前胶质瘤（n=8）与转移瘤（n=4）病例（已获研究豁免）。"
+  },
+  {
+   "id": "S3.SS4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3",
+   "en": "3.4 Evaluation",
+   "zh": "3.4 评估"
+  },
+  {
+   "id": "S3.SS4.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Evaluating agentic workflows remains an open challenge [34]. We judge performance along three dimensions: tool-call fidelity (precision, recall, number of erroneous tool calls), computational cost (input/output tokens), and response quality (query inclusion rate, accuracy).",
+   "zh": "评测 agentic 工作流仍是开放难题 [34]。我们从三个维度评判性能：工具调用保真度（精确率、召回率、错误工具调用数）、计算成本（输入/输出 token）、回答质量（查询纳入率、准确率）。"
+  },
+  {
+   "id": "S3.SS4.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Precision and recall for tool-call fidelity are measured as order-invariant metrics because valid workflows can differ in step order (e.g., retrieving the RANO criteria before or after segmentation is negligible). Number of errors captures missing/wrong preprocessing and segmentation steps that can affect the final response.",
+   "zh": "工具调用保真度的精确率与召回率按顺序无关的口径计算，因为合法的工作流可以有不同的步骤顺序（例如在分割前或分割后取用 RANO 标准几乎无差别）。错误数则捕捉漏掉或做错的预处理与分割步骤，这些会直接影响最终回答。"
+  },
+  {
+   "id": "S3.SS4.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We evaluate the agents’ unstructured free-text responses using a hybrid approach that combines an LLM judge (OpenAI GPT-5.5) with deterministic verification and human oversight. First, the LLM judge parses the free-text output into discrete key-value pairs based on ground-truth keys and computes an inclusion rate by counting the successfully extracted keys. The accuracy of the corresponding values is then verified via deterministic scripts. To account for the ambiguity of LLM-based evaluation, a human expert conducts a manual review of a fixed 30% of cases per run, assessing both query inclusion and value correctness.",
+   "zh": "我们用混合方式评估 Agent 的非结构化自由文本回答：LLM 评委（OpenAI GPT-5.5）+ 确定性核验 + 人工监督。首先，LLM 评委依据真值键把自由文本输出解析为离散的键值对，并统计成功抽取的键数以得到纳入率。随后，对应数值的准确性由确定性脚本核验。为抵消 LLM 评估的模糊性，一位人类专家对每次运行的固定 30% 病例做人工复核，同时评估查询纳入与数值正确性。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Results and Discussion",
+   "zh": "4 结果与讨论"
+  },
+  {
+   "id": "S4.p1",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Across all tasks, intent recognition remains high, with query inclusion rates approaching 1.0 (Tables 1 and 2). This shows that the models consistently understand user requests, plan workflows accurately, and deliver comprehensive reports. Human evaluation aligns with the LLM judge’s scores, further validating our methods. Performance drops slightly in Task 2, where longitudinal dependencies make outputs vulnerable to error propagation.",
+   "zh": "在全部任务上，意图识别保持在很高水平，查询纳入率接近 1.0（表 1 与表 2）。这说明模型能稳定理解用户请求、准确规划工作流并给出完整报告。人工评估与 LLM 评委的分数一致，进一步验证了我们的方法。任务 2 的性能略有下降，因为纵向依赖使输出更容易受误差传播影响。"
+  },
+  {
+   "id": "S4.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "The single framework demonstrates robust performance by handling the extensive context across the entire toolset. However, it is the most expensive architecture because it must ingest the full tool description for every API call. handoffs emerges as the practical compromise: it matches or exceeds the single baseline’s accuracy while maintaining lower input and output token costs.",
+   "zh": "single 框架表现稳健，能够处理覆盖整套工具的大量上下文。但它也是最贵的架构，因为每次 API 调用都必须摄入完整的工具描述。handoffs 成为实用的折中：它的准确率与 single 基线相当或更高，同时输入与输出 token 成本更低。"
+  },
+  {
+   "id": "S4.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "as-tools architecture underperforms across nearly all models, revealing a bottleneck in explicit agent communication. Agents apply unnecessary preprocessing steps (such as redundant skull-stripping), thereby altering the images and degrading downstream segmentation accuracy. Gemini 3.1 Pro, with this architecture, also suffers from incorrect segmentation tool choice, particularly for post-operative glioma cases, resulting in 21 segmentation errors in Task 2. The large drop in human-judged accuracy is attributed to the prominence of these faulty cases in the evaluated subset.",
+   "zh": "as-tools 架构在几乎所有模型上都表现更差，暴露出显式 Agent 通信的瓶颈。Agent 会执行不必要的预处理步骤（如重复的颅骨剥离），从而改变图像并降低下游分割精度。采用该架构的 Gemini 3.1 Pro 还会选错分割工具，尤其是术后胶质瘤病例，在任务 2 中造成 21 个分割错误。人工评分准确率的大幅下降，归因于这些错误病例在被评估子集中的占比。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "section": "S4",
+   "num": 1,
+   "en": "Table 1: Performance of different agent architectures and LLMs on single-timepoint volumetry (Task 1, 150 cases, 769 queries). Green cells highlight the best overall result in the task, and the bold text shows the best local performance for each LLM.",
+   "zh": "表 1：不同 Agent 架构与 LLM 在单时间点体积测量任务上的表现（任务 1，150 个病例，769 条查询）。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "section": "S4",
+   "num": 2,
+   "en": "Table 2: Performance of different agent architectures and LLMs on longitudinal response analysis without RANO (Task 2, 75 cases, 809 queries). Green cells highlight the best overall result in the task, and the bold text shows the best local performance for each LLM.",
+   "zh": "表 2：不同 Agent 架构与 LLM 在纵向反应分析（不含 RANO）上的表现（任务 2，75 个病例，809 条查询）。"
+  },
+  {
+   "id": "S4.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Output correctness is ultimately bounded by the underlying tools. For example, the top-performing GPT-5.4 handoffs setup achieves perfect tool-call fidelity (1.0 precision and recall) in 64 workflows, yet 17 of them fail to reach a 1.0 final response accuracy.",
+   "zh": "输出正确性最终受限于底层工具。例如，表现最好的 GPT-5.4 handoffs 设置在 64 个工作流中实现了完美的工具调用保真度（精确率与召回率均为 1.0），但其中 17 个仍未达到 1.0 的最终回答准确率。"
+  },
+  {
+   "id": "S4.p5",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "For the RANO assessment (Table 3), GPT 5.4 and Claude Sonnet 4.6 with a handoffs or single architecture achieve peak accuracy (0.867). These frameworks maintain a low false-negative rate, misclassifying only 2 out of 18 Progressive Disease (PD) cases. A common pitfall for all configurations occurs with a patient with zero tumor volume at two successive timepoints. The agents misinterpret the empty follow-up as a CR, whereas the LUMIERE ground truth denotes SD.",
+   "zh": "在 RANO 评估（表 3）中，采用 handoffs 或 single 架构的 GPT 5.4 与 Claude Sonnet 4.6 取得最高准确率（0.867）。这些框架保持了较低的假阴性率，18 例进展（PD）中只错判 2 例。所有配置共有的一个陷阱出现在「连续两个时间点肿瘤体积均为零」的患者上：Agent 把空的随访读成完全缓解（CR），而 LUMIERE 的真值标注为疾病稳定（SD）。"
+  },
+  {
+   "id": "T3",
+   "kind": "table",
+   "section": "S4",
+   "num": 3,
+   "en": "Table 3: RANO assessment accuracy of agent architectures and LLMs (30 cases). All cases are human-evaluated.",
+   "zh": "表 3：Agent 架构与 LLM 的 RANO 评估准确率（30 个病例）。全部病例均经人工评估。"
+  },
+  {
+   "id": "S4.p6",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Key behavioral discrepancies emerge between the models. Claude Sonnet 4.6 is more expensive across all tasks due to its distinct tokenizer and inherently verbose, \"chattier\" output style. While Claude excels at single-timepoint volumetry, it is outperformed by other LLMs in longitudinal analysis. However, it demonstrates stricter adherence to complex RANO guidelines than Gemini. Despite these trends, no LLM emerges as the definitive best across all architectures and tasks.",
+   "zh": "模型之间出现了明显的行为差异。Claude Sonnet 4.6 在全部任务上都更贵，原因在于其独特的分词器与天生冗长、「爱说话」的输出风格。Claude 在单时间点体积测量上出色，但在纵向分析中被其他 LLM 超越；不过它对复杂 RANO 指南的遵循比 Gemini 更严格。尽管有这些趋势，没有任何一个 LLM 在所有架构与任务上都是确定的最佳。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5 Conclusion",
+   "zh": "5 结论"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "As the adoption of LLMs in clinical settings becomes inevitable, we propose a training-free agentic framework that safely bridges the gap between 3D medical imaging and general-purpose foundation models. It offers robust workflow assistance to radiologists without exposing sensitive patient data to commercial servers, at a scalable cost of 5–20 cents per run, depending on API pricing.",
+   "zh": "随着 LLM 在临床环境中的采用变得不可避免，我们提出一个免训练的 agentic 框架，安全地弥合三维医学影像与通用基础模型之间的差距。它为放射科医师提供稳健的工作流辅助，且不把敏感患者数据暴露给商业服务器，成本按 API 定价为每次运行 5–20 美分。"
+  },
+  {
+   "id": "S5.p2",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Systematic benchmarking shows that our handoff-based multi-agent configuration achieves the highest overall performance and efficiency, with the single-agent baseline closely tailing it, while the agents-as-tools approach is subpar. These architectural trends hold true across all evaluated models, underscoring the LLM-agnostic robustness.",
+   "zh": "系统性的基准评测显示：基于 handoff 的多 Agent 配置取得最高的总体性能与效率，单 Agent 基线紧随其后，而 agents-as-tools 方案表现较差。这些架构趋势在所有被评测模型上都成立，凸显了与 LLM 无关的稳健性。"
+  },
+  {
+   "id": "S5.p3",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Our framework presents a few limitations. First, overall performance and latency, as well as the scope of supported workflows, are inherently constrained by the underlying tools. Second, this study focuses only on brain MRI, but the system’s modular design enables future extension into other domains and modalities. Finally, our pipeline does not yet support multi-tiered, cascaded decision systems, such as classifying pathologies before selecting disease-specific downstream tools, which remains an active area of research.",
+   "zh": "我们的框架存在几点局限。第一，总体性能与延迟、以及所支持工作流的范围，本质上受限于底层工具。第二，本研究只覆盖脑 MRI，但系统的模块化设计使其将来可扩展到其他领域与模态。第三，我们的流水线尚不支持多层级、级联的决策系统，例如先分类病理、再选择疾病专属下游工具——这仍是活跃的研究方向。"
+  },
+  {
+   "id": "S5.p4",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "We demonstrate the capabilities of agentic AI systems in real-world clinical workflows, establish a practical blueprint for deploying autonomous agents in medical imaging, and introduce a new VQA dataset to enable future research. The complete code repository and dataset are released in the provided link.",
+   "zh": "我们展示了 agentic AI 系统在真实临床工作流中的能力，为在医学影像中部署自主 Agent 建立了实践蓝图，并引入一个新的 VQA 数据集以支持后续研究。完整代码仓库与数据集已在上文链接中发布。"
+  },
+  {
+   "id": "S5.SS0.SSSx1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "Acknowledgements",
+   "zh": "致谢"
+  },
+  {
+   "id": "S5.SS0.SSSx1.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "This study was supported by the DFG, grant #504320104.",
+   "zh": "本研究由德意志研究联合会（DFG）资助，项目号 #504320104。"
+  },
+  {
+   "id": "S5.SS0.SSSx2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S5",
+   "en": "Disclosure of Interests",
+   "zh": "利益冲突声明"
+  },
+  {
+   "id": "S5.SS0.SSSx2.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "The authors declare no competing interests relevant to the content in this article.",
+   "zh": "作者声明不存在与本文内容相关的利益冲突。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "Agentic 脑 MRI 分析流水线总览：只有文本上云，影像留在本地",
+   "caption": "图 1：Agentic 脑 MRI 分析流水线总览。只有文本对象上传到 LLM 服务器，图像保留在本地。分割操作（病灶匹配、体积提取）的输出以信息性文本的形式交给 Agent。",
+   "image": "brain-mri-agents-assets/figure-01.webp",
+   "original": "brain-mri-agents-assets/figure-01.webp",
+   "labels": [
+    {
+     "en": "User Input · Text Prompt",
+     "zh": "用户输入：自然语言提示，例如「这位胶质瘤患者的治疗反应如何？」"
+    },
+    {
+     "en": "LLM Server · AGENT",
+     "zh": "LLM 服务器：只收到提示、工具调用计划与文本结果"
+    },
+    {
+     "en": "Abstraction Boundary (no images transferred)",
+     "zh": "抽象边界：图像不跨越这条线；跨线的只有文本与对象指针"
+    },
+    {
+     "en": "Tool Call Plan / Tool Output (Text, Pointers)",
+     "zh": "工具调用计划（文本）/ 工具输出（文本 + 指针）"
+    },
+    {
+     "en": "Local Execution Environment",
+     "zh": "本地执行环境：预处理（剥离、共配准、图谱配准、重采样）/ 分割 / 分析（病灶匹配、肿瘤体积、定位、PyRadiomics）/ RAG"
+    },
+    {
+     "en": "Output · Agent Answer + Tool Outputs (Saved)",
+     "zh": "输出：Agent 回答（如「肿瘤增大且有新病灶，Response: PD」）+ 保存下来的工具产物"
+    },
+    {
+     "en": "Brain MRI · Multiple timepoints",
+     "zh": "输入影像：多个时间点的脑 MRI"
+    }
+   ],
+   "read": [
+    "先看那条虚线：它是全文的合规前提，也是这套框架唯一无法被工具质量掩盖的设计承诺——影像不出本地，跨线的只有文字和文件指针。",
+    "再看中间四个方框：预处理、分割、分析、RAG 就是 24 个工具的四个任务域，后面的三种 Agent 架构只是在决定「谁在什么时候按哪个方框的按钮」。",
+    "最后看右上角的输出示例：Agent 的回答里既有自然语言判断（肿瘤增大、有新病灶），也有结构化结论（Response: PD）。这两部分在 §3.4 里是分开算分的。"
+   ],
+   "takeaway": "这张图定义了全篇的接口：输入是「提示 + 本地影像」，输出是「文本回答 + 本地保存的中间产物」。Agent 的能力上限由四个方框里的现成工具决定，它自己不做任何三维图像运算。",
+   "boundary": "图里没有画工具调用的失败路径，也没有画 token 成本；这两件事恰恰是表 1–3 里差异最大的部分。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "三种 Agent 架构：agents-as-tools、handoffs 与 single agent",
+   "caption": "图 2：多 Agent 设置的不同设计。",
+   "image": "brain-mri-agents-assets/figure-02.webp",
+   "original": "brain-mri-agents-assets/figure-02.webp",
+   "labels": [
+    {
+     "en": "Multi-agents (as tools) · send request / report back",
+     "zh": "多 Agent（作为工具）：分析 Agent 向下游发请求、下游回报，通信是结构化的 Request/Response"
+    },
+    {
+     "en": "Multi-agents (handoffs) · hand off everything",
+     "zh": "多 Agent（handoff）：把完整上下文与历史整体交出去，下游可直接与彼此交接"
+    },
+    {
+     "en": "Single agent",
+     "zh": "单 Agent：一个大脑接住所有工具，没有交接"
+    },
+    {
+     "en": "Analysis / Preprocessing / Segmentation",
+     "zh": "分析（入口）/ 预处理 / 分割三个专家"
+    }
+   ],
+   "read": [
+    "左图的关键是箭头方向：所有请求都经过分析 Agent 中转，下游之间只在「汇报」这一侧相连——这就是 as-tools 的层级。",
+    "中图的绿色双向箭头表示任何一方都能把控制权连同上下文一起交出去，包括预处理与分割之间直接交接；这是 handoffs 便宜的原因，也是它更容易在长任务里走偏的原因。",
+    "右图把前两种的复杂度对照出来：单 Agent 没有交接成本，但每次调用都要背着全部工具描述。"
+   ],
+   "takeaway": "三种架构的差别不在模型能力，而在「上下文怎么流、工具描述重复几次」。表 1–2 里 handoffs 的成本优势与 as-tools 的精度劣势都源于这张图。",
+   "boundary": "图只画了控制流，没有画失败回退；实际仓库里 handoffs 版把 check_if_registered 放在分割 Agent 上，这一点图上看不出来。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "title": "任务 1（单时间点体积测量）：三种架构 × 三个 LLM",
+   "caption": "表 1：不同 Agent 架构与 LLM 在单时间点体积测量任务上的表现（任务 1，150 个病例，769 条查询）。绿色单元标出该任务的最佳总体结果，粗体标出每个 LLM 的最佳本地表现。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "LLM",
+      "Agent 类型",
+      "预处理错误",
+      "分割错误",
+      "调用精确率",
+      "调用召回率",
+      "输入 token",
+      "输出 token",
+      "纳入率（LLM 评委）",
+      "准确率（LLM 评委）",
+      "纳入率（人工）",
+      "准确率（人工）"
+     ],
+     "rows": [
+      [
+       "Claude Sonnet 4.6",
+       "as-tools",
+       "17",
+       "2",
+       "0.923",
+       "0.989",
+       "30.0K",
+       "1.4K",
+       "0.993",
+       "0.932",
+       "1.0",
+       "0.891"
+      ],
+      [
+       "Claude Sonnet 4.6",
+       "handoffs",
+       "0",
+       "1",
+       "0.960",
+       "0.998",
+       "33.2K",
+       "1.2K",
+       "1.0",
+       "0.984",
+       "0.992",
+       "0.952"
+      ],
+      [
+       "Claude Sonnet 4.6",
+       "single",
+       "0",
+       "0",
+       "0.953",
+       "0.996",
+       "36.6K",
+       "975",
+       "1.0",
+       "0.977",
+       "0.967",
+       "0.943"
+      ],
+      [
+       "GPT 5.4",
+       "as-tools",
+       "0",
+       "0",
+       "0.990",
+       "0.999",
+       "17.7K",
+       "597",
+       "0.995",
+       "0.922",
+       "0.978",
+       "0.875"
+      ],
+      [
+       "GPT 5.4",
+       "handoffs",
+       "1",
+       "0",
+       "0.993",
+       "0.993",
+       "16.6K",
+       "435",
+       "0.991",
+       "0.956",
+       "1.0",
+       "0.958"
+      ],
+      [
+       "GPT 5.4",
+       "single",
+       "2",
+       "0",
+       "0.983",
+       "0.999",
+       "21.5K",
+       "391",
+       "0.997",
+       "0.943",
+       "1.0",
+       "0.958"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "as-tools",
+       "26",
+       "6",
+       "0.829",
+       "0.982",
+       "31.5K",
+       "1.1K",
+       "0.993",
+       "0.858",
+       "0.975",
+       "0.819"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "handoffs",
+       "1",
+       "0",
+       "0.963",
+       "0.998",
+       "30.1K",
+       "653",
+       "0.999",
+       "0.965",
+       "0.967",
+       "0.919"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "single",
+       "0",
+       "1",
+       "0.981",
+       "0.998",
+       "32.3K",
+       "540",
+       "1.0",
+       "0.956",
+       "0.967",
+       "0.920"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看人工准确率那一列：最好的一格是 GPT 5.4 handoffs / single 的 0.958，最差是 Gemini as-tools 的 0.819。同一模型换架构的落差（0.819 → 0.919）比换模型的落差还大。",
+    "再看错误数：as-tools 一栏的预处理错误高达 17 与 26，而 handoffs / single 多为 0–2。这不是模型不会选工具，而是显式通信把「要不要再剥一次颅骨」这类判断反复传递。",
+    "最后看 token：GPT 5.4 as-tools 的输入 token 反而最低（17.7K），因为编排器只看到三个「Agent 工具」而不是 22 个原子工具；但它省下的 token 没有换来准确率。"
+   ],
+   "takeaway": "在同一任务上，架构带来的差异不小于模型选择带来的差异；工具调用保真度高（0.98 以上）也不等于回答正确（人工准确率 0.82–0.96）。",
+   "note": "表中「错误」只统计预处理与分割两类，分析类工具的错误不计入；「纳入率」是查询里被回答到的要点比例，与正确性无关，因此 0.99 以上的纳入率并不说明读对了数。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "title": "任务 2（不含 RANO 的纵向反应分析）：错误向分割集中",
+   "caption": "表 2：不同 Agent 架构与 LLM 在纵向反应分析（不含 RANO）上的表现（任务 2，75 个病例，809 条查询）。绿色单元标出该任务的最佳总体结果，粗体标出每个 LLM 的最佳本地表现。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "LLM",
+      "Agent 类型",
+      "预处理错误",
+      "分割错误",
+      "调用精确率",
+      "调用召回率",
+      "输入 token",
+      "输出 token",
+      "纳入率（LLM 评委）",
+      "准确率（LLM 评委）",
+      "纳入率（人工）",
+      "准确率（人工）"
+     ],
+     "rows": [
+      [
+       "Claude Sonnet 4.6",
+       "as-tools",
+       "3",
+       "14",
+       "0.837",
+       "0.980",
+       "58.0K",
+       "3.5K",
+       "1.0",
+       "0.859",
+       "0.943",
+       "0.776"
+      ],
+      [
+       "Claude Sonnet 4.6",
+       "handoffs",
+       "0",
+       "0",
+       "0.966",
+       "0.987",
+       "49.7K",
+       "2.5K",
+       "0.986",
+       "0.907",
+       "0.961",
+       "0.891"
+      ],
+      [
+       "Claude Sonnet 4.6",
+       "single",
+       "2",
+       "0",
+       "0.990",
+       "0.998",
+       "56.9K",
+       "2.3K",
+       "0.990",
+       "0.886",
+       "0.955",
+       "0.878"
+      ],
+      [
+       "GPT 5.4",
+       "as-tools",
+       "3",
+       "5",
+       "0.993",
+       "0.985",
+       "27.0K",
+       "1.6K",
+       "1.0",
+       "0.889",
+       "0.963",
+       "0.896"
+      ],
+      [
+       "GPT 5.4",
+       "handoffs",
+       "0",
+       "0",
+       "0.993",
+       "0.985",
+       "26.0K",
+       "1.2K",
+       "0.986",
+       "0.925",
+       "0.970",
+       "0.913"
+      ],
+      [
+       "GPT 5.4",
+       "single",
+       "0",
+       "0",
+       "0.998",
+       "0.979",
+       "30.9K",
+       "1.1K",
+       "0.970",
+       "0.909",
+       "0.963",
+       "0.874"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "as-tools",
+       "34",
+       "21",
+       "0.814",
+       "0.969",
+       "45.9K",
+       "2.2K",
+       "0.998",
+       "0.812",
+       "0.935",
+       "0.737"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "handoffs",
+       "8",
+       "0",
+       "0.953",
+       "0.983",
+       "44.7K",
+       "1.5K",
+       "0.986",
+       "0.914",
+       "0.977",
+       "0.887"
+      ],
+      [
+       "Gemini 3.1 Pro",
+       "single",
+       "2",
+       "0",
+       "0.988",
+       "0.996",
+       "45.1K",
+       "1.4K",
+       "0.999",
+       "0.924",
+       "0.976",
+       "0.908"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "把表 2 与表 1 对齐看：所有数字都往下掉了一点，但 as-tools 掉得最多（人工准确率 0.819 → 0.737、0.875 → 0.896 这种不一致说明它本来就在抖）。",
+    "错误结构变了：任务 1 里 as-tools 主要错在预处理，任务 2 里 Gemini as-tools 的分割错误升到 21、Claude as-tools 升到 14。作者的解释是术后胶质瘤病例需要选对分割器，而显式通信把「用哪个分割器」的知识在 Agent 之间传丢了。",
+    "token 一栏翻倍（GPT 5.4 handoffs 从 16.6K 到 26.0K 输入），这符合任务本身要做多时间点比较；但 handoffs 仍然是三个架构里最省的。"
+   ],
+   "takeaway": "长任务放大了架构缺陷：as-tools 的误差不是均匀增加，而是集中到最容易传染的分割环节。",
+   "note": "本表标题写「不含 RANO」，即这 75 个病例只做体积与病灶变化分析，不含疗效分级；RANO 单独见表 3。"
+  },
+  {
+   "id": "T3",
+   "num": 3,
+   "title": "任务 2.2：RANO 疗效评估的准确率（30 例，全部人工评定）",
+   "caption": "表 3：Agent 架构与 LLM 的 RANO 评估准确率（30 个病例）。全部病例均经人工评估。",
+   "grids": [
+    {
+     "title": "准确率",
+     "headers": [
+      "指标",
+      "Claude · as-tools",
+      "Claude · handoffs",
+      "Claude · single",
+      "GPT 5.4 · as-tools",
+      "GPT 5.4 · handoffs",
+      "GPT 5.4 · single",
+      "Gemini · as-tools",
+      "Gemini · handoffs",
+      "Gemini · single"
+     ],
+     "rows": [
+      [
+       "准确率",
+       "0.733",
+       "0.867",
+       "0.833",
+       "0.767",
+       "0.867",
+       "0.867",
+       "0.7",
+       "0.767",
+       "0.8"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先做除法：30 例里一格是 0.0333。0.867 与 0.833 的差别就是 1 个病例，0.867 与 0.767 的差别是 3 个病例。这张表不能用来说明模型之间的稳定优劣。",
+    "看两端：最高 0.867（Claude handoffs、GPT handoffs、GPT single），最低 0.7（Gemini as-tools）——正好 5 例。RANO 的类别只有 CR/PR/SD/PD 四档，5 例错分就足以改变结论方向。",
+    "表里没有给混淆矩阵，只有一句正文：18 例 PD 中错判 2 例，且所有配置都把「连续两个时间点体积为零」误读成 CR（真值为 SD）。这是唯一可核验的失败模式。"
+   ],
+   "takeaway": "RANO 是全文唯一直接对应临床决策的指标，但样本只有 30 例、且真值来自单一数据集（LUMIERE）的专家评级，因此它更适合当作「能不能跑通」的证据，而不是「判得准不准」的证据。",
+   "note": "原文未报告 RANO 的置信区间、也未做逐类混淆矩阵；「全部人工评定」意味着这一列没有 LLM 评委参与。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "en": "M. Almansoori, K. Kumar, and H. Cholakkal (2025) MedAgentSim: self-evolving multi-agent simulations for realistic clinical interactions. In MICCAI, pp. 362–372.",
+   "zhTitle": "MedAgentSim：用于真实临床交互的自演化多智能体仿真"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "en": "B. B. Avants, N. J. Tustison, G. Song, P. A. Cook, A. Klein, and J. C. Gee (2011) A reproducible evaluation of ants similarity metric performance in brain image registration. NeuroImage 54 (3), pp. 2033–2044.",
+   "zhTitle": "ANTs 相似性度量性能的可复现评测"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "en": "F. Bai, Y. Du, T. Huang, M. Q. Meng, and B. Zhao (2024) M3d: advancing 3d medical image analysis with multi-modal large language models. arXiv:2404.00578.",
+   "zhTitle": "M3D：用多模态大语言模型推进三维医学图像分析"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "en": "U. Baid, S. Ghodasara, S. Mohan, M. Bilello, E. Calabrese, E. Colak, et al. (2021) The rsna-asnr-miccai brats 2021 benchmark on brain tumor segmentation and radiogenomic classification. arXiv:2107.02314.",
+   "zhTitle": "RSNA-ASNR-MICCAI BraTS 2021 脑肿瘤分割与影像基因组学分类基准"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "en": "S. Bakas, C. Sako, H. Akbari, M. Bilello, A. Sotiras, G. Shukla, et al. (2022) The university of pennsylvania glioblastoma (upenn-gbm) cohort: advanced mri, clinical, genomics, & radiomics. Scientific data 9 (1), pp. 453.",
+   "zhTitle": "宾夕法尼亚大学胶质母细胞瘤（UPenn-GBM）队列：高级 MRI、临床、基因组学与影像组学"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "en": "B. Billot, D. N. Greve, O. Puonti, A. Thielscher, K. Van Leemput, B. Fischl, et al. (2023) SynthSeg: segmentation of brain mri scans of any contrast and resolution without retraining. Medical image analysis 86, pp. 102789.",
+   "zhTitle": "SynthSeg：无需再训练即可分割任意对比度与分辨率的脑 MRI"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "en": "E. Calabrese, J. E. Villanueva-Meyer, J. D. Rudie, A. M. Rauschecker, U. Baid, S. Bakas, et al. (2022) The university of california san francisco preoperative diffuse glioma mri dataset. Radiology: Artificial Intelligence 4 (6), pp. e220058.",
+   "zhTitle": "加州大学旧金山分校术前弥漫性胶质瘤 MRI 数据集"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "en": "M. C. de Verdier, R. Saluja, L. Gagnon, D. LaBella, U. Baid, N. H. Tahon, et al. (2024) The 2024 brain tumor segmentation (brats) challenge: glioma segmentation on post-treatment mri. arXiv:2405.18368.",
+   "zhTitle": "2024 年脑肿瘤分割（BraTS）挑战赛：治疗后 MRI 上的胶质瘤分割"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "en": "A. C. Erdur, D. Rusche, D. Scholz, J. Kiechle, S. Fischer, O. Llorian-Salvador, et al. (2025) Deep learning for autosegmentation for radiotherapy treatment planning: state-of-the-art and novel perspectives. Strahlentherapie und Onkologie 201 (3), pp. 236–254.",
+   "zhTitle": "深度学习在放疗计划自动分割中的应用：现状与新颖视角"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "en": "A. V. Eriksen, S. Möller, and J. Ryg (2024) Use of gpt-4 to diagnose complex clinical cases. Vol. 1, Massachusetts Medical Society.",
+   "zhTitle": "使用 GPT-4 诊断复杂临床病例"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "en": "A. Fallahpour, J. Ma, A. Munim, H. Lyu, and B. Wang (2025) Medrax: medical reasoning agent for chest x-ray. arXiv:2502.02673.",
+   "zhTitle": "MedRAX：面向胸片的医学推理 Agent"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "en": "D. Flouri, C. Papanikas, G. C. Manikis, E. Ioannou, G. Karaoli, E. Papageorgiou, et al. (2025) A longitudinal mri dataset of brain metastases with tumor segmentations, clinical & radiomic data. Scientific Data 12 (1), pp. 1828.",
+   "zhTitle": "一个带肿瘤分割、临床与影像组学数据的脑转移瘤纵向 MRI 数据集"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "en": "A. Hoopes, J. S. Mora, A. V. Dalca, B. Fischl, and M. Hoffmann (2022) SynthStrip: skull-stripping for any brain image. NeuroImage 260, pp. 119474.",
+   "zhTitle": "SynthStrip：适用于任意脑影像的颅骨剥离"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "en": "A. A. Joshi, S. Choi, Y. Liu, M. Chong, G. Sonkar, J. Gonzalez-Martinez, et al. (2022) A hybrid high-resolution anatomical mri atlas with sub-parcellation of cortical gyri using resting fmri. Journal of neuroscience methods 374, pp. 109566.",
+   "zhTitle": "一个利用静息态 fMRI 对皮层脑回做子分区的高分辨率混合解剖 MRI 图谱"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "en": "C. J. Kelly, A. Karthikesalingam, M. Suleyman, G. Corrado, and D. King (2019) Key challenges for delivering clinical impact with artificial intelligence. BMC medicine 17 (1), pp. 195.",
+   "zhTitle": "以人工智能交付临床影响的关键挑战"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "en": "F. Kofler, H. Möller, J. A. Buchner, E. de la Rosa, I. Ezhov, M. Rosier, et al. (2023) Panoptica – instance-wise evaluation of 3d semantic and instance segmentation maps. External Links: 2312.02608",
+   "zhTitle": "Panoptica：三维语义与实例分割图的实例级评估"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "en": "F. Kofler, M. Rosier, M. Astaraki, U. Baid, H. Möller, et al. (2025) BraTS orchestrator : democratizing and disseminating state-of-the-art brain tumor image analysis. External Links: 2506.13807, Link",
+   "zhTitle": "BraTS Orchestrator：脑肿瘤图像分析的民主化与传播"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "en": "D. LaBella, M. Adewole, M. Alonso-Basanta, T. Altes, S. M. Anwar, U. Baid, et al. (2023) The asnr-miccai brain tumor segmentation (brats) challenge 2023: intracranial meningioma. arXiv:2305.07642.",
+   "zhTitle": "ASNR-MICCAI 脑肿瘤分割（BraTS）2023 挑战赛：颅内脑膜瘤"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "en": "C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, et al. (2023) Llava-med: training a large language-and-vision assistant for biomedicine in one day. NeurIPS 36, pp. 28541–28564.",
+   "zhTitle": "LLaVA-Med：一天内训练面向生物医学的大语言—视觉助手"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "en": "S. Li, J. Xu, T. Bao, Y. Liu, Y. Liu, Y. Liu, et al. (2025) A co-evolving agentic ai system for medical imaging analysis. arXiv:2509.20279.",
+   "zhTitle": "一个用于医学图像分析的协同演化 agentic AI 系统"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "en": "F. Liu, J. J. Yoo, and F. Khalvati (2025) A comparison and evaluation of fine-tuned convolutional neural networks to large language models for image classification and segmentation of brain tumors on mri. arXiv:2509.10683.",
+   "zhTitle": "微调卷积神经网络与大语言模型在脑 MRI 肿瘤分类与分割上的比较与评估"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "en": "A. W. Moawad, A. Janas, U. Baid, D. Ramakrishnan, R. Saluja, N. Ashraf, et al. (2024) The brain tumor segmentation-metastases (brats-mets) challenge 2023: brain metastasis segmentation on pre-treatment mri. arxiv, pp. arXiv–2306.",
+   "zhTitle": "脑肿瘤分割—转移瘤（BraTS-Mets）2023 挑战赛：治疗前 MRI 上的脑转移瘤分割"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "en": "M. Moor, Q. Huang, S. Wu, M. Yasunaga, Y. Dalmia, J. Leskovec, et al. (2023) Med-flamingo: a multimodal medical few-shot learner. In Machine learning for health (ML4H), pp. 353–367.",
+   "zhTitle": "Med-Flamingo：一个多模态医学少样本学习器"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "en": "Z. Peng, C. Wang, S. Liu, Z. Liang, Z. Ye, M. Ju, et al. (2025) OmniBrainBench: a comprehensive multimodal benchmark for brain imaging analysis across multi-stage clinical tasks. arXiv:2511.00846.",
+   "zhTitle": "OmniBrainBench：跨多阶段临床任务的脑影像分析综合多模态基准"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "en": "J. D. Rudie, R. Saluja, D. A. Weiss, P. Nedelec, E. Calabrese, J. B. Colby, et al. (2024) The university of california san francisco brain metastases stereotactic radiosurgery (ucsf-bmsr) mri dataset. Radiology: Artificial Intelligence 6 (2), pp. e230126.",
+   "zhTitle": "加州大学旧金山分校脑转移瘤立体定向放射外科（UCSF-BMSR）MRI 数据集"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "en": "M. Safari, S. Wang, M. Hu, Z. Eidex, Q. Li, and X. Yang (2025) Performance of gpt-5 in brain tumor mri reasoning. arXiv:2508.10865.",
+   "zhTitle": "GPT-5 在脑肿瘤 MRI 推理上的表现"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "en": "T. Schick, J. Dwivedi-Yu, R. Dessì, R. Raileanu, M. Lomeli, E. Hambro, et al. (2023) Toolformer: language models can teach themselves to use tools. NeurIPS 36, pp. 68539–68551.",
+   "zhTitle": "Toolformer：语言模型可以自学使用工具"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "en": "Y. Suter, U. Knecht, W. Valenzuela, M. Notter, E. Hewer, P. Schucht, et al. (2022) The lumiere dataset: longitudinal glioblastoma mri with expert rano evaluation. Scientific data 9 (1), pp. 768.",
+   "zhTitle": "LUMIERE 数据集：带专家 RANO 评估的纵向胶质母细胞瘤 MRI"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "en": "A. J. Thirunavukarasu, D. S. J. Ting, K. Elangovan, L. Gutierrez, T. F. Tan, and D. S. W. Ting (2023) Large language models in medicine. Nature medicine 29 (8), pp. 1930–1940.",
+   "zhTitle": "大语言模型在医学中的应用"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "en": "S. R. van der Voort, F. Incekara, M. M. Wijnenga, G. Kapsas, R. Gahrmann, J. W. Schouten, et al. (2021) The erasmus glioma database (egd): structural mri scans, who 2016 subtypes, and segmentations of 774 patients with glioma. Data in brief 37, pp. 107191.",
+   "zhTitle": "Erasmus 胶质瘤数据库（EGD）：774 位胶质瘤患者的结构 MRI、WHO 2016 亚型与分割"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "en": "J. J. Van Griethuysen, A. Fedorov, C. Parmar, A. Hosny, N. Aucoin, V. Narayan, et al. (2017) Computational radiomics system to decode the radiographic phenotype. Cancer research 77 (21), pp. e104–e107.",
+   "zhTitle": "解码影像表型的计算影像组学系统"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "en": "P. Y. Wen, M. Van Den Bent, G. Youssef, T. F. Cloughesy, B. M. Ellingson, and M. o. Weller (2023) RANO 2.0: update to the response assessment in neuro-oncology criteria for high-and low-grade gliomas in adults. Journal of Clinical Oncology 41 (33), pp. 5187–5199.",
+   "zhTitle": "RANO 2.0：成人高级别与低级别胶质瘤神经肿瘤疗效评估标准的更新"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "en": "Y. Xin, G. C. Ates, K. Gong, and W. Shao (2025) Med3dvlm: an efficient vision-language model for 3d medical image analysis. IEEE Journal of Biomedical and Health Informatics.",
+   "zhTitle": "Med3DVLM：一个高效的三维医学图像分析视觉语言模型"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "en": "A. Yehudai, L. Eden, A. Li, G. Uziel, Y. Zhao, R. Bar-Haim, et al. (2025) Survey on evaluation of llm-based agents. arXiv:2503.16416.",
+   "zhTitle": "基于 LLM 的 Agent 评测综述"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话：把「会不会用工具」和「工具准不准」分开量",
+   "text": "摘要里最实的半句是「无需训练或微调就能完成高难度神经放射任务」。它成立的前提是工具本身够好：全文三个评测维度（工具调用保真度、成本、回答质量）里，只有第一维是 Agent 的功劳，第三维的上限由现成分割器决定。§4 第 4 段那个数字（64 个工作流工具调用完美，17 个仍答错）就是这条边界的量化。"
+  },
+  {
+   "after": "keywords.p1",
+   "title": "原文关键词有个拼写错误",
+   "text": "arXiv v2 的关键词写作 “Agentic Sytems”，应为 “Systems”。本页照录并在译文中标出，避免读者以为是自己看错；这也说明这篇是会议模板投稿、未经语言润色。"
+  },
+  {
+   "after": "S3.SS1.p1",
+   "title": "「24 个工具」是论文的说法，仓库里能点到的更多",
+   "text": "只读核对 2026-09-29 的 `main` 分支：`tools/` 与 `util/data_types.py` 里带 `@function_tool` 的函数共 30 个（分割 6、体积与病灶 9、配准 4、匹配 2、放射组学 2、规划 2、缺失模态 1、颅骨剥离 1、可视化 1、图像加载与词表 2）。但 `agent_zoo/single_agent.py` 实际注册给单 Agent 的是 22 个，`planning.py` 的两个（`find_ctv_mets_postop`、`is_tumor_touching_dura`）和可视化、缺失模态都没有进工具列表。论文说 24，仓库点得出 30 但只挂 22——三处口径都不是同一个数。"
+  },
+  {
+   "after": "S3.SS2.p3",
+   "title": "registration-verification 归谁：论文与代码的差异",
+   "text": "论文说把配准校验交给分割 Agent。代码里 `agent_zoo/single_agent.py` 用 `check_if_registered`，`multi_agent_handoffs.py` 的分割 Agent 也带这个工具，但预处理 Agent 的 `tools` 列表里它被注释掉了（`# check_if_registered`），而预处理 Agent 的系统提示里仍写着「使用 check_if_registered 工具控制……」。这是提示词与工具集不一致的直接证据，也是 handoffs 版预处理环节报错的可能来源。"
+  },
+  {
+   "after": "S3.SS3.p2",
+   "title": "三个数字不能被并读：患者、病例、查询",
+   "text": "任务 1 是 50 位患者 / 150 个病例 / 769 条查询；任务 2.1 是 25 位 / 75 个 / 809 条。病例数大于患者数，是因为同一患者的不同时间点或不同模态组合各算一个 case；查询数又远大于病例数，因为每位患者被生成了多组问答。所以「769 条查询」不等于「769 次独立实验」，同一次运行会回答同一患者的多条查询。"
+  },
+  {
+   "after": "S3.SS4.p3",
+   "title": "「确定性核验」到底确定在哪",
+   "text": "代码 `util/weave_utils.py` 里确实有一套不走 LLM 的数值比对：单位换算表（cm³ ↔ mm³）、坐标容差 5 mm、类别正确性判定，以及模糊匹配题目要点。但 LLM 评委的系统提示明确允许数值有 ±10% 的误差（计数类除外），并把「题目未问但答了」的要点记作幻觉。换句话说：**抽取题目要点靠 LLM，比对数值靠脚本，而脚本的容差是提示词里写定的**。人工只复核每次运行固定 30% 的病例。"
+  },
+  {
+   "after": "T1",
+   "title": "为什么 as-tools 的输入 token 反而最低",
+   "text": "单 Agent 每次调用都要把 22 个工具的描述塞进上下文，所以 Claude 单 Agent 的输入是 36.6K；as-tools 的编排器只看到三个「专家 Agent」工具，输入降到 30.0K，GPT 5.4 更是降到 17.7K。但省下的 token 换来的是更差的准确率：同一个模型从 as-tools 换到 handoffs，人工准确率从 0.875 升到 0.958。这是全文唯一一处「更省更差」被完整量化的地方。"
+  },
+  {
+   "after": "T2",
+   "title": "长任务里 as-tools 的错误集中在分割",
+   "text": "Gemini 3.1 Pro 的 as-tools 在任务 2 里有 21 个分割错误、任务 1 里只有 6 个；Claude 在任务 2 里有 14 个、任务 1 里只有 2 个。作者的解释是术后胶质瘤需要选对分割器（术后用 BraTS 2024 的 post-treatment 模型），而 as-tools 的 Request/Response 通信丢掉了这层前置知识。这与代码一致：术后分割器 `segment_glioma_postop` 的前置条件是 MNI152、术前是 SRI24，选错空间就会静默得到坏结果。"
+  },
+  {
+   "after": "T3",
+   "title": "30 例的表格，一格只有 3.3 个百分点",
+   "text": "RANO 表是全文最容易被过度解读的一张：30 个病例、9 个配置，准确率从 0.7 到 0.867。1 例 = 0.0333，所以「handoffs 比 as-tools 好」在 Claude 上只是 4 例之差。原文没有给置信区间、没有做配对检验，也没有给四类（CR/PR/SD/PD）的混淆矩阵，因此它只能支持「能跑通」的结论。"
+  },
+  {
+   "after": "S4.p4",
+   "title": "工具保真度与答案正确性被明确解耦",
+   "text": "「64 个工作流工具调用完美，其中 17 个仍答错」是全文最重要的一句话，也是把它接到质检 Agent 上时最该借的度量方式：分开报告「流程对不对」与「数值对不对」。我们关心的 k 空间留出残差恰好落在第二类——工具调用全对、数值全错，正是重建质检最危险的失效模式。"
+  },
+  {
+   "after": "S4.p6",
+   "title": "模型名是时点服务名，复现要打折扣",
+   "text": "GPT-5.4、Gemini 3.1 Pro、Claude Sonnet 4.6、评委 GPT-5.5 都是 2026 年中的服务名，通过 OpenAI 兼容接口调用；temperature 设为 0，但仓库里没有固定 seed，也没有记录服务端的模型快照。换时间复现时，同一串数字无法保证重现——这是所有闭源 LLM 评测的共同问题，不是本文独有的缺陷。"
+  },
+  {
+   "after": "S5.p3",
+   "title": "论文自认的三条局限，加上我们关心的第四条",
+   "text": "作者自认：① 性能与延迟受限于底层工具；② 只做脑 MRI；③ 不支持「先分类病理、再选疾病工具」的级联决策。对我们的线路还要补一条：**它完全不碰重建**。输入是已经重建好的 NIfTI，k 空间从未出现，因此它无法判断「这个体积是在什么重建质量下算出来的」——这正是物理可验证质检要补的位置。"
+  },
+  {
+   "after": "S5.SS0.SSSx1.p1",
+   "title": "数据可得性：基准在仓库，影像要自己下",
+   "text": "仓库 `dataset/` 里有 `task2_cases.json`（311 KB）与 `task3_cases.json`（490 KB），即查询、期望工具计划与期望答案；影像不在仓库里。`dataset/README.md` 明确写 TUM 院内患者因隐私被剔除，其余影像需从 BraTS、LUMIERE、UCSF、Proteas 等原始来源自行下载，并按给定目录结构放置。所以「发布基准数据集」发布的是问答标注与目录约定，不是影像本身。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "agentic 工作流",
+    "让语言模型只做规划与调度、把真正的三维运算交给本地确定性工具的流水线。本文的关键承诺是「影像不出本地」，跨网络的只有文本与文件指针。"
+   ],
+   [
+    "工具调用保真度（tool-call fidelity）",
+    "把 Agent 实际执行的工具序列与真值序列按集合比较得到的精确率与召回率，顺序无关；另外单独统计预处理与分割的「错误数」。"
+   ],
+   [
+    "agents-as-tools",
+    "把每个专家 Agent 包装成一个可调用工具，由编排器显式发 Request、收 Response。层级明确但消息要在 Agent 之间往返。"
+   ],
+   [
+    "handoffs",
+    "把完整执行上下文与历史整体交给下一个 Agent 的控制权转移方式。没有显式消息，成本更低，但下游必须自己知道前置条件。"
+   ],
+   [
+    "查询纳入率（inclusion rate）",
+    "回答里覆盖到的「题目要点」占全部要点的比例，只算有没有提到，不算数值对不对——所以它常接近 1.0。"
+   ],
+   [
+    "RANO",
+    "神经肿瘤疗效评估标准，按影像把疗效分为完全缓解（CR）、部分缓解（PR）、疾病稳定（SD）、进展（PD）四档。本文用一位放射科医师改写过的影像版规则做 RAG。"
+   ],
+   [
+    "BraTS Orchestrator",
+    "把 BraTS 各年度优胜分割模型打包成统一接口的库（`brats` Python 包）。本文的六个分割工具都由它调用，前置条件（是否剥离颅骨、配准到 SRI24 还是 MNI152）由各模型固定。"
+   ],
+   [
+    "确定性核验",
+    "不经过 LLM、用代码做单位换算与数值比对的环节。本文的脚本允许 ±10% 的数值误差，坐标容差 5 mm。"
+   ],
+   [
+    "Task 1 / Task 2.1 / Task 2.2",
+    "三级任务：单时间点体积测量（769 条查询）、纵向体积与病灶变化（809 条）、RANO 分级（30 条）。"
+   ]
+  ],
+  "derivation": {
+   "latex": "\\mathrm{Incl.}=\\frac{|K_{\\mathrm{ans}}\\cap K_{\\mathrm{gt}}|}{|K_{\\mathrm{gt}}|},\\qquad \\mathrm{Acc}=\\frac{|\\{(k,v)\\in K_{\\mathrm{ans}}: v\\approx v_{\\mathrm{gt}}(k)\\}|}{|K_{\\mathrm{gt}}|}",
+   "steps": [
+    "$K_{\\mathrm{gt}}$ 是这条查询的真值要点集合（一个要点 = 一个测量，例如「时间点 0 的病灶 1 肿瘤核心体积」）。",
+    "$K_{\\mathrm{ans}}$ 是 LLM 评委从自由文本回答里解析出的要点集合；纳入率只看两个集合的交集大小，不检查数值。",
+    "准确率在纳入的基础上再要求数值匹配：三个图表里的 Acc 就是这样算的，数值容差由脚本判定（±10%，计数类除外）。",
+    "所以「纳入率 0.99、准确率 0.86」不是矛盾，而是两件事：题目都答到了，但六分之一的数字不对。"
+   ],
+   "caution": "这张公式卡是本站按原文 §3.4 的文字与仓库 `util/weave_utils.py` 的判分逻辑重排的，原文没有编号公式。原文只说「依据真值键解析成键值对、统计纳入率，再由确定性脚本核验数值」，没有写出这个分式；容差 10% 与坐标 5 mm 来自代码里的评委提示词与比对函数，不是论文正文。"
+  }
+ }
+}

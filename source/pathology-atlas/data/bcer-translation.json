@@ -1,0 +1,1087 @@
+{
+ "meta": {
+  "title": "BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery",
+  "titleZh": "BCER Agent：靠编译、产物绑定与有界局部回退实现可靠的长程 MRI 工作流",
+  "subtitleZh": "BCER Agent: Reliable Long-Horizon MRI Workflow Execution via Compilation, Artifact Binding, and Bounded Local Recovery",
+  "arxiv": "2605.29163",
+  "doi": "10.1007/978-3-032-38062-3_5",
+  "arxivDate": "2026-05-27",
+  "pages": 11,
+  "venue": "MICCAI 2026（Springer LNCS，Part II，第 46–55 页；DOI 10.1007/978-3-032-38062-3_5 已核实）",
+  "affiliation": "UCLA（加州大学洛杉矶分校）/ Cedars-Sinai 生物医学影像研究所 / Max Delbrück 中心柏林超高频设施 / 清华大学",
+  "license": "arXiv 非独占分发许可（nonexclusive-distrib 1.0）；正式版版权归 Springer；代码仓库 MIT",
+  "authors": [
+   {
+    "name": "Ziyang Long",
+    "zh": "Ziyang Long"
+   },
+   {
+    "name": "Xinqi Li",
+    "zh": "Xinqi Li"
+   },
+   {
+    "name": "Junzhou Chen",
+    "zh": "Junzhou Chen"
+   },
+   {
+    "name": "Yifan Gao",
+    "zh": "Yifan Gao"
+   },
+   {
+    "name": "Debiao Li",
+    "zh": "Debiao Li"
+   },
+   {
+    "name": "Hsin-Jung Yang",
+    "zh": "Hsin-Jung Yang"
+   }
+  ],
+  "links": [
+   {
+    "label": "arXiv 摘要页（v1）",
+    "href": "https://arxiv.org/abs/2605.29163"
+   },
+   {
+    "label": "arXiv PDF（v1）",
+    "href": "https://arxiv.org/pdf/2605.29163"
+   },
+   {
+    "label": "arXiv 源码包（LaTeX + 原始图）",
+    "href": "https://arxiv.org/e-print/2605.29163"
+   },
+   {
+    "label": "Springer 正式版（DOI）",
+    "href": "https://doi.org/10.1007/978-3-032-38062-3_5"
+   },
+   {
+    "label": "作者代码与基准仓库（MIT）",
+    "href": "https://github.com/Albertlongzi/BCER"
+   },
+   {
+    "label": "arXiv 非独占许可",
+    "href": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   }
+  ],
+  "provenance": "来源与版本：arXiv:2605.29163v1（2026-05-27 提交，11 页正文含 3 图 2 表 1 个编号公式、26 条参考文献），以及同版本 arXiv 源码包（main.tex、references.bib、figures/ 三张原始位图）。正式出版信息经 Crossref 核实：DOI 10.1007/978-3-032-38062-3_5，收录于 Medical Image Computing and Computer Assisted Intervention – MICCAI 2026, Proceedings, Part II，第 46–55 页，2026-09-26。本页阅读的是 arXiv v1；正式版排版后的页码与图表编号可能不同。代码仓库 github.com/Albertlongzi/BCER 于 2026-12-09 只读核对（MIT，483 个文件、6.8 MB，最后推送 2026-10-01）。本页改动：逐段中文翻译（英文原文可逐段展开）；三张图取自源码包原始位图转 WebP，未重绘、未翻译图内文字。"
+ },
+ "stats": {
+  "units": 51,
+  "prose": 34,
+  "headings": 11,
+  "paragraphs": 34,
+  "equations": 1,
+  "figures": 3,
+  "tables": 2,
+  "algorithms": 0,
+  "references": 26,
+  "footnotes": 0,
+  "notes": 11,
+  "figureLabels": 17,
+  "tableRows": 20
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Many recent medical VLM and agent studies are benchmarked on 2D images or comparatively short tool-calling exchanges, whereas real MRI analysis typically demands long, interdependent pipelines that operate on 3D/4D volumetric data. Under these conditions, reactive tool-calling agents are prone to cascading breakdowns triggered by faulty intermediate references, mismatched tool arguments, and limited control over cross-step dependencies. To address this, we introduce BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture aimed at dependable long-horizon MRI workflow execution. BCER decouples high-level planning from execution and provides bounded local recovery. We assess BCER on a multi-organ MRI benchmark covering brain, prostate, and cardiac tasks with both short- and long-chain workflows, using matched task contracts across controller variants and several backbone models. Relative to reactive baselines, BCER yields consistent improvements in end-to-end execution, with the most pronounced gains observed on long-chain workflows. BCER additionally enables auditability by maintaining explicit links between final outputs and intermediate artifacts and measurements. Code and benchmark are released at https://github.com/Albertlongzi/BCER.",
+   "zh": "近来的医学 VLM 与 Agent 研究多在二维图像或相对较短的「工具调用往返」上做评测，而真实的 MRI 分析通常要求长而互相依赖、作用于三维/四维体积数据的流水线。在这种条件下，反应式（reactive）工具调用 Agent 容易出现级联崩溃：中间结果引用出错、工具参数不匹配、对跨步依赖缺乏控制，三者都会触发它。为解决这个问题，我们提出 BCER（Brain–Cerebellum–Extremity–Reflector），一个以「长程 MRI 工作流的可靠执行」为目标的控制器架构。BCER 把高层规划与执行解耦，并提供有界局部回退（bounded local recovery）。我们在一个覆盖脑、前列腺与心脏任务的多器官 MRI 基准上评估 BCER，任务既有短链也有长链，并在多个控制器变体与多个骨干模型之间使用匹配的任务契约。相对于反应式基线，BCER 在端到端执行上给出一致的提升，最显著的增益出现在长链工作流上。BCER 还通过维护「最终输出—中间产物—测量」之间的显式链接来提供可审计性。代码与基准发布于 https://github.com/Albertlongzi/BCER。"
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: Medical Agent · MRI · Tool orchestration · Auditability",
+   "zh": "关键词：医学 Agent · MRI · 工具编排 · 可审计性"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Recent work on medical VLMs and agents has reported encouraging progress on medical image understanding and tool-augmented reasoning [19](#bib.r19), [7](#bib.r7), [5](#bib.r5), [24](#bib.r24). Yet a large share of existing evaluations still focuses on relatively narrow settings, including pre-selected image inputs, slice- or case-level interpretation [8](#bib.r8), [13](#bib.r13), visual question answering [6](#bib.r6), [9](#bib.r9), or short tool-use traces [13](#bib.r13). In clinical practice, however, MRI analysis is more naturally cast as a multi-stage workflow rather than a one-hop question-answering exercise: it can start upstream (sometimes from reconstruction), traverse several dependent stages, and require consistent management of intermediate outputs across tools.",
+   "zh": "近来的医学 VLM 与 Agent 工作在医学图像理解和工具增强推理上取得了令人鼓舞的进展 [19](#bib.r19), [7](#bib.r7), [5](#bib.r5), [24](#bib.r24)。但现有评测的很大一部分仍然集中在相对狭窄的设定上：预先选好的图像输入、切片级或病例级的判读 [8](#bib.r8), [13](#bib.r13)、视觉问答 [6](#bib.r6), [9](#bib.r9)，或者很短的工具体使用轨迹 [13](#bib.r13)。然而在临床实践中，MRI 分析更自然地应被视为一条多阶段工作流，而不是一次一跳的问答：它可以从上游开始（有时从重建开始），穿过若干相互依赖的阶段，并要求对各工具之间的中间输出做一致的管理。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "This raises two practical needs for deployable medical agents that remain insufficiently explored: (i) dependable execution over intermediate artifacts and cross-step dependencies, and (ii) auditability—linking conclusions back to intermediate evidence and measurements [14](#bib.r14).",
+   "zh": "这给可部署的医学 Agent 提出了两个仍未被充分探索的现实需求：(i) 对中间产物与跨步依赖的可靠执行；(ii) 可审计性——把结论回连到中间证据与测量值 [14](#bib.r14)。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Many current tool-augmented baselines and agent frameworks rely on reactive, interleaved planning-and-acting loops (e.g., ReAct-style prompting [25](#bib.r25), [17](#bib.r17), [19](#bib.r19)). Although effective for flexible short-form interactions, such designs offer limited explicit control over intermediate artifact dependencies [22](#bib.r22), an aspect that becomes increasingly critical for long MRI workflows [4](#bib.r4).",
+   "zh": "当前许多工具增强基线和方法框架依赖反应式的、规划与行动交错的循环（例如 ReAct 风格的提示 [25](#bib.r25), [17](#bib.r17), [19](#bib.r19)）。这类设计对灵活短程交互很有效，但对中间产物依赖关系只提供有限的显式控制 [22](#bib.r22)——而这恰恰是长 MRI 工作流越来越关键的一点 [4](#bib.r4)。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "In this study, we examine an execution gap that arises in long-horizon MRI agent workflows: failures stemming from incorrect intermediate-result references, incompatible tool arguments, or broken step dependencies can accumulate and prevent task completion, even when the underlying tools are accurate. Accordingly, we elevate execution reliability—covering both end-to-end completion and robust handling of execution failures—to a first-class objective.",
+   "zh": "本文考察长程 MRI Agent 工作流中出现的一个「执行鸿沟」：由错误的中间结果引用、不兼容的工具参数、断裂的步骤依赖所导致的失败会不断累积，即便底层工具本身是准确的，也能让任务无法完成。因此，我们把执行可靠性——既包括端到端完成，也包括对执行失败的稳健处理——提升为第一位的目标。"
+  },
+  {
+   "id": "S1.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To this end, we present BCER (Brain–Cerebellum–Extremity–Reflector), a controller architecture designed for reliable long-horizon MRI workflow execution. BCER separates high-level planning from constrained execution and bounded local recovery, supporting end-to-end workflows whose intermediate artifacts remain traceable for downstream review.",
+   "zh": "为此，我们提出 BCER（Brain–Cerebellum–Extremity–Reflector），一个为可靠的长程 MRI 工作流执行而设计的控制器架构。BCER 把高层规划同受限执行、有界局部回退分开，从而支持这样的端到端工作流：其中间产物保持可追溯，供下游复核。"
+  },
+  {
+   "id": "S1.p6",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Our main contributions are three-fold:",
+   "zh": "我们的主要贡献有三点："
+  },
+  {
+   "id": "S1.c1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "A workflow-oriented MRI agent setting for multi-organ research pipelines. We formulate medical agents around multi-step MRI workflows beyond diagnostic QA, targeting research-oriented pipelines spanning organs and tasks, including workflows that may originate from raw data when available.",
+   "zh": "面向多器官科研流水线的、以工作流为中心的 MRI Agent 设定。我们把医学 Agent 组织在多步 MRI 工作流之上，而不局限于诊断问答；目标是跨器官、跨任务的科研型流水线，包括在原始数据可得时直接从原始数据出发的工作流。"
+  },
+  {
+   "id": "S1.c2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "BCER: plan–execution separation with bounded local recovery. We propose the Brain–Cerebellum–Extremity–Reflector (BCER) architecture, which decouples goal-level planning from constrained execution and enables localized repair-and-retry instead of full workflow restarts, improving robustness in long MRI tool chains while keeping intermediate artifacts traceable.",
+   "zh": "BCER：规划—执行分离 + 有界局部回退。我们提出 Brain–Cerebellum–Extremity–Reflector（BCER）架构，它把目标级规划与受限执行解耦，并支持「局部修补—重试」而非整条工作流重跑，从而提升长 MRI 工具链的稳健性，同时保持中间产物可追溯。"
+  },
+  {
+   "id": "S1.c3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "A task-contract benchmark for short- and long-chain MRI workflows. We introduce a task-contract-based evaluation that jointly measures task success and completion fidelity across controller variants and backbone models.",
+   "zh": "面向短链与长链 MRI 工作流的任务契约基准。我们提出一种基于任务契约的评测，联合衡量控制器变体与骨干模型上的任务成功率与完成保真度。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "section": "S1",
+   "en": "BCER overview. The Brain produces a constrained plan sketch from the user goal and the available MRI inputs. The Cerebellum compiles the sketch into an executable workflow graph and runs it under run-time constraints, dispatching tools from the Extremity (MRI tool library) while logging intermediate artifacts and outcomes. The Reflector carries out bounded step- or sub-workflow repair whenever failures occur.",
+   "zh": "图 1",
+   "num": 1
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Method",
+   "zh": "2 方法"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1 Problem Setup",
+   "zh": "2.1 问题设定"
+  },
+  {
+   "id": "S2.p1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We consider an MRI agent task in which the system is provided with volumetric imaging data $V$, accessible metadata $M$, and a natural-language user goal $g$:",
+   "zh": "我们考虑这样一个 MRI Agent 任务：系统被给定体积影像数据 $V$、可访问的元数据 $M$，以及一条自然语言用户目标 $g$："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "section": "S2",
+   "latex": "I = (V, M, g)",
+   "note": "整个任务输入就是一个三元组：体积、元数据、目标。注意这里没有给出「需要哪些步骤」——步骤要由 Brain 提出、由 Cerebellum 编译成图。",
+   "en": "$I = (V, M, g)$. (1)",
+   "zh": "整个任务输入就是一个三元组：体积、元数据、目标。注意这里没有给出「需要哪些步骤」——步骤要由 Brain 提出、由 Cerebellum 编译成图。",
+   "aliases": [
+    "eq1"
+   ]
+  },
+  {
+   "id": "S2.p2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The objective is not only to return a final answer, but also to complete a multi-step MRI workflow and deliver the required task outputs (e.g., processed volumes, masks, measurements, classifications, or a structured report), along with execution records that support traceability.",
+   "zh": "目标不仅是返回一个最终答案，还要完成一条多步 MRI 工作流，交付任务所要求的输出（例如处理后的体积、掩膜、测量值、分类结果或结构化报告），并附带支撑可追溯性的执行记录。"
+  },
+  {
+   "id": "S2.p3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "We define success via task-contract satisfaction: every required workflow step and output specified by the task must be produced under the system's execution constraints. This formulation enables evaluation of both end-to-end task completion and step-level completion within tool chains.",
+   "zh": "我们通过「任务契约是否被满足」来定义成功：任务规定的每一个必需工作流步骤与输出，都必须在系统的执行约束下被产出。这一表述使得评测既能看端到端任务完成，也能看工具链内部的步骤级完成。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2 BCER",
+   "zh": "2.2 BCER"
+  },
+  {
+   "id": "S2.brain",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Brain. The Brain produces a plan sketch from $(V, M, g)$ that outlines intended workflow steps and constraints but is not directly executable. This split between conceptual planning and low-level execution borrows from prior modular agent systems [23](#bib.r23), [16](#bib.r16), adapted here to the demands of MRI workflows. Specifically, the Brain neither executes tools nor manipulates file paths directly, and it may leave some executable fields to be filled in further downstream.",
+   "zh": "Brain（大脑）。Brain 从 $(V, M, g)$ 产出一份「计划草图」（plan sketch），勾画预期的工作流步骤与约束，但它本身不可直接执行。概念级规划与低层执行之间的这种切分借自此前的模块化 Agent 系统 [23](#bib.r23), [16](#bib.r16)，在这里按 MRI 工作流的需求做了改造。具体来说，Brain 既不执行工具，也不直接操作文件路径，并且它可以把某些可执行字段留给下游填写。"
+  },
+  {
+   "id": "S2.extremity",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Extremity. The Extremity serves as BCER's executable tool layer. It exposes standardized MRI-facing tools for data I/O, preprocessing, analysis, quantification, and reporting, with uniform argument schemas, typed outputs, and normalized error codes for runtime dispatch and recovery. The library combines wrapped conventional operators (e.g., reconstruction, denoising, registration) with integrated task-specific modules drawn from established MRI subproblems (e.g., segmentation, detection, and correction) [1](#bib.r1), [15](#bib.r15), [10](#bib.r10), [26](#bib.r26), [12](#bib.r12), along with workflow utilities for intermediate-state resolution (such as ED/ES frame selection) and evidence-backed decision tools that fuse measurements with explicit rules/skills for downstream classification and report generation.",
+   "zh": "Extremity（四肢）。Extremity 是 BCER 的可执行工具层。它暴露一组标准化的、面向 MRI 的工具，覆盖数据 I/O、预处理、分析、量化与报告，并为运行时分发与回退统一了参数模式、类型化输出与归一化错误码。这个工具库既包含对常规算子的包装（例如重建、去噪、配准），也包含从既有 MRI 子问题中整合进来的任务专用模块（例如分割、检测与校正）[1](#bib.r1), [15](#bib.r15), [10](#bib.r10), [26](#bib.r26), [12](#bib.r12)；此外还有解决中间状态的工作流工具（例如 ED/ES 帧选择），以及把测量值与显式规则/技能融合起来、供下游分类与报告生成使用的证据支撑型决策工具。"
+  },
+  {
+   "id": "S2.cerebellum1",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The Cerebellum is the runtime controller that turns the Brain's high-level plan sketch into an executable workflow. The sketch is not run as-is because it may be only partially specified and may omit dispatch-level details. Instead, the Cerebellum checks the proposed steps against task-level interface and dependency constraints, fills in only those defaults or unambiguous links that dispatch requires, and yields a runnable workflow graph. In this sense, compilation does not instantiate a fixed task template; rather, it transforms a partially specified plan into an executable form with explicit dependencies and bounded execution semantics.",
+   "zh": "小脑（Cerebellum）是把 Brain 的高层计划草图变成可执行工作流的运行时控制器。草图不会被原样执行，因为它可能只被部分指定，也可能缺少分发层的细节。Cerebellum 改为把提议的步骤对照任务级接口与依赖约束做检查，只补上分发所必需的默认值或无歧义链接，最终产出一张可运行的工作流图。在这个意义上，「编译」不是去实例化一个固定的任务模板，而是把一份部分指定的计划转换成具有显式依赖和有界执行语义的可执行形式。"
+  },
+  {
+   "id": "S2.cerebellum2",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Prior to each tool call, the Cerebellum resolves references to inputs and intermediate results through symbolic tokens: @seq.*, @node.<id>.<field>, @case.*, and @runtime.*. These tokens are bound to concrete values/paths within the current case run so that tools consume real artifacts instead of LLM-generated strings. Inspired by artifact-passing mechanisms in modular tool-use agents [16](#bib.r16), this explicit symbolic binding provides a more robust dataflow interface for large medical artifacts. The binding is a key differentiator from direct ReAct-style tool calling and is isolated empirically through the ReAct+Bind controller variant.",
+   "zh": "在每次工具调用之前，Cerebellum 通过符号令牌解析输入与中间结果的引用：`@seq.*`、`@node.<id>.<field>`、`@case.*` 与 `@runtime.*`。这些令牌被绑定到当前病例运行内的具体值/路径上，于是工具拿到的是真实产物，而不是 LLM 生成的字符串。受模块化工具调用 Agent 中「产物传递」机制的启发 [16](#bib.r16)，这种显式符号绑定为大体量医学产物提供了更稳健的数据流接口。该绑定是相对直接 ReAct 式工具调用的关键区别，并通过 ReAct+Bind 控制器变体在实验上被单独隔离出来。"
+  },
+  {
+   "id": "S2.cerebellum3",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "The Cerebellum runs nodes once their prerequisites are met, updates per-case state along with an event trace recording statuses/outputs/errors, and enforces run-time constraints (e.g., case-level scope/sandbox boundaries). As a result, failures surface as explicit node failures with traceable context, instead of silently corrupting downstream steps.",
+   "zh": "Cerebellum 在节点前置条件满足时运行该节点，更新每病例状态，并写出记录状态/输出/错误的事件轨迹；同时执行运行时约束（例如病例级作用域/沙箱边界）。于是失败会以带可追溯上下文的显式节点失败暴露出来，而不是悄悄污染下游步骤。"
+  },
+  {
+   "id": "S2.reflector",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "Reflector. The Reflector deals with failures of required nodes at runtime through bounded local repair. Earlier reflection-style mechanisms in LLM agents typically operate at the granularity of full-turn or wholesale response revision [18](#bib.r18), [11](#bib.r11), which becomes increasingly expensive within long MRI workflows. Rather than restarting the workflow, the Reflector inspects the failed node, its arguments, the error message, and available artifacts, and proposes a minimal retry patch (e.g., fixing a token reference, removing an invalid override, or applying a safe argument adjustment). The Cerebellum then retries only the failed node (or a small affected sub-workflow) under the same run-time constraints, while preserving successful upstream results. Repair follows a two-stage strategy: deterministic fixes are tried first, and a constrained LLM-based repair is invoked only if needed. This improves robustness in long tool chains while keeping recovery localized and auditable.",
+   "zh": "反射器（Reflector）。Reflector 通过有界局部修复来处理运行时必需节点的失败。LLM Agent 中较早的反思类机制通常以整轮或整体重写回答为粒度 [18](#bib.r18), [11](#bib.r11)，这在长 MRI 工作流里会越来越贵。Reflector 不重跑工作流，而是检查失败节点、它的参数、错误信息与可用产物，提出一个最小的重试补丁（例如修一个令牌引用、去掉非法的覆盖值、或做一次安全的参数调整）。随后 Cerebellum 只在同样的运行时约束下重试该失败节点（或一小段受影响的子工作流），并保留已成功的上游结果。修复分两级：先尝试确定性修复，必要时才调用受限的 LLM 修复。这既提升了长工具链的稳健性，又让恢复保持局部、可审计。"
+  },
+  {
+   "id": "S2.integration",
+   "kind": "paragraph",
+   "section": "S2",
+   "en": "BCER constitutes a domain-structured integration of planning, compilation, constrained execution, and local recovery for MRI workflows, rather than a claim that each component is independently novel. In contrast to open-ended symbolic planning or directly executable LLM plans, the Brain emits a constrained sketch that the Cerebellum compiles into a typed, case-scoped workflow graph with dependency resolution and symbolic artifact binding. Figure 2 provides an end-to-end cardiac walkthrough that illustrates how BCER converts a user goal into a compiled multi-step workflow with staged execution outputs and evidence-linked reporting.",
+   "zh": "BCER 是针对 MRI 工作流的、按领域结构化的整合：规划、编译、受限执行与局部恢复四件事拼在一起；论文并不主张每个组件单独都新。与开放式符号规划或 LLM 直接产出可执行计划不同，Brain 输出的是一份受约束的草图，Cerebellum 把它编译成带类型的、病例作用域的工作流图，其中包含依赖解析与符号产物绑定。图 2 给出一个端到端心脏走查，展示 BCER 如何把用户目标变成一条编译后的多步工作流，并带有分阶段执行输出与证据链接的报告。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "section": "S2",
+   "en": "BCER end-to-end cardiac workflow walkthrough. From top to bottom, the figure depicts four linked layers of execution. Top: a plan sketch derived from the user goal, here shown as a multi-step cardiac pipeline that proceeds from sequence identification and reconstruction through segmentation, feature extraction, phenotype classification, and report synthesis. Second row: symbolic artifact binding, where abstract references (e.g., @case.input, @node.*) are resolved to concrete runtime outputs. Third row: execution outputs produced by the tool chain, including reconstructed cine MRI, segmentation overlays, quantitative measurements, and the report snippet. Bottom: evidence-backed traceability, where final conclusions stay linked to intermediate artifacts, measurements, and rule traces for downstream review.",
+   "zh": "图 2",
+   "num": 2
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Experiments and Results",
+   "zh": "3 实验与结果"
+  },
+  {
+   "id": "S3.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.1",
+   "en": "3.1 Benchmark Setup",
+   "zh": "3.1 基准设定"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We rely on four public MRI datasets spanning brain, prostate, and cardiac domains: BraTS 2018 [2](#bib.r2), fastMRI Prostate [20](#bib.r20), ACDC [3](#bib.r3), and CMRxRecon [21](#bib.r21). The benchmark comprises 8 tasks covering denoising, super-resolution, segmentation, reconstruction, registration, grading/classification, and end-to-end report generation (Table 1). Each run is parameterized by a task contract that specifies the input case, the goal, the allowed tool subset, and the required outputs (gold deliverables). The same contracts are used across controller arms, producing matched action spaces and consistent success criteria.",
+   "zh": "我们使用四个公开 MRI 数据集，覆盖脑、前列腺与心脏三个域：BraTS 2018 [2](#bib.r2)、fastMRI Prostate [20](#bib.r20)、ACDC [3](#bib.r3) 与 CMRxRecon [21](#bib.r21)。基准包含 8 个任务，覆盖去噪、超分、分割、重建、配准、分级/分类，以及端到端报告生成（表 1）。每次运行由一个任务契约参数化，契约规定输入病例、目标、允许的工具子集与所需输出（金标准交付物）。同一批契约在所有控制器分支上共用，因此动作空间匹配、成功判据一致。"
+  },
+  {
+   "id": "T1",
+   "kind": "table",
+   "section": "S3",
+   "en": "Benchmark task suite overview. Tasks are defined by task contracts and cover both short-chain (S) and long-chain (L) MRI workflows across brain, prostate, and cardiac domains. The table lists the input type, organ domain, task-specific case count, and the required gold output for each task.",
+   "zh": "表 1",
+   "num": 1
+  },
+  {
+   "id": "S3.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "We group tasks into short-chain (single- or few-step imaging operations) and long-chain (multi-stage analysis and reporting workflows), and use this split throughout the results. We evaluate four controller variants in end-to-end execution: ReAct, ReAct+Bind, ReAct+Bind+Ref, and BCER. These variants form a progressive ablation ladder: starting from direct reactive tool calling, then adding symbolic artifact binding, then local repair, and finally BCER's full plan–execution control stack. This setup enables both comparison against a standard reactive baseline and attribution of gains to each added controller component. We first compare these controllers on the benchmark tasks under normal execution conditions, and then test whether the same trends persist across multiple backbone models.",
+   "zh": "我们把任务分为短链（单步或少数几步的影像操作）与长链（多阶段的分析与报告工作流），并在全部结果中沿用这一划分。我们评测四个控制器变体：ReAct、ReAct+Bind、ReAct+Bind+Ref 与 BCER。它们构成一架递进的消融阶梯：从直接的反应式工具调用开始，加上符号产物绑定，再加上局部修复，最后是 BCER 完整的「规划—执行」控制栈。这一设定既能与标准反应式基线比较，也能把增益归因到每一个新增的控制器组件。我们先在正常执行条件下比较这些控制器，再检验同样的趋势是否在多个骨干模型上成立。"
+  },
+  {
+   "id": "S3.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "As metrics, we report Success Rate (SR) and Task Completion Rate (TCR) against fixed task contracts that specify inputs, goals, allowed tools, required milestones, and deliverables. SR is binary per case: all required milestones and deliverables must be produced and validated. TCR is the fraction of reference contract milestones that are validated, rather than attempted or generated steps; arbitrary files or free-form answers do not count. These metrics measure controller-level execution reliability, not clinical diagnostic accuracy or standalone tool performance.",
+   "zh": "指标上，我们相对固定任务契约报告成功率（SR）与任务完成率（TCR）；契约规定输入、目标、允许工具、必需里程碑与交付物。SR 逐病例二值：所有必需里程碑与交付物都必须被产出且通过校验。TCR 是契约里程碑中被校验通过的比例——不是「尝试过」或「生成过」的步骤；随便写出的文件或自由文本答案不计入。这两个指标衡量的是控制器层面的执行可靠性，不是临床诊断准确率，也不是单个工具的性能。"
+  },
+  {
+   "id": "S3.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.2",
+   "en": "3.2 End-to-end controller comparison",
+   "zh": "3.2 端到端控制器比较"
+  },
+  {
+   "id": "S3.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Table 2 compares task-level SR/TCR for the four controller variants using Qwen3-VL-30B-A3B-Thinking as the backbone. The dominant pattern is not simply that performance climbs from ReAct to BCER, but that the principal failure mode also shifts at each stage of the controller stack.",
+   "zh": "表 2 比较四个控制器变体在任务级上的 SR/TCR，骨干模型为 Qwen3-VL-30B-A3B-Thinking。主要的规律并不只是「从 ReAct 到 BCER 性能一路往上爬」，而是**主导失败模式在控制栈的每个阶段都发生了迁移**。"
+  },
+  {
+   "id": "T2",
+   "kind": "table",
+   "section": "S3",
+   "en": "Task-level success rate (SR, %) / task completion rate (TCR, %) for the end-to-end controller comparison under normal execution. Tasks are grouped into short-chain and long-chain workflows.",
+   "zh": "表 2",
+   "num": 2
+  },
+  {
+   "id": "S3.p5",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Under ReAct, failures are largely driven by unstable step execution, including parameter/schema mismatches as well as path or input-selection errors. On long-chain tasks, the issue is often not a single missing step, but rather a single unstable tool call that breaks downstream dependencies and collapses the entire workflow.",
+   "zh": "在 ReAct 下，失败主要由不稳定的步骤执行驱动，包括参数/模式不匹配，以及路径或输入选择错误。在长链任务上，问题往往不是缺了某一步，而是**一次不稳定的工具调用就切断了下游依赖，导致整条工作流坍塌**。"
+  },
+  {
+   "id": "S3.p6",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Introducing binding (ReAct+Bind) substantially reduces low-level intermediate-reference and path-resolution errors, which accounts for the sizeable gain in overall SR/TCR (from 65/74 to 83/90). However, many remaining failures are no longer simple reference-grounding mistakes; instead, they reflect workflow-level omissions, such as missing a required tool step or producing an incomplete processing chain.",
+   "zh": "引入绑定（ReAct+Bind）大幅减少了低层的中间引用与路径解析错误，这解释了总体 SR/TCR 从 65/74 到 83/90 的可观提升。然而剩下的大量失败不再是简单的引用落空问题，而反映工作流层面的遗漏：漏掉某个必需的工具步骤，或者产出一条不完整的处理链。"
+  },
+  {
+   "id": "S3.p7",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Adding the Reflector (ReAct+Bind+Ref) further suppresses low-level execution errors through local repair, lifting overall performance to 87/95. Even so, it does not fully resolve failures caused by incomplete workflow structure. In our error review, the remaining cases are dominated by missing or insufficiently specified steps, together with occasional task-contract misses (e.g., incomplete completion of required resampling in a small number of short super-resolution cases).",
+   "zh": "再加上 Reflector（ReAct+Bind+Ref）后，局部修复进一步压低了低层执行错误，把总体性能提到 87/95。即便如此，它仍没有解决由工作流结构不完整造成的失败。在我们的人工错误复核中，剩余病例主要是步骤缺失或指定不充分，另有个别任务契约未命中（例如少数短链超分病例中必需的 resample 没有完整执行）。"
+  },
+  {
+   "id": "S3.p8",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "By contrast, BCER removes most of these structural failure modes earlier, at the planning-and-compilation stage. Relative to ReAct+Bind+Ref, BCER produces more complete workflow graphs and more consistent step dependencies, so failures are less likely to originate from hallucinated parameters, invalid paths, or omitted nodes. Consequently, the remaining errors cluster around the robustness limits of a small number of tools or task contracts, rather than cascading controller failures. This contrast is most apparent on long-chain reporting tasks: whereas ReAct fails almost completely on ProstateRpt and CardiacRpt (0/46 and 0/22), BCER reaches 99/99 and 93/93, indicating that compiled execution improves not only reference grounding but also overall workflow integrity.",
+   "zh": "相比之下，BCER 在更早的「规划与编译」阶段就消除了大部分这类结构性失败。相对 ReAct+Bind+Ref，BCER 产出的工作流图更完整、步骤依赖更一致，因此失败不太可能源自幻觉参数、非法路径或漏掉的节点。于是剩余错误聚集在少数工具或任务契约的稳健性极限上，而不再是控制器层面的级联失败。这种对比在长链报告任务上最明显：ReAct 在 ProstateRpt 与 CardiacRpt 上几乎完全失败（0/46 与 0/22），而 BCER 达到 99/99 与 93/93，说明编译式执行不仅改善了引用落空，也改善了整体工作流的完整性。"
+  },
+  {
+   "id": "S3.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S3.3",
+   "en": "3.3 Across Backbone Models",
+   "zh": "3.3 跨骨干模型"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "section": "S3",
+   "en": "Bars report SR (solid) and TCR (hatched) for ReAct, ReAct+Bind, ReAct+Bind+Ref, and BCER, aggregated over short-chain tasks (Denoise, SuperRes, Recon, Register) and long-chain tasks (BrainGrade, ProstateRpt, CardiacRpt).",
+   "zh": "图 3",
+   "num": 3
+  },
+  {
+   "id": "S3.p9",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Figure 3 extends the controller comparison across multiple LLM backbones. On short-chain tasks, all backbones perform relatively well and the gap between methods is modest. On long-chain tasks, however, the gap widens substantially: plain ReAct degrades across all three backbones, and stronger base models only partially mitigate this drop. In contrast, adding Bind and then Reflector yields consistent gains for every backbone, suggesting that the principal bottleneck is not solely model capacity but also execution control over intermediate artifacts and workflow dependencies. Across all evaluated backbones, BCER remains the most stable variant and approaches saturation on long chains, indicating that the benefits of compiled execution generalize beyond any single base model.",
+   "zh": "图 3 把控制器比较扩展到多个 LLM 骨干。在短链任务上，所有骨干表现都不错，方法之间差距不大。但在长链任务上差距明显拉大：朴素 ReAct 在三个骨干上都会退化，更强的基座模型也只能部分缓解这种下滑。相反，先后加上 Bind 与 Reflector 在每一个骨干上都带来一致增益，这说明主要瓶颈并不只是模型容量，还包括对中间产物与工作流依赖的执行控制。在所有被评测的骨干上，BCER 都是最稳定的变体，并在长链任务上接近饱和，说明编译式执行的收益能泛化到任何单一基座之外。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Conclusion",
+   "zh": "4 结论"
+  },
+  {
+   "id": "S4.p2",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "We have introduced BCER, a workflow controller architecture for long, multi-step MRI analysis that combines plan–execution separation, symbolic artifact binding, and bounded local recovery. Across a multi-organ MRI benchmark with both short- and long-chain tasks, BCER consistently outperforms reactive tool-calling baselines, with the largest gains observed on long-chain workflows.",
+   "zh": "我们提出了 BCER：一个面向长程、多步 MRI 分析的工作流控制器架构，它把「规划—执行分离」「符号产物绑定」与「有界局部回退」三件事结合起来。在一个同时含短链与长链任务的多器官 MRI 基准上，BCER 稳定优于反应式工具调用基线，最大增益出现在长链工作流上。"
+  },
+  {
+   "id": "S4.p3",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "This work targets controller capability rather than the upper-bound performance of individual tools or backbone models. Under matched task contracts and tool availability, BCER improves executability by enforcing a stronger execution structure, at the cost of reduced flexibility. The present study is not a prospective clinical validation and does not claim to replace expert-generated reports or clinician judgment; expert knowledge enters through task definitions, public benchmark annotations where available, predefined deliverables, and rule/tool interfaces. The current design also assumes a curated tool library with explicit interfaces, rather than open-ended tool discovery. Future work will examine safer tool expansion, clinician-in-the-loop validation, and broader evaluation within prospective clinical research workflows.",
+   "zh": "这项工作针对的是控制器能力，而不是单个工具或骨干模型的上限性能。在任务契约与工具可用性匹配的前提下，BCER 通过施加更强的执行结构来提升可执行性，代价是灵活性下降。本研究不是前瞻性临床验证，也不声称能替代专家撰写的报告或临床医生的判断；专家知识是通过任务定义、可得的公开基准标注、预定义交付物以及规则/工具接口进入系统的。当前设计还假定一个经策展、接口明确的工具库，而不是开放式工具发现。未来工作将考察更安全的工具扩展、临床医生在环验证，以及在前瞻性临床研究工作流中的更广评测。"
+  },
+  {
+   "id": "S4.p4",
+   "kind": "paragraph",
+   "section": "S4",
+   "en": "Taken together, BCER is a practical step toward more reliable, evidence-linked medical imaging agents: it strengthens end-to-end workflow robustness while preserving traceability from final outputs back to intermediate artifacts and measurements, which is important for reproducibility, auditability, and the eventual translational use of MRI-centered clinical research.",
+   "zh": "总的来看，BCER 是迈向更可靠、证据可链接的医学影像 Agent 的务实一步：它增强了端到端工作流的稳健性，同时保留从最终输出回溯到中间产物与测量值的可追溯性——这对可复现性、可审计性以及 MRI 为中心临床研究的最终转化都很重要。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "Acknowledgments",
+   "zh": "致谢"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "Acknowledgments. This work was supported in part by the National Institutes of Health under grants 1R01HL181091 and 5R01HL165211.",
+   "zh": "致谢。本工作部分受美国国立卫生研究院（NIH）资助，基金号 1R01HL181091 与 5R01HL165211。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "section": "S1",
+   "title": "BCER 四个部件与它们各自负责的那一段",
+   "caption": "图 1：BCER 总览。Brain 依据用户目标与可用 MRI 输入产出受约束的计划草图。Cerebellum 把草图编译成可执行的工作流图，并在运行时约束下执行，一边从 Extremity（MRI 工具库）分发工具，一边记录中间产物与结果。Reflector 在出现失败时执行有界的步骤级或子工作流级修复。",
+   "image": "bcer-assets/figure-01.webp",
+   "original": "bcer-assets/figure-01.webp",
+   "labels": [
+    {
+     "en": "Brain — Declarative Planning, Global Horizon Awareness",
+     "zh": "Brain：声明式规划、全局视野；只出草图，不碰工具与路径"
+    },
+    {
+     "en": "Cerebellum — Case Scope Guard (Privacy)",
+     "zh": "Cerebellum：病例作用域守卫（隐私边界），输入不出本病例"
+    },
+    {
+     "en": "Cerebellum — Symbol Grounding (Physical Anchor)",
+     "zh": "Cerebellum：符号落地（物理锚点），把 @seq / @node 绑定到真实文件"
+    },
+    {
+     "en": "Cerebellum — DAG Compiler & Runtime Executor",
+     "zh": "Cerebellum：DAG 编译器 + 运行时执行器"
+    },
+    {
+     "en": "Extremity — Data Ingestion → Preprocessing → Analysis → Reporting",
+     "zh": "Extremity：数据接入 → 预处理 → 分析 → 报告，四段式工具链"
+    },
+    {
+     "en": "Reflector — Active Reflex & Self-healing",
+     "zh": "Reflector：主动反射与自愈，失败时局部修补"
+    }
+   ],
+   "read": [
+    "从上到下读是「抽象到具体」：脑子只写目标与步骤名，小脑把它落成图并守边界，四肢真正干活。",
+    "右侧那根回环箭头是全文主张的物理形状：修复发生在**失败的那个节点**上，而不是回到最上方重来。",
+    "注意 Brain 那一行的文案是 “Declarative Planning, Global Horizon Awareness”——声明式 + 全局视野，这正是它与 ReAct 逐步试探的分野。",
+    "Cerebellum 那一行的锁标着 Privacy：病例作用域守卫意味着一个病例的中间产物不会被带到另一个病例。"
+   ],
+   "takeaway": "四个名字对应四个职责，缺一不可：没有 Brain 就没有全局计划，没有编译就没有可执行图，没有绑定就会出现字符串路径，没有 Reflector 就只能整条重跑。",
+   "boundary": "这是概念图，不是实现图。仓库里 Brain 由 LLM 适配器实现，Cerebellum 是 `agent/plans/sketch_compiler.py` + 执行器，Reflector 分规则层与 LLM 层两级。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "section": "S2",
+   "title": "心脏病例的端到端走查：从原始多线圈 k 空间到带证据的报告",
+   "caption": "图 2：BCER 端到端心脏工作流走查。自上而下四层相连。顶层：由用户目标导出的计划草图，这里是一条多步心脏流水线，从序列识别与重建，经分割、特征提取、表型分类，到报告合成。第二行：符号产物绑定，抽象引用（如 @case.input、@node.*）被解析成具体的运行时输出。第三行：工具链产出的执行输出，包括重建后的 cine MRI、分割叠加、量化测量与报告片段。底层：证据支撑的可追溯性，最终结论始终链回中间产物、测量值与规则轨迹，供下游复核。",
+   "image": "bcer-assets/figure-02.webp",
+   "original": "bcer-assets/figure-02.webp",
+   "labels": [
+    {
+     "en": "User Goal — process raw multi-coil cardiac cine k-space … determine cardiac disease phenotype",
+     "zh": "用户目标：处理某例的原始多线圈心脏 cine k 空间，判定心脏疾病表型"
+    },
+    {
+     "en": "Plan sketch — Identify Sequence → Grappa Reconstruction → Cine Segmentation → Feature Extraction → Phenotype Classification → Report Synthesis",
+     "zh": "计划草图：序列识别 → GRAPPA 重建 → cine 分割 → 特征提取 → 表型分类 → 报告合成"
+    },
+    {
+     "en": "Binding — @case.input / @node.recon.cine_4d / @node.seg.labels / …",
+     "zh": "绑定：抽象令牌依次落成 k 空间目录、cine_4d.nii.gz、seg_mask.nii.gz、feat.json、cls.json、rp.md"
+    },
+    {
+     "en": "Execute — Raw Multi-coil Kspace → Reconstruct 4D cardiac cine MRI → Segment overlay (LV, RV, MYO)",
+     "zh": "执行：原始多线圈 k 空间 → 重建 4D cine → LV/RV/心肌分割叠加"
+    },
+    {
+     "en": "Quantitative feature panel & classification evidence",
+     "zh": "量化特征面板与分类证据：LV EDV 219.9 mL、RV EDV 127.2 mL、LVEF 29 %、RVEF 47 %"
+    },
+    {
+     "en": "Evidence-backed decision & auditability — key metrics + rule trace + report snippet",
+     "zh": "证据支撑的决策与可审计性：关键指标 + 规则轨迹（LVEDV>180 mL、LVEF<40 % → DCM）+ 报告结论片段"
+    }
+   ],
+   "read": [
+    "第二行是全文的技术核心：每个箭头下面都写着一个**具体文件路径**。抽象引用与真实路径一一对应，这就是「符号绑定」。",
+    "规则轨迹那格写的是 `LVEDV>180mL, LVEF<40% → DCM`。分类不是 LLM 拍脑袋，而是测量值加显式规则——这是「证据支撑」的实际含义。",
+    "注意报告结论与上面测量值、规则轨迹在同一条链上：这正是论文所说的 auditability（可审计性）。",
+    "最下面挂着锁，与图 1 的 case scope guard 呼应：这些产物不离开该病例的作用域。"
+   ],
+   "takeaway": "这张图把「可审计」具体化成三段文本：测量值、规则轨迹、结论片段。审计时只需检查后者能否由前两者推出。",
+   "boundary": "图中的数值（LVEDV 219.9 mL、LVEF 29 % 等）是**演示病例**，不是基准结果；基准只报 SR/TCR，不报任何影像质量指标。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "section": "S3",
+   "title": "三个骨干模型上的 SR/TCR：短链差距小，长链差距大",
+   "caption": "图 3：柱状图给出 ReAct、ReAct+Bind、ReAct+Bind+Ref 与 BCER 的 SR（实心）与 TCR（斜纹），在短链任务（Denoise、SuperRes、Recon、Register）与长链任务（BrainGrade、ProstateRpt、CardiacRpt）上聚合。",
+   "image": "bcer-assets/figure-03.webp",
+   "original": "bcer-assets/figure-03.webp",
+   "labels": [
+    {
+     "en": "(a) Short Chain — Denoise, SuperRes, Recon, Register",
+     "zh": "（a）短链：去噪、超分、重建、配准；Qwen3 / OpenAI / Gemini 三组"
+    },
+    {
+     "en": "(b) Long Chain — BrainGrade, ProstateRpt, CardiacRpt",
+     "zh": "（b）长链：脑分级、前列腺报告、心脏报告"
+    },
+    {
+     "en": "Metric: SR solid, TCR hatched",
+     "zh": "指标：SR 用实心柱，TCR 用斜纹柱"
+    },
+    {
+     "en": "Method (bar color): ReAct / ReAct+Bind / ReAct+Bind+Ref / BCER",
+     "zh": "方法（柱色）：红=ReAct，绿=ReAct+Bind，紫=ReAct+Bind+Ref，蓝=BCER"
+    },
+    {
+     "en": "Model (background): Qwen-3 / GPT-5-mini / Gemini-3-flash",
+     "zh": "模型（背景底色）：Qwen-3、GPT-5-mini、Gemini-3-flash"
+    }
+   ],
+   "read": [
+    "左图短链四项里，ReAct 已经有 82 % 以上，加 Bind 就接近满分；右图长链里 ReAct 最低跌到 23 %。",
+    "三个骨干的排序完全一致：ReAct < ReAct+Bind < ReAct+Bind+Ref < BCER，说明这不是模型容量问题。",
+    "每个骨干里 BCER 的 SR 都贴着 100 %，说明在长链上它已经饱和——剩下的误差不在控制器，而在工具与契约。",
+    "注意 (b) 里 ReAct 的 SR 与 TCR 差距很大（例如 Qwen3 23 % vs 49 %），意味着它往往做了一半就崩，而不是全错。"
+   ],
+   "takeaway": "这张图是「主导失败模式迁移」这一论断的唯一量化证据：短链考的是单步执行，长链考的是工作流结构。",
+   "boundary": "图里没有误差棒、没有重复次数、没有置信区间。聚合口径也不含 Segment 任务（短链只取了 Denoise、SuperRes、Recon、Register 四项），所以它的柱子与表 2 的 Total 行不能互相对照。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "num": 1,
+   "section": "S3",
+   "title": "基准任务套件：8 个任务、1030 个病例",
+   "caption": "表 1：基准任务套件总览。任务由任务契约定义，覆盖脑、前列腺与心脏域的短链（S）与长链（L）MRI 工作流。表列出输入类型、器官域、任务对应病例数与所需金标准输出。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "任务",
+      "链型",
+      "输入",
+      "器官",
+      "病例数",
+      "金标准输出"
+     ],
+     "rows": [
+      [
+       "Denoise（去噪）",
+       "S",
+       "NIfTI",
+       "脑 / 前列腺",
+       "200",
+       "去噪后体积"
+      ],
+      [
+       "SuperRes（超分）",
+       "S",
+       "NIfTI",
+       "多器官",
+       "310",
+       "超分后体积"
+      ],
+      [
+       "Segment（分割）",
+       "S",
+       "DICOM / NIfTI",
+       "脑",
+       "100",
+       "器官掩膜"
+      ],
+      [
+       "Recon（重建）",
+       "S",
+       "k 空间",
+       "心脏",
+       "10",
+       "重建图像体积"
+      ],
+      [
+       "Register（配准）",
+       "S",
+       "DICOM / NIfTI",
+       "前列腺",
+       "100",
+       "对齐后体积"
+      ],
+      [
+       "BrainGrade（脑分级）",
+       "L",
+       "NIfTI",
+       "脑",
+       "100",
+       "分级/类别标签"
+      ],
+      [
+       "ProstateRpt（前列腺报告）",
+       "L",
+       "DICOM",
+       "前列腺",
+       "100",
+       "结构化报告"
+      ],
+      [
+       "CardiacRpt（心脏报告）",
+       "L",
+       "k 空间 / DICOM",
+       "心脏",
+       "110",
+       "结构化报告"
+      ],
+      [
+       "合计",
+       "–",
+       "–",
+       "–",
+       "1030",
+       "–"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "病例数极不均衡：超分 310 例，重建只有 10 例。所以「Recon 100/100」这一格的信息量远小于它看起来的样子。",
+    "5 个短链任务都是「一个算子 + 一个交付物」；3 个长链任务都是「多阶段 + 一个结论」。链型的划分就是按这个分的。",
+    "输入类型横跨 NIfTI、DICOM 与原始 k 空间——这正是「长程」的另一种含义：不只是步骤多，还要跨数据格式。",
+    "合计 1030 例全部来自四个公开数据集，仓库不附带任何影像。"
+   ],
+   "takeaway": "这张表定义了全文的评测面：8 个任务、2 种链型、4 个数据集、1030 例。所有比较都在这张表的格子里做。",
+   "boundary": "表里没有写每个任务的工具子集大小、也没有写病例如何抽样。这些只在仓库的 `configs/tasks_registry.json` 与 manifest 里。"
+  },
+  {
+   "id": "T2",
+   "num": 2,
+   "section": "S3",
+   "title": "控制器阶梯：SR/TCR 从 65/74 爬到 99/99",
+   "caption": "表 2：正常执行条件下端到端控制器比较的任务级成功率（SR，%）/ 任务完成率（TCR，%）。任务按短链与长链工作流分组。",
+   "grids": [
+    {
+     "title": "",
+     "headers": [
+      "任务",
+      "ReAct",
+      "ReAct+Bind",
+      "ReAct+Bind+Ref",
+      "BCER"
+     ],
+     "rows": [
+      [
+       "短链任务",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Denoise",
+       "95/95",
+       "98/98",
+       "100/100",
+       "100/100"
+      ],
+      [
+       "Super-resolution",
+       "75/75",
+       "90/90",
+       "95/95",
+       "100/100"
+      ],
+      [
+       "Segmentation",
+       "89/91",
+       "98/99",
+       "100/100",
+       "100/100"
+      ],
+      [
+       "Reconstruction",
+       "100/100",
+       "100/100",
+       "100/100",
+       "100/100"
+      ],
+      [
+       "Registration",
+       "69/77",
+       "100/100",
+       "100/100",
+       "100/100"
+      ],
+      [
+       "长链任务",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Brain grading",
+       "70/82",
+       "100/100",
+       "100/100",
+       "100/100"
+      ],
+      [
+       "Prostate report",
+       "0/46",
+       "0/72",
+       "0/72",
+       "99/99"
+      ],
+      [
+       "Cardiac report",
+       "0/22",
+       "63/66",
+       "88/89",
+       "93/93"
+      ],
+      [
+       "合计",
+       "65/74",
+       "83/90",
+       "87/95",
+       "99/99"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看 Prostate report 那一行：ReAct、+Bind、+Ref 三个阶段全都是 0，BCER 直接 99。这是全表最强的单点证据——绑定和反射都救不了的结构性缺失，编译能救。",
+    "Cardiac report 是唯一一条「阶梯逐级爬升」的行：0 → 63 → 88 → 93，说明长链报告里既有引用错误也有结构错误，两类都需要。",
+    "Registration 一行 69→100 说明绑定对路径解析的作用；Super-resolution 的 75→90→95→100 说明三种错误叠在同一个任务上。",
+    "合计行的分母是任务数与病例数混合后的加权，不能与单行相加对照。"
+   ],
+   "takeaway": "表的价值不在最后一列的高分，而在中间三列：每个组件的加入都改变了**剩下的错误类型**，而不是把同一类错误按比例减少。",
+   "boundary": "只有 Qwen3-VL-30B-A3B-Thinking 一个骨干；每格一次运行、没有重复与方差；TCR 判据来自仓库的 validators，论文正文未逐条列出。另外仓库 README（2026-09-30 版本）声明基线评测框架存在问题、ReAct 三条分支暂时撤下，表 2 的基线列因此处于「待复核」状态。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "Adams, L.C., Makowski, M.R., Engel, G., Rattunde, M., Busch, F., Asbach, P., Niehues, S.M.",
+   "en": "Adams, L.C., Makowski, M.R., Engel, G., Rattunde, M., Busch, F., Asbach, P., Niehues, S.M., Vinayahalingam, S., van Ginneken, B., Litjens, G., et al.: Prostate158-an expert-annotated 3t mri dataset and algorithm for prostate cancer detection. Computers in biology and medicine 148, 105817 (2022)",
+   "zhTitle": "Prostate158：一个专家标注的 3T MRI 数据集与前列腺癌检测算法"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "Bakas, S., Reyes, M., Jakab, A., Bauer, S., Rempfler, M., Crimi, A., Shinohara, R.T., Berg",
+   "en": "Bakas, S., Reyes, M., Jakab, A., Bauer, S., Rempfler, M., Crimi, A., Shinohara, R.T., Berger, C., Ha, S.M., Rozycki, M., et al.: Identifying the best machine learning algorithms for brain tumor segmentation, progression assessment, and overall survival prediction in the brats challenge. arXiv preprint arXiv:1811.02629 (2018)",
+   "zhTitle": "在 BraTS 挑战赛中识别用于脑肿瘤分割、进展评估与总生存预测的最佳机器学习算法"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "Bernard, O., Lalande, A., Zotti, C., Cervenansky, F., Yang, X., Heng, P.A., Cetin, I., Lek",
+   "en": "Bernard, O., Lalande, A., Zotti, C., Cervenansky, F., Yang, X., Heng, P.A., Cetin, I., Lekadir, K., Camara, O., Ballester, M.A.G., et al.: Deep learning techniques for automatic mri cardiac multi-structures segmentation and diagnosis: is the problem solved? IEEE transactions on medical imaging 37(11), 2514–2525 (2018)",
+   "zhTitle": "用于自动 MRI 心脏多结构分割与诊断的深度学习技术：问题解决了吗？（ACDC 数据集论文）"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "Gorgolewski, K., Burns, C.D., Madison, C., Clark, D., Halchenko, Y.O., Waskom, M.L., Ghosh",
+   "en": "Gorgolewski, K., Burns, C.D., Madison, C., Clark, D., Halchenko, Y.O., Waskom, M.L., Ghosh, S.S.: Nipype: A flexible, lightweight and extensible neuroimaging data processing framework in python. Frontiers in Neuroinformatics 5, 13 (2011). https://doi.org/10.3389/fninf.2011.00013",
+   "zhTitle": "Nipype：一个灵活、轻量、可扩展的 Python 神经影像数据处理框架"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "Kim, Y., Park, C., Jeong, H., Chan, Y.S., Xu, X., McDuff, D., Lee, H., Ghassemi, M., Breaz",
+   "en": "Kim, Y., Park, C., Jeong, H., Chan, Y.S., Xu, X., McDuff, D., Lee, H., Ghassemi, M., Breazeal, C., Park, H.W.: Mdagents: An adaptive collaboration of llms for medical decision-making. Advances in Neural Information Processing Systems 37, 79410–79452 (2024)",
+   "zhTitle": "MDAgents：面向医学决策的 LLM 自适应协作"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "Lau, J.J., Gayen, S., Ben Abacha, A., Demner-Fushman, D.: A dataset of clinically generate",
+   "en": "Lau, J.J., Gayen, S., Ben Abacha, A., Demner-Fushman, D.: A dataset of clinically generated visual questions and answers about radiology images. Scientific Data 5, 180251 (2018). https://doi.org/10.1038/sdata.2018.251",
+   "zhTitle": "一个临床生成的放射影像视觉问答数据集（VQA-RAD）"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "Li, B., Yan, T., Pan, Y., Luo, J., Ji, R., Ding, J., Xu, Z., Liu, S., Dong, H., Lin, Z., e",
+   "en": "Li, B., Yan, T., Pan, Y., Luo, J., Ji, R., Ding, J., Xu, Z., Liu, S., Dong, H., Lin, Z., et al.: Mmedagent: Learning to use medical tools with multi-modal agent. In: Findings of the Association for Computational Linguistics: EMNLP 2024. pp. 8745–8760 (2024)",
+   "zhTitle": "MMedAgent：让多模态 Agent 学会使用医学工具"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "Li, C., Wong, C., Zhang, S., Usuyama, N., Liu, H., Yang, J., Naumann, T., Poon, H., Gao, J",
+   "en": "Li, C., Wong, C., Zhang, S., Usuyama, N., Liu, H., Yang, J., Naumann, T., Poon, H., Gao, J.: Llava-med: Training a large language-and-vision assistant for biomedicine in one day (2023). https://doi.org/10.48550/arXiv.2306.00890, https://arxiv.org/abs/2306.00890",
+   "zhTitle": "LLaVA-Med：一天内训练一个面向生物医学的大型语言-视觉助手"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "Liu, B., Zhan, L.M., Xu, L., Ma, L., Yang, Y., Wu, X.M.: Slake: A semantically-labeled kno",
+   "en": "Liu, B., Zhan, L.M., Xu, L., Ma, L., Yang, Y., Wu, X.M.: Slake: A semantically-labeled knowledge-enhanced dataset for medical visual question answering (2021). https://doi.org/10.48550/arXiv.2102.09542, https://arxiv.org/abs/2102.09542",
+   "zhTitle": "SLAKE：一个语义标注、知识增强的医学视觉问答数据集"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "Long, Z., Nader, B., Wang, L., Malaji, A.V., Yang, C.C., Sun, H., Saouaf, R., Daskivich, T",
+   "en": "Long, Z., Nader, B., Wang, L., Malaji, A.V., Yang, C.C., Sun, H., Saouaf, R., Daskivich, T., Kim, H., Xie, Y., et al.: Let distortion guide restoration (dgr): A physics-informed learning framework for prostate diffusion mri. arXiv preprint arXiv:2601.00226 (2026)",
+   "zhTitle": "让畸变引导修复（DGR）：面向前列腺扩散 MRI 的物理知情学习框架"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, ",
+   "en": "Madaan, A., Tandon, N., Gupta, P., Hallinan, S., Gao, L., Wiegreffe, S., Alon, U., Dziri, N., Qian, Y., Choi, Y.: Self-refine: Iterative refinement with self-feedback (2023). https://doi.org/10.48550/arXiv.2303.17651, https://arxiv.org/abs/2303.17651",
+   "zhTitle": "Self-Refine：带自我反馈的迭代精炼"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "Myronenko, A.: 3d mri brain tumor segmentation using autoencoder regularization",
+   "en": "Myronenko, A.: 3d mri brain tumor segmentation using autoencoder regularization. In: International MICCAI brainlesion workshop. pp. 311–320. Springer (2018)",
+   "zhTitle": "用自编码器正则化做三维 MRI 脑肿瘤分割"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "Nath, V., Li, W., Yang, D., Myronenko, A., Zheng, M., Lu, Y., Liu, Z., Yin, H., Law, Y.M.,",
+   "en": "Nath, V., Li, W., Yang, D., Myronenko, A., Zheng, M., Lu, Y., Liu, Z., Yin, H., Law, Y.M., Tang, Y., et al.: Vila-m3: Enhancing vision-language models with medical expert knowledge. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 14788–14798 (2025)",
+   "zhTitle": "VILA-M3：用医学专家知识增强视觉语言模型"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "Rajpurkar, P., Chen, E., Banerjee, O., Topol, E.J.: Ai in health and medicine",
+   "en": "Rajpurkar, P., Chen, E., Banerjee, O., Topol, E.J.: Ai in health and medicine. Nature Medicine 28(1), 31–38 (2022). https://doi.org/10.1038/s41591-021-01614-0",
+   "zhTitle": "健康与医学中的人工智能"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "Saha, A., Hosseinzadeh, M., Huisman, H.: End-to-end prostate cancer detection in bpmri via",
+   "en": "Saha, A., Hosseinzadeh, M., Huisman, H.: End-to-end prostate cancer detection in bpmri via 3d cnns: Effects of attention mechanisms, clinical priori and decoupled false positive reduction. Medical image analysis 73, 102155 (2021)",
+   "zhTitle": "通过三维 CNN 在 bpMRI 中端到端检测前列腺癌：注意力机制、临床先验与解耦假阳性削减的作用"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "Shen, Y., Song, K., Tan, X., Li, D., Lu, W., Zhuang, Y.: Hugginggpt: Solving ai tasks with",
+   "en": "Shen, Y., Song, K., Tan, X., Li, D., Lu, W., Zhuang, Y.: Hugginggpt: Solving ai tasks with chatgpt and its friends in hugging face (2023). https://doi.org/10.48550/arXiv.2303.17580, https://arxiv.org/abs/2303.17580",
+   "zhTitle": "HuggingGPT：用 ChatGPT 与它在 Hugging Face 上的伙伴们解决 AI 任务"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Lang",
+   "en": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Language agents with verbal reinforcement learning, 2023. URL https://arxiv.org/abs/2303.11366 8 (2024)",
+   "zhTitle": "Reflexion：带语言强化学习的语言 Agent"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "Shinn, N., Labash, B., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Language agents w",
+   "en": "Shinn, N., Labash, B., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Language agents with verbal reinforcement learning (2023). https://doi.org/10.48550/arXiv.2303.11366, https://arxiv.org/abs/2303.11366",
+   "zhTitle": "Reflexion：带语言强化学习的语言 Agent（重复条目）"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "Tang, X., Zou, A., Zhang, Z., Li, Z., Zhao, Y., Zhang, X., Cohan, A., Gerstein, M.: Medage",
+   "en": "Tang, X., Zou, A., Zhang, Z., Li, Z., Zhao, Y., Zhang, X., Cohan, A., Gerstein, M.: Medagents: Large language models as collaborators for zero-shot medical reasoning. In: Findings of the Association for Computational Linguistics: ACL 2024. pp. 599–621. Association for Computational Linguistics, Bangkok, Thailand (2024). https://doi.org/10.18653/v1/2024.findings-acl.33",
+   "zhTitle": "MedAgents：作为零样本医学推理协作者的大语言模型"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "Tibrewala, R., Dutt, T., Tong, A., Ginocchio, L., Lattanzi, R., Keerthivasan, M.B., Baete,",
+   "en": "Tibrewala, R., Dutt, T., Tong, A., Ginocchio, L., Lattanzi, R., Keerthivasan, M.B., Baete, S.H., Chopra, S., Lui, Y.W., Sodickson, D.K., et al.: Fastmri prostate: A public, biparametric mri dataset to advance machine learning for prostate cancer imaging. Scientific data 11(1), 404 (2024)",
+   "zhTitle": "fastMRI Prostate：一个推动前列腺癌影像机器学习的公开双参数 MRI 数据集"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "Wang, C., Lyu, J., Wang, S., Qin, C., Guo, K., Zhang, X., Yu, X., Li, Y., Wang, F., Jin, J",
+   "en": "Wang, C., Lyu, J., Wang, S., Qin, C., Guo, K., Zhang, X., Yu, X., Li, Y., Wang, F., Jin, J., et al.: Cmrxrecon: A publicly available k-space dataset and benchmark to advance deep learning for cardiac mri. Scientific Data 11(1), 687 (2024)",
+   "zhTitle": "CMRxRecon：一个公开的 k 空间数据集与基准，推动心脏 MRI 的深度学习"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., Ji, H.: Executable code actions",
+   "en": "Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., Ji, H.: Executable code actions elicit better llm agents. In: Proceedings of the 41st International Conference on Machine Learning. Proceedings of Machine Learning Research, vol. 235, pp. 50208–50232 (2024). https://doi.org/10.48550/arXiv.2402.01030, https://proceedings.mlr.press/v235/wang24h.html",
+   "zhTitle": "可执行代码动作能引出更好的 LLM Agent（CodeAct）"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "Wang, Z., Cai, S., Liu, A., Ma, X., Liang, Y.: Describe, explain, plan and select: Interac",
+   "en": "Wang, Z., Cai, S., Liu, A., Ma, X., Liang, Y.: Describe, explain, plan and select: Interactive planning with large language models enables open-world multi-task agents (2023). https://doi.org/10.48550/arXiv.2302.01560, https://arxiv.org/abs/2302.01560",
+   "zhTitle": "描述、解释、规划与选择：用大语言模型做交互式规划，实现开放世界多任务 Agent（DEPS）"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "Wang, Z., Wu, J., Cai, L., Low, C.H., Yang, X., Li, Q., Jin, Y.: Medagentpro: Towards evid",
+   "en": "Wang, Z., Wu, J., Cai, L., Low, C.H., Yang, X., Li, Q., Jin, Y.: Medagentpro: Towards evidence-based multi-modal medical diagnosis via reasoning agentic workflow (2025). https://doi.org/10.48550/arXiv.2503.18968, https://arxiv.org/abs/2503.18968",
+   "zhTitle": "MedAgent-Pro：通过推理型 Agent 工作流走向基于证据的多模态医学诊断"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "title": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K.R., Cao, Y.: React: Synergiz",
+   "en": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K.R., Cao, Y.: React: Synergizing reasoning and acting in language models. In: The eleventh international conference on learning representations (2022)",
+   "zhTitle": "ReAct：在语言模型中协同推理与行动"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "title": "Zhao, Y., Kellman, P., Xue, H., Yang, T., Zhang, Y., Han, Y., Simonetti, O., Tao, Q.: Reve",
+   "en": "Zhao, Y., Kellman, P., Xue, H., Yang, T., Zhang, Y., Han, Y., Simonetti, O., Tao, Q.: Reverse imaging for wide-spectrum generalization of cardiac mri segmentation. In: International Conference on Medical Image Computing and Computer-Assisted Intervention. pp. 555–565. Springer (2025)",
+   "zhTitle": "逆向成像：实现心脏 MRI 分割的宽谱泛化"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话结论与证据强度",
+   "text": "全文只有一个主张：**长程 MRI 工作流的主要失败不在工具，而在执行结构**；把规划编译成带符号绑定的图、并在失败节点上有界修复，就能把长链成功率从 0 拉到 93–99 %〔论文表 2〕。证据强度：8 个任务、1030 例、4 个公开数据集、3 个骨干模型，趋势一致；但每格只跑一次、没有重复与显著性检验，且仓库 README 已声明基线框架有问题、ReAct 三条分支暂时撤下、结果待重跑。"
+  },
+  {
+   "after": "S1.p4",
+   "title": "它把「执行可靠性」当作独立目标，而不是能力问题",
+   "text": "这是本篇最值得带走的一句：即便底层工具准确，**错误的引用、错配的参数、断掉的依赖**这三类失败也会累积到任务完不成。于是评测指标不是「答得对不对」，而是「必需步骤与交付物是否被产出并通过校验」（SR/TCR）。这让它成为少数几个把 Agent 执行当作一等公民来评测的工作。"
+  },
+  {
+   "after": "S2.p1",
+   "title": "任务契约是什么意思",
+   "text": "契约 = 输入病例 + 目标 + 允许的工具子集 + 必需里程碑 + 必需交付物 + 校验器。仓库里这份东西是 `configs/tasks_registry.json` 的 9 个条目（论文写 8 个任务）。它同时充当提示词的一部分与评测口径——这一点很重要：**同一个契约既约束动作空间也定义成功**，所以四个控制器分支才是公平比较的。"
+  },
+  {
+   "after": "S2.cerebellum2",
+   "title": "符号绑定到底解决了什么",
+   "text": "ReAct 里模型自己写路径字符串，写错一个字符就是一次失败，而且错误信息对模型毫无帮助。绑定把「路径」换成 `@node.recon.cine_4d` 这样的令牌，由运行时解析成真实文件。表 2 里 Registration 从 69 跳到 100、Brain grading 从 70 跳到 100，主要就是这一件事。"
+  },
+  {
+   "after": "S2.reflector",
+   "title": "两级修复：确定性优先，LLM 兜底",
+   "text": "README 与 `docs/METRICS.md` 把这个机制写得更具体：Tier-1 是确定性规则修复（令牌名、路径近似匹配），Tier-2 才调用 LLM 做参数推断（缺参、语义错换、空间不匹配）。对应的评测指标是 ERR（可修复故障的恢复率）与 Safe Halt Rate（不可修复故障时是否正确拒绝而非编造）。**论文正文完全没有提这两个指标**，它们只存在于仓库。"
+  },
+  {
+   "after": "S3.p3",
+   "title": "四个变体不是四种方法，是一条消融梯",
+   "text": "ReAct → +Bind → +Ref → BCER 每加一层只改一个机制。这种设计的好处是能把增益归因到组件；坏处是最后一跳同时改变了「规划层」与「编译层」两件事，所以 BCER 相对 ReAct+Bind+Ref 的增益无法再细分。"
+  },
+  {
+   "after": "S3.p4",
+   "title": "SR 与 TCR 别混读",
+   "text": "SR 是二值：全部里程碑与交付物都过才算 1。TCR 是「通过校验的里程碑比例」，且明确不算「尝试过」的步骤、不算随便写的文件与自由文本。所以 TCR 高而 SR 低意味着**差最后一步**；两者都低意味着**很早就崩了**。表 2 里 Cardiac report 的 0/22 就是典型的「一开始就崩」。"
+  },
+  {
+   "after": "S3.p8",
+   "title": "「失败模式迁移」是全文最实的观察",
+   "text": "三列中间结果说明的不是「错误变少」，而是**错误换了一种**：ReAct 的错是参数与路径；+Bind 后剩的是工作流级遗漏；+Ref 后剩的是结构不完整；BCER 把结构问题挪到编译期解决，剩下的才是工具本身。这条叙述比「99 % 成功率」有信息量得多。"
+  },
+  {
+   "after": "S3.p9",
+   "title": "跨骨干实验的三个模型",
+   "text": "图 3 的三个骨干是 Qwen-3、GPT-5-mini、Gemini-3-flash（图例原文）。三个都跑出同一条排序，作者据此论证「瓶颈不是模型容量」。注意这只说明**控制器结构比模型规模更影响执行可靠性**，不说明任何模型在影像理解上等价。"
+  },
+  {
+   "after": "S4.p3",
+   "title": "作者自己划的边界",
+   "text": "结论段把限制写得很清楚：不是前瞻性临床验证、不替代专家报告、假定工具库是经策展且有明确接口的（不做开放式工具发现）、提升可执行性的代价是灵活性下降。做质检 Agent 时这四条都要继承——尤其是「工具库经策展」这一条，它决定了失败模式的可枚举性。"
+  },
+  {
+   "after": "S5.p1",
+   "title": "资助与利益",
+   "text": "NIH 两项基金（1R01HL181091、5R01HL165211）。通讯作者来自 Cedars-Sinai 生物医学影像研究所与 UCLA，仓库里还引用了同组的前作 DGR（文献 [10]）。没有声明商业利益。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "Brain / Cerebellum / Extremity / Reflector",
+    "四个部件：大脑出计划草图、小脑编译并执行、四肢是工具层、反射器做局部修复。名字借自神经解剖，但职责是工程划分。"
+   ],
+   [
+    "计划草图（plan sketch）",
+    "Brain 输出的中间表示：列出步骤与约束，但不可直接执行，允许部分字段留空。它不是 DAG，要经 Cerebellum 编译才成为图。"
+   ],
+   [
+    "编译（compilation）",
+    "把部分指定的草图对照任务级接口与依赖约束做检查、补默认值、生成带类型与有界语义的工作流图。作者强调这不是套固定模板。"
+   ],
+   [
+    "符号绑定（symbolic binding）",
+    "把 `@case.*`、`@node.<id>.<field>`、`@seq.*`、`@runtime.*` 这类令牌在运行时解析成具体文件路径或值，使工具消费真实产物而非 LLM 生成的字符串。"
+   ],
+   [
+    "有界局部回退（bounded local recovery）",
+    "失败时只重试失败节点或一小段受影响子工作流，保留已成功的上游结果；先确定性修复，再受限 LLM 修复。"
+   ],
+   [
+    "任务契约（task contract）",
+    "输入、目标、允许工具子集、必需里程碑、必需交付物与校验器的集合。它同时约束动作空间与成功判据。"
+   ],
+   [
+    "SR（成功率）",
+    "逐病例二值：所有必需里程碑与交付物都被产出并通过校验才算 1。"
+   ],
+   [
+    "TCR（任务完成率）",
+    "通过校验的契约里程碑占比。不计「尝试过」的步骤，也不计任意文件与自由文本。"
+   ],
+   [
+    "短链 / 长链",
+    "短链 = 单步或少数几步影像操作；长链 = 多阶段分析与报告。全文结果都按这个划分分组。"
+   ],
+   [
+    "可审计性（auditability）",
+    "最终结论与中间产物、测量值、规则轨迹之间有显式链接，使审计可以只对着链路核查。"
+   ]
+  ]
+ }
+}

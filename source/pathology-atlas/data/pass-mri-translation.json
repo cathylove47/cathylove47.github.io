@@ -1,0 +1,1425 @@
+{
+ "meta": {
+  "title": "Vision-Language Model-Guided Deep Unrolling Enables Personalized, Fast MRI",
+  "titleZh": "视觉语言模型引导的深度展开实现个性化快速 MRI",
+  "subtitleZh": "Vision-Language Model-Guided Deep Unrolling Enables Personalized, Fast MRI",
+  "doi": "",
+  "arxiv": "2604.06849v1",
+  "arxivDate": "2026-04-08（唯一版本，cs.CV）",
+  "pages": 21,
+  "venue": "arXiv 预印本 2604.06849v1（2026-04-08），录用与正式发表未核实",
+  "affiliation": "西安交通大学数学与统计学院 / 智能医疗设备与器械研究中心（IMED）/ 生物医学信息工程教育部重点实验室",
+  "authors": [
+   {
+    "name": "Fangmao Ju",
+    "zh": "巨方茂"
+   },
+   {
+    "name": "Yuzhu He",
+    "zh": "何雨竹"
+   },
+   {
+    "name": "Zhiwen Xue",
+    "zh": "薛志文"
+   },
+   {
+    "name": "Chunfeng Lian",
+    "zh": "连春风"
+   },
+   {
+    "name": "Jianhua Ma",
+    "zh": "马建华"
+   }
+  ],
+  "license": "arXiv 非独占许可（nonexclusive-distrib 1.0）",
+  "links": [
+   {
+    "label": "arXiv 摘要页（2604.06849v1）",
+    "href": "https://arxiv.org/abs/2604.06849"
+   },
+   {
+    "label": "arXiv PDF",
+    "href": "https://arxiv.org/pdf/2604.06849v1"
+   },
+   {
+    "label": "官方代码（GitHub）",
+    "href": "https://github.com/ladderlab-xjtu/PASS"
+   },
+   {
+    "label": "fastMRI 数据集",
+    "href": "https://fastmri.org/"
+   },
+   {
+    "label": "fastMRI+ 标注",
+    "href": "https://github.com/microsoft/fastmri-plus"
+   }
+  ],
+  "provenance": "来源与版本：原文为 arXiv:2604.06849v1（2026-04-08，21 页，cs.CV），作者 Fangmao Ju、Yuzhu He、Zhiwen Xue、Chunfeng Lian、Jianhua Ma（前两人为共同一作），单位为西安交通大学；录用与正式发表状态未核实，论文自述的 Zenodo 数据归档地址（https://zenodo.org/records/PASS）实测返回 404，代码仓库为 github.com/ladderlab-xjtu/PASS（fork 自 yuzhuhe/PASS）。本页阅读与翻译所用的是 arXiv v1 的 HTML 全文与同版本 PDF；公式按 HTML 的 LaTeX 源重排，编号 (1)–(8) 与原文一致；6 张图由 PDF 内嵌图元按 260 dpi 渲染成 WebP（图内文字未翻译、未重绘）；无表格、无算法。本页改动仅限翻译、公式重排与图片栅格化，未改动任何数值。"
+ },
+ "stats": {
+  "units": 97,
+  "prose": 61,
+  "headings": 22,
+  "paragraphs": 61,
+  "equations": 8,
+  "figures": 6,
+  "tables": 0,
+  "algorithms": 0,
+  "references": 41,
+  "footnotes": 0,
+  "notes": 10,
+  "figureLabels": 24,
+  "tableRows": 0
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要"
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Magnetic Resonance Imaging (MRI) is a cornerstone in medicine and healthcare but suffers from long acquisition times. Traditional accelerated MRI methods optimize for generic image quality, lacking adaptability for specific clinical tasks. To address this, we introduce PASS (Personalized, Anomaly-aware Sampling and reconStruction), an intelligent MRI framework that leverages a Vision-Language Model (VLM) to guide a deep unrolling network for task-oriented, fast imaging. PASS dynamically personalizes the imaging pipeline through three core contributions: (1) a deep unrolled reconstruction network derived from a physics-based MRI model; (2) a sampling module that generates patient-specific $k$-space trajectories; and (3) an anomaly-aware prior, extracted from a pretrained VLM, which steers both sampling and reconstruction toward clinically relevant regions. By integrating the high-level clinical reasoning of a VLM with an interpretable, physics-aware network, PASS achieves superior image quality across diverse anatomies, contrasts, anomalies, and acceleration factors. This enhancement directly translates to improvements in downstream diagnostic tasks, including fine-grained anomaly detection, localization, and diagnosis.",
+   "zh": "磁共振成像（MRI）是医学与医疗保健的基石，但采集时间很长。传统加速 MRI 方法优化的是通用图像质量，缺乏针对具体临床任务的可适应性。为此，我们提出 PASS（Personalized, Anomaly-aware Sampling and reconStruction，个性化、异常感知的采样与重建），一个智能 MRI 框架，用视觉语言模型（VLM）引导深度展开网络，实现面向任务的快速成像。PASS 通过三项核心贡献动态地个性化整个成像流程：（1）由基于物理的 MRI 模型导出的深度展开重建网络；（2）生成患者特异 $k$ 空间轨迹的采样模块；（3）从预训练 VLM 中提取的异常感知先验，把采样与重建同时引向临床相关区域。通过把 VLM 的高层临床推理与可解释的、物理感知的网络结合，PASS 在不同解剖部位、对比度、异常类型与加速倍数上都取得了更优的图像质量。这一提升直接转化为下游诊断任务的改善，包括细粒度异常检测、定位与诊断。"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "一、引言"
+  },
+  {
+   "id": "S1.p1",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Magnetic resonance imaging (MRI) provides unparalleled soft-tissue contrast and non-invasive insight into morphology, function, and pathology, establishing it as a cornerstone of modern medical diagnosis and treatment planning [1]. However, its clinical utility is hampered by inherently prolonged acquisition times, which can induce patient discomfort, increase motion artifacts, and limit scanner throughput.",
+   "zh": "磁共振成像（MRI）提供无可比拟的软组织对比度，并能无创地洞察形态、功能与病理，因而成为现代医学诊断与治疗规划的基石 [1]。然而，其临床价值受制于固有的长采集时间：这会引起患者不适、增加运动伪影，并限制扫描仪吞吐量。"
+  },
+  {
+   "id": "S1.p2",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Consequently, significant research efforts aim to accelerate MRI by enhancing both physical hardware [2] (e.g., multi-coil parallel imaging) and signal processing techniques for $k$-space undersampling and reconstruction [3, 4, 5]. Reconstruction methods from undersampled data fall into two broad categories, i.e., model-based and learning-based approaches. Traditional model-based methods integrate the MRI physical forward model with hand-crafted anatomical priors, offering interpretability but often faltering at high acceleration factors due to their limited representational power [6, 7].",
+   "zh": "因此，大量研究致力于从两方面加速 MRI：改进物理硬件 [2]（例如多线圈并行成像），以及改进用于 $k$ 空间欠采样与重建的信号处理技术 [3, 4, 5]。从欠采样数据重建的方法大致分两类：基于模型的与基于学习的。传统基于模型的方法把 MRI 物理前向模型与手工设计的解剖先验结合，具备可解释性，但因表达能力有限，在高加速倍数下往往失效 [6, 7]。"
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Deep learning breakthroughs have since bifurcated into data-driven and model-driven paradigms. Purely data-driven methods employ complex, black-box neural networks for end-to-end mapping, achieving impressive performance at the cost of interpretability and a heavy dependence on extensive training data [8, 9, 10, 11, 12]. In contrast, model-driven learning method-specifically deep unrolling-embed the physics of the acquisition within the network architecture by unrolling iterative optimization algorithms [13, 14, 15]. This synthesis offers a compelling balance: it retains the interpretability and grounding of model-based approaches while harnessing the superior learning capacity of deep neural networks.",
+   "zh": "此后，深度学习的突破分成数据驱动与模型驱动两种范式。纯数据驱动方法用复杂的黑箱神经网络做端到端映射，性能亮眼，代价是可解释性差、且严重依赖大量训练数据 [8, 9, 10, 11, 12]。相反，模型驱动学习——具体说就是深度展开——把迭代优化算法展开，从而把采集的物理模型嵌入网络结构 [13, 14, 15]。这种综合给出了一个有说服力的平衡：既保留了基于模型方法的可解释性与物理根基，又发挥了深度神经网络更强的学习能力。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Despite these advancements, a critical limitation persists: the overwhelming focus on optimizing global voxel-level image quality (e.g., Peak Signal-to-Noise Ratio, PSNR) [16, 17]. This paradigm lacks the adaptability for personalized, task-aware imaging, ultimately neglecting the enhanced visualization of patient-specific clinically relevant anomalies that is paramount for diagnostic accuracy.",
+   "zh": "尽管有这些进展，一个关键局限依然存在：研究几乎一边倒地优化全局体素级图像质量（例如峰值信噪比 PSNR）[16, 17]。这一范式缺乏对个性化、任务感知成像的适应性，最终忽视了患者特异临床相关异常的增强显示，而后者对诊断准确性至关重要。"
+  },
+  {
+   "id": "S1.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Emerging approaches seek to bridge this gap by integrating downstream task information (e.g, segmentation) directly into the reconstruction process, often via multi-task learning frameworks [18, 19, 20, 21, 22]. While these methods show promise for targeted imaging, their reliance on empirical network architectures hinders interpretability and generalization across diverse pathologies. Parallel efforts to learn optimized $k$-space sampling patterns are also limited [23, 24, 25]; these patterns are typically static and population-averaged, failing to adapt to the unique pathological characteristics of individual patients. Consequently, the ability to dynamically personalize the entire imaging pipeline (from acquisition to reconstruction) for specific clinical tasks remains an open challenge.",
+   "zh": "新近的方法试图弥合这一差距：把下游任务信息（例如分割）直接纳入重建过程，通常借助多任务学习框架 [18, 19, 20, 21, 22]。这些方法对定向成像有前景，但它们依赖经验性的网络结构，削弱了可解释性与跨多种病理的泛化。另一条并行的工作是学习优化的 $k$ 空间采样模式 [23, 24, 25]，同样受限：这些模式通常是静态的、在人群上平均的，无法适配单个患者独特的病理特征。因此，如何针对具体临床任务动态地个性化整个成像流程（从采集到重建），仍是一个开放挑战。"
+  },
+  {
+   "id": "S1.p6",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "To address this open challenge, we propose PASS (Personalized, Anomaly-aware Sampling and reconStruction), a framework that fundamentally rethinks accelerated MRI by dynamically tailoring the entire imaging pipeline to patient-specific clinical needs. Our key insight is to leverage a pretrained Vision-Language Model (VLM) as a source of high-level, anomaly-aware prior knowledge to guide a physics-informed deep unrolling network. This synergy enables the joint optimization of adaptive, patient-specific $k$-space sampling trajectories and a conditioned reconstruction process, ensuring that both acquisition and reconstruction are explicitly oriented toward enhancing pathological features. Extensive validations across brain and knee MRI (spanning diverse contrasts, acceleration factors, and lesion types) demonstrate that PASS improves not only perceptual image quality but, more importantly, the accuracy of downstream diagnostic tasks such as fine-grained anomaly detection and diagnosis, all while maintaining the interpretability of a model-based foundation.",
+   "zh": "为应对这一开放挑战，我们提出 PASS（个性化、异常感知的采样与重建），一个从根本上重新思考加速 MRI 的框架：它把整个成像流程按照患者的临床需要动态裁剪。我们的关键洞见是把预训练的视觉语言模型（VLM）当作高层、异常感知的先验知识来源，去引导一个物理驱动的深度展开网络。这种协同使得自适应、患者特异的 $k$ 空间采样轨迹与条件化重建过程可以联合优化，从而保证采集与重建都明确地朝向增强病理特征。在脑与膝关节 MRI 上（覆盖多种对比度、加速倍数与病灶类型）的广泛验证表明，PASS 不仅改善了感知图像质量，更重要的是改善了细粒度异常检测与诊断等下游诊断任务的准确性，同时保持了基于模型基础的可解释性。"
+  },
+  {
+   "id": "F1",
+   "kind": "figure",
+   "section": "S1",
+   "en": "PASS is a closed-loop system for personalized MRI. It introduces a paradigm where a fine-tuned VLM ($Net_{AD}$) guides the entire imaging pipeline from acquisition to reconstruction. As detailed in (a), the system overview, anomaly attention maps from the VLM direct a sampling network to acquire patient-specific $k$-space data, while simultaneously conditioning a deep unrolling reconstructor to enhance clinical features. The VLM's adaptation process (b) and the specialized architectures for sampling (c) and reconstruction (d) enable this co-design, ensuring the output is optimized for diagnostic relevance. Central $k$-space regions (autocalibration signals, ACS) provide a low-resolution prior, while image- and pixel-level adapters (ILA/PLA) enable precise VLM fine-tuning.",
+   "zh": "图 1：PASS 是个性化 MRI 的闭环系统。它引入一种范式：微调的 VLM（$Net_{AD}$）从采集到重建引导整个成像流程。如 (a) 所示，系统总览中 VLM 给出的异常注意力图一方面指挥采样网络采集患者特异的 $k$ 空间数据，另一方面条件化深度展开重建器以增强临床特征。VLM 的适配过程 (b) 以及采样 (c) 与重建 (d) 的专用结构共同实现这种协同设计，使输出针对诊断相关性优化。中央 $k$ 空间区域（自动校准信号 ACS）提供低分辨率先验，图像级与像素级适配器（ILA/PLA）则实现精确的 VLM 微调。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S2",
+   "en": "2 Results",
+   "zh": "二、结果"
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.1",
+   "en": "2.1 Overview of the PASS Framework",
+   "zh": "2.1 PASS 框架概览"
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "PASS introduces a closed-loop pipeline for accelerated MRI that leverages a pretrained VLM as a source of high-level, anomaly-aware prior knowledge to dynamically tailor both acquisition and reconstruction to patient-specific clinical priorities (Fig. 1a). The pipeline operates sequentially: an initial anomaly-aware sampling module first generates hardware-compatible, patient-specific $k$-space sampling trajectories focused on regions of potential diagnostic interest. This adaptive sampling is followed by a physics-informed, unrolled deep network—derived from a dedicated MRI reconstruction model with implicit regularizations—which iteratively refines the image through multiple cascaded stages. Each stage of this network integrates a global image denoising module to ensure overall data consistency and anatomical fidelity, and an anomaly-aware enhancement module that selectively sharpens pathological features under the guidance of the VLM (Fig. 1c,d). The VLM itself, fine-tuned from CLIP [26, 27] in a multi-scale fashion using image-level labels and bounding boxes, provides a generalizable prior for diverse pathologies (Fig. 1b). We rigorously evaluate PASS on the public fastMRI benchmark, augmented with anomaly labels from fastMRI+ [28], under diverse knee and brain imaging protocols, assessing performance holistically through both quantitative image quality and downstream diagnostic utility.",
+   "zh": "PASS 提出一条用于加速 MRI 的闭环流水线：它把预训练 VLM 当作高层、异常感知的先验知识来源，动态地把采集与重建同时裁剪到患者的临床优先级上（图 1a）。流水线按顺序运行：先由异常感知采样模块生成与硬件兼容、患者特异的 $k$ 空间采样轨迹，聚焦于可能有诊断价值的区域；随后，一个物理驱动、展开的深度网络（源自一个带隐式正则的专用 MRI 重建模型）通过多个级联阶段迭代细化图像。该网络的每一级都包含一个全局图像去噪模块，以保证整体数据一致性与解剖保真度；还包含一个异常感知增强模块，在 VLM 引导下选择性地锐化病理特征（图 1c、d）。VLM 本身由 CLIP [26, 27] 微调而来，用图像级标签与边界框做多尺度适配，为多种病理提供可泛化的先验（图 1b）。我们在公开的 fastMRI 基准上严格评估 PASS，并加入 fastMRI+ [28] 的异常标注，覆盖多种膝关节与脑成像协议，从定量图像质量与下游诊断效用两方面整体评估性能。"
+  },
+  {
+   "id": "F2",
+   "kind": "figure",
+   "section": "S2.1",
+   "en": "Quantitative comparison of reconstruction methods across datasets and acceleration factors. Left and right columns correspond to $4\\times$ and $8\\times$ acceleration, respectively. a–b, T1w brain, c–d, FLAIR brain, e–f, PD knee. PSNR and SSIM are reported for each method, with bars indicating mean values across the test set and error bars representing standard deviation.",
+   "zh": "图 2：不同数据集与加速倍数下重建方法的定量比较。左右两列分别对应 $4\\times$ 与 $8\\times$ 加速。a–b，T1w 脑；c–d，FLAIR 脑；e–f，PD 膝。每个方法报告 PSNR 与 SSIM，柱高为测试集均值，误差棒为标准差。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.2",
+   "en": "2.2 Robust Performance Under Diverse Imaging Protocols",
+   "zh": "2.2 多种成像协议下的稳健表现"
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "PASS was rigorously evaluated on the fastMRI benchmark for brain (T1-weighted, T1w; Fluid-Attenuated Inversion Recovery, FLAIR) and knee (Proton Density-weighted, PD) imaging under low and high acceleration factors ($R=4\\times,\\,8\\times$). We compared its overall image quality, quantified by PSNR and SSIM, against a comprehensive suite of representative methods: conventional model-based (i.e., GRAPPA [2]), pure data-driven (i.e., SwinMR [29], Reflow [30], Nail [31], and PDAC [32]), and model-unrolled (i.e., ISTA-Net [15] and MoDL [13]) approaches.",
+   "zh": "PASS 在 fastMRI 基准上被严格评估：脑部（T1 加权 T1w；液体衰减反转恢复 FLAIR）与膝关节（质子密度加权 PD），加速倍数为低倍与高倍的 $R=4\\times,\\,8\\times$。我们用 PSNR 与 SSIM 衡量整体图像质量，与一整套代表性方法比较：传统基于模型（GRAPPA [2]）、纯数据驱动（SwinMR [29]、Reflow [30]、Nail [31]、PDAC [32]）以及模型展开（ISTA-Net [15]、MoDL [13]）。"
+  },
+  {
+   "id": "S2.2.p2",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "As summarized in Fig. 2, PASS demonstrated consistent superiority, outperforming all competing methods by substantial margins across all anatomies, contrasts, and acceleration factors. Quantitative gains in mean PSNR were significant (e.g., $\\Delta$ $+[6.79,19.53]$ dB for brain T1w at $4\\times$; and $\\Delta$ $+[3.84,14.46]$ at $8\\times$; similar robust improvements were observed for FLAIR and PD contrasts), underscoring its generalization capability.",
+   "zh": "如图 2 所总结，PASS 表现出一致的优势：在所有解剖部位、对比度与加速倍数下都以明显差距胜过全部对比方法。平均 PSNR 的增益显著（例如脑 T1w 在 $4\\times$ 下 $\\Delta$ 为 $+[6.79,19.53]$ dB；在 $8\\times$ 下 $\\Delta$ 为 $+[3.84,14.46]$；FLAIR 与 PD 对比度上也观察到类似的稳健提升），凸显了其泛化能力。"
+  },
+  {
+   "id": "S2.2.p3",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "This quantitative superiority is corroborated by qualitative visual assessments (Fig. 3). Reconstructions from PASS exhibit sharper anatomical details and reduced artifacts across diverse protocols. Crucially, zoomed-in views reveal that PASS provides enhanced visualization of pathological details. This consistent advantage, evident in both quantitative metrics and visual results, confirms the efficacy of its anomaly-aware design and its robust performance under highly variable clinical imaging scenarios.",
+   "zh": "这一定量优势得到了定性目视评估的印证（图 3）。PASS 的重建在多种协议下都呈现更锐利的解剖细节与更少的伪影。关键是，放大视图显示 PASS 对病理细节的可视化更强。这一在定量指标与视觉结果中都成立的一致优势，确认了其异常感知设计的有效性，以及它在高度多变的临床成像场景下的稳健表现。"
+  },
+  {
+   "id": "F3",
+   "kind": "figure",
+   "section": "S2.2",
+   "en": "Visual comparison of reconstructed images at $4\\times$ (a) and $8\\times$ (b) acceleration across different methods. Representative results for T1w brain, FLAIR brain, and PD knee datasets. Each panel shows the reconstructed image and its corresponding error map relative to the fully sampled reference. PASS leads to sharper anatomical details and reduced residuals, particularly within pathological regions.",
+   "zh": "图 3：$4\\times$ (a) 与 $8\\times$ (b) 加速下不同方法的重建视觉比较。给出 T1w 脑、FLAIR 脑与 PD 膝的代表性结果。每个面板显示重建图像及相对全采样参考的误差图。PASS 带来更锐利的解剖细节与更小的残差，尤其在病理区域内。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.3",
+   "en": "2.3 Enhanced Anomaly Imaging for Diverse Pathologies",
+   "zh": "2.3 面向多种病理的异常成像增强"
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "To specifically evaluate the quality of pathological imaging, we quantified PASS's performance across both major and minor lesion types in the fastMRI dataset (Fig. 4a-d, brain T1w; other contrasts/anatomies in Extended Fig. 1a-d and Fig. 2a-d). PASS significantly outperformed all competing methods in terms of PSNR across all these lesion categories, demonstrating stable and comparable performance agnostic to lesion frequency.",
+   "zh": "为专门评估病理成像质量，我们在 fastMRI 数据集上分别统计了 PASS 在主要与次要病灶类型上的表现（图 4a–d，脑 T1w；其他对比度/解剖部位见扩展图 1a–d 与扩展图 2a–d）。在这些病灶类别上，PASS 的 PSNR 都显著优于全部对比方法，表现出与病灶出现频率无关的稳定且可比的性能。"
+  },
+  {
+   "id": "S2.3.p2",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "We further analyzed performance within localized lesion regions, defined by ground-truth bounding boxes in fastMRI+. PASS yielded substantial quantitative gains in these clinically critical areas (e.g., Fig. 4e-f, PSNR improvements of $\\Delta$ $+[5.93,16.92]$ dB and $+[3.91,12.99]$ dB for brain T1w at $4\\times$ and $8\\times$, respectively; other contrasts/anatomies in Extended Fig. 1e-f and Fig. 2e-f). These targeted improvements, consistent across diverse pathologies with varying frequencies, confirm the efficacy of the VLM-guided, anomaly-aware design and underscore its strong generalization capability to diverse and underrepresented pathological features.",
+   "zh": "我们进一步分析了由 fastMRI+ 真实边界框定义的局部病灶区域内的表现。在这些临床关键区域，PASS 取得了可观的定量增益（例如图 4e–f，脑 T1w 在 $4\\times$ 与 $8\\times$ 下 PSNR 分别提升 $\\Delta$ $+[5.93,16.92]$ dB 与 $+[3.91,12.99]$ dB；其他对比度/解剖部位见扩展图 1e–f 与扩展图 2e–f）。这些定向提升在频率各异的多种病理上保持一致，确认了 VLM 引导、异常感知设计的有效性，也凸显了它对多样且欠代表病理特征的强泛化能力。"
+  },
+  {
+   "id": "F4",
+   "kind": "figure",
+   "section": "S2.3",
+   "en": "Lesion-focused reconstruction evaluation. Comparison of reconstruction quality across methods for T1w brain images. Left and right columns correspond to $4\\times$ and $8\\times$ acceleration, respectively. a-b, PSNR for the five most frequent lesions in the cohort: Type 1, Posttreatment change; Type 2, Mass; Type 3, Craniotomy; Type 4, Enlarged ventricles; Type 5, Edema. c-d, PSNR for five less frequent lesions in the cohort: Type 1, Resection cavity; Type 2, Normal variant; Type 3, Extra-axial mass; Type 4, Motion artifact; Type 5, Paranasal sinus opacification. e-f, Overall lesion-focused metrics (LF-PSNR and LF-SSIM) across all annotated regions. PASS consistently achieves superior fidelity in pathological areas.",
+   "zh": "图 4：聚焦病灶的重建评估。比较 T1w 脑图像上各方法的重建质量。左右两列分别对应 $4\\times$ 与 $8\\times$ 加速。a–b，队列中最常见的五类病灶的 PSNR：类型 1，治疗后改变；类型 2，肿块；类型 3，开颅术后；类型 4，脑室扩大；类型 5，水肿。c–d，五类较少见病灶的 PSNR：类型 1，切除腔；类型 2，正常变异；类型 3，轴外肿块；类型 4，运动伪影；类型 5，鼻旁窦浑浊。e–f，全部标注区域上的整体病灶指标（LF-PSNR 与 LF-SSIM）。PASS 在病理区域始终取得更高的保真度。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.4",
+   "en": "2.4 Adaptive, Anomaly-Aware $k$-Space Sampling",
+   "zh": "2.4 自适应、异常感知的 $k$ 空间采样"
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "To evaluate the efficacy of our adaptive sampling strategy, we conducted ablations by: (1) removing it (No-Learn, random sampling); (2) employing LOUPE-based global sampling shared across all subjects without anomaly-aware sampling (Global-Learn); and (3) comparing against LS-MoDL [33], a state-of-the-art method for joint sampling and reconstruction.",
+   "zh": "为评估自适应采样策略的有效性，我们做了三组消融：（1）去掉它（No-Learn，随机采样）；（2）采用基于 LOUPE、在所有受试者间共享、且不含异常感知的全局采样（Global-Learn）；（3）与 LS-MoDL [33] 比较，后者是采样与重建联合优化的先进方法。"
+  },
+  {
+   "id": "S2.4.p2",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "Results (Fig. 5a-b, brain T1w; Extended Fig. 3a-b, brain FLAIR; Extended Fig. 4a-b, brain PD) demonstrate three key findings: first, learnable sampling is crucial, as all optimized strategies (Global-Learn, PASS) significantly outperformed random sampling (No-Learn), with PASS yielding $>7$ dB overal PSNR gains at both $4\\times$ and $8\\times$, confirming the broad value of acquisition optimization; second, task-oriented reconstruction matters, since both Global-Learn and PASS surpassed LS-MoDL, underscoring the importance of our dedicated architecture; and third, adaptivity provides a distinct advantage, as PASS consistently outperformed Global-Learn across all protocols, demonstrating the contribution of patient-specific sampling guided by the VLM's anomaly prior. Qualitative analysis of the learned trajectories and corresponding reconstructions for diverse lesions (Fig. 5c-d; Extended Fig. 3c-d, Extended Fig. 4c-d) provides further insight. PASS generated sampling patterns that are largely consistent (under the same anatomy/contrast) yet exhibit high-frequency specificities tailored to different pathologies. This adaptivity translates to the observed quantitative improvements in image quality, further validating the efficacy of our anomaly-aware sampling approach.",
+   "zh": "结果（图 5a–b，脑 T1w；扩展图 3a–b，脑 FLAIR；扩展图 4a–b，脑 PD）给出三点关键发现：第一，可学习的采样至关重要——所有优化策略（Global-Learn、PASS）都显著优于随机采样（No-Learn），PASS 在 $4\\times$ 与 $8\\times$ 下都取得 $>7$ dB 的整体 PSNR 增益，确认了采集优化的普遍价值；第二，面向任务的重建同样重要——Global-Learn 与 PASS 都超过了 LS-MoDL，凸显了本文专用架构的作用；第三，自适应性带来独立优势——PASS 在所有协议下都稳定优于 Global-Learn，说明由 VLM 异常先验引导的患者特异采样确有贡献。对不同病灶学到的轨迹与对应重建的定性分析（图 5c–d；扩展图 3c–d、扩展图 4c–d）进一步表明：PASS 生成的采样模式在相同解剖/对比度下大体一致，但呈现出针对不同病理的高频特异性。这种自适应性转化为观察到的图像质量定量提升，进一步验证了异常感知采样方法的有效性。"
+  },
+  {
+   "id": "F5",
+   "kind": "figure",
+   "section": "S2.4",
+   "en": "Comparative analysis of sampling strategies for T1w brain images. Four strategies are evaluated: \"No-learn\", a fixed non-learnable mask, \"LS-MoDL\", a model-based baseline that jointly optimizes a reconstruction network and a learnable sampling mask, \"Global Learn\", a simplified variant of our framework employing LOUPE-based global sampling shared across all subjects without anomaly-aware sampling, and \"Ours\", the full PASS model integrating adaptive anomaly-aware sampling. a–b, Quantitative reconstruction results at $4\\times$ and $8\\times$, respectively, including PSNR, SSIM, LF-PSNR, and LF-SSIM. c–d, Visual comparisons of reconstructed images and corresponding sampling masks at $4\\times$ and $8\\times$. Red arrows indicate regions where PASS adaptively increases sampling density in lesion-relevant $k$-space areas compared with other strategies.",
+   "zh": "图 5：T1w 脑图像上采样策略的比较分析。评估四种策略：「No-learn」，固定的不可学习掩膜；「LS-MoDL」，联合优化重建网络与可学习采样掩膜的基于模型基线；「Global Learn」，本框架的简化变体，采用基于 LOUPE、在所有受试者间共享且不含异常感知的全局采样；「Ours」，整合自适应异常感知采样的完整 PASS 模型。a–b，$4\\times$ 与 $8\\times$ 下的定量重建结果，包括 PSNR、SSIM、LF-PSNR 与 LF-SSIM。c–d，$4\\times$ 与 $8\\times$ 下重建图像与对应采样掩膜的视觉比较。红色箭头指出 PASS 相比其他策略在病灶相关 $k$ 空间区域自适应提高采样密度的位置。"
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S2.5",
+   "en": "2.5 Improved Diagnostic Accuracy in Downstream Tasks",
+   "zh": "2.5 下游诊断准确性的改善"
+  },
+  {
+   "id": "S2.5.p1",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "To evaluate clinical utility, we quantified anomaly detection accuracy (AUC) on images reconstructed by different methods using a VLM-based detector [26] (Fig. 6a; Extended Fig. 5a, Extended Fig. 6a). The results reveal two fundamental insights: first, superior voxel-level image quality (e.g., PSNR) does not guarantee improved diagnostic performance, exposing a critical gap between traditional MRI metrics and clinical application. For instance, in brain T1w, Reflow achieved lower PSNR than SwinMR ($35.94$ dB vs. $36.90$ dB at $4\\times$) yet higher AUC ($74.14\\%$ vs. $71.81\\%$), underscoring this disconnect. Second, and most significantly, PASS achieved the highest overall AUC across different anatomies, contrasts, and acceleration factors, matching or even exceeding the performance on fully sampled ground-truth images. This demonstrates that a patient-tailored imaging pipeline directly enhances diagnostic precision. Qualitative inspection confirmed strong spatial agreement between PASS's fine-grained anomaly localization maps and ground-truth bounding boxes (Fig. 6b; Extended Fig. 5b, Extended Fig. 6b).",
+   "zh": "为评估临床效用，我们用基于 VLM 的检测器 [26] 统计了不同方法重建图像上的异常检测准确率（AUC）（图 6a；扩展图 5a、扩展图 6a）。结果给出两点基本洞察：第一，更优的体素级图像质量（例如 PSNR）并不保证诊断性能更好，这暴露了传统 MRI 指标与临床应用之间的关键鸿沟。例如在脑 T1w 上，Reflow 的 PSNR 低于 SwinMR（$4\\times$ 下 $35.94$ dB 对 $36.90$ dB），AUC 却更高（$74.14\\%$ 对 $71.81\\%$），凸显了这一脱节。第二，也是最重要的，PASS 在不同解剖部位、对比度与加速倍数下都取得最高的整体 AUC，与全采样真值图像上的表现持平甚至更高。这说明为患者裁剪的成像流程直接提升了诊断精度。定性检查确认 PASS 的细粒度异常定位图与真值边界框在空间上高度一致（图 6b；扩展图 5b、扩展图 6b）。"
+  },
+  {
+   "id": "S2.5.p2",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "To further dissect this pathology-centric advantage, we conducted a more challenging multi-class disease diagnosis task comparing the top-performing methods (Fig. 6c-d, Extended Fig. 5c-d, Extended Fig. 6c-d). PASS consistently yielded the highest accuracy in differentiating pathological categories, maintaining this superiority at both $4\\times$ and $8\\times$ acceleration. Notably, for the \"Mass\" lesion type at $4\\times$, PASS achieved an accuracy of $0.833$, significantly outperforming all competing methods and even surpassing the classification accuracy on the fully-sampled ground truth ($0.761$). This confirms that the explicit VLM-guided prior stabilizes fine-grained feature representations, producing reconstructions that are functionally superior for diagnostic tasks than those from state-of-the-art methods.",
+   "zh": "为进一步剖析这一以病理为中心的优势，我们做了一个更难的多类疾病诊断任务，比较表现最好的几种方法（图 6c–d、扩展图 5c–d、扩展图 6c–d）。PASS 在区分病理类别上始终准确率最高，在 $4\\times$ 与 $8\\times$ 加速下都保持这一优势。值得注意的是，在 $4\\times$ 下的「肿块（Mass）」病灶类型上，PASS 的准确率达到 $0.833$，显著优于全部对比方法，甚至超过在全采样真值图像上的分类准确率（$0.761$）。这确认了显式的 VLM 引导先验稳定了细粒度特征表示，使重建结果在诊断任务上功能性地优于最先进方法。"
+  },
+  {
+   "id": "F6",
+   "kind": "figure",
+   "section": "S2.5",
+   "en": "Evaluation of downstream pathological tasks for T1w brain images. a, Anomaly detection AUC of a VLM-based detection model on reconstructed images generated by different methods under $4\\times$ and $8\\times$, evaluated across all lesions collectively. b, Localization of pathological regions by the VLM-based detection model on PASS-reconstructed images. c–d, Multi-label classification accuracy for individual lesion types using a fine-tuned CLIP image encoder with an MLP classifier, at $4\\times$ (c) and $8\\times$ (d), respectively.",
+   "zh": "图 6：T1w 脑图像下游病理任务的评估。a，基于 VLM 的检测模型在不同方法重建图像上的异常检测 AUC，覆盖 $4\\times$ 与 $8\\times$，所有病灶合并评估。b，基于 VLM 的检测模型在 PASS 重建图像上的病理区域定位。c–d，用微调 CLIP 图像编码器加 MLP 分类器对各类病灶做多标签分类的准确率，分别在 $4\\times$（c）与 $8\\times$（d）。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S3",
+   "en": "3 Discussion",
+   "zh": "三、讨论"
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "This study introduces PASS, a vision-language model (VLM)-guided deep unrolling framework that establishes a closed-loop, adaptive pipeline for fast MRI from acquisition to reconstruction. By leveraging a pretrained VLM to encode a generalizable prior over diverse pathologies, PASS dynamically tailors the imaging process: an anomaly-aware sampling module generates patient-specific $k$-space trajectories, which are then reconstructed by a physics-informed unrolled network optimized for pathological clarity. To our knowledge, this represents the first demonstration of a fully personalized framework for joint MRI acquisition and reconstruction, bridging cutting-edge foundation models with physics-aware deep learning to pioneer a new paradigm for MRI that simultaneously achieved interpretability and subject-specific adaptivity.",
+   "zh": "本研究提出 PASS，一个由视觉语言模型（VLM）引导的深度展开框架，建立了从采集到重建的闭环、自适应快速 MRI 流水线。借助预训练 VLM 对多种病理编码可泛化的先验，PASS 动态裁剪成像过程：异常感知采样模块生成患者特异的 $k$ 空间轨迹，再由为病理清晰度优化的物理驱动展开网络重建。据我们所知，这是首个完全个性化的 MRI 采集与重建联合框架演示，把前沿基础模型与物理感知深度学习结合起来，开创了一种同时具备可解释性与受试者特异适应性的 MRI 新范式。"
+  },
+  {
+   "id": "S3.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Conventional accelerated MRI methods are constrained by a fundamental limitation: their imaging protocols are typically designed for generic image quality, lacking the flexibility to adapt to patient-specific clinical presentations, particularly diverse pathologies. While recent approaches have incorporated downstream task regularizations to bridge this gap [18, 19, 20, 21, 22], their generalizability remains hampered by static sampling learning and rigid multi-task architectures. In contrast, PASS introduces a fully adaptive pipeline, uniquely empowered by a VLM to dynamically guide both sampling and reconstruction. This innovation enables robust performance across a wide range of anatomies (brain, knee), contrasts (T1w, FLAIR, PD), acceleration factors ($4\\times$, $8\\times$), and—most critically—diverse lesion types (Figs. 2-4). Furthermore, extensive ablations studies under diverse experimental conditions confirm the efficacy of each component in PASS, notably the combination of VLM-guided, anomaly-aware sampling and reconstruction modules (Extended Table 1). Notably, PASS's advantages are most evident within pathological regions, even when global metrics appear comparable. For instance, on brain FLAIR at $8\\times$ acceleration (Fig. 2), PASS and the state-of-the-art PDAC achieved similar overall SSIM ($0.968$ vs. $0.969$), yet PASS significantly improved localized lesion quality (Extended Fig. 1f, bounding-box SSIM: $0.971$ vs. $0.942$). These results collectively affirm the superior flexibility and clinical generalizability of PASS for subject-specific, anomaly-aware MRI.",
+   "zh": "传统加速 MRI 方法受一个根本局限约束：其成像协议通常为通用图像质量设计，缺乏适应患者特异临床表现（尤其是多种病理）的灵活性。尽管近期方法引入了下游任务正则来弥合差距 [18, 19, 20, 21, 22]，其泛化性仍受制于静态的采样学习与僵硬的多任务结构。相反，PASS 引入完全自适应的流水线，独有地由 VLM 赋能去动态引导采样与重建。这一创新使其在多种解剖部位（脑、膝）、对比度（T1w、FLAIR、PD）、加速倍数（$4\\times$、$8\\times$）以及最关键的多种病灶类型上都表现稳健（图 2–4）。此外，多种实验条件下的广泛消融确认了 PASS 每个组件的作用，尤其是 VLM 引导、异常感知的采样与重建模块的组合（扩展表 1）。值得注意的是，即使全局指标看起来接近，PASS 的优势在病理区域内也最明显。例如在 $8\\times$ 加速的脑 FLAIR 上（图 2），PASS 与最先进的 PDAC 取得相近的整体 SSIM（$0.968$ 对 $0.969$），但 PASS 显著改善了局部病灶质量（扩展图 1f，边界框内 SSIM：$0.971$ 对 $0.942$）。这些结果共同确认了 PASS 面向受试者特异、异常感知 MRI 的更强灵活性与临床泛化性。"
+  },
+  {
+   "id": "S3.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "While $k$-space sampling patterns serve as a critical blueprint for accelerating MRI through strategic undersampling [23, 24, 25], conventional strategies, whether random or statically learned [34, 35, 36, 37, 38, 39, 40], inherently lack patient-specific adaptability. These rigid, one-size-fits-all approaches fail to prioritize clinically relevant regions or accommodate individual anatomical and pathological variations, ultimately limiting their diagnostic utility. To overcome this, PASS introduces an online, adaptive sampling framework that leverages the Auto-Calibrating Signal (ACS) to generate patient-specific trajectories in real-time, guided by the VLM's anomaly-aware prior. This enables targeted data acquisition that largely enhances image quality, particularly within pathological regions (Fig. 5). Although this study primarily focuses on 1D sampling, preliminary investigations confirm the framework's extensibility to 2D sampling at high acceleration factors (e.g., $8\\times$, $12\\times$, $16\\times$), where increased degrees of freedom yield even more diverse and subject-specific trajectories (Extended Table 2). Together, this work establishes that adaptive, patient-specific sampling is not merely an incremental improvement but a fundamental paradigm shift for task-aware, accelerated MRI.",
+   "zh": "$k$ 空间采样模式是通过策略性欠采样加速 MRI 的关键蓝图 [23, 24, 25]，但传统策略无论是随机还是静态学习 [34, 35, 36, 37, 38, 39, 40]，本质上都缺乏患者特异的适应性。这些僵硬的「一刀切」方法无法优先考虑临床相关区域，也无法容纳个体解剖与病理差异，最终限制了其诊断效用。为克服这一点，PASS 引入在线自适应采样框架：借助自动校准信号（ACS）实时生成患者特异轨迹，由 VLM 的异常感知先验引导。这实现了定向数据采集，大幅提升图像质量，尤其在病理区域内（图 5）。尽管本研究主要聚焦一维采样，初步研究确认该框架可扩展到高加速倍数下的二维采样（例如 $8\\times$、$12\\times$、$16\\times$），此时自由度更高，轨迹更多样、更受试者特异（扩展表 2）。综上，本工作确立了自适应、患者特异的采样不只是增量改进，而是任务感知加速 MRI 的根本范式转变。"
+  },
+  {
+   "id": "S3.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "A pervasive limitation in current MRI paradigms is the methodological isolation of image reconstruction from downstream clinical utility. The field's prevailing focus on optimizing generic, voxel-level metrics (e.g., PSNR/SSIM) often overlooks a critical objective: whether the reconstructed images actually enhance performance in diagnostic tasks. Our results explicitly reveal this disconnect, demonstrating that superior global image quality dose not inherently translate to improved anomaly detection accuracy (Fig. 6a). PASS directly addresses this gap by integrating diagnostic intent directly into the imaging pipeline. By leveraging the VLM to embed a generalizalbe, anomaly-aware prior, our framework ensure that both the acquisition and reconstruction processes are explicitly oriented toward enhancing pathological visibility and downstream diagnostic performance. Thus, PASS provides a feasible and effective blueprint for closing the loop between technical image quality and clinical value.",
+   "zh": "当前 MRI 范式中一个普遍局限是：图像重建与下游临床效用被方法论地隔离开来。领域普遍聚焦于优化通用的体素级指标（例如 PSNR/SSIM），常常忽略一个关键目标——重建图像是否真的提升了诊断任务的表现。我们的结果明确揭示了这一脱节：更优的全局图像质量并不天然转化为更高的异常检测准确率（图 6a）。PASS 把诊断意图直接纳入成像流水线，正面应对这一缺口。借助 VLM 嵌入可泛化的异常感知先验，我们的框架保证采集与重建过程都明确朝向增强病理可见性与下游诊断性能。因此，PASS 为闭合「技术图像质量」与「临床价值」之间的环提供了可行且有效的蓝图。"
+  },
+  {
+   "id": "S3.p5",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "This study has several limitations that present avenues for future work. First, the VLM, fine-tuned from CLIP pretrained on nature images, was not fully optimized for the medical domain. A medicine-focused VLM pretrained on radiological data could enhance performance. Furthermore, our vision-language alignment currently prioritizes pathological information; incorporating imaging physics metadata (e.g., contrast weighting, echo times) could enable more targeted, protocol-specific enhancements. Second, the adaptive sampling module relies on the ACS as a reference. As the ACS contains primarily low-frequency data ($k$-space central lines), this may limit sensitivity to high-frequency pathological features. Future work could explore using the VLM to encode frequency-domain priors for ACS-based high-frequency outpainting to mitigate this. Third, evaluation was confined to the fastMRI benchmark. Expanding validation to include more diverse anatomies and contrast mechanisms is essential to further establish generalizability. Finally, all experiments were conducted retrospectively; prospective studies on clinical scanners are a critical next step for translating PASS into real-world practice.",
+   "zh": "本研究有几项局限，也给出了未来工作的方向。第一，VLM 由在自然图像上预训练的 CLIP 微调而来，并未针对医学领域充分优化；用在放射数据上预训练的医学专用 VLM 可能进一步提升性能。此外，我们目前的视觉—语言对齐优先编码病理信息；若纳入成像物理元数据（例如对比度加权、回波时间），可能实现更有针对性、协议特异的增强。第二，自适应采样模块依赖 ACS 作为参考；由于 ACS 主要包含低频数据（$k$ 空间中心线），这可能限制对高频病理特征的敏感性。未来可探索用 VLM 编码频域先验，做基于 ACS 的高频外推以缓解该问题。第三，评估局限于 fastMRI 基准；把验证扩展到更多样的解剖部位与对比度机制，对进一步确立泛化性至关重要。最后，全部实验都是回顾性的；在临床扫描仪上做前瞻性研究，是把 PASS 推向真实世界实践的关键下一步。"
+  },
+  {
+   "id": "S3.p6",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In summary, by unifying vision-language intelligence with physics-informed deep learning, PASS provides a foundational step toward a new paradigm of clinically aware, patient-adaptive MRI.",
+   "zh": "总之，通过把视觉语言智能与物理驱动深度学习统一起来，PASS 为迈向临床感知、患者自适应的 MRI 新范式提供了基础性的一步。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S4",
+   "en": "4 Methods",
+   "zh": "四、方法"
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.1",
+   "en": "4.1 PASS",
+   "zh": "4.1 PASS"
+  },
+  {
+   "id": "S4.1.p1",
+   "kind": "paragraph",
+   "section": "S4.1",
+   "en": "The PASS framework establishes a personalized paradigm for accelerated MRI that jointly optimizes acquisition and reconstruction with semantic guidance. It seamlessly integrates two core technical innovations: (i) a VLM-guided deep unrolling reconstructor that conditions image recovery on semantically-aware priors, and (ii) an adaptive, anomaly-aware sampling module that dynamically tailors k-space acquisition to individual patients. These two components form a closed diagnostic-acquisition loop that explicitly prioritizes regions of clinical relevance. The following sections detail the formulation and integration of these components within a unified optimization framework, as illustrated in Fig. 1.",
+   "zh": "PASS 框架为加速 MRI 建立了一种个性化范式：在语义引导下联合优化采集与重建。它无缝整合两项核心技术：（i）VLM 引导的深度展开重建器，让图像恢复以语义感知先验为条件；（ii）自适应、异常感知的采样模块，把 $k$ 空间采集动态裁剪到单个患者。这两个组件构成一个闭合的诊断—采集环，明确优先考虑临床相关区域。以下各节详述这些组件在统一优化框架中的表述与整合，如图 1 所示。"
+  },
+  {
+   "id": "S4.1.1-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S4.1.1",
+   "en": "4.1.1 Semantic Guidance via Vision-Language Models",
+   "zh": "4.1.1 通过视觉语言模型提供语义引导"
+  },
+  {
+   "id": "S4.1.1.p1",
+   "kind": "paragraph",
+   "section": "S4.1.1",
+   "en": "PASS pivots on a fine-tuned VLM, denoted as $Net_{AD}$, to generate a spatial attention map from intermediate image estimates, which pinpoints regions of potential clinical significance. By providing a dynamic, content-aware weighting, this map directly conditions the reconstruction network to concentrate on pathological features, effectively re-orienting the optimization goal from global fidelity to diagnostic relevance.",
+   "zh": "PASS 以微调后的 VLM（记作 $Net_{AD}$）为核心，从中间图像估计生成空间注意力图，标出可能具有临床意义的区域。这张图给出动态的、内容感知的加权，直接让重建网络把注意力集中在病理特征上，从而把优化目标从全局保真度转向诊断相关性。"
+  },
+  {
+   "id": "S4.1.1.p2",
+   "kind": "paragraph",
+   "section": "S4.1.1",
+   "en": "Our $Net_{AD}$ model was fine-tuned from a CLIP-based architecture for anomaly detection [26]. To retain the broad semantic knowledge of a pretrained CLIP backbone while adapting it to medical imaging, we freeze the CLIP encoders and insert lightweight adapters after the image encoder's feature layers. Concretely, we introduce a Pixel-Level Adapter (PLA) to learn fine-grained localization and an Image-Level Adapter (ILA) to capture global pathology-relevant cues. These adapters are trained with standard supervised signals (bounding-box supervision for PLA and image-level labels for ILA), producing attention maps that serve as the VLM-derived semantic priors used throughout PASS (Fig. 1b).",
+   "zh": "我们的 $Net_{AD}$ 模型由用于异常检测的 CLIP 架构 [26] 微调而来。为了在保留预训练 CLIP 主干广博语义知识的同时适配医学影像，我们冻结 CLIP 编码器，并在图像编码器的特征层之后插入轻量适配器。具体而言，我们引入像素级适配器（PLA）学习细粒度定位，引入图像级适配器（ILA）捕获全局的病理相关线索。这些适配器用标准监督信号训练（PLA 用边界框监督，ILA 用图像级标签），生成的注意力图就是贯穿 PASS 的 VLM 语义先验（图 1b）。"
+  },
+  {
+   "id": "S4.1.2-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S4.1.2",
+   "en": "4.1.2 VLM-Guided Deep Unrolling Reconstructor",
+   "zh": "4.1.2 VLM 引导的深度展开重建器"
+  },
+  {
+   "id": "S4.1.2.p1",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "We cast personalized MRI reconstruction within an optimization-inspired, deep unrolling architecture. This design provides a principled and interpretable foundation for our learning-based approach. Specifically, we formulate the reconstruction as the minimization of an objective function that balances data fidelity, a general image prior, and a VLM-guided anomaly-aware regularizer:",
+   "zh": "我们把个性化 MRI 重建置于受优化启发的深度展开结构中。这一设计为基于学习的方法提供了有原则、可解释的基础。具体而言，我们把重建表述为最小化一个目标函数，它平衡数据保真、通用图像先验与 VLM 引导的异常感知正则项："
+  },
+  {
+   "id": "eq1",
+   "kind": "equation",
+   "num": 1,
+   "latex": "X^{*}=\\arg\\min_{X,\\Phi}\\left\\|A_{\\Phi}X-Y\\right\\|_{2}^{2}+\\mu_{1}\\|X-D_{w}(X)\\|_{2}^{2}+\\mu_{2}H(Net_{AD}(X),X)",
+   "note": "三项分别是：采样位置上的数据保真；把解拉向 CNN 去噪器 $D_w(X)$ 输出的全局先验；以及由 $Net_{AD}$ 的注意力图加权的病灶区域正则。$\\Phi$ 同时包含采样掩膜参数，所以最小化是对图像与采样联合做的。",
+   "en": "$X^{*}=\\arg\\min_{X,\\Phi}\\left\\|A_{\\Phi}X-Y\\right\\|_{2}^{2}+\\mu_{1}\\|X-D_{w}(X)\\|_{2}^{2}+\\mu_{2}H(Net_{AD}(X),X)$ (1)",
+   "zh": "三项分别是：采样位置上的数据保真；把解拉向 CNN 去噪器 $D_w(X)$ 输出的全局先验；以及由 $Net_{AD}$ 的注意力图加权的病灶区域正则。$\\Phi$ 同时包含采样掩膜参数，所以最小化是对图像与采样联合做的。",
+   "aliases": [
+    "eq1"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p1.2",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "where $Y$ are undersampled multi-coil k-space data and $A_{\\Phi}=M_{\\Phi}\\mathcal{FS}$ denotes the forward model comprising coil sensitivities $\\mathcal{S}$, the Fourier transform $\\mathcal{F}$, and a learnable sampling mask $M_{\\Phi}$. The term $D_{w}(\\cdot)$ is a learned CNN denoiser that imposes a global image prior, and $H(\\cdot,\\cdot)$ encodes the VLM-guided, lesion-focused regularization that emphasizes reconstruction quality inside anomaly-attention regions.",
+   "zh": "其中 $Y$ 是欠采样的多线圈 $k$ 空间数据，$A_{\\Phi}=M_{\\Phi}\\mathcal{FS}$ 是前向模型，由线圈敏感度 $\\mathcal{S}$、傅里叶变换 $\\mathcal{F}$ 与可学习采样掩膜 $M_{\\Phi}$ 组成。$D_{w}(\\cdot)$ 是学习得到的 CNN 去噪器，施加全局图像先验；$H(\\cdot,\\cdot)$ 编码 VLM 引导、聚焦病灶的正则，强调异常注意力区域内的重建质量。"
+  },
+  {
+   "id": "S4.1.2.p2",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "We then address Eq. (1) by unrolling its iterative optimization procedure into a multi-stage reconstruction network $R_{\\Theta}$, parameterized by $\\Theta$. The architecture of $R_{\\Theta}$ explicitly mirrors the update rules of the underlying algorithm, offering both interpretability and flexibility. Each stage $k$ of the network comprises two dedicated, learned modules that implement these updates:",
+   "zh": "随后，我们把式 (1) 的迭代优化过程展开成多级重建网络 $R_{\\Theta}$，参数为 $\\Theta$。$R_{\\Theta}$ 的结构明确对应底层算法的更新规则，兼具可解释性与灵活性。网络的每一级 $k$ 都包含两个专门的学习模块来实现这些更新："
+  },
+  {
+   "id": "S4.1.2.p3.1",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "Denoising Module (DN): DN first applies a CNN denoiser to the previous stage output $\\mathbf{X}^{(k-1)}$ to suppress general noise and artifacts:",
+   "zh": "去噪模块（DN）：DN 先对上一级输出 $\\mathbf{X}^{(k-1)}$ 施加 CNN 去噪器，抑制一般噪声与伪影："
+  },
+  {
+   "id": "eq2",
+   "kind": "equation",
+   "num": 2,
+   "latex": "R^{(k)}=D_{w}(X^{(k-1)})",
+   "note": "这一步只做图像域去噪，不碰测量；它的输出 $R^{(k)}$ 会作为下一步数据一致性的「锚点」，被 $\\mu_1$ 拉回到与测量一致的位置。",
+   "en": "$R^{(k)}=D_{w}(X^{(k-1)})$ (2)",
+   "zh": "这一步只做图像域去噪，不碰测量；它的输出 $R^{(k)}$ 会作为下一步数据一致性的「锚点」，被 $\\mu_1$ 拉回到与测量一致的位置。",
+   "aliases": [
+    "eq2"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p3.2",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "This denoised intermediate is then refined via a data consistency update (labeled as Data Consistency 1 in Fig. 1), which enforces measurement fidelity by solving the following quadratic objective:",
+   "zh": "随后这个去噪后的中间结果通过数据一致性更新（图 1 中标注为 Data Consistency 1）精修，它通过求解下面的二次目标来强制测量保真："
+  },
+  {
+   "id": "eq3",
+   "kind": "equation",
+   "num": 3,
+   "latex": "\\mathbf{X}^{(k)}_{\\text{global}}=\\arg\\min_{\\mathbf{X}}\\|A_{\\Phi}\\mathbf{X}-\\mathbf{Y}\\|_{2}^{2}+\\mu_{1}\\|\\mathbf{X}-R^{(k)}\\|_{2}^{2}",
+   "note": "这是一个标准的、闭式的数据一致性子问题：既要贴合测量 $\\mathbf{Y}$，也不能离去噪结果 $R^{(k)}$ 太远，$\\mu_1$ 控制两者权重。",
+   "en": "$\\mathbf{X}^{(k)}_{\\text{global}}=\\arg\\min_{\\mathbf{X}}\\|A_{\\Phi}\\mathbf{X}-\\mathbf{Y}\\|_{2}^{2}+\\mu_{1}\\|\\mathbf{X}-R^{(k)}\\|_{2}^{2}$ (3)",
+   "zh": "这是一个标准的、闭式的数据一致性子问题：既要贴合测量 $\\mathbf{Y}$，也不能离去噪结果 $R^{(k)}$ 太远，$\\mu_1$ 控制两者权重。",
+   "aliases": [
+    "eq3"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p3.3",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "which admits the closed-form solution",
+   "zh": "它有闭式解"
+  },
+  {
+   "id": "eq4",
+   "kind": "equation",
+   "num": 4,
+   "latex": "X^{(k)}_{global}=(A_{\\Phi}^{T}A_{\\Phi}+\\mu_{1}I)^{-1}(A_{\\Phi}^{T}Y+\\mu_{1}R^{(k)})",
+   "note": "写成 $(A^{T}A+\\mu_1 I)^{-1}$ 的形式看起来要显式求逆，实际并不构造矩阵：代码里用共轭梯度（CG）迭代求解这个线性系统，步数与容差由配置给定。",
+   "en": "$X^{(k)}_{global}=(A_{\\Phi}^{T}A_{\\Phi}+\\mu_{1}I)^{-1}(A_{\\Phi}^{T}Y+\\mu_{1}R^{(k)})$ (4)",
+   "zh": "写成 $(A^{T}A+\\mu_1 I)^{-1}$ 的形式看起来要显式求逆，实际并不构造矩阵：代码里用共轭梯度（CG）迭代求解这个线性系统，步数与容差由配置给定。",
+   "aliases": [
+    "eq4"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p3.4",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "and is implemented efficiently via a conjugate-gradient (CG) solver. This procedure preserves physical fidelity while improving the overall global image quality.",
+   "zh": "并用共轭梯度（CG）求解器高效实现。该过程在保持物理保真度的同时改善整体全局图像质量。"
+  },
+  {
+   "id": "S4.1.2.p4.1",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "Personalized Anomaly-Aware Module (PA): PA incorporates the VLM-derived prior to selectively refine regions of clinical interest. We implement this refinement by applying the Alternating Direction Method of Multipliers (ADMM) to solve the personalized regularization subproblem, which yields the following updates:",
+   "zh": "个性化异常感知模块（PA）：PA 引入 VLM 导出的先验，选择性地精修临床关注区域。我们用交替方向乘子法（ADMM）求解这一性化正则子问题来实现精修，得到如下更新："
+  },
+  {
+   "id": "eq5",
+   "kind": "equation",
+   "num": 5,
+   "latex": "\\left\\{\\begin{aligned} &X^{(k,n+1)}=\\arg\\min_{X}\\left\\|A_{\\Phi}X-Y\\right\\|_{2}^{2}+\\mu_{1}\\|X-D_{w}(X)\\|_{2}^{2}+\\rho\\left\\|X-Z^{(n)}+\\frac{y^{(n)}}{\\rho}\\right\\|_{2}^{2}\\\\ &Z^{(n+1)}=\\arg\\min_{Z}\\mu_{2}H(Net_{AD}(X^{(k)}_{global}),Z)+\\rho\\left\\|X^{(k,n+1)}-Z+\\frac{y^{(n)}}{\\rho}\\right\\|_{2}^{2}\\\\ &y^{(n+1)}=y^{(n)}+\\rho(X^{(k,n+1)}-Z^{(n+1)})\\end{aligned}\\right.",
+   "note": "三行是 ADMM 的固定套路：$X$ 步解数据保真+全局先验+与辅助变量 $Z$ 的一致性；$Z$ 步只解异常感知正则；$y$ 是缩放后的对偶变量，$\\rho$ 是罚参数。$n$ 是 ADMM 内层迭代，与外层级 $k$ 分开。",
+   "en": "$\\left\\{\\begin{aligned} &X^{(k,n+1)}=\\arg\\min_{X}\\left\\|A_{\\Phi}X-Y\\right\\|_{2}^{2}+\\mu_{1}\\|X-D_{w}(X)\\|_{2}^{2}+\\rho\\left\\|X-Z^{(n)}+\\frac{y^{(n)}}{\\rho}\\right\\|_{2}^{2}\\\\ &Z^{(n+1)}=\\arg\\min_{Z}\\mu_{2}H(Net_{AD}(X^{(k)}_{global}),Z)+\\rho\\left\\|X^{(k,n+1)}-Z+\\frac{y^{(n)}}{\\rho}\\right\\|_{2}^{2}\\\\ &y^{(n+1)}=y^{(n)}+\\rho(X^{(k,n+1)}-Z^{(n+1)})\\end{aligned}\\right.$ (5)",
+   "zh": "三行是 ADMM 的固定套路：$X$ 步解数据保真+全局先验+与辅助变量 $Z$ 的一致性；$Z$ 步只解异常感知正则；$y$ 是缩放后的对偶变量，$\\rho$ 是罚参数。$n$ 是 ADMM 内层迭代，与外层级 $k$ 分开。",
+   "aliases": [
+    "eq5"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p4.2",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "The $\\mathbf{X}$-update is solved via a CG algorithm, corresponding to the Data Consistency 2 block in Fig. 1. The $\\mathbf{Z}$-update is implemented as a learned proximal step:",
+   "zh": "$\\mathbf{X}$ 步用 CG 算法求解，对应图 1 中的 Data Consistency 2 块。$\\mathbf{Z}$ 步实现为一个学习的近端步："
+  },
+  {
+   "id": "eq6",
+   "kind": "equation",
+   "num": 6,
+   "latex": "\\left\\{\\begin{aligned} &U^{(n+1)}=G_{\\varphi}(\\mathrm{Net}_{AD}(X^{(k)}_{\\mathrm{global}}),X^{(k,n+1)}),\\\\ &Z^{(n+1)}=(\\rho+\\mu_{2})^{-1}(\\mu_{2}U^{(n+1)}+\\rho X^{(k,n+1)}+y^{(n)})\\end{aligned}\\right.",
+   "note": "第一行把 VLM 注意力图与当前图像送进精修网络 $G_{\\varphi}$ 得到 $U$；第二行是 $Z$ 子问题的解析解（对二次项配方即得），$\\mu_2$ 与 $\\rho$ 的比值决定这一步更信网络还是更信 $X$。",
+   "en": "$\\left\\{\\begin{aligned} &U^{(n+1)}=G_{\\varphi}(\\mathrm{Net}_{AD}(X^{(k)}_{\\mathrm{global}}),X^{(k,n+1)}),\\\\ &Z^{(n+1)}=(\\rho+\\mu_{2})^{-1}(\\mu_{2}U^{(n+1)}+\\rho X^{(k,n+1)}+y^{(n)})\\end{aligned}\\right.$ (6)",
+   "zh": "第一行把 VLM 注意力图与当前图像送进精修网络 $G_{\\varphi}$ 得到 $U$；第二行是 $Z$ 子问题的解析解（对二次项配方即得），$\\mu_2$ 与 $\\rho$ 的比值决定这一步更信网络还是更信 $X$。",
+   "aliases": [
+    "eq6"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p4.3",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "where the $Net_{AD}$ first generates an anomaly attention map from $\\mathbf{X}^{(k)}_{\\mathrm{global}}$, which then conditions the refinement network $G_{\\varphi}$ to produce the semantically enhanced features $\\mathbf{U}^{(n+1)}$. The update of $\\mathbf{Z}^{(n+1)}$ in Eq. (6) then constitutes the Data Consistency 3 operation in Fig. 1, ensuring localized, anomaly-aware consistency in the final reconstruction by integrating semantic priors with physical constraints.",
+   "zh": "其中 $Net_{AD}$ 先从 $\\mathbf{X}^{(k)}_{\\mathrm{global}}$ 生成异常注意力图，再由它条件化精修网络 $G_{\\varphi}$，产出语义增强的特征 $\\mathbf{U}^{(n+1)}$。式 (6) 中 $\\mathbf{Z}^{(n+1)}$ 的更新构成图 1 中的 Data Consistency 3 操作，通过把语义先验与物理约束结合，保证最终重建在局部具备异常感知的一致性。"
+  },
+  {
+   "id": "S4.1.2.p5.1",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "Finally, the reconstruction network $\\mathcal{R}_{\\Theta}$ is trained end-to-end with a composite loss:",
+   "zh": "最后，重建网络 $\\mathcal{R}_{\\Theta}$ 用复合损失端到端训练："
+  },
+  {
+   "id": "eq7",
+   "kind": "equation",
+   "num": 7,
+   "latex": "\\mathcal{L}_{\\text{Rec}}=\\gamma_{1}\\|X^{(K)}_{global}-X^{(gt)}\\|_{2}^{2}+\\gamma_{2}\\|X^{(K)}-X^{(gt)}\\|_{2}^{2}+\\gamma_{3}\\|map*(X^{(K)}-X^{(gt)})\\|_{2}^{2}",
+   "note": "前两项管全局：一项约束只做完全局数据一致性的中间结果，一项约束最终输出；第三项把误差按注意力图 $map$ 加权，只在病灶区域额外加罚，这就是「异常感知」落到损失上的位置。",
+   "en": "$\\mathcal{L}_{\\text{Rec}}=\\gamma_{1}\\|X^{(K)}_{global}-X^{(gt)}\\|_{2}^{2}+\\gamma_{2}\\|X^{(K)}-X^{(gt)}\\|_{2}^{2}+\\gamma_{3}\\|map*(X^{(K)}-X^{(gt)})\\|_{2}^{2}$ (7)",
+   "zh": "前两项管全局：一项约束只做完全局数据一致性的中间结果，一项约束最终输出；第三项把误差按注意力图 $map$ 加权，只在病灶区域额外加罚，这就是「异常感知」落到损失上的位置。",
+   "aliases": [
+    "eq7"
+   ],
+   "section": "S4.1.2"
+  },
+  {
+   "id": "S4.1.2.p5.2",
+   "kind": "paragraph",
+   "section": "S4.1.2",
+   "en": "where $map=Net_{AD}(X_{global}^{(K)})$ denotes the VLM-derived attention map and $\\mathbf{X}^{(gt)}$ the fully-sampled ground truth. The first two terms ensure accurate global reconstruction, while the final term emphasizes fidelity within pathology-relevant regions highlighted by the attention map.",
+   "zh": "其中 $map=Net_{AD}(X_{global}^{(K)})$ 表示 VLM 导出的注意力图，$\\mathbf{X}^{(gt)}$ 是全采样真值。前两项保证全局重建准确，最后一项强调注意力图高亮的病理相关区域内的保真度。"
+  },
+  {
+   "id": "S4.1.3-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S4.1.3",
+   "en": "4.1.3 Adaptive and Anomaly-Aware Sampling",
+   "zh": "4.1.3 自适应与异常感知采样"
+  },
+  {
+   "id": "S4.1.3.p1",
+   "kind": "paragraph",
+   "section": "S4.1.3",
+   "en": "The PASS framework closes the loop between acquisition and diagnosis by learning a patient-adaptive sampling mask $\\mathbf{M}_{\\Phi}$, optimized for specific clinical findings. This is achieved via a two-stage optimization strategy designed to disentangle general image quality from diagnostic specificity.",
+   "zh": "PASS 通过学习患者自适应的采样掩膜 $\\mathbf{M}_{\\Phi}$（针对具体临床发现优化）来闭合采集与诊断之间的环。这由两阶段优化策略实现，目的是把通用图像质量与诊断特异性解耦。"
+  },
+  {
+   "id": "S4.1.3.p2",
+   "kind": "paragraph",
+   "section": "S4.1.3",
+   "en": "Stage 1: Establishing a Population-Level Prior. The framework first learns a robust, general-purpose reconstructor $R_{\\Theta}$ alongside a baseline probabilistic sampling mask $M_{\\Phi}$ using the LOUPE paradigm [23]. This stage establishes a foundational model and a population-optimal sampling strategy that guarantees general anatomical integrity.",
+   "zh": "阶段一：建立人群级先验。框架先用 LOUPE 范式 [23] 学习一个稳健的通用重建器 $R_{\\Theta}$，同时学一个基线概率采样掩膜 $M_{\\Phi}$。这一阶段建立基础模型与人群最优的采样策略，保证一般解剖结构的完整性。"
+  },
+  {
+   "id": "S4.1.3.p3",
+   "kind": "paragraph",
+   "section": "S4.1.3",
+   "en": "Stage 2: Personalized Anomaly-Aware Sampling. With the reconstructor fixed, we introduce a lightweight anomaly-aware sampling network (AS) to personalize the acquisition. The AS network generates a high-frequency sampling component $M_{\\Phi}^{2}$, which is combined with the fixed central $k$-space mask $M^{1}$ to form the complete mask $M_{\\Phi}$ = $M^{1}$ + $M_{\\Phi}^{2}$, where $M^{1}$ remains the fixed, fully-sampled central $k$-space, guaranteeing structural coherence. Conditioned on a low-resolution prior image, derived from the fully-sampled central $k$-space region defined by $\\mathbf{M}^{1}$ (autocalibration signals), and sinusoidal coordinate embeddings, the AS network learns to allocate sampling points to $k$-space regions most informative for revealing patient-specific anomalies.",
+   "zh": "阶段二：个性化异常感知采样。固定重建器后，我们引入轻量的异常感知采样网络（AS）来个性化采集。AS 网络生成高频采样分量 $M_{\\Phi}^{2}$，与固定的中心 $k$ 空间掩膜 $M^{1}$ 相加得到完整掩膜 $M_{\\Phi}=M^{1}+M_{\\Phi}^{2}$；其中 $M^{1}$ 始终是全采样的中心 $k$ 空间，保证结构连贯。AS 网络以低分辨率先验图像（由 $\\mathbf{M}^{1}$ 定义的、全采样的中心 $k$ 空间区域即自动校准信号导出）与正弦坐标嵌入为条件，学习把采样点分配到最能揭示患者特异异常的 $k$ 空间区域。"
+  },
+  {
+   "id": "S4.1.3.p4.1",
+   "kind": "paragraph",
+   "section": "S4.1.3",
+   "en": "A Diagnostic Feedback Loop. The learning signal for this personalized sampler originates from a dedicated feedback loop. The undersampled $k$-space, acquired using the dynamic mask $M_{\\Phi}$, is reconstructed by the fixed $R_{\\Theta}$. The sampler then improves by minimizing a loss function that incorporates two competing objectives: global image fidelity and a novel anomaly-specific $k$-space consistency term.",
+   "zh": "诊断反馈环。个性化采样器的学习信号来自一个专门的反馈环：用动态掩膜 $M_{\\Phi}$ 采到的欠采样 $k$ 空间，由固定的 $R_{\\Theta}$ 重建；采样器则通过最小化一个同时包含两个相互竞争目标的损失来改进——全局图像保真，以及新提出的异常特异的 $k$ 空间一致性项。"
+  },
+  {
+   "id": "S4.1.3.p4.2",
+   "kind": "paragraph",
+   "section": "S4.1.3",
+   "en": "This latter term directly penalizes discrepancies in the high-frequency $k$-space data within VLM-identified regions, directly teaching the sampler to preserve high-frequency information critical for diagnosing the patient's specific condition. Here $map$ denotes the attention map obtained from the anomaly detection network at the $K$ stage, i.e., $map=Net_{AD}(X_{global}^{(K)})$. This results in achieving a patient-specific balance between scan speed and diagnostic accuracy.",
+   "zh": "后一项直接惩罚 VLM 识别区域内高频 $k$ 空间数据的差异，直接教采样器保留对诊断该患者具体病情至关重要的高频信息。这里 $map$ 表示在 $K$ 阶段从异常检测网络得到的那张注意力图，即 $map=Net_{AD}(X_{global}^{(K)})$。由此在扫描速度与诊断准确性之间取得患者特异的平衡。"
+  },
+  {
+   "id": "eq8",
+   "kind": "equation",
+   "num": 8,
+   "latex": "\\mathcal{L}_{\\text{mask}}=\\|\\mathbf{X}^{(K)}-\\mathbf{X}^{(gt)}\\|_{2}^{2}+\\lambda\\left\\|\\mathbf{map}\\odot\\left(\\mathcal{F}^{H}(\\mathbf{M}_{\\Phi}^{2}\\odot\\mathcal{F}(\\mathbf{X}^{(K)}))-\\mathcal{F}^{H}(\\mathbf{M}_{\\Phi}^{2}\\odot\\mathcal{F}(\\mathbf{X}^{(gt)}))\\right)\\right\\|_{2}^{2}",
+   "note": "第一项是整图误差；第二项只在被采样的高频位置（$\\mathbf{M}_{\\Phi}^{2}$ 掩膜）比较重建与真值的 $k$ 空间，并用 $map$ 把误差限制在病灶区域。注意这里比较的是 $k$ 空间量，不是图像强度。",
+   "en": "$\\mathcal{L}_{\\text{mask}}=\\|\\mathbf{X}^{(K)}-\\mathbf{X}^{(gt)}\\|_{2}^{2}+\\lambda\\left\\|\\mathbf{map}\\odot\\left(\\mathcal{F}^{H}(\\mathbf{M}_{\\Phi}^{2}\\odot\\mathcal{F}(\\mathbf{X}^{(K)}))-\\mathcal{F}^{H}(\\mathbf{M}_{\\Phi}^{2}\\odot\\mathcal{F}(\\mathbf{X}^{(gt)}))\\right)\\right\\|_{2}^{2}$ (8)",
+   "zh": "第一项是整图误差；第二项只在被采样的高频位置（$\\mathbf{M}_{\\Phi}^{2}$ 掩膜）比较重建与真值的 $k$ 空间，并用 $map$ 把误差限制在病灶区域。注意这里比较的是 $k$ 空间量，不是图像强度。",
+   "aliases": [
+    "eq8"
+   ],
+   "section": "S4.1.3"
+  },
+  {
+   "id": "S4.1.4-heading",
+   "kind": "heading",
+   "level": 4,
+   "section": "S4.1.4",
+   "en": "4.1.4 Implementation Details",
+   "zh": "4.1.4 实现细节"
+  },
+  {
+   "id": "S4.1.4.p1",
+   "kind": "paragraph",
+   "section": "S4.1.4",
+   "en": "Our method is implemented on the PyTorch platform, optimized using Adam with a learning rate of 1e-3, a batch size of 8, and trained for 300 epochs.The network is unrolled for three iterations, with parameters shared across stages to balance model capacity and efficiency. The network model employs two separate input and output channels to represent the real and imaginary parts of the complex-valued MRI image. For sampling masks, we adopt both one-dimensional (1D) and two-dimensional (2D) undersampling strategies. In the 1D mask, the ratio between low- and high-frequency components follows the configuration of the fastMRI benchmark [24], adjusted for different acceleration factors. For the 2D mask, the low-frequency region is defined as a central $0.1\\times 0.1$ square in $k$-space, while high-frequency regions are randomly sampled according to the target acceleration factor. For the VLM-guided anomaly detection model [26], we fine-tune it on each dataset using 12 annotated cases that contain both pixel-level bounding boxes and image-level lesion labels. After convergence, the model parameters are frozen and subsequently used to provide anomaly-aware priors during both sampling and reconstruction.",
+   "zh": "我们的方法在 PyTorch 平台上实现，用 Adam 优化，学习率 1e-3，批大小 8，训练 300 个 epoch。网络展开三次迭代，参数在各阶段间共享，以平衡模型容量与效率。网络用分别的两路输入输出通道表示复数 MRI 图像的实部与虚部。采样掩膜同时采用一维（1D）与二维（2D）欠采样策略。1D 掩膜中低频与高频分量的比例遵循 fastMRI 基准的配置 [24]，并按不同加速倍数调整。2D 掩膜中，低频区域定义为 $k$ 空间中心 $0.1\\times 0.1$ 的正方形，高频区域按目标加速倍数随机采样。对于 VLM 引导的异常检测模型 [26]，我们在每个数据集上用 12 个同时含像素级边界框与图像级病灶标签的标注病例微调；收敛后冻结模型参数，随后在采样与重建中提供异常感知先验。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.2",
+   "en": "4.2 Competing Methods",
+   "zh": "4.2 对比方法"
+  },
+  {
+   "id": "S4.2.p1",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "We compared our proposed method against a range of representative MRI reconstruction approaches, covering traditional, model-based, transformer-based, and diffusion-based paradigms.",
+   "zh": "我们把所提方法与一系列代表性 MRI 重建方法比较，覆盖传统、基于模型、基于 Transformer 与基于扩散的范式。"
+  },
+  {
+   "id": "S4.2.i1",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "GRAPPA [2]: A conventional parallel imaging technique that exploits inter-coil correlations to interpolate missing k-space data. Following the standard configuration, the interpolation kernel was set to $5\\times 5$, and the number of ACS lines was adjusted based on the acceleration factor (i.e., $8\\%$ and $4\\%$ of total lines for $4\\times$ and $8\\times$ acceleration, respectively).",
+   "zh": "GRAPPA [2]：传统并行成像技术，利用线圈间相关性插值缺失的 $k$ 空间数据。按标准配置，插值核设为 $5\\times 5$，ACS 行数随加速倍数调整（即 $4\\times$ 与 $8\\times$ 加速下分别为总行数的 $8\\%$ 与 $4\\%$）。"
+  },
+  {
+   "id": "S4.2.i2",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "ISTA-Net [15]: A model-driven deep network unrolled from the Iterative Shrinkage–Thresholding Algorithm (ISTA), which learns the regularization and step-size parameters from data. We followed the authors' settings with five unrolled stages, a learning rate of 0.001, and 100 training epochs.",
+   "zh": "ISTA-Net [15]：由迭代收缩阈值算法（ISTA）展开的模型驱动深度网络，从数据中学习正则与步长参数。我们沿用作者设置：五个展开阶段、学习率 0.001、训练 100 个 epoch。"
+  },
+  {
+   "id": "S4.2.i3",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "MoDL [13]: A model-based deep learning paradigm that alternates between CNN-based denoising and physics-consistent data consistency updates. The network was trained for three unrolled iterations with a learning rate of 0.001 over 100 epochs.",
+   "zh": "MoDL [13]：基于模型的深度学习范式，在 CNN 去噪与物理一致的数据一致性更新之间交替。网络训练三个展开迭代，学习率 0.001，共 100 个 epoch。"
+  },
+  {
+   "id": "S4.2.i4",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "SwinMR [29]: A transformer-based approach employing Swin Transformer blocks for data-driven MRI reconstruction. All hyperparameters followed the authors' default configuration.",
+   "zh": "SwinMR [29]：基于 Transformer 的方法，用 Swin Transformer 块做数据驱动的 MRI 重建。全部超参数沿用作者默认配置。"
+  },
+  {
+   "id": "S4.2.i5",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "Reflow [30]: A diffusion-based generative framework enabling one-step MRI reconstruction through fast deterministic sampling. The denoising network adopts a U-Net backbone, consistent with the official implementation.",
+   "zh": "Reflow [30]：基于扩散的生成式框架，通过快速确定性采样实现一步 MRI 重建。去噪网络采用 U-Net 主干，与官方实现一致。"
+  },
+  {
+   "id": "S4.2.i6",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "Nail [31]: A diffusion model specifically designed for MRI reconstruction that enforces data consistency at every denoising step to ensure physics-constrained generation. The original hyperparameters were retained.",
+   "zh": "Nail [31]：专为 MRI 重建设计的扩散模型，在每个去噪步都强制数据一致性，以保证生成受物理约束。保留原始超参数。"
+  },
+  {
+   "id": "S4.2.i7",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "PDAC [32]: A degradation-decomposition strategy that progressively restores severely aliased MR images via multiple moderate reconstruction steps. We adopted the implementation based on HUMUS-Net using the authors' recommended settings.",
+   "zh": "PDAC [32]：退化分解策略，通过多个中等难度的重建步骤逐步恢复严重混叠的 MR 图像。我们采用基于 HUMUS-Net 的实现，并使用作者推荐的设置。"
+  },
+  {
+   "id": "S4.2.i8",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "LS-MoDL [33]: To investigate the impact of learnable k-space sampling, we extended MoDL with the LOUPE optimization strategy. In this variant, the sampling mask is jointly optimized with the reconstruction network in an end-to-end manner and shared across all slices. The design respects the physical constraints of MRI acquisition, providing a fair comparison between static and adaptive sampling strategies.",
+   "zh": "LS-MoDL [33]：为考察可学习 $k$ 空间采样的影响，我们用 LOUPE 优化策略扩展 MoDL。在该变体中，采样掩膜与重建网络端到端联合优化，并在所有层间共享。该设计尊重 MRI 采集的物理约束，为静态与自适应采样策略提供了公平比较。"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.3",
+   "en": "4.3 Fine-Grained Anomaly Detection and Diagnosis",
+   "zh": "4.3 细粒度异常检测与诊断"
+  },
+  {
+   "id": "S4.3.p1",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "To quantitatively evaluate the capability of reconstructed images in preserving clinically relevant lesions, we designed specific downstream diagnostic tasks. First, we evaluated the effectiveness of the VLM-derived attention maps by computing the area under the curve (AUC) of a fine-tuned VLM model on reconstructed images generated by different methods. This evaluation measures how well the attention-guided prior highlights regions of potential pathology. Second, we constructed a multi-label lesion classification task to assess reconstruction fidelity across lesion types. The classifier consists of a frozen CLIP image encoder for feature extraction and a MLP for classification. For each dataset, four common lesion types in the cohort were selected, with an additional category representing other lesions. The classifier is trained on fully-sampled ground truth images and then applied to reconstructed images from each method, enabling quantitative evaluation using standard metrics, i.e., accuracy (ACC). These tasks provide lesion-specific benchmarks to systematically compare reconstruction methods in terms of their ability to preserve pathological details.",
+   "zh": "为定量评估重建图像保留临床相关病灶的能力，我们设计了专门的下游诊断任务。第一，用微调 VLM 在不同方法的重建图像上计算曲线下面积（AUC），评估 VLM 导出注意力图的有效性——这一评测衡量注意力引导先验高亮潜在病理区域的能力。第二，构建多标签病灶分类任务，评估不同病灶类型上的重建保真度。分类器由冻结的 CLIP 图像编码器（提特征）与一个 MLP（分类）组成。对每个数据集，选队列中四种常见病灶类型，另加一类「其他病灶」。分类器在全采样真值图像上训练，然后应用到各方法的重建图像，用标准指标即准确率（ACC）做定量评估。这些任务提供了病灶特异的基准，系统比较各重建方法保留病理细节的能力。"
+  },
+  {
+   "id": "S4.4-heading",
+   "kind": "heading",
+   "level": 3,
+   "section": "S4.4",
+   "en": "4.4 Data Preprocessing and Evaluation",
+   "zh": "4.4 数据预处理与评估"
+  },
+  {
+   "id": "S4.4.p1",
+   "kind": "paragraph",
+   "section": "S4.4",
+   "en": "Experiments were conducted on multi-coil brain and knee datasets from the publicly available fastMRI repository [17]. Coil sensitivity maps were estimated using the ESPIRiT algorithm [41]. Brain scans included T1-weighted and FLAIR contrasts, while knee scans consisted of proton-density (PD) images. To account for variable raw k-space dimensions in the brain dataset, k-space were first transformed to the image domain and uniformly cropped to 320 × 320 pixels. Corresponding k-space data and coil sensitivity maps were were then simulated from these cropped images. In contrast, knee scans were acquired at a standardized $320\\times 320$ resolution, consistent with the original acquisition protocol, and required no further preprocessing.",
+   "zh": "实验使用公开 fastMRI 仓库 [17] 中的多线圈脑部与膝关节数据集。线圈敏感度图用 ESPIRiT 算法 [41] 估计。脑部扫描包含 T1 加权与 FLAIR 对比度，膝关节扫描为质子密度（PD）图像。为处理脑部数据集中原始 $k$ 空间尺寸不一的问题，先把 $k$ 空间变换到图像域并统一裁剪到 320 × 320 像素，再从这些裁剪图像模拟出对应的 $k$ 空间数据与线圈敏感度图。相反，膝关节扫描本就以标准化的 $320\\times 320$ 分辨率采集，与原采集协议一致，无需进一步预处理。"
+  },
+  {
+   "id": "S4.4.p2",
+   "kind": "paragraph",
+   "section": "S4.4",
+   "en": "Pathological annotations were sourced from the fastMRI+ dataset, which provides both lesion types and bounding box coordinates. For brain scans, image-level labels were derived from study-level annotations [28]. Slices belonging to positively labeled studies were assigned a binary label indicating the presence of lesions, although explicit bounding boxes were not available for these slices.",
+   "zh": "病理标注来自 fastMRI+ 数据集，它同时提供病灶类型与边界框坐标。对脑部扫描，图像级标签由检查级标注导出 [28]：属于阳性标注检查的层被赋予「存在病灶」的二值标签，尽管这些层并没有显式的边界框。"
+  },
+  {
+   "id": "S4.4.p3",
+   "kind": "paragraph",
+   "section": "S4.4",
+   "en": "Model performance was evaluated using conventional metrics, including peak signal-to-noise ratio (PSNR) and structural similarity index (SSIM). To specifically assess quality in clinically relevant regions, we further introduced lesion-focused metrics, LF-PSNR and LF-SSIM, computed exclusively within annotated lesion areas.",
+   "zh": "模型性能用常规指标评估，包括峰值信噪比（PSNR）与结构相似性指数（SSIM）。为专门评估临床相关区域的质量，我们进一步引入聚焦病灶的指标 LF-PSNR 与 LF-SSIM，只在标注病灶区域内计算。"
+  },
+  {
+   "id": "S5-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S5",
+   "en": "5 Data Availability",
+   "zh": "五、数据可得性"
+  },
+  {
+   "id": "S5.p1",
+   "kind": "paragraph",
+   "section": "S5",
+   "en": "The multi-coil knee and brain MRI data used in this study were sourced from the public fastMRI dataset (https://fastmri.org/). The corresponding pathological annotations were obtained from the fastMRI+ repository (https://github.com/microsoft/fastmri-plus). All custom-processed data, including preprocessed images and coil sensitivity maps, are publicly available on Zenodo (https://zenodo.org/records/PASS) and GitHub (https://github.com/ladderlab-xjtu/PASS).",
+   "zh": "本研究使用的多线圈膝关节与脑部 MRI 数据来自公开的 fastMRI 数据集（https://fastmri.org/）。相应的病理标注取自 fastMRI+ 仓库（https://github.com/microsoft/fastmri-plus）。所有自定义处理的数据，包括预处理图像与线圈敏感度图，公开在 Zenodo（https://zenodo.org/records/PASS）与 GitHub（https://github.com/ladderlab-xjtu/PASS）上。"
+  },
+  {
+   "id": "S6-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S6",
+   "en": "6 Code Availability",
+   "zh": "六、代码可得性"
+  },
+  {
+   "id": "S6.p1",
+   "kind": "paragraph",
+   "section": "S6",
+   "en": "The implementation of PASS, including the model architecture, training procedures, and evaluation framework, is publicly available at https://github.com/ladderlab-xjtu/PASS. A permanent archive of the codebase will be deposited on Zenodo (https://zenodo.org/records/PASS) to ensure long-term reproducibility. The framework is implemented in PyTorch using exclusively open-source dependencies.",
+   "zh": "PASS 的实现，包括模型结构、训练流程与评估框架，公开在 https://github.com/ladderlab-xjtu/PASS。代码库的永久归档将存入 Zenodo（https://zenodo.org/records/PASS），以保证长期可复现。框架用 PyTorch 实现，只依赖开源组件。"
+  },
+  {
+   "id": "S7-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S7",
+   "en": "7 Acknowledgments",
+   "zh": "七、致谢"
+  },
+  {
+   "id": "S7.p1",
+   "kind": "paragraph",
+   "section": "S7",
+   "en": "The authors acknowledge the funding of the the National Natural Science Foundation of China (Nos. T2522028 and 12326616), National Key R&D Program of China (No. 2022YFA1004200), Natural Science Basic Research Program of Shaanxi (No. 2024JC-TBZC-09), and Shaanxi Provincial Key Industrial Innovation Chain Project (No. 2024SF-ZDCYL-02-10).",
+   "zh": "作者感谢以下资助：国家自然科学基金（编号 T2522028 与 12326616）、国家重点研发计划（编号 2022YFA1004200）、陕西省自然科学基础研究计划（编号 2024JC-TBZC-09）以及陕西省重点产业创新链项目（编号 2024SF-ZDCYL-02-10）。"
+  },
+  {
+   "id": "S8-heading",
+   "kind": "heading",
+   "level": 2,
+   "section": "S8",
+   "en": "8 Competing Interests",
+   "zh": "八、利益冲突"
+  },
+  {
+   "id": "S8.p1",
+   "kind": "paragraph",
+   "section": "S8",
+   "en": "The authors have no conflict of interest to declare.",
+   "zh": "作者声明无利益冲突。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "F1",
+   "num": 1,
+   "title": "PASS 闭环总览与四个子结构",
+   "section": "S1",
+   "caption": "图 1：PASS 是个性化 MRI 的闭环系统。它引入一种范式：微调的 VLM（$Net_{AD}$）从采集到重建引导整个成像流程。如 (a) 所示，系统总览中 VLM 给出的异常注意力图一方面指挥采样网络采集患者特异的 $k$ 空间数据，另一方面条件化深度展开重建器以增强临床特征。VLM 的适配过程 (b) 以及采样 (c) 与重建 (d) 的专用结构共同实现这种协同设计，使输出针对诊断相关性优化。中央 $k$ 空间区域（自动校准信号 ACS）提供低分辨率先验，图像级与像素级适配器（ILA/PLA）则实现精确的 VLM 微调。",
+   "labels": [
+    {
+     "en": "Anomaly-Aware Reconstruction / Anomaly-Aware Sampling",
+     "zh": "异常感知重建 / 异常感知采样"
+    },
+    {
+     "en": "Anomaly-Aware Mask; ACS",
+     "zh": "异常感知掩膜；自动校准信号"
+    },
+    {
+     "en": "Image Encoder / Text Encoder (frozen)",
+     "zh": "图像编码器 / 文本编码器（冻结）"
+    },
+    {
+     "en": "ILA / PLA: Image-Level / Pixel-Level Adapter",
+     "zh": "ILA / PLA：图像级 / 像素级适配器"
+    },
+    {
+     "en": "DN Module / AE Module",
+     "zh": "去噪模块 / 异常增强模块"
+    },
+    {
+     "en": "Data Consistency 1/2/3",
+     "zh": "数据一致性 1/2/3"
+    },
+    {
+     "en": "AA-Sampling Module, positional encoding",
+     "zh": "异常感知采样模块、位置编码"
+    }
+   ],
+   "image": "pass-mri-assets/figure-01.webp",
+   "original": "pass-mri-assets/figure-01.webp",
+   "read": [
+    "(a) 是整条流水线：病人 → 扫描仪 → 异常感知采样（掩膜由 VLM 与 ACS 共同决定）→ 异常感知重建 → 输出重建图像、CAM 与文本诊断。注意「Anomaly-Aware Mask」这条红色虚线既是采样结果，又是重建的输入。",
+    "(b) 是 $Net_{AD}$ 的微调：图像编码器与文本编码器冻结，只训练 ILA 与 PLA；PLA 用边界框监督、ILA 用图像级标签，最后对齐出异常分数与分割。",
+    "(c) 是重建主干的级联：每级 DN 模块之后接 AE（异常增强）模块，AE 内部才是 VLM 引导的重建（细节在 d），级数 $K=3$。",
+    "(d) 把三块放大：全局去噪（DC1）、异常感知增强（DC2 + $G_\\varphi$ + DC3）与异常感知采样（ACS + 位置编码 + VLM 嵌入 → 掩膜）。"
+   ],
+   "takeaway": "这张图最容易读错的地方是把 (c) 的 AE 模块当成一个普通精修块：它内部其实又套了一层 ADMM，DC2 与 DC3 分别解 $X$ 步与 $Z$ 步（式 5–6）。",
+   "boundary": "图上的 $K$ 级、每级的内层迭代次数都没有标数值；论文正文给的是展开三次、ADMM 内层五次（代码里 $K=3$、`ADMM_Iter=5`）。图不承担这些数字。"
+  },
+  {
+   "id": "F2",
+   "num": 2,
+   "title": "各数据集与加速倍数下的 PSNR / SSIM 柱状对比",
+   "section": "S2.1",
+   "caption": "图 2：不同数据集与加速倍数下重建方法的定量比较。左右两列分别对应 $4\\times$ 与 $8\\times$ 加速。a–b，T1w 脑；c–d，FLAIR 脑；e–f，PD 膝。每个方法报告 PSNR 与 SSIM，柱高为测试集均值，误差棒为标准差。",
+   "labels": [
+    {
+     "en": "a–b: T1w brain",
+     "zh": "a–b：T1w 脑"
+    },
+    {
+     "en": "c–d: FLAIR brain",
+     "zh": "c–d：FLAIR 脑"
+    },
+    {
+     "en": "e–f: PD knee",
+     "zh": "e–f：PD 膝"
+    },
+    {
+     "en": "PSNR (dB) / SSIM",
+     "zh": "PSNR（dB）/ SSIM"
+    },
+    {
+     "en": "error bars = standard deviation",
+     "zh": "误差棒 = 标准差"
+    }
+   ],
+   "image": "pass-mri-assets/figure-02.webp",
+   "original": "pass-mri-assets/figure-02.webp",
+   "read": [
+    "先看左列（$4\\times$）再看右列（$8\\times$）：所有方法随加速倍数上升都下降，但 PASS 的柱仍最高。",
+    "同一子图内两两比较时别只看 PSNR：SSIM 的排序在 PD 膝上与 PSNR 不完全一致，论文正文的口径是两者都报。",
+    "误差棒宽度说明 PASS 的方差并不总最小（$8\\times$ 的 T1w 上它与 PDAC 接近），正文用「均值领先」而非「更稳」来描述。",
+    "柱状图没有标出统计检验，正文的 $\\Delta$ 区间是相对各对比方法的最小/最大差值，不是置信区间。"
+   ],
+   "takeaway": "这是全篇唯一给出逐方法、逐协议数值的图；正文里 $+[6.79,19.53]$ dB 这类区间就是从这张图的柱高差算出的。",
+   "boundary": "论文没有给出测试集病例数、患者级划分方式与每格的样本量，所以无法判断误差棒对应的是层间还是病例间变异。"
+  },
+  {
+   "id": "F3",
+   "num": 3,
+   "title": "视觉对比与误差图",
+   "section": "S2.2",
+   "caption": "图 3：$4\\times$ (a) 与 $8\\times$ (b) 加速下不同方法的重建视觉比较。给出 T1w 脑、FLAIR 脑与 PD 膝的代表性结果。每个面板显示重建图像及相对全采样参考的误差图。PASS 带来更锐利的解剖细节与更小的残差，尤其在病理区域内。",
+   "labels": [
+    {
+     "en": "reconstruction (top) and ×10 error map (bottom)",
+     "zh": "重建图（上）与放大 10 倍的误差图（下）"
+    },
+    {
+     "en": "PSNR/SSIM printed under each column",
+     "zh": "每列下方标注 PSNR/SSIM"
+    },
+    {
+     "en": "red inset box = zoom-in region",
+     "zh": "红框 = 放大区域"
+    }
+   ],
+   "image": "pass-mri-assets/figure-03.webp",
+   "original": "pass-mri-assets/figure-03.webp",
+   "read": [
+    "每一行的下半张是误差图，色标从 0 到 0.10（$4\\times$）或 0.25（$8\\times$），越红误差越大；GRAPPA 与 ISTA-Net 的红块集中在脑缘与脑室周围。",
+    "放大框里的红色小方块标出病灶位置，PASS 那一列在同等放大倍数下条纹与模糊最少。",
+    "FLAIR 行在 $4\\times$ 与 $8\\times$ 下的数值完全相同（18.143/12.437 … 36.491/30.351），说明 $8\\times$ 面板很可能复用了同一行图像与数字，读图时不要当成两组独立实验。",
+    "最后一列 Ground Truth 的误差图为空，是参考本身。"
+   ],
+   "takeaway": "误差图的色标范围在 (a) 与 (b) 之间不同，横向比较 $4\\times$ 与 $8\\times$ 的红色深浅没有意义，只能列内比较。",
+   "boundary": "定性结果只挑了少数层与少数病例，且 FLAIR 的 $8\\times$ 行与 $4\\times$ 行数值一致这一点论文没有解释。"
+  },
+  {
+   "id": "F4",
+   "num": 4,
+   "title": "按病灶类型与病灶区域的评测",
+   "section": "S2.3",
+   "caption": "图 4：聚焦病灶的重建评估。比较 T1w 脑图像上各方法的重建质量。左右两列分别对应 $4\\times$ 与 $8\\times$ 加速。a–b，队列中最常见的五类病灶的 PSNR：类型 1，治疗后改变；类型 2，肿块；类型 3，开颅术后；类型 4，脑室扩大；类型 5，水肿。c–d，五类较少见病灶的 PSNR：类型 1，切除腔；类型 2，正常变异；类型 3，轴外肿块；类型 4，运动伪影；类型 5，鼻旁窦浑浊。e–f，全部标注区域上的整体病灶指标（LF-PSNR 与 LF-SSIM）。PASS 在病理区域始终取得更高的保真度。",
+   "labels": [
+    {
+     "en": "radar polygon: one axis per lesion type",
+     "zh": "雷达多边形：每根轴对应一种病灶类型"
+    },
+    {
+     "en": "red outline = PASS",
+     "zh": "红色外圈 = PASS"
+    },
+    {
+     "en": "bar charts e–f: LF-PSNR / LF-SSIM, A–H",
+     "zh": "柱状图 e–f：LF-PSNR / LF-SSIM，A–H"
+    }
+   ],
+   "image": "pass-mri-assets/figure-04.webp",
+   "original": "pass-mri-assets/figure-04.webp",
+   "read": [
+    "a–d 是雷达图：同一种方法的不同病灶在同一张图上按类型分布，PASS（最外红圈）在所有轴上都在外沿。",
+    "注意雷达图的轴刻度没有标注，只能比较同一类型上不同方法的相对半径；「Max: 49.39」这类红字是该轴的数值上限，不是 PASS 的得分。",
+    "e–f 是柱状图，A–H 依次为 GRAPPA、ISTA-Net、SwinMR、Reflow、Nail、MoDL、PDAC、PASS；这里有具体数值（如 $4\\times$ 的 LF-PSNR：PASS $37.48\\pm6.85$，PDAC $31.55\\pm5.19$）。",
+    "c–d 的「较少见病灶」里包含「运动伪影」与「正常变异」这类不是病灶的标注，说明 fastMRI+ 的标签体系本身混合了伪影与解剖变异。"
+   ],
+   "takeaway": "这张图想说明的是「频率无关的稳定优势」：无论病灶常见与否，PASS 都不掉队；但真正有统计意义的是 e–f 的柱高与误差棒，雷达图只作展示。",
+   "boundary": "病灶区域指标依赖 fastMRI+ 的边界框质量，而脑部扫描的边界框并不覆盖所有阳性层（§4.4 明确说部分层只有图像级标签），所以 LF-PSNR 的样本量与 PSNR 的样本量并不相同。"
+  },
+  {
+   "id": "F5",
+   "num": 5,
+   "title": "四种采样策略的对照",
+   "section": "S2.4",
+   "caption": "图 5：T1w 脑图像上采样策略的比较分析。评估四种策略：「No-learn」，固定的不可学习掩膜；「LS-MoDL」，联合优化重建网络与可学习采样掩膜的基于模型基线；「Global Learn」，本框架的简化变体，采用基于 LOUPE、在所有受试者间共享且不含异常感知的全局采样；「Ours」，整合自适应异常感知采样的完整 PASS 模型。a–b，$4\\times$ 与 $8\\times$ 下的定量重建结果，包括 PSNR、SSIM、LF-PSNR 与 LF-SSIM。c–d，$4\\times$ 与 $8\\times$ 下重建图像与对应采样掩膜的视觉比较。红色箭头指出 PASS 相比其他策略在病灶相关 $k$ 空间区域自适应提高采样密度的位置。",
+   "labels": [
+    {
+     "en": "GT / No-Learn / LS-MoDL / Ours",
+     "zh": "真值 / 不可学习 / LS-MoDL / 本文"
+    },
+    {
+     "en": "white rows in the mask = acquired lines",
+     "zh": "掩膜中的白行 = 被采集的行"
+    },
+    {
+     "en": "PSNR/SSIM under each panel",
+     "zh": "每个面板下方标注 PSNR/SSIM"
+    }
+   ],
+   "image": "pass-mri-assets/figure-05.webp",
+   "original": "pass-mri-assets/figure-05.webp",
+   "read": [
+    "a–b 的四组柱子里，从 No-Learn 到 LS-MoDL 再到 Ours 是单调上升的，论文据此把收益拆成「可学习」「架构」「自适应」三块。",
+    "c–d 每行左边是重建、右边是掩膜；No-Learn 的掩膜是固定条纹，Ours 的掩膜在高频段有明显更密的白行。",
+    "注意掩膜图里中心低频块始终是实心的：$M^1$ 固定全采样，这一点所有策略共用，所以差异只能来自 $M^2$。",
+    "每个面板下方的数值是 PSNR/SSIM，没有 LF 指标；LF 指标只在 a–b 的柱子里。"
+   ],
+   "takeaway": "消融的结论是「三步各有贡献」，但三者不可加：No-Learn → Global-Learn 的增益远大于 Global-Learn → PASS，说明绝大部分收益来自「采样可学习」而非「个体化」。",
+   "boundary": "论文没有报告 LS-MoDL 与 Global-Learn 的掩膜是否做了同样的 ACS 约束，也没有给出各策略的参数量与训练成本，因此不能把差距全部归因于机制。"
+  },
+  {
+   "id": "F6",
+   "num": 6,
+   "title": "下游任务：检测 AUC、定位与多类诊断",
+   "section": "S2.5",
+   "caption": "图 6：T1w 脑图像下游病理任务的评估。a，基于 VLM 的检测模型在不同方法重建图像上的异常检测 AUC，覆盖 $4\\times$ 与 $8\\times$，所有病灶合并评估。b，基于 VLM 的检测模型在 PASS 重建图像上的病理区域定位。c–d，用微调 CLIP 图像编码器加 MLP 分类器对各类病灶做多标签分类的准确率，分别在 $4\\times$（c）与 $8\\times$（d）。",
+   "labels": [
+    {
+     "en": "A GRAPPA … I Ground Truth (a)",
+     "zh": "A GRAPPA … I 真值（a）"
+    },
+    {
+     "en": "CAM = class activation map (b)",
+     "zh": "CAM = 类激活图（b）"
+    },
+    {
+     "en": "A Nail / B PDAC / C PASS / D Ground Truth (c–d)",
+     "zh": "A Nail / B PDAC / C PASS / D 真值（c–d）"
+    }
+   ],
+   "image": "pass-mri-assets/figure-06.webp",
+   "original": "pass-mri-assets/figure-06.webp",
+   "read": [
+    "a 的两张柱状图共用同一套 A–I 图例，$4\\times$ 下 PASS（H）为 0.7440，真值（I）为 0.7390；$8\\times$ 下 PASS 为 0.7395，真值 0.7390——这就是正文「匹配甚至超过全采样」的来源。",
+    "b 显示 PASS 重建图与其 CAM：$4\\times$ 与 $8\\times$ 各三行，红黄高亮落在病灶上，但 $8\\times$ 第三行（膝）的高亮范围明显更大。",
+    "c–d 的每个子图只比较四种方法（Nail、PDAC、PASS、真值），不是全部九种；纵轴是分类准确率，$4\\times$ 的 Mass 上 PASS 为 0.833、真值为 0.761。",
+    "c 与 d 的差异整体很小（多数类别在 0.01 以内），说明分类任务对 $4\\times$/$8\\times$ 不敏感，这一点正文没有强调。"
+   ],
+   "takeaway": "这是全篇最能支撑「临床价值」论点的图：AUC 与分类准确率都不随 PSNR 排序走，PASS 在部分类别上甚至超过真值。",
+   "boundary": "「超过真值」这件事本身是可疑信号：分类器是在真值上训练的，在重建图上反而更准，通常意味着重建引入了与标签相关的捷径（例如对比度增强），论文未做该对照。"
+  }
+ ],
+ "tables": [],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "title": "MRI 在区分多发性硬化与其影像学模仿者中的当前作用",
+   "en": "Geraldes, R. et al. The current role of MRI in differentiating multiple sclerosis from its imaging mimics. Nature Reviews Neurology 14, 199–213 (2018).",
+   "zhTitle": "MRI 在区分多发性硬化与其影像学模仿者中的当前作用"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "title": "广义自动校准部分并行采集（GRAPPA）",
+   "en": "Griswold, M. A. et al. Generalized autocalibrating partially parallel acquisitions (GRAPPA). Magnetic Resonance in Medicine 47, 1202–1210 (2002).",
+   "zhTitle": "广义自动校准部分并行采集（GRAPPA）"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "title": "Sparse MRI：压缩感知在快速 MR 成像中的应用",
+   "en": "Lustig, M., Donoho, D. & Pauly, J. M. Sparse MRI: The application of compressed sensing for rapid MR imaging. Magnetic Resonance in Medicine 58, 1182–1195 (2007).",
+   "zhTitle": "Sparse MRI：压缩感知在快速 MR 成像中的应用"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "title": "放射学中的人工智能",
+   "en": "Hosny, A., Parmar, C., Quackenbush, J., Schwartz, L. H. & Aerts, H. J. Artificial intelligence in radiology. Nature Reviews Cancer 18, 500–510 (2018).",
+   "zhTitle": "放射学中的人工智能"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "title": "利用稀疏与低秩结构加速动态 MRI：kt SLR",
+   "en": "Lingala, S. G., Hu, Y., DiBella, E. & Jacob, M. Accelerated dynamic MRI exploiting sparsity and low-rank structure: kt SLR. IEEE Transactions on Medical Imaging 30, 1042–1054 (2011).",
+   "zhTitle": "利用稀疏与低秩结构加速动态 MRI：kt SLR"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "title": "用于磁共振参数成像的压缩感知重建",
+   "en": "Doneva, M. et al. Compressed sensing reconstruction for magnetic resonance parameter mapping. Magnetic Resonance in Medicine 64, 1114–1120 (2010).",
+   "zhTitle": "用于磁共振参数成像的压缩感知重建"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "title": "基于零化滤波低秩 Hankel 矩阵的压缩感知与并行 MRI 通用框架",
+   "en": "Jin, K. H., Lee, D. & Ye, J. C. A general framework for compressed sensing and parallel MRI using annihilating filter based low-rank hankel matrix. IEEE Transactions on Computational Imaging 2, 480–495 (2016).",
+   "zhTitle": "基于零化滤波低秩 Hankel 矩阵的压缩感知与并行 MRI 通用框架"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "title": "通过域变换流形学习的图像重建",
+   "en": "Zhu, B., Liu, J. Z., Cauley, S. F., Rosen, B. R. & Rosen, M. S. Image reconstruction by domain-transform manifold learning. Nature 555, 487–492 (2018).",
+   "zhTitle": "通过域变换流形学习的图像重建"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "title": "图像超分辨的深度学习综述",
+   "en": "Wang, Z. H., Chen, J. & Hoi, S. C. Deep learning for image super-resolution: A survey. IEEE Transactions on Pattern Analysis and Machine Intelligence 43, 3365–3387 (2020).",
+   "zhTitle": "图像超分辨的深度学习综述"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "title": "学习用于加速 MRI 数据重建的变分网络",
+   "en": "Hammernik, K. et al. Learning a variational network for reconstruction of accelerated MRI data. Magnetic Resonance in Medicine 79, 3055–3071 (2018).",
+   "zhTitle": "学习用于加速 MRI 数据重建的变分网络"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "title": "端到端变分网络用于加速 MRI 重建",
+   "en": "Sriram, A. et al. End-to-end variational networks for accelerated MRI reconstruction. In Medical Image Computing and Computer Assisted Intervention–MICCAI 2020, Proceedings, Part II 23, 64–73 (Springer, 2020).",
+   "zhTitle": "端到端变分网络用于加速 MRI 重建"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "title": "循环变分网络：用于加速 MRI 重建的深度学习逆问题求解器",
+   "en": "Yiasemis, G., Sonke, J.-J., Sánchez, C. & Teuwen, J. Recurrent variational network: a deep learning inverse problem solver applied to the task of accelerated MRI reconstruction. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 732–741 (2022).",
+   "zhTitle": "循环变分网络：用于加速 MRI 重建的深度学习逆问题求解器"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "title": "MoDL：用于逆问题的基于模型的深度学习架构",
+   "en": "Aggarwal, H. K., Mani, M. P. & Jacob, M. MoDL: Model-based deep learning architecture for inverse problems. IEEE Transactions on Medical Imaging 38, 394–405 (2018).",
+   "zhTitle": "MoDL：用于逆问题的基于模型的深度学习架构"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "title": "深度 ADMM-Net 用于压缩感知 MRI",
+   "en": "Sun, J., Li, H., Xu, Z. et al. Deep ADMM-Net for compressive sensing MRI. Advances in Neural Information Processing Systems 29 (2016).",
+   "zhTitle": "深度 ADMM-Net 用于压缩感知 MRI"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "title": "ISTA-Net：用于图像压缩感知的可解释优化启发深度网络",
+   "en": "Zhang, J. & Ghanem, B. ISTA-Net: Interpretable optimization-inspired deep network for image compressive sensing. In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 1828–1837 (2018).",
+   "zhTitle": "ISTA-Net：用于图像压缩感知的可解释优化启发深度网络"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "title": "M4Raw：面向低场 MRI 研究的多对比、多次重复、多通道 MRI k 空间数据集",
+   "en": "Lyu, M. et al. M4Raw: A multi-contrast, multi-repetition, multi-channel MRI k-space dataset for low-field MRI research. Scientific Data 10, 264 (2023).",
+   "zhTitle": "M4Raw：面向低场 MRI 研究的多对比、多次重复、多通道 MRI k 空间数据集"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "title": "fastMRI：加速 MRI 的开放数据集与基准",
+   "en": "Zbontar, J. et al. fastMRI: An open dataset and benchmarks for accelerated MRI. arXiv preprint arXiv:1811.08839 (2018).",
+   "zhTitle": "fastMRI：加速 MRI 的开放数据集与基准"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "title": "分割感知的 MRI 重建",
+   "en": "Acar, M., Çukur, T. & Öksüz, İ. Segmentation-aware MRI reconstruction. In International Workshop on Machine Learning for Medical Image Reconstruction, 53–61 (Springer, 2022).",
+   "zhTitle": "分割感知的 MRI 重建"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "title": "用于压缩感知 MRI 的分割感知深度融合网络",
+   "en": "Fan, Z. et al. A segmentation-aware deep fusion network for compressed sensing MRI. In Proceedings of the European Conference on Computer Vision (ECCV), 55–70 (2018).",
+   "zhTitle": "用于压缩感知 MRI 的分割感知深度融合网络"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "title": "面向有意义多样重建的分割引导 MRI 重建",
+   "en": "Morshuis, J. N., Hein, M. & Baumgartner, C. F. Segmentation-guided MRI reconstruction for meaningfully diverse reconstructions. In MICCAI Workshop on Deep Generative Models, 180–190 (Springer, 2024).",
+   "zhTitle": "面向有意义多样重建的分割引导 MRI 重建"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "title": "胎儿脑 MRI 定位、分割与超分辨重建的自动化框架",
+   "en": "Ebner, M. et al. An automated framework for localization, segmentation and super-resolution reconstruction of fetal brain MRI. NeuroImage 206, 116324 (2020).",
+   "zhTitle": "胎儿脑 MRI 定位、分割与超分辨重建的自动化框架"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "title": "MOST：通过持续学习面向多下游任务的 MR 重建优化",
+   "en": "Jeong, H., Chun, S. Y. & Lee, J. MOST: MR reconstruction optimization for multiple downstream tasks via continual learning. arXiv preprint arXiv:2409.10394 (2024).",
+   "zhTitle": "MOST：通过持续学习面向多下游任务的 MR 重建优化"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "title": "MRI 欠采样模式的深度学习优化",
+   "en": "Bahadir, C. D., Wang, A. Q., Dalca, A. V. & Sabuncu, M. R. Deep-learning-based optimization of the under-sampling pattern in MRI. IEEE Transactions on Computational Imaging 6, 1139–1152 (2020).",
+   "zhTitle": "MRI 欠采样模式的深度学习优化"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "title": "用物理驱动神经网络学习最优 k 空间采集与重建",
+   "en": "Peng, W., Feng, L., Zhao, G. & Liu, F. Learning optimal k-space acquisition and reconstruction using physics-informed neural networks. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 20794–20803 (2022).",
+   "zhTitle": "用物理驱动神经网络学习最优 k 空间采集与重建"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "title": "重建与 k 空间轨迹的 B 样条参数化联合优化（BJORK）用于加速 2D MRI",
+   "en": "Wang, G., Luo, T., Nielsen, J.-F., Noll, D. C. & Fessler, J. A. B-spline parameterized joint optimization of reconstruction and k-space trajectories (BJORK) for accelerated 2D MRI. IEEE Transactions on Medical Imaging 41, 2318–2330 (2022).",
+   "zhTitle": "重建与 k 空间轨迹的 B 样条参数化联合优化（BJORK）用于加速 2D MRI"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "title": "为医学图像通用异常检测适配视觉语言模型",
+   "en": "Huang, C. et al. Adapting visual-language models for generalizable anomaly detection in medical images. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 11375–11385 (2024).",
+   "zhTitle": "为医学图像通用异常检测适配视觉语言模型"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "title": "学习可迁移的视觉模型：自然语言监督",
+   "en": "Radford, A. et al. Learning transferable visual models from natural language supervision. In International Conference on Machine Learning, 8748–8763 (PMLR, 2021).",
+   "zhTitle": "学习可迁移的视觉模型：自然语言监督"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "title": "fastMRI+：膝关节与脑全采样多线圈 MRI 的临床病理标注",
+   "en": "Zhao, R. et al. fastMRI+: Clinical pathology annotations for knee and brain fully sampled multi-coil MRI data. arXiv preprint arXiv:2109.03812 (2021).",
+   "zhTitle": "fastMRI+：膝关节与脑全采样多线圈 MRI 的临床病理标注"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "title": "用于快速 MRI 的 Swin Transformer",
+   "en": "Huang, J. et al. Swin transformer for fast MRI. Neurocomputing 493, 281–304 (2022).",
+   "zhTitle": "用于快速 MRI 的 Swin Transformer"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "title": "Flow straight and fast：用整流流学习生成与迁移数据",
+   "en": "Liu, X., Gong, C. & Liu, Q. Flow straight and fast: Learning to generate and transfer data with rectified flow. arXiv preprint arXiv:2209.03003 (2022).",
+   "zhTitle": "Flow straight and fast：用整流流学习生成与迁移数据"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "title": "面向加速 MRI 稳健重建的噪声水平自适应扩散模型",
+   "en": "Huang, S. et al. Noise level adaptive diffusion model for robust reconstruction of accelerated MRI. In International Conference on Medical Image Computing and Computer-Assisted Intervention, 498–508 (Springer, 2024).",
+   "zhTitle": "面向加速 MRI 稳健重建的噪声水平自适应扩散模型"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "title": "通过子采样分解的渐进分治用于加速 MRI",
+   "en": "Wang, C. et al. Progressive divide-and-conquer via subsampling decomposition for accelerated MRI. In IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 25128–25137 (2024).",
+   "zhTitle": "通过子采样分解的渐进分治用于加速 MRI"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "title": "J-MoDL：用于采样与重建联合优化的联合模型深度学习",
+   "en": "Aggarwal, H. K. & Jacob, M. J-MoDL: Joint model-based deep learning for optimized sampling and reconstruction. IEEE Journal of Selected Topics in Signal Processing 14, 1151–1162 (2020).",
+   "zhTitle": "J-MoDL：用于采样与重建联合优化的联合模型深度学习"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "title": "用扩散生成模型优化压缩感知 MRI 的采样模式",
+   "en": "Ravula, S., Levac, B., Jalal, A., Tamir, J. I. & Dimakis, A. G. Optimizing sampling patterns for compressed sensing MRI with diffusion generative models. arXiv preprint arXiv:2306.03284 (2023).",
+   "zhTitle": "用扩散生成模型优化压缩感知 MRI 的采样模式"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "title": "用主动采集降低欠采样 MRI 重建的不确定性",
+   "en": "Zhang, Z. et al. Reducing uncertainty in undersampled MRI reconstruction with active acquisition. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2049–2058 (2019).",
+   "zhTitle": "用主动采集降低欠采样 MRI 重建的不确定性"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "title": "SPARKLING：用于加速 T2* 加权 MRI 的变密度 k 空间填充曲线",
+   "en": "Lazarus, C. et al. SPARKLING: Variable-density k-space filling curves for accelerated T2*-weighted MRI. Magnetic Resonance in Medicine 81, 3643–3661 (2019).",
+   "zhTitle": "SPARKLING：用于加速 T2* 加权 MRI 的变密度 k 空间填充曲线"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "title": "3D FLAT：加速 MRI 的可行学习采集轨迹",
+   "en": "Alush-Aben, J. et al. 3D FLAT: Feasible learned acquisition trajectories for accelerated MRI. In Machine Learning for Medical Image Reconstruction, 3–16 (Springer, 2020).",
+   "zhTitle": "3D FLAT：加速 MRI 的可行学习采集轨迹"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "title": "用物理驱动神经网络学习最优 k 空间采集与重建",
+   "en": "Peng, W., Feng, L., Zhao, G. & Liu, F. Learning optimal k-space acquisition and reconstruction using physics-informed neural networks. Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 20794–20803 (2022).",
+   "zhTitle": "用物理驱动神经网络学习最优 k 空间采集与重建"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "title": "重建与 k 空间轨迹的 B 样条参数化联合优化（BJORK）用于加速 2D MRI",
+   "en": "Wang, G., Luo, T., Nielsen, J.-F., Noll, D. C. & Fessler, J. A. B-spline parameterized joint optimization of reconstruction and k-space trajectories (BJORK) for accelerated 2D MRI. IEEE Transactions on Medical Imaging 41, 2318–2330 (2022).",
+   "zhTitle": "重建与 k 空间轨迹的 B 样条参数化联合优化（BJORK）用于加速 2D MRI"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "title": "PILOT：加速 MRI 的物理驱动学习最优轨迹",
+   "en": "Weiss, T. et al. PILOT: Physics-informed learned optimal trajectories for accelerated MRI. arXiv preprint arXiv:1909.05773 (2019).",
+   "zhTitle": "PILOT：加速 MRI 的物理驱动学习最优轨迹"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "title": "ESPIRiT——自校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇处",
+   "en": "Uecker, M. et al. ESPIRiT—an eigenvalue approach to autocalibrating parallel MRI: where SENSE meets GRAPPA. Magnetic Resonance in Medicine 71, 990–1001 (2014).",
+   "zhTitle": "ESPIRiT——自校准并行 MRI 的特征值方法：SENSE 与 GRAPPA 的交汇处"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "一句话结论与证据强度",
+   "text": "方法上是「VLM 异常热图 → 采样掩膜 + 展开重建的双通道条件」，网络部分并没有新算子：主干就是 DN + DC1 的展开，外加一层 ADMM 解异常感知正则（式 5–6）。证据面很宽（3 种对比度、2 个加速倍数、六大类下游指标），但所有实验都在 fastMRI 回顾性数据上，且采样掩膜是在模拟数据上「学」出来的，没有在扫描仪上实际执行过——这是全文最大的证据折扣。"
+  },
+  {
+   "after": "S1.p4",
+   "title": "为什么「PSNR 高 ≠ 诊断好」这句话在本站值得记",
+   "text": "论文用 Reflow 与 SwinMR 的一对反例说明：$4\\times$ 下 Reflow 的 PSNR 低 0.96 dB，AUC 却高 2.33 个百分点〔论文 §2.5〕。这正好对应站内多篇心脏重建笔记里反复出现的口径问题：图像指标与下游测量指标不能互相替代。区别在于本文把下游指标做成了优化目标，而不只是事后验证。"
+  },
+  {
+   "after": "S2.1.p1",
+   "title": "三个模块在两个时间点上分工",
+   "text": "读图 1 时容易误以为采样与重建是同时进行的。实际上时间顺序是：先由 ACS 得到低分辨率先验图 → $Net_{AD}$ 在所有层级都吃这张图/中间图，但在采样阶段只用 $K$ 级输出的注意力图算 $\\mathcal{L}_{mask}$ → 采样掩膜定下来之后再跑完整重建。所谓「闭环」是训练期的闭环（采样损失要用重建结果反传），推理期仍是先采样后重建。"
+  },
+  {
+   "after": "S2.4.p2",
+   "title": "消融里最该警惕的一处归因",
+   "text": "No-Learn → Global-Learn 是「采样可学习」，Global-Learn → PASS 是「个体化」。正文给出的 $>7$ dB 总增益没有拆分，从图 5 的柱高看，绝大部分来自前者。也就是说，本文真正的机制贡献（VLM 引导的个体化采样）在总增益中占比不大，这是判断这篇论文「方法新意 vs 工程收益」时的关键数字。"
+  },
+  {
+   "after": "S3.p5",
+   "title": "作者自己列的四条限制，逐条对应到实验缺口",
+   "text": "① VLM 来自自然图像 CLIP——本文所有「VLM 懂病理」的能力实际来自 12 例带框标注的微调，样本量极小；② ACS 只有低频，采样网络看不到高频病理线索，这解释了为什么个体化增益有限；③ 只在 fastMRI 上验证；④ 全部回顾性。第四条最硬：掩膜在临床扫描仪上要变成真实序列，还差脉冲序列设计与梯度约束。"
+  },
+  {
+   "after": "S4.1.1.p2",
+   "title": "12 例标注：VLM 先验到底有多少信息",
+   "text": "论文 §4.1.4 明确写「在每个数据集上用 12 个同时含边界框与图像级标签的病例微调」。仓库 `T1-12.txt` 里正好有两个 12 条的文件名列表：`a-0` 与 `n-0`；而 `memory_bank/` 里实有的 12 个 `*T1.npz` 与 `n-0` 逐一对上、与 `a-0` 零交集。所以「异常感知先验」的实际信息量是 12 个带框的异常病例（未随仓库发布），而不是大规模放射预训练。"
+  },
+  {
+   "after": "S4.1.2.p4.1",
+   "title": "ADMM 在这里解决的是「两层正则打架」",
+   "text": "式 (1) 里同时有全局先验 $D_w$ 与病灶正则 $H$，直接对 $X$ 求梯度会让两项互相牵制。ADMM 把 $X$（数据+全局先验）与 $Z$（病灶正则）拆开，用对偶变量 $y$ 协调，$\\rho$ 是协调强度。代码里 $\\rho=1$、内层 5 次、容差 $10^{-6}$〔代码 `model.py` / `train_line.py`〕。"
+  },
+  {
+   "after": "S4.1.3.p3",
+   "title": "掩膜的真实参数化：一整张 320×320 的概率图",
+   "text": "论文只说「AS 网络生成高频分量 $M^2$」，代码里更具体：`Net_Mask_line` 输出的是 $1\\times320\\times1$ 的 logit（一维采样只沿相位编码方向），加上预训练阶段学到的 `pre_mask_para`，再乘 200 走 sigmoid，得到逐行的采样概率；中心 8% 行被强制设成 $-10$ 的 logit（恒为 1）〔代码 `mask_pre.py`、`model.py` 的 `forward`〕。所以「硬件兼容」的实际含义是：只学列方向上的密度分布。"
+  },
+  {
+   "after": "S4.1.4.p1",
+   "title": "论文与代码的数值对不上，以代码为准",
+   "text": "论文写学习率 `1e-3`、批大小 8；`train_line.py` 里是 `lr = 0.0001`、`batchSz = 1`（且每个 batch 是 `random.sample` 抽一个病例）、`epochs = 300`。另外论文说「参数跨级共享」，代码确实只实例化一套 `Net_D`/`Net_G` 并在 $K=3$ 级里反复调用。复现时应按代码，不要按论文的 1e-3/8 设超参。"
+  },
+  {
+   "after": "S4.4.p1",
+   "title": "「模拟 k 空间」这一步决定了实验能说明什么",
+   "text": "脑部数据是先变换到图像域、裁到 320×320、再由裁剪图重新模拟 $k$ 空间与线圈敏感度。这意味着：真实的采集噪声、线圈耦合与运动都被去掉了，重建问题的难度与真实扫描不同；同时所有方法的输入都是同一套模拟 $k$ 空间，比较是公平的，但绝对数值（动辄 40 dB 以上）不能与真实采集的实验直接对比。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "PASS",
+    "Personalized, Anomaly-aware Sampling and reconStruction，本文框架：VLM 异常热图同时条件化采样与展开重建。"
+   ],
+   [
+    "$Net_{AD}$",
+    "由 CLIP 微调来的异常检测网络；冻结双编码器，只练 ILA/PLA，输出一张与图像同尺寸的异常注意力图。"
+   ],
+   [
+    "ACS",
+    "Auto-Calibrating Signal，$k$ 空间中心全采样行；本文用它重建低分辨率先验图，作为采样网络的输入与结构锚点。"
+   ],
+   [
+    "LOUPE",
+    "Learning-based Optimization of the Under-sampling Pattern，把采样掩膜参数化成概率图并用重参数化梯度学习的范式。"
+   ],
+   [
+    "DC1 / DC2 / DC3",
+    "图 1 中的三个数据一致性块：DC1 解全局二次子问题（式 3–4），DC2 解 ADMM 的 $X$ 步，DC3 对应 $Z$ 步的闭式更新。"
+   ],
+   [
+    "LF-PSNR / LF-SSIM",
+    "只在 fastMRI+ 标注边界框内计算的 PSNR/SSIM，用来衡量病灶区域的保真度。"
+   ],
+   [
+    "LS-MoDL",
+    "J-MoDL 的复现变体：MoDL 主干 + LOUPE 掩膜联合优化，本文最强的采样对照。"
+   ],
+   [
+    "CAM",
+    "Class Activation Map，图 1a 与图 6b 里叠加在重建图上的热力图，用于展示 $Net_{AD}$ 关注的区域。"
+   ]
+  ],
+  "metricLatex": "\\mathrm{PSNR}=10\\log_{10}\\frac{\\max_i \\hat{x}_i^{2}}{\\frac{1}{N}\\sum_i(\\hat{x}_i-x_i)^{2}},\\qquad \\mathrm{AUC}=\\int_0^1 \\mathrm{TPR}\\,\\mathrm{d}(\\mathrm{FPR})",
+  "metricSteps": [
+   "PSNR 是逐像素误差的对数变换：它只关心 $\\hat{x}$ 与 $x$ 的差异有多大，完全不区分误差落在脑室边缘还是落在病灶上。加速倍数越高，误差越大，PSNR 越低。",
+   "AUC 是检测器的排序能力：把每个样本的异常分数排序，看正样本被排在前面的概率；它对全局灰度偏移或对比度差异不敏感，只对「哪些区域被判为异常」敏感。",
+   "两者不单调对应：一张图可以把背景修得很平（PSNR 高）却把病灶抹掉（AUC 低），反之亦然。本文图 6a 的 Reflow 与 SwinMR 就是后一种情形。",
+   "这也说明为什么本文要额外引入 LF-PSNR/LF-SSIM：把 PSNR 的积分域限制在病灶框内，才与 AUC 的关心区域对齐。"
+  ],
+  "metricCaution": "LF-PSNR 也不是临床指标。它仍然假设有像素级真值框，而真实阅片里没有「完美配准的病灶掩膜」；把 LF-PSNR 当成诊断质量的代理，是本文证据链里最容易被高估的一环。"
+ }
+}
