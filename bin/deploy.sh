@@ -26,6 +26,4 @@ VPS_KEY="${VPS_KEY:-$HOME/.ssh/vps_mac_ed25519}"
 rsync -az --delete --exclude CNAME \
   -e "ssh -p $VPS_PORT -i $VPS_KEY -o IdentitiesOnly=yes -o BatchMode=yes" \
   public/ "$VPS_HOST:/var/www/cathy47.party/"
-echo "部署到 GitHub Pages（备份）"
-npx hexo deploy
 echo "部署完成"

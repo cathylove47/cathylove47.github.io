@@ -19,7 +19,7 @@ Hexo 8 + Fluid 主题（`themes/fluid`，已入库；`themes/next` 未启用）�
 | `test/homepage.test.js` | `npm test`：首页在无文章/有文章时的生成与分页 |
 | `.claude/skills/paper-close-reading-zh/` | 精读笔记升级工作流（L0 导读 → L1 精读 → L2 批判，Source-Adjacent 证据规则，三档结论标注）。**只在写或升级论文精读笔记**（触发词：精读、论文笔记、深度阅读、升级笔记）时读，对象是 `paper-reading-atlas` 里的 `papers/` 笔记，不是博客文章 |
 | `.trae/` | 旧 IDE 留下的排障笔记（端口占用、pandoc ENOENT 等）和一个 `better-markdown` skill，历史资料，不当作现状（渲染器早已不是 marked/pandoc） |
-| `.deploy_git/` | `hexo deploy` 的本地工作区（gitignore），是 `origin/main` 的克隆，**不要手动改**，见「已知的坑」 |
+| `.deploy_git/` | 旧 `hexo deploy` 留下的 `origin/main` 克隆（gitignore）。部署已改为只 rsync 到 VPS，它不再参与发布，不要再用 |
 | `public/`、`db.json`、`node_modules/` | 构建缓存/产物，gitignore |
 
 首页第一页有「备课讲义」「论文精读」两张入口卡片（`themes/fluid/layout/index.ejs`），不在顶部导航；文章页正文顶部有「返回」按钮；两个栏目顶部有「返回博客」。
@@ -70,13 +70,13 @@ git push origin source
 npm run onekey                                          # = bash bin/deploy.sh
 ```
 
-`bin/deploy.sh` 依次做：`hexo clean` → `NODE_ENV=production hexo generate` → `bin/sync-learning-sites.sh`（把 `paper-reading-atlas/dist/static` 覆盖到 `public/pathology-atlas`，把 `../course-notes/dist/courses` 覆盖到 `public/courses`）→ `rsync -az --delete --exclude CNAME public/ root@100.70.90.39:/var/www/cathy47.party/`（密钥 `~/.ssh/vps_mac_ed25519`，可用 `VPS_HOST/VPS_PORT/VPS_KEY` 覆盖；**rsync 完成即上线**）→ `hexo deploy`（把同一份 `public/` 推到 `origin/main` 作备份）。
+`bin/deploy.sh` 依次做：`hexo clean` → `NODE_ENV=production hexo generate` → `bin/sync-learning-sites.sh`（把 `paper-reading-atlas/dist/static` 覆盖到 `public/pathology-atlas`，把 `../course-notes/dist/courses` 覆盖到 `public/courses`；本地没有构建产物时沿用 `hexo generate` 从 `source/<站点>` 拷出的版本）→ `rsync -az --delete --exclude CNAME public/ root@100.70.90.39:/var/www/cathy47.party/`（密钥 `~/.ssh/vps_mac_ed25519`，可用 `VPS_HOST/VPS_PORT/VPS_KEY` 覆盖；**rsync 完成即上线**）。不再部署 GitHub Pages，`origin/main` 停止更新。
 
 - 前提：Mac 的 Tailscale 在线（VPS 的 SSH 只走 tailnet），`git@github.com` 的 SSH 能用。
 - 验证（发完必做）：`curl -sk -o /dev/null -w "%{http_code}\n" https://cathy47.party/<路径>` 检查首页、新文章、新配图返回 200；CDN 缓存最多约 10 分钟，浏览器 Cmd+Shift+R。
-- 回退：VPS 出问题时，把 Cloudflare DNS 中 `cathy47.party` 改回 GitHub Pages 的四个 A 记录（185.199.108–111.153）并关闭代理。**这是改 DNS，必须先问用户。**
-- 不单独用 `hexo deploy`（只推 GitHub，线上 VPS 不会更新）；也不要手动往 `origin/main` 推。
-- 仅更新论文精读时用 `paper-reading-atlas` 的 `npm run publish:site`（先 `--dry-run`），它会一次性同步发布仓库、博客 `source` 分支、`.deploy_git` 并 rsync 到 VPS，不要手动只更新其中一处。
+- 回退：VPS 出问题时，可把 Cloudflare DNS 中 `cathy47.party` 改回 GitHub Pages 的四个 A 记录（185.199.108–111.153）并关闭代理，但 `origin/main` 已停止更新，回退后看到的是停更前的旧内容。**这是改 DNS，必须先问用户。**
+- 不要往 `origin/main` 推（GitHub Pages 已停用，`hexo-deployer-git` 已移除）。
+- 仅更新论文精读时用 `paper-reading-atlas` 的 `npm run publish:site`（先 `--dry-run`），它会同步博客 `source/pathology-atlas`、推送 `source` 分支并 rsync 到 VPS，不要手动只更新其中一处。
 
 ### 发布/推送要不要先问
 
@@ -89,18 +89,18 @@ npm run onekey                                          # = bash bin/deploy.sh
 - 源码仓库 `~/code/course-notes`（`github.com/cathylove47/course-notes`，Vite + React，**独立仓库**，不是子模块）。讲义内容在它的 `lib/courses.ts`，原始附件在 `course-site/public/<资料 ID>/`，PDF/脚本在 `docs/`、`scripts/`。它的 `AGENTS.md`/README 写了课次、题目、解析的格式和「收到题目即收录」的约定，**进去干活前先读**，这里不重复。
 - 命令（均在 `course-notes` 里，出自它的 `package.json`）：`npm run build:courses` 构建到 `dist/courses/`；`npm run sync:courses` 把构建产物拷到 `~/code/myblog/source/courses` 和 `~/code/pathology-atlas-src/courses`；`npm run check:courses` 只检查是否漂移。
 - 全流程：在 course-notes 改内容并提交 → `build:courses` → `sync:courses` → 回到本仓库提交 `source/courses`（提交信息 `courses: ...` 或 `chore(courses): ...`）→ push `source` → `npm run onekey` → 验证线上。
-- **坑**：`bin/sync-learning-sites.sh` 发布时用的是 `../course-notes/dist/courses`（本机构建产物），不是 `source/courses`。所以 onekey 前必须先重新 `build:courses`，否则会发布旧的 dist；该目录不存在时才回退到 `origin/main` 上已发布的 `courses/`（也是旧的）。
+- **坑**：`bin/sync-learning-sites.sh` 发布时优先用 `../course-notes/dist/courses`（本机构建产物）。所以 onekey 前必须先重新 `build:courses`，否则会发布旧的 dist；该目录不存在时沿用 `source/courses`。
 
 ## 论文精读（`source/pathology-atlas`）← `paper-reading-atlas` ← `~/code/pathology-atlas-src`
 
 - 源码在子模块 `paper-reading-atlas/`（独立仓库 `cathylove47/paper-reading-atlas`），流程以它的 `AGENTS.md` 为准：改完在子模块里提交并 push，然后 `npm run publish:site`。
-- `~/code/pathology-atlas-src` **不是独立仓库**：它是本仓库的 **git worktree**（`git worktree list`），检出 `main` 分支，即 GitHub Pages 发布仓库的工作目录。`publish:site` 在这里提交 `pathology-atlas/` 并 push 到 `origin/main`（提交信息 `Sync pathology atlas: <源码提交标题> (source <sha>)`），同时把同一份内容写入本仓库 `source/pathology-atlas`、更新子模块指针、push `source`、把 `.deploy_git` 快进到 `origin/main`，最后 rsync 到 VPS。
-- 因此：不要在 `pathology-atlas-src` 里手改页面；不要对 `main` 手动 push；要换分支/清理 worktree 之前先问用户。
+- `~/code/pathology-atlas-src` 是本仓库的 **git worktree**（`git worktree list`），检出 `main` 分支，即已停用的 GitHub Pages 发布分支。`publish:site` 不再使用它；course-notes 的 `sync:courses` 仍会往里拷 `courses/`，属历史残留。
+- 因此：不要在 `pathology-atlas-src` 里手改页面；不要对 `main` 手动 push；要清理这个 worktree 之前先问用户。
 
 ## VPS 与镜像
 
 - 主站：Zont LA VPS（`/var/www/cathy47.party`）。CloudCone LA VPS（`ssh vps2`，72.18.82.11）上的 **`notes.cathy47.party` 是博客的镜像**（nginx，`/var/www/notes`，Let's Encrypt，同时作为 xray Reality 的自偷站点，目标 `127.0.0.1:8443`）。两台机器的服务和防火墙细节见 `~/code/infra/vps.md`，那里是权威来源。
-- **镜像不会被 `npm run onekey` 更新**。2026-12-01 实测：`/var/www/notes` 不是 git 仓库，内容是 2026-11-28 从 GitHub Pages `main` 拷过去的一份快照，root 没有 crontab（每日同步任务是待办，尚未建）。所以镜像目前落后于线上，**不要对用户说「镜像已同步」**。要追平：从 `origin/main` 拿产物同步到 `/var/www/notes`（动手前读 `~/code/infra/AGENTS.md`，改 VPS 前备份，只动这一个站点，不要碰 xray/nginx 的 8443 反代配置；SSH 加 `-o BatchMode=yes -o ConnectTimeout=8`）。
+- **镜像不会被 `npm run onekey` 更新**。2026-12-01 实测：`/var/www/notes` 不是 git 仓库，内容是 2026-11-28 从 GitHub Pages `main` 拷过去的一份快照，root 没有 crontab（每日同步任务是待办，尚未建）。所以镜像目前落后于线上，**不要对用户说「镜像已同步」**。要追平：把本机 `public/`（`npm run build` 后）或主站 `/var/www/cathy47.party` 的产物同步到 `/var/www/notes`（`origin/main` 已停更，不能再当来源；动手前读 `~/code/infra/AGENTS.md`，改 VPS 前备份，只动这一个站点，不要碰 xray/nginx 的 8443 反代配置；SSH 加 `-o BatchMode=yes -o ConnectTimeout=8`）。
 - 不要把 VPS 的 IP 凭据、密码、代理配置写进本仓库任何文件。
 
 ## 用户偏好
@@ -114,10 +114,7 @@ npm run onekey                                          # = bash bin/deploy.sh
 
 ## 已知的坑
 
-- **`hexo deploy` 会强推 `.deploy_git`**。如果 `origin/main` 被别处更新过（例如 `publish:site` 从 `pathology-atlas-src` 推过），而 `.deploy_git` 落后，强推会把线上备份回退。`publish:site` 已处理快进；手动操作时先确认 `git -C .deploy_git fetch origin && git -C .deploy_git status -sb` 不落后。
-- `hexo-deployer-git` 默认忽略隐藏文件，`_config.yml` 里 `ignore_hidden: false` 就是为了保留 `pathology-atlas/.nojekyll`，不要删。
 - `hexo clean` 会删除 `public/`；`public/index.html` 必须在发布包里，否则根地址 404（`npm run build` 后检查）。
-- `README.md` 里有一部分描述已过期：它说课程构建来自 `paper-reading-atlas/dist/courses`，实际已拆到 `course-notes`（以 `bin/sync-learning-sites.sh` 为准）。`[需用户拍板是否让我更新 README]`
 - 端口 4000 常被占，`hexo server` 报 `EADDRINUSE` 时换 `-p`，不要杀不认识的进程。
 - Cloudflare 缓存与浏览器缓存会让「已部署」看起来没生效：用 `curl` 看状态码和内容，别只凭浏览器判断。
 - 仓库里的 `source/courses`（约 625 个文件）和 `source/pathology-atlas`（约 1049 个文件）是入库的产物，`git status` 看到它们大面积变动属正常，提交时按文件范围分开提交，不要夹带其他改动。

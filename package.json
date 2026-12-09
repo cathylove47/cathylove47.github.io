@@ -6,7 +6,6 @@
     "build": "hexo generate",
     "test": "node --test test/*.test.js",
     "clean": "hexo clean",
-    "deploy": "hexo deploy",
     "server": "hexo server",
     "onekey": "bash bin/deploy.sh"
   },
@@ -15,7 +14,6 @@
   },
   "dependencies": {
     "hexo": "^8.0.0",
-    "hexo-deployer-git": "^4.0.0",
     "hexo-generator-archive": "^2.0.0",
     "hexo-generator-category": "^2.0.0",
     "hexo-generator-index": "^4.0.0",
