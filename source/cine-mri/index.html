@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心脏 cine MRI：从物理到临床 · 你的研究在哪一环</title>
+<style>
+:root{--ink:#1f2328;--grey:#6b7280;--line:#e5e7eb;--bg:#fafaf9;--card:#ffffff;--accent:#d62728;--blue:#2563eb;--lv:#ff4d4d;--myo:#ffb020;--rv:#3d8bfd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+nav{position:fixed;top:0;left:0;width:220px;height:100vh;overflow-y:auto;padding:24px 14px 24px 20px;border-right:1px solid var(--line);background:#fff;font-size:14px}
+nav b{display:block;margin-bottom:10px;font-size:15px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#f3f4f6}
+main{margin-left:220px;padding:28px 40px 80px;max-width:1240px}
+@media (max-width:1000px){nav{display:none}main{margin-left:0;padding:18px}}
+h1{font-size:30px;line-height:1.35;margin:6px 0 6px}
+h2{font-size:24px;margin:56px 0 10px;padding-top:12px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--grey);font-size:14px}
+.tldr{background:#fff7ed;border-left:5px solid #f59e0b;padding:12px 16px;margin:14px 0 18px;border-radius:6px;font-size:17px}
+.tldr b{color:#b45309}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.note{background:#f1f5f9;border-radius:8px;padding:10px 14px;font-size:14.5px;color:#334155;margin:12px 0}
+figure{margin:16px 0 22px}
+figure img{display:block;max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:14px;color:var(--grey);margin-top:6px;line-height:1.6}
+.src{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px;white-space:nowrap}
+.self{background:#dcfce7;color:#166534}.paper{background:#dbeafe;color:#1e40af}.infer{background:#fef3c7;color:#92400e}
+.k{font-weight:600}
+.lv{color:var(--lv);font-weight:600}.myo{color:#c27c00;font-weight:600}.rv{color:var(--rv);font-weight:600}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 6px;font-size:14px}
+.ctrl input[type=range]{flex:1;min-width:200px;accent-color:var(--accent)}
+.ctrl button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:3px 12px;font:inherit;cursor:pointer}
+.ctrl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctrl .lab{color:var(--grey);min-width:6em}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f8fafc}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dz{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,0.75fr) minmax(0,1.4fr);gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0}
+.dz img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.dz h4{margin:0 0 4px;font-size:17px}
+.dz ul{margin:4px 0;padding-left:18px;font-size:14.5px}
+@media (max-width:1000px){.grid2,.dz{grid-template-columns:1fr}}
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 22px;margin:16px 0 6px;font-size:14px}
+.chain .st{background:#fff;border:1.5px solid #94a3b8;border-radius:8px;padding:8px;text-align:center;position:relative}
+.chain .st b{display:block;font-size:15px}
+.chain .st:nth-child(-n+5)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translate(50%,-50%);color:#475569;font-size:17px;z-index:1}
+.band{border-radius:8px;padding:8px 12px;font-size:14px;margin-top:2px}
+.band.recon{grid-column:2 / span 2;background:#fee2e2;border:1.5px solid var(--accent)}
+.band.agent{grid-column:2 / span 5;background:#e0e7ff;border:1.5px solid #6366f1}
+.band b{display:block}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+.foot{margin-top:60px;font-size:13.5px;color:var(--grey);border-top:1px solid var(--line);padding-top:14px}
+code{background:#f3f4f6;border-radius:4px;padding:0 4px;font-size:13.5px}
+</style>
+</head>
+<body>
+<nav>
+<b>目录</b>
+<a href="#top">先说结论</a>
+<a href="#s1">1 心脏长什么样</a>
+<a href="#s2">2 什么是 cine</a>
+<a href="#s3">3 MRI 采的是 k 空间</a>
+<a href="#s4">4 多线圈</a>
+<a href="#s5">5 为什么要加速、怎么加速</a>
+<a href="#s6">6 重建在做什么</a>
+<a href="#s7">7 临床上用图做什么</a>
+<a href="#s8">8 常见病长什么样</a>
+<a href="#s9">9 你的研究在哪</a>
+<a href="#s10">10 术语表</a>
+<a href="#data">数据与脚本</a>
+</nav>
+<main>
+<header id="top">
+<div class="sub">2026-12-14 · 给 Cathy 的科普 · 图像全部来自开发集（val_indomain / heldout_A）和公开数据集（ACDC、M&amp;Ms-2），只用病人编号</div>
+<h1>心脏 cine MRI：从物理到临床<br>用真实图像看懂「快速重建」在整条链里的位置</h1>
+<p class="sub">数字标签：<span class="src self">自跑</span>我们自己算的　<span class="src paper">论文报告</span>别人论文/指南里的数　<span class="src infer">推断</span>推理或示意，没直接测过</p>
+<div class="tldr">
+<b>先说结论。</b>MRI 机器采到的不是图，而是图像的「频率成分」（k 空间），而且要一行一行采；心脏在跳、病人要憋气，所以只能少采。
+<b>你的研究就是「重建」这一环</b>：用只采了约 1/5 到 1/25 的 k 空间把 12 帧心脏电影算回来。我们的方法一层只要 0.59 s<span class="src self">自跑</span>，比两种滑窗方法快 6–8 倍。
+重建出来的图接着要被<b>分割</b>、算 <b>EF</b> 等指标交给医生。目前我们的方法让 EF 读低 3.5–5.5 个百分点<span class="src self">自跑</span>，原因是舒张末期的心腔边界被「整周期借数据」往里拖了。这也是下一步要修的地方（§7）。
+</div>
+</header>
+
+<!-- ============================================================ 1 -->
+<h2 id="s1">1　心脏长什么样：切面怎么切</h2>
+<div class="tldr"><b>一句话：</b>心脏 MRI 不拍「整体照」，而是沿心脏自己的轴切成一片片薄层。<b>短轴</b>（short axis, SAX）一叠约 10 层，从心底切到心尖，每层都像一个「甜甜圈」：<span class="lv">亮的圆 = 左心室里的血</span>，<span class="myo">暗环 = 左心室心肌</span>，旁边的<span class="rv">月牙 = 右心室</span>。</div>
+<figure>
+<img src="img/s1_axes_mnm2.png" alt="长轴与短轴切面对应关系">
+<figcaption>左：四腔心长轴（4-chamber, 4CH），舒张末期，已转成心尖朝上。右：同一个人的 10 层短轴，编号和左图彩线一一对应（1 = 心底 base，10 = 心尖 apex）。彩线位置由两套图像自带的空间坐标（NIfTI 仿射矩阵）算出<span class="src self">自跑</span>。颜色是数据集自带的人工标注：<span class="lv">红 = 左心室血池（LV）</span>，<span class="myo">橙 = 左心室心肌（MYO）</span>，<span class="rv">蓝 = 右心室（RV）</span>。数据：M&amp;Ms-2 公开数据 14 号，正常人，Philips 1.5 T。</figcaption>
+</figure>
+<p><b>为什么主要用短轴：</b>左心室像一颗子弹头。垂直于它的长轴切，每层都是近似的圆环，逐层量面积、乘层厚再加起来就是体积（§7）。<b>长轴</b>（long axis, LAX）用来看心房、瓣膜、心尖和长轴方向的收缩。注意心底那一层（1 号）：它已经切到心房和大血管，左心室只剩一小块，所以「哪层算心室」本身就容易有分歧。</p>
+<figure>
+<img src="img/s1_sax_labeled.png" alt="我们数据中的一层短轴">
+<figcaption>我们自己的数据：CMRxRecon 2025 开发集 Center003 P017（3 T，val_indomain），中段一层。左：整个视野，心脏只占黄框里一小块，其余是胸壁、肝脏、肺（黑色）。中、右：舒张末期（ED）和收缩末期（ES），叠加 CineMA 自动分割<span class="src self">自跑</span>。收缩时左室血池变小、心肌变厚。重建要算的是整个视野，但临床只关心框里这一小块。</figcaption>
+</figure>
+<figure>
+<img src="img/s1_lax_views.png" alt="三种长轴切面">
+<figcaption>三种标准长轴切面（CMRxRecon 2025 开发集：4CH、3CH 来自 Center001 P009，2CH 来自 Center002 P001；全采样）。数据集里也有长轴 cine，你的训练数据里两种都有。</figcaption>
+</figure>
+
+<!-- ============================================================ 2 -->
+<h2 id="s2">2　什么是 cine：一个心动周期 12 帧</h2>
+<div class="tldr"><b>一句话：</b>cine（电影成像）就是同一层在一个心动周期里连拍 12 帧，看心脏「怎么动」。但每一帧的数据其实要靠好几次心跳一段段拼起来，所以要用<b>心电门控</b>把每次心跳对齐，病人还要<b>屏住呼吸</b>。屏气时间有限，这就是「要快」的根源。</div>
+<figure>
+<img id="cineImg" src="img/cine/f00.png" alt="cine 播放">
+<div class="ctrl"><button id="cinePlay">▶ 播放</button><input id="cineSlider" type="range" min="0" max="11" value="0"><span class="lab" id="cineLab">第 1/12 帧</span></div>
+<figcaption>左：P017 中段短轴。中：另一位病人（P009）的四腔心长轴，两者都是全采样。右：P017 左心室体积随时间变化（CineMA 逐帧分割，10 层加起来）<span class="src self">自跑</span>。第 1 帧体积最大（141 mL）= 舒张末期 ED，第 6 帧最小（49 mL）= 收缩末期 ES。拖动滑块逐帧看：收缩期（1→6）心肌向内挤，舒张期（6→12）再充盈。</figcaption>
+</figure>
+<figure>
+<img src="img/s2_gating.png" alt="心电门控示意">
+<figcaption>示意图<span class="src infer">推断</span>，段数和心跳数只为演示。心电门控以心电图 R 波为零点，把每个心跳里不同时刻采到的数据分到帧 1…12。每个心跳只能给每帧采一小段 k 空间（下一节解释），一帧要攒满得等好几个心跳。这期间胸腔一动，几个心跳的数据就拼不齐，所以要屏气。</figcaption>
+</figure>
+<div class="note"><b>为什么速度要紧。</b>本数据每采一行 k 空间约需一个 TR ≈ 3 ms（P017 的扫描参数），一帧有 278 行。按常见的分段采集粗算，全采样一层要憋十几秒，全心约 10 层就是约 10 次屏气<span class="src infer">推断，示意量级</span>。心衰、心律不齐的病人和儿童往往憋不了这么久。加速有两层意思：
+<ul class="tight"><li><b>采集加速</b>：少采 k 空间（加速倍数 R），屏气时间直接变短，代价是图像出伪影（§5）；</li>
+<li><b>重建加速</b>：把少采的数据算回成图要多久。扫完要马上看到图，才能决定要不要重扫、要不要加扫别的序列。你的方法同时追求这两点：能接受很高的 R，重建也快（0.59 s/层<span class="src self">自跑</span>）。</li></ul></div>
+<p>帧数因数据而异：CMRxRecon 2025 统一给 12 帧，ACDC 这几例是 13–30 帧（§8）。所以论文里要让 x-f 版本支持任意帧数（§9）。</p>
+
+<!-- ============================================================ 3 -->
+<h2 id="s3">3　MRI 采的不是图，而是 k 空间</h2>
+<div class="tldr"><b>一句话：</b>体内的氢原子核（主要来自水和脂肪）在磁场里被激发后会发出微弱的无线电信号。梯度磁场给不同位置的信号打上不同的频率和相位，所以线圈收到的是图像的<b>空间频率成分</b>，也就是 k 空间。<b>中心</b>（低频）决定大块明暗和对比度，<b>外周</b>（高频）决定边缘和细节。读出方向一次就能读完一整行，相位编码方向只能一行一行采，<b>采集时间基本正比于采了多少行</b>，加速就是从这里下手。</div>
+<figure>
+<img src="img/s3_kspace.png" alt="k 空间与图像">
+<figcaption>P017 中段、舒张末期、信号最强的一个线圈。左：k 空间幅度，取了对数，否则只能看到中心一个亮点。右：对它做二维傅里叶反变换得到的这个线圈的图像。k 空间里的每一个点都影响整张图的每一个像素，没有「这个点对应心脏某处」的关系。</figcaption>
+</figure>
+<h3>动手试：只保留 k 空间的中心</h3>
+<figure>
+<img id="lpImg" src="img/lp/f03.png" alt="中心与外周">
+<div class="ctrl"><span class="lab">中心半径</span><input id="lpSlider" type="range" min="0" max="10" value="3"><span class="lab" id="lpLab"></span></div>
+<figcaption>左：亮的椭圆是保留下来的中心。中：只用中心重建。右：只用剩下的外周重建（*单独调亮显示）<span class="src self">自跑</span>。往右拖滑块，中心越大，中图越清楚，右图越暗。</figcaption>
+</figure>
+<figure>
+<img src="img/s3_center_periphery.png" alt="中心与外周对比">
+<figcaption>固定一个半径看对比：只用中心 <b>0.64%</b> 的 k 空间面积（却包含 <b>64.7%</b> 的信号能量）就能看出心腔、胸壁的大块明暗，但边界全糊；剩下 99% 的面积只负责边缘<span class="src self">自跑</span>。所以三种掩模都把中心 20 行（叫 ACS，auto-calibration signal）全采：一是对比度靠它，二是估计线圈灵敏度靠它（§4）。</figcaption>
+</figure>
+
+<!-- ============================================================ 4 -->
+<h2 id="s4">4　多线圈：每个线圈只看清一块</h2>
+<div class="tldr"><b>一句话：</b>接收信号的不是一个线圈，而是贴在胸前背后的一圈小线圈（本数据给 10 个通道）。每个只看得清离自己近的地方，合起来才是整张图。「每个线圈看哪儿」（<b>灵敏度图</b>）本身就是额外信息，重建网络靠它来补少采的数据。</div>
+<figure>
+<img src="img/s4_coils.png" alt="多线圈图像与灵敏度">
+<figcaption>P017 中段、舒张末期<span class="src self">自跑</span>。① 10 个通道各自的图像，只有靠近线圈的部位亮。② 灵敏度图：只用 k 空间中心 24×48 做出每个线圈的低清图，再除以它们的平方和根，得到 0–1 的「看得多清楚」。这只是示意算法，网络里的估计方式不同。③ RSS（root-sum-of-squares）合并：每个像素把 10 个线圈的值平方相加再开根号。评测和显示用的「全采样图」就是这样来的。</figcaption>
+</figure>
+<p>线圈多了为什么能加速？同一个位置被 10 个线圈以不同权重「看」到。少采 k 空间造成的混叠（§5）在不同线圈里叠法不同，联立起来就能拆开。这就是并行成像（parallel imaging，SENSE / GRAPPA）的原理。展开网络（§6）的每一级都会估计线圈灵敏度图，用来在「多线圈 k 空间」和「一张图」之间来回换算。</p>
+<figure>
+<img src="img/s4_phase.png" alt="线圈相位不一致">
+<figcaption>这个数据集的一个坑。CMRxRecon 2025 把扫描仪的几十个物理线圈（P017 的参数表写 48 个）压缩成 10 个虚拟通道，帧与帧之间通道的相位对不上<span class="src infer">推断原因：逐帧压缩</span>。直接把 12 帧的 k 空间平均，信号互相抵消，能量只剩 <b>3%</b>；先用 k 空间中心把每帧每通道的相位对齐再平均，保留 <b>94%</b><span class="src self">自跑</span>。所以跨帧借数据（§5）之前必须先处理线圈相位。项目里给 PromptMR+ 的输入也做了逐帧相位对齐。</figcaption>
+</figure>
+
+<!-- ============================================================ 5 -->
+<h2 id="s5">5　为什么要加速、怎么加速</h2>
+<div class="tldr"><b>一句话：</b>加速就是少采几行：加速倍数 R 表示只采大约 1/R 的行。三种掩模的区别在「少采哪些行」。<b>关键是 k-t 交错</b>：不同帧采不同的行，12 帧合起来几乎能把 k 空间采遍。别的帧采到的行就是可以「借」的免费信息。这正是你的方法要「整周期一次前向」的物理动机。</div>
+<figure>
+<img src="img/s5_masks.png" alt="三种掩模">
+<figcaption>CMRxRecon 2025 评测用的三种核心掩模，在 P017 的 k 空间网格上（纵轴 = 相位编码 ky，一行就是一条线；横轴 = 读出 kx）。掩模用仓库里的生成代码按评测种子重新生成，和评测时用的掩模签名逐个一致<span class="src self">自跑</span>。名义 R（8、24）只管外圈的采样间隔，中心 20 行总是全采，所以<b>实际 R</b> 和名义值不同：Uniform8 实际约 5.2，ktGaussian24 约 9.1，ktRadial24 约 24.8<span class="src self">自跑</span>。</figcaption>
+</figure>
+<table>
+<tr><th>掩模</th><th>怎么少采</th><th class="num">单帧采了</th><th class="num">连续 5 帧合起来</th><th class="num">12 帧合起来</th></tr>
+<tr><td>Uniform8（等间隔）</td><td>每隔 8 行采 1 行 + 中心；<b>每帧采的行都一样</b>，没有交错</td><td class="num">19.1%</td><td class="num">19.1%</td><td class="num">19.1%</td></tr>
+<tr><td>ktGaussian24（随机）</td><td>每帧随机抽约 1/24 的行，中间密、外围疏；<b>每帧抽的不一样</b></td><td class="num">11.5%</td><td class="num">25.2%</td><td class="num">41.7%</td></tr>
+<tr><td>ktRadial24（放射状）</td><td>每帧 12 根过中心的「辐条」，下一帧整体转 137.5°（黄金角）。这是在笛卡尔 k 空间上模拟的放射状采样，不按行</td><td class="num">3.8%</td><td class="num">18.0%</td><td class="num">32.2%</td></tr>
+</table>
+<p class="sub">表中百分比 = 这一病人 k 空间网格中被采到的比例<span class="src self">自跑</span>。「5 帧」对应滑窗方法一次能看到的范围，「12 帧」对应你的整周期方法。</p>
+
+<h3>零填充：没采的地方填 0，直接反变换</h3>
+<figure>
+<img src="img/s5_aliasing.png" alt="零填充伪影">
+<figcaption>舒张末期，上排整个视野，下排心脏附近<span class="src self">自跑</span>。等间隔少采会让图像沿相位编码方向（上下）周期性复制、叠在一起，这叫<b>混叠 / 鬼影</b>（aliasing）。随机少采把混叠打散成噪声样。放射状少采得到条纹，又因为中心采得最密而整体发糊。重建网络的任务就是把这些伪影拆掉。</figcaption>
+</figure>
+<h3>动手试：换掩模、换 R</h3>
+<figure>
+<div class="ctrl"><span class="lab">掩模</span><span id="rPat"></span><span class="lab" style="margin-left:14px">名义 R</span><span id="rR"></span></div>
+<img id="rImg" src="img/rslider/ktRadial24.png" alt="不同 R">
+<figcaption>第 1 帧（舒张末期）的采样位置、零填充、我们的方法、全采样。PSNR 是这一整叠在官方评测样本上的数<span class="src self">自跑</span>，越高越好。训练时用的名义 R 是 8、16、24。R = 4、12、32 是没见过的，分别算内插或外推（规则见 AGENTS.md）。R 越大，零填充越糟，网络要补的越多。</figcaption>
+</figure>
+<h3>k-t 交错：不同帧采不同的线</h3>
+<figure>
+<img id="mfImg" src="img/maskframes/f00.png" alt="逐帧掩模">
+<div class="ctrl"><button id="mfPlay">▶ 播放</button><input id="mfSlider" type="range" min="0" max="11" value="0"><span class="lab" id="mfLab">第 1/12 帧</span></div>
+<figcaption>播放时注意上排：Uniform8 每帧采的行一模一样，ktGaussian24 每帧换一批随机行，ktRadial24 的辐条每帧转一个角度。下排是每帧单独做零填充的结果<span class="src self">自跑</span>。</figcaption>
+</figure>
+<figure>
+<img src="img/s5_kt_sharing.png" alt="借邻帧的线">
+<figcaption>最笨的「借」法：把几帧采到的行直接合进第 1 帧的 k 空间（同一位置被多帧采到就取平均，先对齐线圈相位）<span class="src self">自跑</span>。Uniform8 借多少帧都一样，因为每帧采的是同一批行。两种 kt 掩模借得越多越接近全采样，<b>但代价是把心跳运动也一起平均进来</b>：心肌边界变糊。看第三列，ktRadial24 的心腔比参考图更「圆润」。</figcaption>
+</figure>
+<div class="note"><b>这和你的方法有什么关系。</b>滑窗方法一次只看前后共 5 帧，ktGaussian24 能借到 25%，ktRadial24 能借到 18%。你的整周期方法一次看 12 帧，能借到 42% 和 32%<span class="src self">自跑，本病人</span>。主线结果里，「窗口外可借的 k 空间能量」能解释我们相对 SDUM-3 增益的 R² = 0.872，去交错探针的差中差是 +1.29 dB<span class="src self">自跑，HANDOFF</span>。网络要学会的是<b>借信息但不抹平运动</b>。上图第三列那种「抹平」一旦漏进网络输出，就会变成 §7 里 EF 偏低的问题。</div>
+
+<!-- ============================================================ 6 -->
+<h2 id="s6">6　重建在做什么</h2>
+<div class="tldr"><b>一句话：</b>重建网络从零填充的「鬼影图」出发，交替做两件事：用学到的「心脏图像应该长什么样」去修图，再强制「在采到的位置必须和测量值一致」（数据一致性）。重复几级就是<b>展开网络</b>（unrolled network）。你的方法把 12 帧一次送进网络，一层只跑一次。</div>
+<h3>同一位置对比：零填充 → 我们的方法 → PromptMR+ → 全采样</h3>
+<figure>
+<div class="ctrl"><span class="lab">掩模</span><span id="cmpMask"></span><button id="cmpPlay" style="margin-left:14px">▶ 播放</button><input id="cmpSlider" type="range" min="0" max="11" value="0"><span class="lab" id="cmpLab">第 1/12 帧</span></div>
+<img id="cmpImg" src="img/cmp/ktRadial24_f00.jpg" alt="重建对比">
+<figcaption>P017 中段，同一层同一位置。下排误差图 = |重建 − 全采样|，同一色阶，越亮错得越多<span class="src self">自跑</span>。这一叠的 PSNR（官方评测口径）<span class="src self">自跑</span>：</figcaption>
+</figure>
+<table>
+<tr><th>掩模</th><th class="num">零填充</th><th class="num">我们的方法</th><th class="num">PromptMR+（官方权重）</th><th class="num">SDUM-3（同配方滑窗基线）</th></tr>
+<tr><td>Uniform8</td><td class="num">19.9 dB</td><td class="num">36.5 dB</td><td class="num">38.4 dB</td><td class="num">34.7 dB</td></tr>
+<tr><td>ktGaussian24</td><td class="num">19.2 dB</td><td class="num">34.4 dB</td><td class="num">36.1 dB</td><td class="num">32.2 dB</td></tr>
+<tr><td>ktRadial24</td><td class="num">20.4 dB</td><td class="num">35.9 dB</td><td class="num">37.2 dB</td><td class="num">33.9 dB</td></tr>
+</table>
+<p class="sub">一个病人的数只作示意。PromptMR+ 用的是官方权重，训练数据和训练量都和我们不同；同等数据的对照还在跑（ckx 4423，约 12-15 深夜出）。在这个病人上，我们比同配方的 SDUM-3 高约 1.8–2.2 dB，比官方 PromptMR+ 低约 1.3–2.0 dB。</p>
+<figure>
+<img src="img/s6_window.png" alt="滑窗与整周期">
+<figcaption>示意图。滑窗：每次取第 t 帧前后共 5 帧，只输出第 t 帧，12 帧要跑 12 次，同一帧数据被重复处理 5 次，窗口外的 7 帧用不上。整周期：12 帧一起进一起出，一层只跑一次，每帧都能借到其余 11 帧采到的线（§5）。</figcaption>
+</figure>
+<div class="grid2">
+<figure><img src="img/s6_speed.png" alt="速度">
+<figcaption>每层（12 帧）端到端重建耗时，含线圈图估计和数据一致性，gpu04 RTX 4090 D，预热后实测<span class="src self">自跑</span>。我们的方法比 PromptMR+ 快 6.4 倍，比 SDUM-3 快 7.8 倍。一个病人约 10 层：约 6 s 对 38 s 和 46 s<span class="src infer">推断，按 10 层直接相乘</span>。</figcaption></figure>
+<div class="box"><b>展开网络的一级在做什么</b>
+<ul class="tight">
+<li><b>合成</b>：用线圈灵敏度图把 10 个通道的数据合成一张图；</li>
+<li><b>去伪影</b>：一个 CNN / Transformer 修图，这里装的是「学到的先验」；</li>
+<li><b>数据一致性</b>（DC）：把修好的图变回 k 空间，在<b>真采到的位置</b>拉回测量值，保证网络不会编出和测量矛盾的内容；</li>
+<li>重复若干级。所有级都在 12 帧上同时做，就是「整周期」。</li></ul>
+主线结果：对同配方 SDUM-3，A 集训练内 / 内插 / 外推分别 <b>+1.57 / +1.63 / +1.25 dB</b><span class="src self">自跑，HANDOFF</span>。</div>
+</div>
+
+<!-- ============================================================ 7 -->
+<h2 id="s7">7　临床上用图做什么</h2>
+<div class="tldr"><b>一句话：</b>医生用 cine 最常做的是<b>量体积</b>：在 ED 和 ES 两个时刻把每层左心室血池勾出来，面积 × 层厚加起来得到 EDV、ESV，<b>EF = (EDV − ESV) / EDV</b>；心肌质量 = 心肌体积 × 1.05 g/mL。目前我们的方法让 EF 系统性读低 3.5–5.5 个百分点<span class="src self">自跑</span>，和医生之间的差异（3–4 个百分点<span class="src paper">论文报告</span>）是同一个量级。</div>
+<figure>
+<img src="img/s7_edes.png" alt="三个层面的 ED ES">
+<figcaption>P017 的心底侧、中段、心尖侧三层，上排 ED，下排 ES，CineMA 分割<span class="src self">自跑</span>。ED 是左心室体积最大的那一帧（通常紧贴 R 波），ES 是最小的那一帧。</figcaption>
+</figure>
+<figure>
+<img src="img/s7_volume.png" alt="体积曲线">
+<figcaption>左：P017 左心室体积曲线。EDV 141 mL，ESV 49 mL，每搏量 SV 92 mL，<b>LVEF 65.5%</b><span class="src self">自跑，全采样 + CineMA</span>。右：ED / ES 每层的血池面积，体积 = 每层面积 × 8 mm 层厚之和。同一套分割还给出左室心肌质量 <b>LVM 133.7 g</b><span class="src self">自跑</span>。</figcaption>
+</figure>
+<div class="box">
+<b>这些数怎么用：</b>
+<ul class="tight">
+<li><b>LVEF</b>：心功能最常用的单一指标。心衰按它分型：≤ 40% 为射血分数降低，41–49% 为轻度降低，≥ 50% 为保留<span class="src paper">ESC 2021 心衰指南；本项目未核对原文</span>。所以 52% 读成 47%，病人就换了一档。</li>
+<li><b>EDV / ESV</b>：心室有没有扩大（扩张型心肌病、瓣膜病）。<b>LVM、室壁厚度</b>：有没有肥厚（肥厚型心肌病、高血压）。<b>局部增厚</b>：某一段不动常提示心肌梗死（§8）。</li>
+<li><b>「医生间差异 3–4 个百分点」</b>：两位专家各自勾同一个病人，LVEF 平均相差 3.0–3.8 个百分点<span class="src paper">Bai 2018 JCMR，观察者间平均绝对差</span>。这是<b>随机的</b>，有时偏高有时偏低。我们的 −3.5 ~ −5.5 是<b>系统性的</b>，总往低偏，在病人之间不会抵消，会把整个人群往「心功能差」那边推。</li>
+<li>20 人 × 3 掩模共 60 例，按临床阈值（如 LVEF 50%、RVEF 45%）分档。用我们的方法重建后，<b>13.3%</b> 的例子档位和全采样不同，PromptMR+ 为 3.3%<span class="src self">自跑，A5</span>。翻转集中在阈值附近的病人。</li></ul></div>
+<figure>
+<img src="img/s7_bias.png" alt="LVEF 偏差">
+<figcaption>开发集 20 叠 × 3 种掩模，CineMA 分割，ED / ES 帧固定用全采样的，误差线是按病人 bootstrap 的 95% CI<span class="src self">自跑</span>。同一口径下我们的方法 LVEDV 偏 −2.9 / −4.9 / −5.5 mL，LVESV 偏 +1.9 / +1.5 / +3.3 mL，心肌质量几乎不偏（−0.2 / 0.0 / +2.5 g）<span class="src self">自跑</span>。两头一起挤，EF 就被压低了。</figcaption>
+</figure>
+<h3>EF 偏低长什么样：舒张末期的边界往里缩</h3>
+<figure>
+<img src="img/s7_shrink.png" alt="ED 边界内缩">
+<figcaption>P017，ktRadial24，ED 帧第 6 层。绿虚线 = 在全采样图上分割的左室边界，实线 = 在各自重建图上分割的边界<span class="src self">自跑</span>。我们的方法的红线整圈比绿虚线靠里，PromptMR+ 的青线基本贴合。整叠来看，我们的方法 EDV 128.7 mL（全采样 140.8），ESV 55.2 mL（全采样 48.6），<b>EF 57.2%（全采样 65.5%）</b>；PromptMR+ 的 EF 是 63.0%<span class="src self">自跑</span>。这是偏差最大的几例之一，平均偏差见上图。</figcaption>
+</figure>
+<div class="note"><b>为什么只缩 ED、不缩 ES？</b>（<code>notes/2026-12-13-lvef-image-cause.md</code>）
+<ul class="tight">
+<li>ED 时心腔最大，周期里其他帧的心内膜都在它内侧。整周期重建会把「别的帧」的信息带进 ED 帧，向整周期平均牵引的系数为 0.129，PromptMR+ 为 0.034；距离 ≥ 2 帧的远帧也会渗进来，系数 0.053，PromptMR+ 约为 0<span class="src self">自跑</span>。</li>
+<li>结果是 ED 边界变「软」：边界梯度只剩全采样的 90%（PromptMR+ 98%），内缘变暗、外缘变亮，分割器就把边界画在更靠里的位置<span class="src self">自跑</span>。</li>
+<li>ES 时情况反过来，周围帧心腔更大，ES 边界不缩、略微外扩。EDV 小了、ESV 没小甚至变大，EF 被两头挤低。ktRadial24 单帧只有 3.8% 的数据，最依赖借，偏差也最大（−5.5 个百分点）。</li>
+<li>正在修：loss 里加时间差分约束，PSNR 提高 0.33–0.46 dB，ktRadial24 的 EF 偏差改善约 1.8 个百分点。这算「有希望」，但预登记判据没过<span class="src self">自跑</span>。gpu04 正在跑「ED 帧加权」1 万步（TODO）。</li></ul></div>
+
+<!-- ============================================================ 8 -->
+<h2 id="s8">8　常见病长什么样（ACDC 公开数据）</h2>
+<div class="tldr"><b>一句话：</b>同样是短轴 cine，不同的病看四样东西：<b>心腔大小</b>（EDV）、<b>壁厚</b>（心肌质量）、<b>收缩幅度</b>（EF、局部增厚），以及<b>右心室</b>。EF 正常不等于没病（例如肥厚型）。</div>
+<p class="sub">每行：左 = 中段一层的 ED / ES 加人工标注轮廓（<span class="lv">红 = 左室血池</span>、<span class="myo">橙 = 心肌外缘</span>、<span class="rv">蓝 = 右室</span>）；中 = 这一层的 cine 动图；右 = 用人工标注算出的整心指标（CardioMM 公式）<span class="src self">自跑</span>。数据：ACDC（Bernard 等 2018 IEEE TMI），训练集按诊断每 20 人一组。</p>
+<div class="dz"><img src="img/s8_NOR.png" alt="NOR"><img src="img/s8_NOR.gif" alt="NOR cine"><div><h4>正常（NOR）· patient067</h4><ul>
+<li>LVEDV 144 mL，<b>LVEF 60%</b>，LVM 114 g</li>
+<li><b>看哪里：</b>收缩时左室腔明显变小，心肌一整圈均匀增厚。这一层逐方向量的壁厚，中位增厚 92%<span class="src self">自跑</span>。</li></ul></div></div>
+<div class="dz"><img src="img/s8_MINF.png" alt="MINF"><img src="img/s8_MINF.gif" alt="MINF cine"><div><h4>心肌梗死后（MINF）· patient056</h4><ul>
+<li>LVEDV 180 mL，<b>LVEF 37%</b>，LVM 120 g</li>
+<li><b>看哪里：</b>局部一段心肌收缩时几乎不增厚（青色点，约占这一层周长的 22%），中位增厚只有 41%<span class="src self">自跑</span>，其余部分在代偿。cine 只能看出「不动」，确认是梗死通常还要看钆对比剂延迟强化（LGE）。</li></ul></div></div>
+<div class="dz"><img src="img/s8_DCM.png" alt="DCM"><img src="img/s8_DCM.gif" alt="DCM cine"><div><h4>扩张型心肌病（DCM）· patient014</h4><ul>
+<li><b>LVEDV 334 mL</b>（正常组中位数 135），<b>LVEF 14%</b></li>
+<li><b>看哪里：</b>腔极大、壁相对薄，ED 和 ES 几乎一样大，整圈都不怎么动。</li></ul></div></div>
+<div class="dz"><img src="img/s8_HCM.png" alt="HCM"><img src="img/s8_HCM.gif" alt="HCM cine"><div><h4>肥厚型心肌病（HCM）· patient034</h4><ul>
+<li><b>LVM 250 g</b>（正常组中位数 108），最大壁厚 25 mm，<b>LVEF 77%</b></li>
+<li><b>看哪里：</b>心肌非常厚，收缩末期心腔几乎被挤没。EF 正常甚至偏高，所以只看 EF 会漏诊。这类小心腔对 ES 边界很敏感，边界偏一点 EF 就变<span class="src infer">推断</span>。</li></ul></div></div>
+<div class="dz"><img src="img/s8_RV.png" alt="RV"><img src="img/s8_RV.gif" alt="RV cine"><div><h4>右心室异常（RV）· patient086</h4><ul>
+<li><b>RVEDV 268 mL</b>，LVEDV 82 mL，<b>RVEF 7%</b>，LVEF 61%</li>
+<li><b>看哪里：</b>右室巨大、几乎不收缩，把室间隔推向左室，左室被压成 D 形。左室指标正常，病在右边。</li></ul></div></div>
+<table>
+<tr><th>ACDC 训练集（每组 20 人）中位数，人工标注</th><th class="num">NOR</th><th class="num">MINF</th><th class="num">DCM</th><th class="num">HCM</th><th class="num">RV</th></tr>
+<tr><td>LVEF（%）</td><td class="num">60</td><td class="num">33</td><td class="num">16</td><td class="num">68</td><td class="num">55</td></tr>
+<tr><td>LVEDV（mL）</td><td class="num">135</td><td class="num">166</td><td class="num">287</td><td class="num">143</td><td class="num">105</td></tr>
+<tr><td>LVM（g）</td><td class="num">108</td><td class="num">125</td><td class="num">171</td><td class="num">176</td><td class="num">69</td></tr>
+<tr><td>RVEDV（mL） / RVEF（%）</td><td class="num">166 / 54</td><td class="num">120 / 54</td><td class="num">169 / 27</td><td class="num">120 / 59</td><td class="num">197 / 37</td></tr>
+</table>
+<p class="sub">中位数用 CardioMM 公式从人工标注算出<span class="src self">自跑</span>。ACDC 这份是他人重存的版本，面内间距约 1.2 mm，只读使用。</p>
+
+<!-- ============================================================ 9 -->
+<h2 id="s9">9　你的研究在哪</h2>
+<div class="tldr"><b>一句话：</b>整条链是「扫描 → k 空间 → 重建 → 分割 → 表型 → 诊断」。<b>快速重建</b>（MICCAI 2027 主线）管第 2→3 步：怎么用很少的 k 空间又快又准地出图。<b>心脏 Agent</b> 管第 2→6 步：从原始 k 空间一路到诊断报告，并按重建质量决定要不要换更慢、更准的工具。</div>
+<figure>
+<img src="img/s9_chain.png" alt="链条">
+<figcaption>链条上每一步都是同一个病人（P017）的真实数据：ktRadial24 第 1 帧的采样位置 → 我们的方法重建 → CineMA 分割 → 体积曲线 → EF<span class="src self">自跑</span>。EF 从全采样的 66% 读成了 57%：上游重建的一点误差，走到下游就是临床数字的偏差。</figcaption>
+</figure>
+<div class="chain">
+<div class="st"><b>① 扫描</b>屏气 + 心电门控</div>
+<div class="st"><b>② k 空间</b>少采 R 倍</div>
+<div class="st"><b>③ 重建</b>出 12 帧图</div>
+<div class="st"><b>④ 分割</b>CineMA</div>
+<div class="st"><b>⑤ 表型</b>EF / EDV / LVM</div>
+<div class="st"><b>⑥ 诊断</b>医生 / Agent</div>
+<div class="band recon"><b>快速重建 · MICCAI 2027（摘要 2-11，正文 2-25）</b>整周期一次前向 + x-f 支持任意帧数</div>
+</div>
+<div class="chain" style="margin-top:0">
+<div class="band agent"><b>心脏 Agent · 从原始 k 空间到诊断，按重建质量用工具</b>快的先上（我们的方法），拿不准再升级（PromptMR+）</div>
+</div>
+<div class="grid2">
+<div class="box"><b>快速重建：现在的关键数字</b>
+<ul class="tight">
+<li>速度 <b>0.59 s/层</b>；对同配方 SDUM-3，A 集训练内 / 内插 / 外推 <b>+1.57 / +1.63 / +1.25 dB</b><span class="src self">自跑</span></li>
+<li>机制：窗口外可借能量解释增益 R² = 0.872；去交错差中差 +1.29 dB<span class="src self">自跑</span></li>
+<li>x-f 任意帧数（5 万步）：OCMR 17–27 帧 34.34 dB，比插值高 +0.28 dB，比 SDUM-3 高 +0.92 dB 且快 8.5–11.5 倍<span class="src self">自跑</span></li>
+<li>待解决：开发集 20 人 LVEF 偏差 −3.5 至 −5.5 个百分点（CineMA）<span class="src self">自跑</span>；时间差分 loss 有希望，判据未过</li>
+<li>在跑（TODO 12-14）：gpu03 阶段 2（2024 数据 + 退火，10 万步，52%，约 12-16 下午）；ckx 4423 同等数据 PromptMR+（65%，约 12-15 深夜）；gpu04 LVEF 修复「ED 帧加权」（约 12-14 晚）；初稿在 <code>manuscripts/fast-recon/</code></li></ul></div>
+<div class="box"><b>心脏 Agent：现在的关键数字</b>
+<ul class="tight">
+<li>A0：MedGemma 2 + 工具，转述数字出错 0/896；但 ACDC 诊断只有 50%<span class="src self">自跑</span></li>
+<li>A1 微调：五折和独立测试都是 82%；CMRx 二分类只有 52.5%<span class="src self">自跑</span></li>
+<li>A5（20 人 × 3 掩模，端到端秒/例与诊断翻转率）：我们的方法 18.3 s / 13.3%；升级 43% 后 38.5 s / 6.7%；全用 PromptMR+ 52.2 s / 3.3%<span class="src self">自跑</span></li>
+<li>工具自进化（A3/A4）没有增益，已停；论文骨架在 <code>papers/cardiac-agent/</code></li></ul>
+<p class="sub">两条线是连着的：重建越准，Agent 需要升级的病例越少。修好 EF 偏低，可以直接降低 13.3% 的翻转率和升级成本<span class="src infer">推断</span>。</p></div>
+</div>
+
+<!-- ============================================================ 10 -->
+<h2 id="s10">10　术语表</h2>
+<table>
+<tr><th style="width:17%">术语</th><th style="width:22%">英文</th><th>一句话</th></tr>
+<tr><td>短轴 / 长轴</td><td>short axis (SAX) / long axis (LAX)</td><td>垂直于 / 沿着左心室长轴切的平面；短轴一叠约 10 层，从心底（base）到心尖（apex）。</td></tr>
+<tr><td>四腔心 / 两腔心 / 三腔心</td><td>4CH / 2CH / 3CH</td><td>三种标准长轴切面，分别看到四个腔、左室加左房、左室加左房加主动脉流出道。</td></tr>
+<tr><td>左心室 / 右心室 / 心肌</td><td>LV / RV / myocardium (MYO)</td><td>cine 上血是亮的、肌肉是暗的；LV 血池被一圈心肌包着，RV 是旁边的月牙。</td></tr>
+<tr><td>心内膜 / 心外膜</td><td>endocardium / epicardium</td><td>心肌的内边界（贴着血池）和外边界；勾 LV 体积就是勾心内膜。</td></tr>
+<tr><td>电影成像</td><td>cine MRI</td><td>同一层在一个心动周期里连拍多帧（本数据 12 帧），看心脏怎么动。</td></tr>
+<tr><td>舒张末期 / 收缩末期</td><td>end-diastole (ED) / end-systole (ES)</td><td>心室最满 / 最空的时刻，分别取左室体积最大 / 最小的那一帧。</td></tr>
+<tr><td>心电门控</td><td>ECG gating</td><td>以心电图 R 波为零点，把多次心跳采到的数据按心动周期时刻对齐、拼成各帧。</td></tr>
+<tr><td>屏气</td><td>breath-hold</td><td>采集时病人憋气，防止呼吸运动让多次心跳的数据对不齐。</td></tr>
+<tr><td>k 空间</td><td>k-space</td><td>图像的二维空间频率表示；扫描仪直接采到的就是它，做傅里叶反变换得到图像。</td></tr>
+<tr><td>读出 / 相位编码</td><td>readout (kx) / phase encoding (ky, PE)</td><td>读出方向一次回波读完一行；相位编码方向一行一行采，决定采集时间。</td></tr>
+<tr><td>重复时间</td><td>TR (repetition time)</td><td>相邻两次激发的间隔，本数据约 3 ms，大约就是采一行的时间。</td></tr>
+<tr><td>多线圈 / 通道</td><td>multi-coil / channel</td><td>一圈小接收线圈，各自只看清附近；本数据压缩成 10 个虚拟通道。</td></tr>
+<tr><td>线圈灵敏度图</td><td>coil sensitivity map</td><td>每个线圈在每个位置「看得多清楚」的权重，并行成像和展开网络都要用它。</td></tr>
+<tr><td>平方和根合并</td><td>root-sum-of-squares (RSS)</td><td>每个像素把各线圈的值平方相加再开根号，得到一张合成图。</td></tr>
+<tr><td>线圈压缩</td><td>coil compression</td><td>把几十个物理线圈线性组合成少数虚拟通道；本数据逐帧压缩导致帧间相位不一致（推断）。</td></tr>
+<tr><td>并行成像</td><td>parallel imaging (SENSE / GRAPPA)</td><td>利用多线圈灵敏度差异，把少采造成的混叠拆开的经典方法。</td></tr>
+<tr><td>欠采样 / 加速倍数</td><td>undersampling / acceleration factor R</td><td>只采约 1/R 的 k 空间；名义 R 不算中心全采部分，实际 R 会更小。</td></tr>
+<tr><td>自校准区</td><td>ACS (auto-calibration signal)</td><td>k 空间中心全采的一块（本数据 20 行），提供对比度并用于估计线圈灵敏度。</td></tr>
+<tr><td>掩模</td><td>sampling mask</td><td>标出哪些 k 空间位置被采到的 0/1 图；本数据有 Uniform、ktGaussian、ktRadial 三种。</td></tr>
+<tr><td>k-t 交错</td><td>k-t interleaving</td><td>不同帧采不同的行（或角度），多帧合起来覆盖更多 k 空间。</td></tr>
+<tr><td>零填充</td><td>zero-filled (ZF)</td><td>没采的位置填 0 直接反变换，是最朴素的「重建」，带混叠伪影。</td></tr>
+<tr><td>混叠 / 鬼影</td><td>aliasing / ghosting</td><td>少采造成的图像复制叠加；等间隔少采时最整齐。</td></tr>
+<tr><td>重建</td><td>reconstruction</td><td>从欠采样 k 空间算回图像，你的研究对象。</td></tr>
+<tr><td>展开网络 / 级联</td><td>unrolled network / cascade</td><td>把迭代重建算法的每一步换成一层网络，「修图 + 数据一致性」重复若干级。</td></tr>
+<tr><td>数据一致性</td><td>data consistency (DC)</td><td>在采到的 k 空间位置上把网络输出拉回测量值，防止网络编造。</td></tr>
+<tr><td>滑窗 / 整周期</td><td>sliding window / whole-cycle</td><td>每次用 5 帧只输出中间一帧 / 12 帧一起进一起出（我们的方法）。</td></tr>
+<tr><td>x-f（周期谐波）</td><td>x-f (spatial–temporal frequency)</td><td>把一个心动周期沿时间展开成若干个谐波（时间方向的傅里叶系数）当作网络通道，帧数不是 12 也能一次前向（我们方法的变帧数版本）。</td></tr>
+<tr><td>PSNR / SSIM / NMSE</td><td>peak SNR / structural similarity / normalized MSE</td><td>重建图和全采样图的相似度指标；PSNR 每高 1 dB 约等于均方误差降为 79%。</td></tr>
+<tr><td>分割</td><td>segmentation</td><td>逐像素标出 LV、心肌、RV；本页用 CineMA 模型（自动）或数据集人工标注。</td></tr>
+<tr><td>表型 / 心功能指标</td><td>phenotype / cardiac function indices</td><td>从分割算出的临床数：EDV、ESV、SV、EF、LVM、室壁厚度等。</td></tr>
+<tr><td>舒张末 / 收缩末容积</td><td>EDV / ESV</td><td>ED / ES 时左（或右）心室血池体积 = 每层面积 × 层厚之和。</td></tr>
+<tr><td>每搏量 / 射血分数</td><td>stroke volume (SV) / ejection fraction (EF)</td><td>SV = EDV − ESV；EF = SV / EDV，每跳挤出去的比例。</td></tr>
+<tr><td>左室心肌质量</td><td>LV mass (LVM)</td><td>ED 心肌体积 × 1.05 g/mL。</td></tr>
+<tr><td>室壁增厚率</td><td>wall thickening</td><td>(ES 壁厚 − ED 壁厚) / ED 壁厚；局部不增厚提示该段心肌受损。</td></tr>
+<tr><td>偏差 / 平均绝对误差</td><td>bias / MAE</td><td>重建减全采样的平均值（有方向）/ 绝对值的平均（不看方向）。</td></tr>
+<tr><td>一致性界限</td><td>limits of agreement (LoA, Bland-Altman)</td><td>偏差 ± 1.96 倍标准差，95% 的个体差值落在这个范围内。</td></tr>
+<tr><td>观察者间差异</td><td>inter-observer variability</td><td>不同专家量同一个病人的差别；LVEF 平均约差 3–4 个百分点（论文报告）。</td></tr>
+<tr><td>心肌梗死</td><td>myocardial infarction (MI / MINF)</td><td>冠脉堵塞导致一段心肌坏死，cine 上表现为局部不动、变薄。</td></tr>
+<tr><td>扩张型心肌病</td><td>dilated cardiomyopathy (DCM)</td><td>左室腔扩大、收缩差、EF 很低。</td></tr>
+<tr><td>肥厚型心肌病</td><td>hypertrophic cardiomyopathy (HCM)</td><td>心肌异常增厚，EF 常正常或偏高。</td></tr>
+<tr><td>右心室异常</td><td>abnormal right ventricle (ARV，ACDC 的 RV 组)</td><td>右室扩大或收缩差，常把室间隔推向左室。</td></tr>
+<tr><td>心衰分型</td><td>HFrEF / HFmrEF / HFpEF</td><td>按 LVEF ≤ 40% / 41–49% / ≥ 50% 分（ESC 2021，论文报告）。</td></tr>
+<tr><td>延迟强化</td><td>late gadolinium enhancement (LGE)</td><td>注射钆对比剂、等待一段时间后成像，梗死和纤维化区域发亮，是确认梗死的常规方法。</td></tr>
+<tr><td>开发集 / 测试集</td><td>val_indomain + heldout_A / B、C、X</td><td>挑方法只看开发集；B/C/X 定型前不看。本页只用开发集。</td></tr>
+<tr><td>CMRxRecon 2025</td><td>CMRxRecon 2025 challenge data</td><td>多中心多线圈原始 k 空间数据集，你的训练和评测数据。</td></tr>
+<tr><td>ACDC / M&amp;Ms-2</td><td>ACDC / M&amp;Ms-2</td><td>带人工分割和诊断标签的公开心脏 MRI 数据集（只有图像，没有 k 空间）。</td></tr>
+<tr><td>SDUM-3 / PromptMR+</td><td>—</td><td>两种滑窗式展开网络重建方法：SDUM-3 是同配方训练的基线，PromptMR+ 用官方权重。</td></tr>
+<tr><td>CineMA</td><td>—</td><td>公开的心脏 cine MRI 基础模型，本项目用它的分割头当量表型的「尺子」之一。</td></tr>
+</table>
+
+<div class="foot" id="data">
+<b>数据与脚本</b>（全部只读、只用 CPU；没有碰 B/C/X）
+<ul class="tight">
+<li>CMRxRecon 2025 开发集：Center003 P017 短轴（val_indomain，主例）的原始多线圈 k 空间、重建转储（全采样 / 零填充 / 我们的方法 / PromptMR+ / SDUM-3）、CineMA 分割与表型，来自 gpu04 <code>/data1/kxchen/cmrx2025</code> 和 <code>/data1/kxchen/pheno</code>；长轴图来自 Center001 P009、Center002 P001。从原始 k 空间重算的全采样图和零填充图与转储相对误差约 2×10⁻⁴，13 种掩模签名与评测逐个一致<span class="src self">自跑</span>。</li>
+<li>队列统计：gpu04 <code>pheno/eval/stats_tables.md</code>（20 叠 × 3 掩模，CineMA，固定 ED/ES）；LVEF 成因：<code>notes/2026-12-13-lvef-image-cause.md</code>；速度：<code>notes/2026-12-05-paper-speed-table.md</code>、<code>notes/2026-12-12-cardiac-agent-a5-result.md</code>；主线状态：<code>HANDOFF.md</code>、<code>TODO.md</code>。</li>
+<li>公开数据：ACDC（gpu04 <code>/data1/llw/dataset/ACDC/ACDC1</code>，patient014/034/056/067/086）、M&amp;Ms-2（gpu03 <code>/data1/MnM2</code>，14 号）。</li>
+<li>重新生成：<code>bash scripts/run_all.sh</code>（服务器端提取脚本在 <code>scripts/server/</code>，本地出图 <code>scripts/render.py</code>，数字汇总在 <code>img/figdata.json</code>）。</li>
+</ul>
+</div>
+</main>
+
+<script>
+function pad(n){return String(n).padStart(2,"0")}
+function preload(urls){urls.forEach(function(u){var i=new Image();i.src=u})}
+function player(o){
+  var img=document.getElementById(o.img),sl=document.getElementById(o.slider),lab=document.getElementById(o.lab),btn=o.button?document.getElementById(o.button):null,timer=null;
+  function show(i){sl.value=i;img.src=o.url(i);if(lab)lab.textContent=o.label(i)}
+  sl.addEventListener("input",function(){show(+sl.value)});
+  if(btn)btn.addEventListener("click",function(){
+    if(timer){clearInterval(timer);timer=null;btn.textContent="▶ 播放";return}
+    btn.textContent="❚❚ 暂停";
+    timer=setInterval(function(){show((+sl.value+1)%(+sl.max+1))},o.ms||160)});
+  show(+sl.value);
+  return {show:show,refresh:function(){show(+sl.value)}};
+}
+// §2 cine
+var EDES={0:" · ED 舒张末期",5:" · ES 收缩末期"};
+preload([...Array(12).keys()].map(function(i){return "img/cine/f"+pad(i)+".png"}));
+player({img:"cineImg",slider:"cineSlider",lab:"cineLab",button:"cinePlay",ms:170,url:function(i){return "img/cine/f"+pad(i)+".png"},label:function(i){return "第 "+(i+1)+"/12 帧"+(EDES[i]||"")}});
+// §3 centre of k-space
+var LP=[[0.03,14.8],[0.13,34.2],[0.28,50.8],[0.64,64.7],[1.32,76.3],[2.55,84.2],[4.91,90.2],[9.61,93.9],[19.65,96.6],[38.49,98.3],[78.51,99.7]];
+preload(LP.map(function(_,i){return "img/lp/f"+pad(i)+".png"}));
+player({img:"lpImg",slider:"lpSlider",lab:"lpLab",url:function(i){return "img/lp/f"+pad(i)+".png"},label:function(i){return "面积 "+LP[i][0]+"% → 能量 "+LP[i][1]+"%"}});
+// §5 mask frames
+preload([...Array(12).keys()].map(function(i){return "img/maskframes/f"+pad(i)+".png"}));
+player({img:"mfImg",slider:"mfSlider",lab:"mfLab",button:"mfPlay",ms:450,url:function(i){return "img/maskframes/f"+pad(i)+".png"},label:function(i){return "第 "+(i+1)+"/12 帧"}});
+// §5 pattern x R
+(function(){
+  var R={Uniform:[4,8,12,24],ktGaussian:[4,8,12,24],ktRadial:[4,8,12,24,32]},pat="ktRadial",r=24,img=document.getElementById("rImg");
+  var pBox=document.getElementById("rPat"),rBox=document.getElementById("rR");
+  Object.keys(R).forEach(function(p){R[p].forEach(function(x){preload(["img/rslider/"+p+x+".png"])})});
+  function draw(){
+    pBox.innerHTML="";rBox.innerHTML="";
+    Object.keys(R).forEach(function(p){var b=document.createElement("button");b.textContent=p;if(p===pat)b.className="on";b.onclick=function(){pat=p;if(R[p].indexOf(r)<0)r=R[p][R[p].length-1];draw()};pBox.appendChild(b)});
+    R[pat].forEach(function(x){var b=document.createElement("button");b.textContent=x+([8,24].indexOf(x)>=0?"":"*");b.title=[8,24].indexOf(x)>=0?"训练时见过":"训练时没见过";if(x===r)b.className="on";b.onclick=function(){r=x;draw()};rBox.appendChild(b)});
+    img.src="img/rslider/"+pat+r+".png"}
+  draw();
+})();
+// §6 recon comparison
+(function(){
+  var masks=["Uniform8","ktGaussian24","ktRadial24"],mk="ktRadial24",box=document.getElementById("cmpMask");
+  masks.forEach(function(m){preload([...Array(12).keys()].map(function(i){return "img/cmp/"+m+"_f"+pad(i)+".jpg"}))});
+  var p=player({img:"cmpImg",slider:"cmpSlider",lab:"cmpLab",button:"cmpPlay",ms:220,url:function(i){return "img/cmp/"+mk+"_f"+pad(i)+".jpg"},label:function(i){return "第 "+(i+1)+"/12 帧"+(EDES[i]||"")}});
+  function draw(){box.innerHTML="";masks.forEach(function(m){var b=document.createElement("button");b.textContent=m;if(m===mk)b.className="on";b.onclick=function(){mk=m;draw();p.refresh()};box.appendChild(b)})}
+  draw();
+})();
+</script>
+</body>
+</html>
