@@ -6,3 +6,5 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+# 实验看板：由 ~/research/scripts/blog_status/publish.sh 每 20 分钟生成并单独 rsync，不入库
+source/lab-status/
