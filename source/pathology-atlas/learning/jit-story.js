@@ -14,15 +14,43 @@
   window.addEventListener('resize', onScroll);
 
   const toggleEn = document.getElementById('toggle-en');
-  const setEnglish = (open) => {
+  const setEnglish = (open, persist = true) => {
     document.querySelectorAll('details.jit-en').forEach((details) => { details.open = open; });
     if (toggleEn) {
       toggleEn.setAttribute('aria-pressed', String(open));
       toggleEn.textContent = open ? '收起全部英文' : '显示全部英文';
     }
     body.classList.toggle('show-en', open);
+    if (persist) {
+      try { localStorage.setItem('atlas-study-show-en', open ? '1' : '0'); } catch {}
+    }
   };
   toggleEn?.addEventListener('click', () => setEnglish(toggleEn.getAttribute('aria-pressed') !== 'true'));
+  try {
+    if (localStorage.getItem('atlas-study-show-en') === '1') setEnglish(true, false);
+  } catch {}
+
+  // 宽屏显示密度切换：默认随大屏自适应宽松排版，可一键切回经典窄栏，并跨精读页记住偏好。
+  const tocActions = document.querySelector('.jit-toc-actions');
+  if (tocActions && !document.getElementById('toggle-width')) {
+    const widthBtn = document.createElement('button');
+    widthBtn.type = 'button';
+    widthBtn.className = 'jit-chip';
+    widthBtn.id = 'toggle-width';
+    const setNarrow = (narrow, persist = true) => {
+      body.classList.toggle('jit-narrow', narrow);
+      widthBtn.setAttribute('aria-pressed', String(!narrow));
+      widthBtn.textContent = narrow ? '切回宽屏宽松' : '宽屏宽松：开';
+      if (persist) {
+        try { localStorage.setItem('atlas-study-narrow', narrow ? '1' : '0'); } catch {}
+      }
+    };
+    let savedNarrow = false;
+    try { savedNarrow = localStorage.getItem('atlas-study-narrow') === '1'; } catch {}
+    setNarrow(savedNarrow, false);
+    widthBtn.addEventListener('click', () => setNarrow(!body.classList.contains('jit-narrow')));
+    tocActions.insertBefore(widthBtn, tocActions.lastElementChild);
+  }
 
   // 目录高亮：只观察正文里的章节锚点，滚动时同步。
   const tocLinks = [...document.querySelectorAll('.jit-toc-group a[href^="#"]')];
