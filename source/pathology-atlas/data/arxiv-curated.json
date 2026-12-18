@@ -2136,55 +2136,6 @@
       }
     },
     {
-      "id": "2605.09590",
-      "domain": "mri",
-      "title": "Fast Voxelwise SNR Estimation for Iterative MRI Reconstructions",
-      "authors": [
-        "Onat Dalmaz",
-        "Daniel Abraham",
-        "Alexander R. Toews",
-        "Akshay S. Chaudhari",
-        "Kawin Setsompop",
-        "Brian A. Hargreaves"
-      ],
-      "summary": "Purpose: To develop a fast, general-purpose framework for voxelwise noise characterization in linear and nonlinear iterative MRI reconstructions, recovering the image-domain noise variance from which SNR, $g$-factor, and related image-quality metrics are derived. The framework addresses both the intractability of closed-form formulas beyond Cartesian sampling and the long runtime of Pseudo Multiple Replica (PMR) methods. Methods: We propose PICO (Probing Image-space COvariance), an estimator that operates in the image domain by probing the image-domain noise covariance operator -- or, for nonlinear compressed-sensing reconstructions, the Jacobian of the converged solution -- with random probe images. Complex random-phase probes are shown theoretically and empirically to minimize estimator variance compared with Gaussian or real-valued alternatives. PICO was validated against analytical benchmarks and high-replica PMR references using retrospective Cartesian knee data ($R=2$), prospective non-Cartesian spiral brain phantom data ($R=2,3,4$), and compressed-sensing knee reconstructions ($R=2$). Results: In Cartesian experiments, PICO accurately reproduced analytical SENSE $g$-factor maps. In non-Cartesian spiral imaging ($R=2$), it achieved 1% estimation error in 64 s compared with 462 s for PMR (approximately 7.2x speedup), with the efficiency advantage persisting at higher acceleration. For nonlinear compressed sensing, the Jacobian-based estimator produced noise maps consistent with PMR while converging faster (52 s vs. 95 s; approximately 1.8x speedup). Conclusion: PICO provides a computationally efficient alternative to PMR for voxelwise noise and $g$-factor estimation across generalized iterative MRI reconstructions. By reusing existing reconstruction primitives, it enables voxelwise noise maps to be produced as a routine by-product of the reconstruction pipeline.",
-      "published": "2026-05-10T15:06:51Z",
-      "updated": "2026-05-10T15:06:51Z",
-      "url": "https://arxiv.org/abs/2605.09590",
-      "pdfUrl": "https://arxiv.org/pdf/2605.09590",
-      "matchedKeywords": [
-        "mri",
-        "reconstruction"
-      ],
-      "firstSeen": "2026-10-13T07:46:18.765Z",
-      "lastSeen": "2026-10-13T08:13:27.160Z",
-      "screening": {
-        "status": "recommended",
-        "priority": 1,
-        "reason": "机制：PICO(Probing the Image-space COvariance)，对逐体素噪声方差做无偏估计，用 CG 隐式实现图像空间协方差与探测向量的矩阵-向量乘，避免 PMR 的 k-space 扰动参考重建，并给出 sub-Gaussian 收敛界。复现入口：官方代码 github.com/onat-dalmaz/pico_noise_estimation_toolbox 已 HTTP 核验(200, 含 src/mr_recon、experiments、tests、notebooks)；数据含公开 fastMRI 膝、Stanford 膝、物理脑体模。首个对比实验：对 Cartesian CG-SENSE、非笛卡尔螺旋、TV-压缩感知三类重建，比较 PICO vs PMR 与参考噪声，报告逐体素精确度/匹配度与运行时间，并做探测分布消融。真实限制：正文 5 节 Limitations 指出非笛卡尔收敛性、固定探测数(无自适应早停)、仅逐体素方差(未扩展协方差)。",
-        "checkedAt": "2026-10-13",
-        "paperType": "pure method",
-        "evidence": [
-          {
-            "url": "https://arxiv.org/abs/2605.09590",
-            "note": "论文 abs；正文(Section 2 Theory、3 Methods、4 Results、5 Discussion/Limitations)已从抓取 txt 全文读毕",
-            "status": "read"
-          },
-          {
-            "url": "https://github.com/onat-dalmaz/pico_noise_estimation_toolbox",
-            "note": "作者给出的代码入口(论文中另给 fast_mri_gfactor 亦 302 重定向至此)；HTTP GET 200，仓库含 src/mr_recon/experiments/tests/pyproject.toml",
-            "status": "verified-http"
-          },
-          {
-            "url": "https://fastmri.med.nyu.edu/",
-            "note": "实验用公开 fastMRI 膝数据；HTTP GET 200",
-            "status": "verified-http"
-          }
-        ],
-        "codeUrl": "https://github.com/onat-dalmaz/pico_noise_estimation_toolbox"
-      }
-    },
-    {
       "id": "2605.08275",
       "domain": "mri",
       "title": "Model-based Dynamic 3D MRI Reconstructions using Neural Fields and Tensor Product Expansions",
@@ -2389,53 +2340,6 @@
       }
     },
     {
-      "id": "2604.03603",
-      "domain": "mri",
-      "title": "Stochastic Generative Plug-and-Play Priors",
-      "authors": [
-        "Chicago Y. Park",
-        "Edward P. Chandler",
-        "Yuyang Hu",
-        "Michael T. McCann",
-        "Cristina Garcia-Cardona",
-        "Brendt Wohlberg",
-        "Ulugbek S. Kamilov"
-      ],
-      "summary": "Plug-and-play (PnP) methods are widely used for solving imaging inverse problems by incorporating a denoiser into optimization algorithms. Score-based diffusion models (SBDMs) have recently demonstrated strong generative performance through a denoiser trained across a wide range of noise levels. Despite their shared reliance on denoisers, it remains unclear how to systematically use SBDMs as priors within the PnP framework without relying on reverse diffusion sampling. In this paper, we establish a score-based interpretation of PnP that justifies using pretrained SBDMs directly within PnP algorithms. Building on this connection, we introduce a stochastic generative PnP (SGPnP) framework that injects noise to better leverage the expressive generative SBDM priors, thereby improving robustness in severely ill-posed inverse problems. We provide a new theory showing that this noise injection induces optimization on a Gaussian-smoothed objective and promotes escape from strict saddle points. Experiments on challenging inverse tasks, such as multi-coil MRI reconstruction and large-mask natural image inpainting, demonstrate consistent improvement over conventional PnP methods and achieve performance competitive with diffusion-based solvers.",
-      "published": "2026-04-04T06:14:38Z",
-      "updated": "2026-04-04T06:14:38Z",
-      "url": "https://arxiv.org/abs/2604.03603",
-      "pdfUrl": "https://arxiv.org/pdf/2604.03603",
-      "matchedKeywords": [
-        "mri",
-        "reconstruction"
-      ],
-      "firstSeen": "2026-10-13T07:46:18.765Z",
-      "lastSeen": "2026-10-13T08:13:27.160Z",
-      "screening": {
-        "status": "recommended",
-        "priority": 1,
-        "reason": "机制：给出PnP的score-based解释，把预训练SBDM（VE式(10)/VP式(12)，经Tweedie公式与噪声日程反解做参数匹配）直接当作PnP的去噪器；提出SGPnP在去噪前显式注入噪声（式(14)），使迭代点对齐去噪器训练分布并逃离严格鞍点，并证明鞍点逃逸（Theorem 1）与退火噪声下收敛到未平滑目标临界点（Theorem 2）（全文HTML第3-5节读到，含三种算法与实验设置）。复现入口：官方代码github.com/uw-cig/SGPnP经HTTP核验为完整工程（deepinv/guided_diffusion/configs/datasets/sample.py/requirements.txt），非占位；公开数据FFHQ与fastMRI（fastmri.org 200）。首个对比实验：fastMRI多线圈脑（100例）4x加速重建与DPIR/SNORE/DPS/DiffPIR比PSNR/SSIM/LPIPS，FFHQ做box inpainting/超分/去模糊，并以同score先验做SDPnP vs SGPnP消融。已知限制：理论依赖去噪器为MMSE与Lipschitz Hessian等假设；MRI实验规模小（100例、4x）；用官方库拼接基线，超参需网格搜索；未覆盖多加速因子与多解剖。",
-        "checkedAt": "2026-10-13",
-        "paperType": "pure method",
-        "evidence": [
-          {
-            "url": "https://arxiv.org/abs/2604.03603",
-            "note": "论文abs页，HTTP 200；HTML全文（方法3节、理论4节、数值评估5节）用于本判定"
-          },
-          {
-            "url": "https://github.com/uw-cig/SGPnP",
-            "note": "官方代码入口，HTTP 200且文件树含deepinv/guided_diffusion/configs/sample.py/requirements.txt，为可用实现"
-          },
-          {
-            "url": "https://fastmri.org/",
-            "note": "fastMRI公开多线圈脑数据入口，HTTP 200，确认实验数据公开"
-          }
-        ],
-        "codeUrl": "https://github.com/uw-cig/SGPnP"
-      }
-    },
-    {
       "id": "2603.27158",
       "domain": "mri",
       "title": "Weakly Convex Ridge Regularization for 3D Non-Cartesian MRI Reconstruction",
@@ -2481,52 +2385,6 @@
           }
         ],
         "codeUrl": "https://github.com/Shamachrist7/wcrr-noncartesian-3d-mri"
-      }
-    },
-    {
-      "id": "2603.26117",
-      "domain": "mri",
-      "title": "FINDER: Zero-Shot Field-Integrated Network for Distortion-free EPI Reconstruction in Diffusion MRI",
-      "authors": [
-        "Namgyu Han",
-        "Seong Dae Yun",
-        "Chaeeun Lim",
-        "Sunghyun Seok",
-        "Sunju Kim",
-        "Yoonhwan Kim",
-        "Yohan Jun",
-        "Tae Hyung Kim",
-        "Berkin Bilgic",
-        "Jaejin Cho"
-      ],
-      "summary": "Echo-planar imaging (EPI) remains the cornerstone of diffusion MRI, but it is prone to severe geometric distortions due to its rapid sampling scheme that renders the sequence highly sensitive to $B_{0}$ field inhomogeneities. While deep learning has helped improve MRI reconstruction, integrating robust geometric distortion correction into a self-supervised framework remains an unmet need. To address this, we present FINDER (Field-Integrated Network for Distortion-free EPI Reconstruction), a novel zero-shot, scan-specific framework that reformulates reconstruction as a joint optimization of the underlying image and the $B_{0}$ field map. Specifically, we employ a physics-guided unrolled network that integrates dual-domain denoisers and virtual coil extensions to enforce robust data consistency. This is coupled with an Implicit Neural Representation (INR) conditioned on spatial coordinates and latent image features to model the off-resonance field as a continuous, differentiable function. Employing an alternating minimization strategy, FINDER synergistically updates the reconstruction network and the field map, effectively disentangling susceptibility-induced geometric distortions from anatomical structures. Experimental results demonstrate that FINDER achieves superior geometric fidelity and image quality compared to state-of-the-art baselines, offering a robust solution for high-quality diffusion imaging.",
-      "published": "2026-03-27T07:05:46Z",
-      "updated": "2026-03-27T07:05:46Z",
-      "url": "https://arxiv.org/abs/2603.26117",
-      "pdfUrl": "https://arxiv.org/pdf/2603.26117",
-      "matchedKeywords": [
-        "mri",
-        "reconstruction"
-      ],
-      "firstSeen": "2026-10-13T07:46:18.765Z",
-      "lastSeen": "2026-10-13T08:13:27.160Z",
-      "screening": {
-        "status": "recommended",
-        "priority": 1,
-        "reason": "机制：FINDER 零样本（scan-specific）联合重建，把 EPI 几何畸变校正与图像重建写成对图像和 B0 场图的联合优化——物理学引导的展开网络（MoDL 式，图域 U-Net + k 域网络双域去噪 + Virtual Coil + CG 数据一致性）耦合一个坐标型 INR（5 层 MLP+多尺度 Fourier 特征）迭代精修 TOPUP 初始场图，训练用 k 空间划分的零样本自监督。复现入口：已 HTTP 核验官方仓库含 models/、data/、FINDER.weights.h5 权重与 FINDER_inference.ipynb，是可用实现。首个对比实验：在 5 倍加速 2-shot blip-up/down 数据上对比 FSL-TOPUP、BUDA-LORAKS、FD-Net，指标 NRMSE/LCC/SSIM/HFEN/LPIPS 与场图 RMSE。已知限制：自监督前向模型中逐行相位调制导致 VRAM 与算力开销极大（整卷约每 epoch 两天，推理整卷约 1 小时/H100）；实验用自家 3T Prisma 32 通道在体 dMRI（非公开），需自备 blip-up/down EPI 原始 k 空间。",
-        "checkedAt": "2026-10-13",
-        "paperType": "method + benchmark",
-        "evidence": [
-          {
-            "url": "https://github.com/jaejin-cho/FINDER-MRI",
-            "note": "官方代码；HTTP 200，仓库树含 models/、data/、FINDER.weights.h5、FINDER_inference.ipynb，真实实现+权重"
-          },
-          {
-            "url": "https://arxiv.org/abs/2603.26117",
-            "note": "arXiv 条目，确认标题/作者/摘要与全文一致"
-          }
-        ],
-        "codeUrl": "https://github.com/jaejin-cho/FINDER-MRI"
       }
     },
     {
