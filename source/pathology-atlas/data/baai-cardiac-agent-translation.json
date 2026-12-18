@@ -1,0 +1,2065 @@
+{
+ "meta": {
+  "title": "BAAI Cardiac Agent: An intelligent multimodal agent for automated reasoning and diagnosis of cardiovascular diseases from cardiac magnetic resonance imaging",
+  "titleZh": "BAAI Cardiac Agent：面向心脏磁共振心血管疾病自动推理与诊断的多模态智能体",
+  "subtitleZh": "BAAI Cardiac Agent: An intelligent multimodal agent for automated reasoning and diagnosis of cardiovascular diseases from cardiac magnetic resonance imaging",
+  "arxiv": "2604.04078",
+  "arxivVersion": "v2",
+  "arxivDate": "2026-04-05（v2 修订于 2026-12-08）",
+  "venue": "arXiv 2026 预印本（Nature 系列稿件格式，正式录用状态未核实）",
+  "affiliation": "北京智源人工智能研究院（BAAI）/ 首都医科大学附属北京安贞医院 / 河南医科大学第一附属医院 / 南充市中心医院 / 包头市中心医院",
+  "license": "arXiv 非独占分发许可；代码仓库 README 声明 Apache 2.0",
+  "authors": [
+   {
+    "name": "Taiping Qu*",
+    "zh": "Taiping Qu*"
+   },
+   {
+    "name": "Hongkai Zhang*",
+    "zh": "Hongkai Zhang*"
+   },
+   {
+    "name": "Lantian Zhang",
+    "zh": "Lantian Zhang"
+   },
+   {
+    "name": "Can Zhao",
+    "zh": "Can Zhao"
+   },
+   {
+    "name": "Zifei Dong",
+    "zh": "Zifei Dong"
+   },
+   {
+    "name": "Nan Zhang",
+    "zh": "Nan Zhang"
+   },
+   {
+    "name": "Hui Wang",
+    "zh": "Hui Wang"
+   },
+   {
+    "name": "Zhen Zhou",
+    "zh": "Zhen Zhou"
+   },
+   {
+    "name": "Yang Liu",
+    "zh": "Yang Liu"
+   },
+   {
+    "name": "Mingye Zou",
+    "zh": "Mingye Zou"
+   },
+   {
+    "name": "Kairui Bo",
+    "zh": "Kairui Bo"
+   },
+   {
+    "name": "Pengfei Zhao",
+    "zh": "Pengfei Zhao"
+   },
+   {
+    "name": "Xingxing Jin",
+    "zh": "Xingxing Jin"
+   },
+   {
+    "name": "Xuelian Gao",
+    "zh": "Xuelian Gao"
+   },
+   {
+    "name": "Ning Su",
+    "zh": "Ning Su"
+   },
+   {
+    "name": "Zixian Su",
+    "zh": "Zixian Su"
+   },
+   {
+    "name": "Kun Jiang",
+    "zh": "Kun Jiang"
+   },
+   {
+    "name": "Huan Liu",
+    "zh": "Huan Liu"
+   },
+   {
+    "name": "Yu Du",
+    "zh": "Yu Du"
+   },
+   {
+    "name": "Maozhou Wang",
+    "zh": "Maozhou Wang"
+   },
+   {
+    "name": "Nan Zhang (2)",
+    "zh": "Nan Zhang"
+   },
+   {
+    "name": "Ruifang Yan†",
+    "zh": "Ruifang Yan†"
+   },
+   {
+    "name": "Zhongyuan Wang†",
+    "zh": "Zhongyuan Wang†"
+   },
+   {
+    "name": "Tiejun Huang†",
+    "zh": "Tiejun Huang†"
+   },
+   {
+    "name": "Lei Xu†",
+    "zh": "Lei Xu†"
+   },
+   {
+    "name": "Henggui Zhang†",
+    "zh": "Henggui Zhang†"
+   }
+  ],
+  "links": [
+   {
+    "label": "arXiv 摘要页（v2）",
+    "href": "https://arxiv.org/abs/2604.04078"
+   },
+   {
+    "label": "arXiv HTML 全文（v2）",
+    "href": "https://arxiv.org/html/2604.04078v2"
+   },
+   {
+    "label": "arXiv PDF（v2）",
+    "href": "https://arxiv.org/pdf/2604.04078"
+   },
+   {
+    "label": "官方代码仓库（qutaiping/Cardiac-Agent）",
+    "href": "https://github.com/qutaiping/Cardiac-Agent"
+   },
+   {
+    "label": "Hugging Face 模型权重（12 组）",
+    "href": "https://huggingface.co/TaipingQu/BAAI-Cardiac-Agent"
+   },
+   {
+    "label": "Hugging Face 评测集（1,003 例 NIfTI）",
+    "href": "https://huggingface.co/datasets/TaipingQu/CMRAgentEvalSet"
+   }
+  ],
+  "provenance": "来源与版本：arXiv:2604.04078v2（2026-04-05 提交 v1，2026-12-08 修订 v2）HTML 全文（覆盖摘要、正文 §1–§4、数据/代码/致谢/作者贡献/利益声明、6 张正文图、2 张正文表与 56 条参考文献；补充材料 S1–S17 见原文 HTML/PDF）。代码仓库 github.com/qutaiping/Cardiac-Agent 于 2026-12-18 只读核对（50 stars，2026-12-07 推送，61.7 MB，12 组权重与 1,003 例 NIfTI 评测集均已在 Hugging Face 公开）。本页改动：逐段中文翻译（英文原文可逐段展开）；6 张正文图取自 arXiv v2 HTML 原始图件（图 4 原为 SVG，220 dpi 栅格化）转 WebP，未重绘、未替换图内文字；所有额外解读均标为「本站讲解」。"
+ },
+ "stats": {
+  "units": 134,
+  "prose": 94,
+  "headings": 32,
+  "paragraphs": 94,
+  "equations": 0,
+  "figures": 6,
+  "tables": 2,
+  "algorithms": 0,
+  "references": 56,
+  "footnotes": 0,
+  "notes": 10,
+  "figureLabels": 31,
+  "tableRows": 20
+ },
+ "units": [
+  {
+   "id": "abstract-heading",
+   "kind": "heading",
+   "section": "abstract",
+   "en": "Abstract",
+   "zh": "摘要",
+   "level": 2
+  },
+  {
+   "id": "abstract.p1",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Cardiac magnetic resonance (CMR) interpretation integrates information across multiple sequences. We developed the BAAI Cardiac Agent combining sequence-specific expert models with guideline verification and adaptive image review. Retrospective evaluation included 2,789 patients from four hospitals, covering seven diagnostic categories and 16,843 examination–sequence combinations across 2,984 examinations. Disease screening yielded class-specific areas under the receiver operating characteristic curve (AUCs) of 0.938–0.980 internally and 0.804–0.918 externally. For left ventricular ejection fraction, mean absolute and root mean squared errors were 6.75 and 8.79 percentage points, respectively (Pearson r = 0.904). Across 204 paired examinations, six radiologists (two junior, two mid-career and two senior) preferred adaptive reports over fixed-pipeline reports in 52.5–74.0% of examinations across experience groups. Median estimated report completion times with the agent were 177–234 s. Among five models, the agent achieved the highest mean report quality (88.61–90.75/100) and reader-reported confidence scores (88.50–95.00) across groups.",
+   "zh": "心脏磁共振（CMR）判读需要整合来自多个序列的信息。我们开发了 BAAI Cardiac Agent，将序列特异性专家模型与指南核验及自适应影像复核相结合。回顾性评估纳入了来自四家医院的 2,789 例患者，涵盖 7 种诊断类别以及 2,984 次检查中的 16,843 个“检查–序列”组合。疾病筛查的各类别受试者工作特征曲线下面积（AUC）在内部测试集中为 0.938–0.980，在外部验证集中为 0.804–0.918。对于左室射血分数，平均绝对误差和均方根误差分别为 6.75 和 8.79 个百分点（Pearson $r = 0.904$）。在 204 次配对检查中，六名放射科医师（初级、中级和高级医师各两名）在各年资组中有 52.5–74.0% 的检查更偏好自适应报告而非固定流程报告。使用该智能体时，中位预估报告完成时间为 177–234 秒。在五种模型的对比中，该智能体在各年资组中均取得了最高的平均报告质量评分（88.61–90.75/100）以及阅片医师自报的信心评分（88.50–95.00）。"
+  },
+  {
+   "id": "abstract.keywords",
+   "kind": "paragraph",
+   "section": "abstract",
+   "en": "Keywords: large multimodal model, cardiac magnetic resonance imaging, cardiovascular disease, agent",
+   "zh": "**关键词**：多模态大模型，心脏磁共振成像，心血管疾病，智能体"
+  },
+  {
+   "id": "S1-heading",
+   "kind": "heading",
+   "section": "S1",
+   "en": "1 Introduction",
+   "zh": "1 引言",
+   "level": 2
+  },
+  {
+   "id": "S1.p3",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Cardiovascular disease (CVD) remains one of the leading causes of mortality and morbidity worldwide, imposing an increasing burden on healthcare systems despite advances in prevention and treatment [1](#bib.r1), [2](#bib.r2). Accurate phenotyping of cardiac structure, function, and tissue pathology is central to effective diagnosis, risk stratification, and therapeutic decision-making across the spectrum of CVD. Among the available imaging modalities, cardiac magnetic resonance (CMR) is one of the most comprehensive modalities for the noninvasive evaluation of cardiovascular disease, providing multiparametric characterization of cardiac anatomy, ventricular function, myocardial perfusion, and tissue composition [3](#bib.r3). Consequently, CMR serves as a cornerstone for the assessment of cardiac morphology and function in various clinical contexts [4](#bib.r4), [5](#bib.r5).",
+   "zh": "尽管在预防和治疗方面取得了进展，心血管疾病（CVD）仍是全球死亡和患病的主要原因之一，并给医疗卫生系统带来了日益加重的负担 [1](#bib.r1), [2](#bib.r2)。对心脏结构、功能和组织病理的精准表型刻画，是覆盖整个 CVD 谱系的有效诊断、危险分层和治疗决策的核心。在现有影像学检查手段中，心脏磁共振（CMR）是对心血管疾病进行无创评估最全面的成像模态之一，能够提供关于心脏解剖、心室功能、心肌灌注和组织成分的多参数表征 [3](#bib.r3)。因此，CMR 已成为多种临床情境下评估心脏形态与功能的基石 [4](#bib.r4), [5](#bib.r5)。"
+  },
+  {
+   "id": "S1.F1",
+   "kind": "figure",
+   "section": "S1",
+   "en": "Figure 1: Overview of the BAAI Cardiac Agent and conventional CMR reporting workflows. Upper section: the agent-assisted workflow, in which the user submits instructions and all CMR sequences to the BAAI Cardiac Agent. The agent automatically interprets the request, invokes appropriate analytic modules, and performs segmentation, quantitative assessment, and diagnostic reasoning. The agent generates a structured report incorporating quantitative measurements for radiologist review. The estimated time to complete a full CMR report with agent assistance is approximately 200 s, including image-loading waiting time (Fig. [4](#S2.F4)(c)). Lower section: the workflow of a traditional radiologist. This workflow begins with manual or semi-automatic segmentation of cine images, followed by quantification of key cardiac functional parameters. Diagnostic interpretation is then performed by integrating information from late gadolinium enhancement (LGE) and resting myocardial perfusion imaging (Rest MPI), after which the final report is manually compiled.",
+   "zh": "图 1：BAAI Cardiac Agent 与传统心脏磁共振（CMR）报告工作流总览。上半部分：智能体辅助工作流，用户向 BAAI Cardiac Agent 提交指令及全部 CMR 序列。智能体自动解析请求，调用相应的分析模块，并完成分割、定量评估与诊断推理。随后生成包含定量测量结果的结构化报告供放射科医师审阅。在智能体辅助下完成一份完整 CMR 报告的估计耗时约为 200 s（含图像加载等待时间，见图 [4](#S2.F4)(c)）。下半部分：传统放射科医师工作流。该流程从电影（cine）影像的手动或半自动分割开始，继而定量测量关键心功能参数；随后整合延迟钆增强（LGE）与静息心肌灌注成像（Rest MPI）信息进行诊断判读，最后手动撰写最终报告。"
+  },
+  {
+   "id": "S1.p4",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "However, the same richness that underpins the clinical value of CMR also complicates interpretation. A CMR examination encompasses multiple image sequences, anatomical views, and cardiac phases, resulting in heterogeneous spatiotemporal data. Interpretation requires radiologists to correlate cine-derived anatomy and motion with quantitative functional indices and tissue-characterization findings. This process is cognitively demanding, time-consuming, and reliant on specialist expertise [6](#bib.r6), [7](#bib.r7). A comprehensive assessment also requires cross-referencing sequences and applying a consistent reasoning order, which can restrict throughput and introduce variation between readers [6](#bib.r6), [8](#bib.r8).",
+   "zh": "然而，支撑 CMR 临床价值的丰富信息也使其影像判读变得尤为复杂。一次 CMR 检查涵盖多种成像序列、解剖切面和心动周期时相，形成了异质的时空数据。判读过程需要放射科医师将电影序列（cine）衍生的解剖形态和室壁运动与定量功能指标及组织特征表现相关联。这一过程认知负荷大、耗时较长，且高度依赖专科医师的经验 [6](#bib.r6), [7](#bib.r7)。全面评估还要求跨序列交叉印证并遵循一致的推理顺序，这不仅可能限制临床阅片通量，还可能引入不同阅片者之间的判读差异 [6](#bib.r6), [8](#bib.r8)。"
+  },
+  {
+   "id": "S1.p5",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Artificial intelligence (AI) has demonstrated significant potential in individual CMR tasks, including cardiac segmentation [9](#bib.r9), functional quantification [10](#bib.r10), and disease classification [11](#bib.r11), [2](#bib.r2). Consequently, both commercial and research systems have increasingly focused on achieving accurate automated segmentation and measurement. Comprehensive CMR interpretation requires coordination of these functions. The specialist’s role involves determining which sequences are available, extracting relevant structural and functional information, incorporating tissue characterization, integrating these findings to establish the diagnosis of cardiovascular diseases, and comparing prior examinations when available. A central challenge is to integrate quantitative measurements and sequence-specific findings into structured diagnostic reasoning.",
+   "zh": "人工智能（AI）已在多项单一 CMR 任务中展现出显著潜力，包括心脏分割 [9](#bib.r9)、功能定量 [10](#bib.r10) 和疾病分类 [11](#bib.r11), [2](#bib.r2)。因此，商业系统和研究系统都日益聚焦于实现精准的自动分割与测量。而全面的 CMR 判读需要对这些功能进行协同整合。专科医师的职责包括确定可用序列、提取相关的结构与功能信息、纳入组织特征表现、综合各项所见以确立心血管疾病诊断，并在有既往检查时进行纵向对比。当前的一项核心挑战在于如何将定量测量结果与序列特异性影像发现整合到结构化的诊断推理之中。"
+  },
+  {
+   "id": "S1.p6",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Recent advances in large multimodal models (LMMs) have created new opportunities for medical image understanding by enabling the joint representation and reasoning of visual and textual information [12](#bib.r12), [13](#bib.r13), [14](#bib.r14), [15](#bib.r15). In radiology, LMMs have shown promising capabilities across a range of tasks including visual question answering (VQA), medical report generation (MRG) [12](#bib.r12), [13](#bib.r13), multimodal reasoning [14](#bib.r14), [15](#bib.r15), [13](#bib.r13), and image segmentation [16](#bib.r16). In CMR, CMR-R uses quantitative parameters and report-derived semantic descriptions to generate explicit diagnostic reasoning chains [17](#bib.r17). However, most existing models have been developed and evaluated primarily on two-dimensional (2D) images or limited volumetric input. Extending large language model (LLM) applications to CMR is substantially more challenging because cine CMR captures not only three-dimensional (3D) anatomy but also its dynamic evolution throughout the cardiac cycle. In addition, clinically meaningful CMR interpretation requires the integration of structural details with quantitative functional measurements and sequence-specific imaging features, while ensuring the model outputs remain traceable and verifiable against the underlying imaging evidence.",
+   "zh": "多模态大模型（LMM）的最新进展实现了视觉与文本信息的联合表征和推理，为医学影像理解带来了新的机遇 [12](#bib.r12), [13](#bib.r13), [14](#bib.r14), [15](#bib.r15)。在放射学领域，LMM 已在一系列任务中展现出良好前景，包括视觉问答（VQA）、医学报告生成（MRG）[12](#bib.r12), [13](#bib.r13)、多模态推理 [14](#bib.r14), [15](#bib.r15), [13](#bib.r13) 以及图像分割 [16](#bib.r16)。在 CMR 领域，CMR-R 利用定量参数和源自报告的语义描述来生成显式诊断推理链 [17](#bib.r17)。然而，大多数现有模型主要基于二维（2D）图像或有限的容积输入进行开发和评估。将大语言模型（LLM）应用拓展至 CMR 面临着显著更高的挑战，因为电影序列 CMR 不仅捕获三维（3D）解剖结构，还记录其在整个心动周期中的动态演变。此外，具有临床意义的 CMR 判读需要将结构细节与定量功能测量及序列特异性影像特征相整合，同时确保模型输出能够依据底层影像证据进行溯源和核验。"
+  },
+  {
+   "id": "S1.p7",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "Medical agents have explored specialized tool selection and adaptive collaboration among LLMs [18](#bib.r18), [19](#bib.r19). Recent systems include RadFabric, which integrates specialized chest radiograph models with localized reasoning [20](#bib.r20), and AMDagent, which combines quantitative imaging analysis with guideline retrieval for longitudinal ophthalmic decision support [21](#bib.r21). These studies establish complementary approaches to medical reasoning, but do not specifically address the integration of sequence-dependent expert analysis and targeted image review within a complete CMR reporting workflow. In CMR, expert models provide detailed segmentation and quantitative measurements, yet a fixed expert workflow may leave case-specific evidence gaps unresolved when initial findings are incomplete or inconsistent. To address this gap, we combine specialized CMR expert models for image analysis and quantitative measurement with an LMM for clinical task coordination and evidence integration.",
+   "zh": "医学智能体已对专用工具选择以及 LLM 之间的自适应协作进行了探索 [18](#bib.r18), [19](#bib.r19)。近期代表性系统包括将专用胸片模型与局部化推理相结合的 RadFabric [20](#bib.r20)，以及将定量影像分析与指南检索相结合以提供纵向眼科决策支持的 AMDagent [21](#bib.r21)。这些研究确立了医学推理的互补路径，但尚未专门针对完整 CMR 报告工作流中“序列依赖性专家分析”与“针对性影像复核”的整合问题展开解决。在 CMR 中，专家模型能够提供精细分割与定量测量，但当初始发现不完整或存在矛盾时，固定的专家工作流可能无法弥合具体病例的证据缺口。为弥补这一不足，我们将用于影像分析和定量测量的专用 CMR 专家模型与用于临床任务协调和证据整合的 LMM 相结合。"
+  },
+  {
+   "id": "S1.p8",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "In this study, we propose the BAAI Cardiac Agent (Fig. [1](#S1.F1)), a unified framework for CMR interpretation built around three key components: 1) Sequence-constrained clinical task graph and deterministic execution. The task graph links clinical tasks, available CMR sequences, and imaging views to the required expert modules. These include short-axis (SAX), two-chamber (2CH), and four-chamber (4CH) cine segmentation (SAXCS, 2CHCS, 4CHCS), SAX late gadolinium enhancement (LGE) segmentation (SAXLGES), cardiac disease screening (CDS), and non-ischemic cardiomyopathy subtype classification (NICMS), together with retrieval-augmented generation (RAG) and MRG. The agent selects the relevant modules, and a deterministic execution engine performs the selected analyses. 2) Adaptive evidence refinement. When the initial guideline assessment identifies missing or inconsistent diagnostic evidence, the agent dynamically selects relevant CMR images for targeted review. The resulting observations are integrated into the diagnostic evidence and reassessed against the guidelines before report generation, with original quantitative measurements retained and unresolved findings flagged where appropriate. 3) Evidence-grounded reporting and longitudinal analysis. The agent integrates quantitative measurements, imaging findings, and diagnostic predictions with guideline verification to generate structured CMR reports. When prior examinations are available, longitudinal comparisons characterize temporal changes in cardiac structure and function.",
+   "zh": "本研究提出了 BAAI Cardiac Agent（[图 1](#S1.F1)），这是一个围绕三大核心组件构建的统一 CMR 判读框架：1）序列约束的临床任务图与确定性执行。该任务图将临床任务、可用 CMR 序列及成像切面与所需的专家模块相关联，这些模块包括短轴（SAX）、两腔心（2CH）和四腔心（4CH）电影序列分割（SAXCS、2CHCS、4CHCS）、短轴晚期钆增强（LGE）分割（SAXLGES）、心脏疾病筛查（CDS）和非缺血性心肌病分型（NICMS），以及检索增强生成（RAG）和 MRG。智能体选择相关模块，并由确定性执行引擎完成所选分析。2）自适应证据精炼。当初始指南评估识别出缺失或不一致的诊断证据时，智能体会动态选择相关 CMR 图像进行针对性复核。由此获得的观察结果在报告生成前会被整合入诊断证据并再次对照指南进行重新评估，同时保留原始定量测量值，并在适当时标出尚未解决的发现。3）基于证据的报告生成与纵向分析。智能体将定量测量结果、影像发现及诊断预测与指南核验相融合，生成结构化 CMR 报告。当存在既往检查记录时，纵向对比可刻画心脏结构与功能随时间的变化。"
+  },
+  {
+   "id": "S1.p9",
+   "kind": "paragraph",
+   "section": "S1",
+   "en": "We evaluated the BAAI Cardiac Agent using multicenter CMR data, assessing expert module invocation, segmentation, disease screening, cardiomyopathy subclassification, and quantitative measurement. A paired radiologist study compared adaptive evidence refinement with a fixed expert pipeline using the same guideline retrieval and verification. We further assessed report quality through a five-model comparison and longitudinal analysis using paired examinations.",
+   "zh": "我们使用多中心 CMR 数据对 BAAI Cardiac Agent 进行了评估，涵盖专家模块调用、分割、疾病筛查、心肌病分型和定量测量。一项配对放射科医师阅片研究比较了自适应证据精炼与采用相同指南检索与核验的固定专家流程。我们还通过五模型对比以及基于配对检查的纵向分析进一步评估了报告质量。"
+  },
+  {
+   "id": "S2-heading",
+   "kind": "heading",
+   "section": "S2",
+   "en": "2 Results",
+   "zh": "2 结果",
+   "level": 2
+  },
+  {
+   "id": "S2.1-heading",
+   "kind": "heading",
+   "section": "S2.1",
+   "en": "2.1 Patient datasets",
+   "zh": "2.1 患者数据集",
+   "level": 3
+  },
+  {
+   "id": "S2.1.p1",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "CMR data were retrospectively collected from 2,789 patients across four hospitals. The internal cohort comprised 2,134 patients from Beijing Anzhen Hospital, Capital Medical University, and the multicenter external cohort comprised 655 patients from three hospitals: the First Affiliated Hospital of Henan Medical University; Beijing Anzhen Nanchong Hospital of Capital Medical University & Nanchong Central Hospital; and Baotou Central Hospital. The dataset comprised 2,984 CMR examinations, including paired examinations from 195 patients in the internal cohort for longitudinal analysis. Across these examinations, SAX cine, 2CH cine, 4CH cine, SAX LGE, resting myocardial perfusion imaging (Rest MPI), and T2-weighted fat-suppressed (T2FS) imaging were available in 16,843 examination–sequence combinations. Sequence-specific counts are provided in Supplementary Table S2. Details of data acquisition and institutional sources are provided in the Study cohort section of the Supplementary Information. Summary statistics and demographic characteristics are presented in Table [1](#S2.T1).",
+   "zh": "本研究回顾性收集了来自四家医院的 2,789 例患者的 CMR 数据。内部队列包含来自首都医科大学附属北京安贞医院的 2,134 例患者，多中心外部队列包含来自三家医院的 655 例患者，分别为河南医科大学第一附属医院、首都医科大学附属北京安贞医院南充医院暨南充市中心医院以及包头市中心医院。该数据集共包含 2,984 次 CMR 检查，其中包括内部队列中 195 例患者用于纵向分析的配对检查。在这些检查中，短轴电影序列（SAX cine）、两腔心电影序列（2CH cine）、四腔心电影序列（4CH cine）、短轴 LGE（SAX LGE）、静息心肌灌注成像（Rest MPI）和 T2 加权压脂（T2FS）成像共涵盖 16,843 个“检查–序列”组合。各序列的具体数量见补充表 S2。数据采集及机构来源详情见补充材料中的“研究队列（Study cohort）”部分。汇总统计数据与人口学特征见 [表 1](#S2.T1)。"
+  },
+  {
+   "id": "S2.1.p2",
+   "kind": "paragraph",
+   "section": "S2.1",
+   "en": "The three external hospitals are located in central, southwestern, and northwestern China. All private-cohort CMR examinations were acquired using 3.0-T systems from GE, Philips, or Siemens. The internal cohort comprised 47.02% GE, 40.11% Philips, and 12.86% Siemens examinations, whereas the combined external cohort comprised 0.59% GE, 60.88% Philips, and 38.53% Siemens examinations. The corresponding scanner distributions are presented in Supplementary Fig. S1.",
+   "zh": "三家外部医院分别位于中国中部、西南部和西北部。所有私有队列的 CMR 检查均采用 GE、Philips 或 Siemens 的 3.0-T 磁共振系统采集。内部队列中 GE、Philips 和 Siemens 检查分别占 47.02%、40.11% 和 12.86%，而合并外部队列中 GE、Philips 和 Siemens 检查分别占 0.59%、60.88% 和 38.53%。相应的扫描仪分布情况见补充图 S1。"
+  },
+  {
+   "id": "S2.T1",
+   "kind": "table",
+   "section": "S2.1",
+   "en": "Table 1: Characteristics of the internal cohort and the multicenter external validation cohort. N denotes the number of subjects. Age is reported as mean$\\pm$standard deviation (SD) (years). NH, normal heart; IHD, ischemic heart disease; NICM, non-ischemic cardiomyopathy; HCM, hypertrophic cardiomyopathy; DCM, dilated cardiomyopathy; RCM, restrictive cardiomyopathy; ACM, arrhythmogenic cardiomyopathy.",
+   "zh": "表 1：内部队列与多中心外部验证队列的基线特征。N 表示受试者例数。年龄以均值$\\pm$标准差（SD）（岁）表示。NH，正常心脏；IHD，缺血性心脏病；NICM，非缺血性心肌病；HCM，肥厚型心肌病；DCM，扩张型心肌病；RCM，限制型心肌病；ACM，致心律失常性心肌病。"
+  },
+  {
+   "id": "S2.2-heading",
+   "kind": "heading",
+   "section": "S2.2",
+   "en": "2.2 Evaluation of the segmentation expert model",
+   "zh": "2.2 分割专家模型评估",
+   "level": 3
+  },
+  {
+   "id": "S2.2.p1",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "For each of the SAX cine, 2CH cine, 4CH cine, and SAX LGE segmentation tasks, 180 subjects were manually annotated (see the CMR data annotation section of the Supplementary Information). The internal annotated dataset comprised 150 subjects and was randomly divided into training, validation, and internal test sets in a 7:1:2 ratio (105, 15, and 30 subjects, respectively). An additional set of 30 subjects was randomly sampled from three external centers, annotated using the same protocol, and reserved exclusively for external validation. Dedicated segmentation expert models were developed separately for the four sequence types.",
+   "zh": "针对 SAX cine、2CH cine、4CH cine 和 SAX LGE 四项分割任务，每项任务均人工标注了 180 例受试者（见补充材料中的“CMR 数据标注（CMR data annotation）”部分）。内部标注数据集包含 150 例受试者，按 7:1:2 的比例随机划分为训练集、验证集和内部测试集（分别为 105、15 和 30 例受试者）。另外从三个外部中心随机抽取 30 例受试者，采用相同规范进行标注，并专门保留用于外部验证。针对这四种序列类型，我们分别开发了专用的分割专家模型。"
+  },
+  {
+   "id": "S2.2.p2",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "To evaluate the performance of the segmentation expert model integrated within the BAAI Cardiac Agent, we conducted controlled comparisons with several widely used state-of-the-art methods, including nnU-Net [22](#bib.r22), MedSAM2 [23](#bib.r23), ResUNet++ [24](#bib.r24), DiffUNet [25](#bib.r25), CMR-Reverse [26](#bib.r26), and CMR-FM [27](#bib.r27). CMR-FM [27](#bib.r27) was originally developed as a foundation model. Therefore, to ensure a fair comparison with the other task-specific segmentation methods, we appended a U-Net [28](#bib.r28) decoder and fully fine-tuned the resulting model on the complete training set. All methods were evaluated on the same 30-subject internal test set and the same 30-subject multicenter external validation set for each sequence. Segmentation performance across the different CMR sequence types was assessed using three standard metrics: Dice similarity coefficient (DSC), Hausdorff distance (HD), and average surface distance (ASD). Definitions of these metrics are provided in the Model evaluation metrics section of the Supplementary Information.",
+   "zh": "为评估集成于 BAAI Cardiac Agent 中的分割专家模型性能，我们与多种广泛使用的前沿方法进行了对照比较，包括 nnU-Net [22](#bib.r22)、MedSAM2 [23](#bib.r23)、ResUNet++ [24](#bib.r24)、DiffUNet [25](#bib.r25)、CMR-Reverse [26](#bib.r26) 和 CMR-FM [27](#bib.r27)。CMR-FM [27](#bib.r27) 最初是作为基础模型开发的；因此，为确保与其他任务专用分割方法进行公平比较，我们为其附加了 U-Net [28](#bib.r28) 解码器，并在完整训练集上对所得模型进行了全量微调。所有方法均在各序列相同的 30 例内部测试集和相同的 30 例多中心外部验证集上进行评估。不同 CMR 序列类型的分割性能采用三项标准指标进行衡量：Dice 相似系数（DSC）、Hausdorff 距离（HD）和平均表面距离（ASD）。这些指标的定义见补充材料中的“模型评估指标（Model evaluation metrics）”部分。"
+  },
+  {
+   "id": "S2.2.p3",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "In Supplementary Table S2, the proposed segmentation expert achieved the highest mean DSC for all four sequences in both cohorts. It achieved the lowest mean HD for three sequences internally and all four externally. For ASD, it achieved the lowest mean values for two sequences in each cohort, including a tie for internal 4CH cine. MedSAM2 [23](#bib.r23) achieved the lowest internal 2CH cine ASD and internal SAX LGE HD, while nnU-Net [22](#bib.r22) and CMR-Reverse [26](#bib.r26) achieved the lowest SAX LGE ASD internally and externally, respectively.",
+   "zh": "如补充表 S2 所示，所提出的分割专家模型在两个队列的全部四种序列上均取得了最高的平均 DSC。在内部队列的三种序列和外部队列的全部四种序列上，该模型取得了最低的平均 HD。在 ASD 方面，该模型在每个队列的两种序列上取得了最低平均值，其中包括内部 4CH cine 上的并列最低值。MedSAM2 [23](#bib.r23) 取得了最低的内部 2CH cine ASD 和内部 SAX LGE HD，而 nnU-Net [22](#bib.r22) 和 CMR-Reverse [26](#bib.r26) 则分别在内部和外部队列中取得了最低的 SAX LGE ASD。"
+  },
+  {
+   "id": "S2.2.p4",
+   "kind": "paragraph",
+   "section": "S2.2",
+   "en": "Representative segmentations are shown in Supplementary Fig. S2, and structure-specific metrics for the four sequence types are reported in Supplementary Tables S3–S6. Supplementary Fig. S3 illustrates the localization and extent of LGE involvement.",
+   "zh": "代表性分割结果展示于补充图 S2，四种序列类型按解剖结构细分的性能指标报告于补充表 S3–S6。补充图 S3 展示了 LGE 受累的定位和范围。"
+  },
+  {
+   "id": "S2.3-heading",
+   "kind": "heading",
+   "section": "S2.3",
+   "en": "2.3 Evaluation of the CVD diagnostic expert model",
+   "zh": "2.3 CVD 诊断专家模型评估",
+   "level": 3
+  },
+  {
+   "id": "S2.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3",
+   "en": "Subjects were partitioned at the subject level into training, internal validation, and internal test sets (7:1:2) for the CDS and NICMS tasks. Subjects were first grouped by CVD category, and stratified random sampling was then performed within each class so that the class distribution was approximately preserved across the three subsets, with subjects shuffled using a fixed random seed prior to allocation. All imaging sequences, cardiac phases, slices, and derived samples belonging to the same subject were retained within the same partition. Generalizability was further evaluated using task-specific multicenter external cohorts, independent of the internal data splitting, comprising 577 subjects for CDS and 339 subjects for NICMS.",
+   "zh": "针对 CDS 和 NICMS 任务，受试者在受试者层面按 7:1:2 的比例划分为训练集、内部验证集和内部测试集。首先按 CVD 类别对受试者进行分组，随后在各类别内进行分层随机抽样，以使三个子集中的类别分布近似保持一致；分配前使用固定随机种子对受试者顺序进行打乱。属于同一受试者的所有成像序列、心动周期时相、切片及衍生样本均保留在同一划分中。此外，我们采用独立于内部数据划分的任务专用多中心外部队列进一步评估泛化能力，其中 CDS 任务包含 577 例受试者，NICMS 任务包含 339 例受试者。"
+  },
+  {
+   "id": "S2.3.1-heading",
+   "kind": "heading",
+   "section": "S2.3.1",
+   "en": "2.3.1 Evaluation of CDS",
+   "zh": "2.3.1 CDS 评估",
+   "level": 4
+  },
+  {
+   "id": "S2.3.1.p1",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "The CDS model uses three cine views: SAX, 2CH, and 4CH, and was evaluated on the internal test set (n=365). For CDS, class-specific areas under the receiver operating characteristic curve (AUCs) were calculated using one-versus-rest analysis across the normal heart (NH), ischemic heart disease (IHD), and non-ischemic cardiomyopathy (NICM) screening categories. For NH screening, the model achieved an AUC of 0.980 (95% confidence interval [CI]: 0.956–0.995) and an F 1 -score of 0.856 (95% CI: 0.782–0.914). IHD screening yielded an AUC of 0.938 (95% CI: 0.913–0.960), an F 1 -score of 0.860 (95% CI: 0.819–0.897), a sensitivity of 0.820 (95% CI: 0.760–0.875) and a specificity of 0.931 (95% CI: 0.897–0.962). For NICM screening, the model attained an AUC of 0.960 (95% CI: 0.942–0.974), an F 1 -score of 0.857 (95% CI: 0.810–0.896), a sensitivity of 0.879 (95% CI: 0.821–0.932), and a specificity of 0.893 (95% CI: 0.852–0.931).",
+   "zh": "CDS 模型使用 SAX、2CH 和 4CH 三个电影序列切面，并在内部测试集（$n=365$）上进行了评估。对于 CDS，我们采用“一对多”（one-versus-rest）分析计算了正常心脏（NH）、缺血性心脏病（IHD）和非缺血性心肌病（NICM）三个筛查类别的各类别受试者工作特征曲线下面积（AUC）。在 NH 筛查中，模型取得了 0.980 的 AUC（95% 置信区间 [CI]：0.956–0.995）和 0.856 的 $F_1$ 分数（95% CI：0.782–0.914）。IHD 筛查的 AUC 为 0.938（95% CI：0.913–0.960），$F_1$ 分数为 0.860（95% CI：0.819–0.897），灵敏度为 0.820（95% CI：0.760–0.875），特异度为 0.931（95% CI：0.897–0.962）。在 NICM 筛查中，模型达到了 0.960 的 AUC（95% CI：0.942–0.974）、0.857 的 $F_1$ 分数（95% CI：0.810–0.896）、0.879 的灵敏度（95% CI：0.821–0.932）以及 0.893 的特异度（95% CI：0.852–0.931）。"
+  },
+  {
+   "id": "S2.3.1.p2",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "Ablation experiments conducted exclusively on the internal test set further demonstrated the value of multi-view cine integration (Supplementary Table S7). Among the evaluated input combinations, integrating 2CH, 4CH, and SAX cine achieved the highest overall accuracy and frequency-weighted F 1 -score (both 0.858), as well as the highest NICM AUC (0.960). Some single-view and dual-view inputs performed best for specific categories. For example, 4CH cine achieved the highest AUC for IHD (0.942), whereas the combination of 4CH and SAX cine achieved the highest AUC for NH (0.988). Nevertheless, the full three-view configuration provided the best overall screening performance.",
+   "zh": "仅在内部测试集上进行的消融实验进一步证明了多切面电影序列整合的价值（补充表 S7）。在所有评估的输入组合中，整合 2CH、4CH 和 SAX 电影序列取得了最高的总体准确率和频率加权 $F_1$ 分数（均为 0.858），以及最高的 NICM AUC（0.960）。部分单切面和双切面输入在特定类别上表现最佳；例如，4CH 电影序列在 IHD 上取得了最高的 AUC（0.942），而 4CH 与 SAX 电影序列的组合在 NH 上取得了最高的 AUC（0.988）。尽管如此，完整的三切面配置提供了最佳的综合筛查性能。"
+  },
+  {
+   "id": "S2.3.1.p3",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "In the multicenter external CDS cohort (n=577; 130 NH, 108 IHD, and 339 NICM), class-specific AUCs exceeded 0.800 across all three categories. Detailed results are presented in Fig. [2](#S2.F2)(a–c) and the upper section of Supplementary Table S8. To assess demographic generalizability, we additionally performed prespecified evaluations stratified by sex and age for the CDS and NICMS tasks. Performance was generally consistent across male and female subgroups and across the three age strata, although estimates for small subgroups and rare disease categories were less stable. The subgroup results, including AUC, F 1 -score, accuracy, specificity, and sensitivity, are provided in Supplementary Tables S9 and S10.",
+   "zh": "在多中心外部 CDS 队列（$n=577$；130 例 NH、108 例 IHD 和 339 例 NICM）中，所有三个类别的分类别 AUC 均超过 0.800。详细结果见 [图 2](#S2.F2)(a–c) 和补充表 S8 的上半部分。为评估人口学泛化能力，我们还针对 CDS 和 NICMS 任务开展了预先设定的按性别和年龄分层的评估。模型性能在男性和女性亚组以及三个年龄分层之间总体保持一致，尽管小样本亚组和罕见疾病类别的估计值稳定性相对较低。包括 AUC、$F_1$ 分数、准确率、特异度和灵敏度在内的亚组结果详见补充表 S9 和 S10。"
+  },
+  {
+   "id": "S2.3.1.p4",
+   "kind": "paragraph",
+   "section": "S2.3.1",
+   "en": "We additionally conducted an independent public-benchmark evaluation of CDS on the Automated Cardiac Diagnosis Challenge (ACDC) dataset [29](#bib.r29), using SAX cine as the sole model input. Of the 150 ACDC [29](#bib.r29) subjects, 120 were included (30 NH, 30 heart failure with infarction mapped to IHD, 30 hypertrophic cardiomyopathy (HCM), and 30 dilated cardiomyopathy (DCM)); the 30 subjects in the abnormal right ventricle (RV) category were excluded because this category was not represented in the model’s training label space. With HCM and DCM grouped as NICM, the model achieved a frequency-weighted AUC of 0.903 (95% CI: 0.853–0.945) and a frequency-weighted F 1 -score of 0.788 (95% CI: 0.706–0.864). Class-specific results are reported in Supplementary Table S11. The relatively lower IHD F 1 -score on ACDC may be partly attributable to label-space and input-domain mismatches: the ACDC heart failure with infarction category represents a narrower phenotype than the broader IHD category used during model development.",
+   "zh": "我们还在自动心脏诊断挑战赛（ACDC）数据集 [29](#bib.r29) 上对 CDS 进行了独立的公开基准测试，仅将 SAX 电影序列作为模型输入。在 150 例 ACDC [29](#bib.r29) 受试者中，共纳入 120 例（30 例 NH、30 例映射为 IHD 的心肌梗死伴心力衰竭、30 例肥厚型心肌病（HCM）以及 30 例扩张型心肌病（DCM））；右心室（RV）异常类别的 30 例受试者因该类别未包含在模型的训练标签空间中而被排除。将 HCM 和 DCM 归为 NICM 后，模型取得了 0.903 的频率加权 AUC（95% CI：0.853–0.945）和 0.788 的频率加权 $F_1$ 分数（95% CI：0.706–0.864）。各类别具体结果见补充表 S11。ACDC 上 IHD 的 $F_1$ 分数相对较低，部分原因可能在于标签空间和输入域的不匹配：ACDC 中的“心肌梗死伴心力衰竭”类别所代表的表型较模型开发时使用的更广泛的 IHD 类别更为狭窄。"
+  },
+  {
+   "id": "S2.F2",
+   "kind": "figure",
+   "section": "S2.3.1",
+   "en": "Figure 2: Performance of the expert CVD diagnostic model on the internal and external test sets. CDS denotes cardiac disease screening, whereas NICMS denotes non-ischemic cardiomyopathy subtype classification. NH, normal heart; IHD, ischemic heart disease; NICM, non-ischemic cardiomyopathy; AUC, area under the receiver operating characteristic curve. (a–c) Receiver operating characteristic curves for CDS, with NH, IHD, and NICM evaluated using one-versus-rest AUCs in the corresponding CDS cohorts. (d–h) Receiver operating characteristic curves for NICMS, with each subtype evaluated using one-versus-rest AUCs among patients with an NICM reference label; the remaining NICM subtypes served as negative cases, and NH and IHD subjects were not included. The task-specific internal test cohorts included 365 CDS subjects and 155 NICMS subjects, whereas the external validation cohorts included 577 CDS subjects and 339 NICMS subjects. The red curves represent the internal test set, and the blue curves represent the external validation set. (i) Confusion matrix of diagnostic-model predictions versus reference labels in 942 subjects, comprising 365 subjects from the held-out internal CDS test set and 577 subjects from the external validation cohort. The color gradient represents the proportional distribution of predictions across disease categories.",
+   "zh": "图 2：专家心血管疾病（CVD）诊断模型在内部测试集与外部验证集上的性能表现。CDS 表示心脏疾病筛查，NICMS 表示非缺血性心肌病亚型分类。NH，正常心脏；IHD，缺血性心脏病；NICM，非缺血性心肌病；AUC，受试者工作特征曲线下面积。（a–c）CDS 任务的受试者工作特征（ROC）曲线，在相应 CDS 队列中以一对多（one-versus-rest）AUC 评估 NH、IHD 与 NICM。（d–h）NICMS 任务的 ROC 曲线，在具有 NICM 参考标签的患者中以一对多 AUC 评估各亚型；其余 NICM 亚型作为阴性样本，不包含 NH 与 IHD 受试者。任务特定的内部测试队列包含 365 例 CDS 受试者与 155 例 NICMS 受试者，外部验证队列包含 577 例 CDS 受试者与 339 例 NICMS 受试者。红色曲线代表内部测试集，蓝色曲线代表外部验证集。（i）诊断模型预测结果与参考标签在 942 例受试者中的混淆矩阵，包含留出内部 CDS 测试集的 365 例与外部验证队列的 577 例。颜色梯度表示各类疾病预测分布的比例。"
+  },
+  {
+   "id": "S2.3.2-heading",
+   "kind": "heading",
+   "section": "S2.3.2",
+   "en": "2.3.2 Evaluation of NICMS",
+   "zh": "2.3.2 NICMS 评估",
+   "level": 4
+  },
+  {
+   "id": "S2.3.2.p1",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "The NICMS model used dual-view cine sequences (SAX and 4CH) together with SAX LGE, thereby integrating structural, functional, and tissue-characterization information. On the internal test set ($n=155$), the model achieved a class-weighted mean AUC of 0.965 (95% CI: 0.944–0.998) and an F 1 -score of 0.834 (95% CI: 0.779–0.890). Standalone NICMS AUCs were calculated using one-versus-rest analysis within the NICM cohort, with the remaining NICM subtypes serving as negative cases. Within the NICM-labeled internal test cohort, the AUC/F 1 -score was 0.975/0.899 for HCM, 0.971/0.800 for DCM, and 0.938/0.857 for myocarditis; the corresponding 95% CIs for AUCs are reported in Supplementary Table S12.",
+   "zh": "NICMS 模型联合使用双切面电影序列（SAX 和 4CH）与 SAX LGE，从而整合了结构、功能与组织表征信息。在内部测试集（$n=155$）上，该模型取得了 0.965 的类别加权平均 AUC（95% CI：0.944–0.998）和 0.834 的 $F_1$ 分数（95% CI：0.779–0.890）。独立 NICMS 的 AUC 是在 NICM 队列内采用“一对多”分析计算的，其余 NICM 亚型作为阴性对照。在标注为 NICM 的内部测试队列中，HCM 的 AUC/$F_1$ 分数为 0.975/0.899，DCM 为 0.971/0.800，心肌炎为 0.938/0.857；对应的 AUC 95% CI 见补充表 S12。"
+  },
+  {
+   "id": "S2.3.2.p2",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "Sequence-level ablation experiments on the internal test set showed that cine, T2FS, and LGE imaging provided complementary information (Supplementary Table S13). Compared with the Base configuration, which used cine images from both the 4CH and SAX views, the use of T2FS slightly improved the AUC for myocarditis from 0.947 to 0.949. It also increased the overall accuracy from 0.813 to 0.826 and the frequency-weighted F 1 -score from 0.815 to 0.826. These results suggest that T2FS provides additional diagnostic value for myocarditis, likely because of its sensitivity to myocardial edema. The full configuration combining cine, T2FS, and LGE achieved the highest overall accuracy (0.839) and frequency-weighted F 1 -score (0.837). The Base+LGE configuration achieved the highest AUCs for HCM (0.975) and arrhythmogenic cardiomyopathy (ACM; 0.958), whereas the full configuration achieved the highest AUCs for DCM (0.975) and restrictive cardiomyopathy (RCM; 0.966). Given its primary clinical relevance to myocarditis assessment, T2FS was evaluated as an additional sequence in the internal ablation analysis, whereas the primary internal and external NICMS evaluations used the Base+LGE configuration for consistency across cohorts.",
+   "zh": "内部测试集上的序列级消融实验表明，电影序列、T2FS 和 LGE 成像提供了互补信息（补充表 S13）。与同时使用 4CH 和 SAX 切面电影图像的 Base 配置相比，加入 T2FS 使心肌炎的 AUC 从 0.947 略微提升至 0.949，同时还将总体准确率从 0.813 提高至 0.826，频率加权 $F_1$ 分数从 0.815 提高至 0.826。这些结果表明，T2FS 为心肌炎提供了额外的诊断价值，这可能归因于其对心肌水肿的敏感性。融合电影序列、T2FS 和 LGE 的完整配置取得了最高的总体准确率（0.839）和频率加权 $F_1$ 分数（0.837）。Base+LGE 配置在 HCM（0.975）和致心律失常性心肌病（ACM；0.958）上取得了最高的 AUC，而完整配置在 DCM（0.975）和限制型心肌病（RCM；0.966）上取得了最高的 AUC。鉴于 T2FS 主要与心肌炎评估具有临床相关性，我们在内部消融分析中将其作为附加序列进行评估；而为了保证各队列之间的一致性，主要的内部和外部 NICMS 评估均采用 Base+LGE 配置。"
+  },
+  {
+   "id": "S2.3.2.p3",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "External validation in the multicenter NICMS cohort (n=339; 95 HCM, 175 DCM, 15 RCM, 12 ACM, and 42 myocarditis) confirmed the stability of the conditional subtype discrimination, with AUC values of at least 0.826 for all five NICM categories. Detailed results are presented in Fig. [2](#S2.F2)(d–h) and the lower section of Supplementary Table S8.",
+   "zh": "在多中心外部 NICMS 队列（$n=339$；95 例 HCM、175 例 DCM、15 例 RCM、12 例 ACM 和 42 例心肌炎）中的外部验证证实了条件亚型鉴别的稳定性，全部五种 NICM 类别的 AUC 均不低于 0.826。详细结果见 [图 2](#S2.F2)(d–h) 和补充表 S8 的下半部分。"
+  },
+  {
+   "id": "S2.3.2.p4",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "We also evaluated the complete two-stage cascade in 942 all-comer subjects, including 365 internal-test and 577 external subjects. For each NICM subtype, subjects with NH, IHD, or other NICM subtypes served as reference-negative cases. Subjects not classified as NICM at Stage 1 received no subtype prediction. The cascade-level AUCs were 0.941 for HCM, 0.820 for DCM, 0.857 for myocarditis, 0.899 for RCM, and 0.811 for ACM. The confusion matrix for the complete two-stage cascade is shown in Fig. [2](#S2.F2)(i).",
+   "zh": "我们还在 942 例连续入组的全人群（all-comer）受试者（包括 365 例内部测试受试者和 577 例外部受试者）中评估了完整的两阶段级联流程。对于每一种 NICM 亚型，患有 NH、IHD 或其他 NICM 亚型的受试者均作为参考阴性病例。在第一阶段未被归类为 NICM 的受试者不进行亚型预测。级联层面的 AUC 分别为：HCM 0.941、DCM 0.820、心肌炎 0.857、RCM 0.899 和 ACM 0.811。完整两阶段级联的混淆矩阵见 [图 2](#S2.F2)(i)。"
+  },
+  {
+   "id": "S2.3.2.p5",
+   "kind": "paragraph",
+   "section": "S2.3.2",
+   "en": "For NICMS validation on ACDC dataset [29](#bib.r29), the 60-subject NICM subset (30 HCM and 30 DCM) was evaluated using SAX cine only. The frequency-weighted AUC was 0.969 (95% CI: 0.934–0.994), and the frequency-weighted F 1 -score was 0.854 (95% CI: 0.757–0.925). Because ACDC does not contain myocarditis, RCM, or ACM categories, these subclasses were not evaluated in this public-dataset experiment (Supplementary Table S11).",
+   "zh": "在 ACDC 数据集 [29](#bib.r29) 上进行 NICMS 验证时，我们仅使用 SAX 电影序列对 60 例 NICM 子集（30 例 HCM 和 30 例 DCM）进行了评估。频率加权 AUC 为 0.969（95% CI：0.934–0.994），频率加权 $F_1$ 分数为 0.854（95% CI：0.757–0.925）。由于 ACDC 不包含心肌炎、RCM 或 ACM 类别，因此在该公开数据集实验中未对这些亚类进行评估（补充表 S11）。"
+  },
+  {
+   "id": "S2.3.3-heading",
+   "kind": "heading",
+   "section": "S2.3.3",
+   "en": "2.3.3 Comparison of CVD diagnostic models",
+   "zh": "2.3.3 CVD 诊断模型对比",
+   "level": 4
+  },
+  {
+   "id": "S2.3.3.p1",
+   "kind": "paragraph",
+   "section": "S2.3.3",
+   "en": "To assess relative performance, we compared the diagnostic expert with a CMR-specific foundation model and representative CMR-diagnosis architectures: CMR-FM [27](#bib.r27), a CMR-oriented Video Swin Transformer (VST) [2](#bib.r2), Vision Transformer (ViT) [30](#bib.r30), and ResNet [31](#bib.r31). The proposed model achieved the highest frequency-weighted F 1 -score and overall accuracy for both CDS and NICMS in the reported internal and external comparisons (Supplementary Table S8). Individual comparators performed better in several class-specific analyses, and performance decreased on external data for some categories. Supplementary Tables S12, S14, and S15 report AUC, sensitivity, and specificity.",
+   "zh": "为评估相对性能，我们将诊断专家模型与 CMR 专用基础模型及代表性 CMR 诊断架构进行了比较，包括 CMR-FM [27](#bib.r27)、面向 CMR 的 Video Swin Transformer（VST）[2](#bib.r2)、Vision Transformer（ViT）[30](#bib.r30) 和 ResNet [31](#bib.r31)。在所报告的内部和外部对比中，所提出的模型在 CDS 和 NICMS 两项任务上均取得了最高的频率加权 $F_1$ 分数和总体准确率（补充表 S8）。个别对比模型在若干分类别分析中表现更优，且部分类别在外部数据上出现了性能下降。AUC、灵敏度和特异度详见补充表 S12、S14 和 S15。"
+  },
+  {
+   "id": "S2.F3",
+   "kind": "figure",
+   "section": "S2.3.3",
+   "en": "Figure 3: Cardiac measurement agreement and imaging-feature assessment. (a) Bland–Altman plots compare agent-derived and clinical-report measurements of left ventricular end-diastolic volume (LVEDV), end-systolic volume (LVESV), ejection fraction (LVEF), stroke volume (SV), mass (LVM), and end-diastolic diameter (LVEDD). (b) Bullseye plots show clinical-report and agent-derived left ventricular myocardial wall thickness across the American Heart Association 17-segment model in the internal measurement cohort. (c) Image-level accuracy of the agent and five comparator models (Qwen3-VL-8B [32](#bib.r32), Hulu-Med-7B [33](#bib.r33), Qwen2.5-VL-7B [34](#bib.r34), InternVL3-8B [35](#bib.r35), and Lingshu-7B [36](#bib.r36)) across nine imaging features, with the corresponding reference-label distributions. LVS, left ventricular size; LVW, left ventricular wall; LVWM, left ventricular wall motion; LVSF, left ventricular systolic function; LVDF, left ventricular diastolic function; PE, pericardial effusion; MV, mitral valve; TV, tricuspid valve. Rest MPI, resting myocardial perfusion imaging.",
+   "zh": "图 3：心脏定量测量一致性与影像特征评估。（a）Bland–Altman 图比较智能体推算与临床报告中左心室舒张末期容积（LVEDV）、收缩末期容积（LVESV）、射血分数（LVEF）、每搏输出量（SV）、左心室心肌质量（LVM）及舒张末期内径（LVEDD）的测量结果。（b）牛眼图展示内部测量队列中按美国心脏协会（AHA）17 节段模型划分的临床报告与智能体推算左心室心肌壁厚度。（c）本智能体与五个对比模型（Qwen3-VL-8B [32](#bib.r32)、Hulu-Med-7B [33](#bib.r33)、Qwen2.5-VL-7B [34](#bib.r34)、InternVL3-8B [35](#bib.r35) 与 Lingshu-7B [36](#bib.r36)）在九项影像特征上的图像级准确率及相应参考标签分布。LVS，左心室大小；LVW，左心室壁；LVWM，左心室室壁运动；LVSF，左心室收缩功能；LVDF，左心室舒张功能；PE，心包积液；MV，二尖瓣；TV，三尖瓣；Rest MPI，静息心肌灌注成像。"
+  },
+  {
+   "id": "S2.4-heading",
+   "kind": "heading",
+   "section": "S2.4",
+   "en": "2.4 Evaluation of cardiac structural and functional measurements",
+   "zh": "2.4 心脏结构与功能测量评估",
+   "level": 3
+  },
+  {
+   "id": "S2.4.p1",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "We assessed cardiac structure and function using segmentation-derived measurements from CMR cine sequences. The analysis used a single internal measurement-evaluation cohort of 1,780 cases, obtained after excluding 150 cases reserved for segmentation-annotation experiments and the 204 cases reserved for the report reader study from the 2,134-case internal dataset. For each parameter, the agent-derived value was compared with the corresponding clinical report. Mean absolute error (MAE) and root mean squared error (RMSE) were used as the primary measures of absolute error, while Pearson’s correlation coefficient ($r$), mean bias, and 95% limits of agreement were reported as complementary measures. The number of valid pairs varied across parameters according to the availability of matched report and prediction values. Bland–Altman plots were used to assess agreement and potential heteroskedasticity (Fig. [3](#S2.F3)(a)). Across the six core functional measurements, the MAE/RMSE values were 6.75/8.79 percentage points for left ventricular ejection fraction (LVEF), 14.27/18.55 mL for left ventricular end-diastolic volume (LVEDV), 12.17/16.74 mL for left ventricular end-systolic volume (LVESV), 12.94/17.41 mL for stroke volume (SV), 3.83/5.15 mm for left ventricular end-diastolic diameter (LVEDD), and 18.89/24.96 g for left ventricular mass (LVM). LVEDV and LVESV showed the highest Pearson correlation coefficients, with$r$values of approximately 0.975 and 0.980, respectively. The corresponding coefficients were 0.904 for LVEF, 0.808 for SV, and 0.931 for LVM. These results indicate low-to-moderate absolute errors for most measurements, with stronger agreement for ventricular volumes and LVM and comparatively lower correlation for SV. The results for additional parameters, including cardiac output (CO) and the maximum transverse diameters of the left and right atria (LAT4CHD and RAT4CHD) measured from the 4CH view, are presented in Supplementary Fig. S4 (a). Left ventricular myocardial wall thickness was evaluated using the American Heart Association (AHA) 17-segment model (Fig. [3](#S2.F3)(b)). Segment-wise MAE ranged from 1.48 to 2.21 mm, with a mean of 1.75 mm. Segment-wise RMSE ranged from 2.02 to 2.84 mm, with a mean of 2.39 mm.",
+   "zh": "我们利用源自 CMR 电影序列分割的测量结果评估了心脏结构与功能。该分析采用单一的内部测量评估队列，共纳入 1,780 例病例，即从 2,134 例内部数据集中排除预留用于分割标注实验的 150 例和预留用于报告阅片研究的 204 例后所得。对于每项参数，均将智能体衍生的测量值与对应的临床报告进行对比。平均绝对误差（MAE）和均方根误差（RMSE）用作绝对误差的主要度量指标，同时报告 Pearson 相关系数（$r$）、平均偏倚和 95% 一致性界限作为补充指标。各参数的有效配对数因报告值与预测值的匹配可用性而异。采用 Bland–Altman 图评估一致性及潜在异方差性（[图 3](#S2.F3)(a)）。在六项核心功能测量指标中，MAE/RMSE 分别为：左室射血分数（LVEF）6.75/8.79 个百分点，左室舒张末期容积（LVEDV）14.27/18.55 mL，左室收缩末期容积（LVESV）12.17/16.74 mL，每搏输出量（SV）12.94/17.41 mL，左室舒张末期内径（LVEDD）3.83/5.15 mm，以及左室心肌质量（LVM）18.89/24.96 g。LVEDV 和 LVESV 表现出最高的 Pearson 相关系数，$r$ 值分别约为 0.975 和 0.980；LVEF、SV 和 LVM 对应的相关系数分别为 0.904、0.808 和 0.931。这些结果表明，大多数测量指标的绝对误差处于低至中等水平，其中左室容积与 LVM 的一致性更强，而 SV 的相关性相对较低。其他参数的结果——包括心输出量（CO）以及在 4CH 切面上测量的左、右心房最大横径（LAT4CHD 和 RAT4CHD）——见补充图 S4(a)。左室心肌壁厚度采用美国心脏协会（AHA）17 节段模型进行评估（[图 3](#S2.F3)(b)）。分节段 MAE 范围为 1.48–2.21 mm，均值为 1.75 mm；分节段 RMSE 范围为 2.02–2.84 mm，均值为 2.39 mm。"
+  },
+  {
+   "id": "S2.4.p2",
+   "kind": "paragraph",
+   "section": "S2.4",
+   "en": "We also compared segment-wise wall thickness in the NH and HCM subsets (Supplementary Fig. S4 (b)). Notably, the greatest wall thickening in the HCM subset was observed in the basal interventricular septum, which is a typical site of hypertrophy in HCM. This finding supports the anatomical plausibility and clinical relevance of the agent-derived measurements in pathological cases.",
+   "zh": "我们还比较了 NH 和 HCM 亚组中的分节段室壁厚度（补充图 S4(b)）。值得注意的是，HCM 亚组中最显著的室壁增厚出现在室间隔基底段，这正是 HCM 肥厚的典型好发部位。这一发现支持了智能体衍生测量值在病理病例中的解剖合理性与临床相关性。"
+  },
+  {
+   "id": "S2.T2",
+   "kind": "table",
+   "section": "S2.4",
+   "en": "Table 2: Association between agent-derived classification and physician-adjudicated outcomes. Values were calculated in the progression-only follow-up cohort (N =195), with physician-adjudicated deterioration considered the positive reference outcome. Non-deterioration comprised stable or improved outcomes. Det., deterioration; non-det., non-deterioration; CI, confidence interval; TP, true positive; FN, false negative; FP, false positive; TN, true negative; PPV, positive predictive value; NPV, negative predictive value.",
+   "zh": "表 2：智能体推算分类与医师裁定结局之间的关联。各项指标在仅含进展评估的随访队列（N = 195）中计算，以医师裁定的病情恶化作为阳性参考结局。非恶化包括稳定或好转结局。Det.，恶化；non-det.，非恶化；CI，置信区间；TP，真阳性；FN，假阴性；FP，假阳性；TN，真阴性；PPV，阳性预测值；NPV，阴性预测值。"
+  },
+  {
+   "id": "S2.5-heading",
+   "kind": "heading",
+   "section": "S2.5",
+   "en": "2.5 Longitudinal follow-up and agent performance",
+   "zh": "2.5 纵向随访与智能体性能",
+   "level": 3
+  },
+  {
+   "id": "S2.5.p1",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "Of the 2,134 patients in the internal cohort, 196 had a repeat CMR examination. One patient with an examination interval of 14 days was excluded because the interval did not exceed the required minimum of 21 days. Consequently, 195 patients were included in the final longitudinal analysis. The median interval between the index and follow-up examinations was 225 days (interquartile range (IQR), 130–440 days; range, 25–2,807 days).",
+   "zh": "在内部队列的 2,134 例患者中，有 196 例接受了复查 CMR 检查。其中 1 例患者的两次检查间隔为 14 天，因未超过规定的最短 21 天间隔而被排除。因此，最终有 195 例患者纳入纵向分析。首次检查与随访检查之间的中位间隔为 225 天（四分位距（IQR）：130–440 天；范围：25–2,807 天）。"
+  },
+  {
+   "id": "S2.5.p2",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "The physician-adjudicated reference outcome incorporated serial CMR findings and available clinical information. Deterioration was identified in 28 patients (14.4%), whereas 167 patients (85.6%) were classified as stable or improved.",
+   "zh": "经医师裁定的参考结局综合了连续 CMR 影像所见及可用临床信息。共 28 例患者（14.4%）被判定为病情恶化，而 167 例患者（85.6%）被归类为稳定或好转。"
+  },
+  {
+   "id": "S2.5.p3",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "Through automated retrieval and comparison of historical CMR reports, the agent classified 68 patients as positive and 127 as negative for deterioration. Physician-adjudicated deterioration occurred in 24 of 68 agent-positive patients (35.3%) and in 4 of 127 agent-negative patients (3.1%). Accordingly, the agent yielded 24 true-positive, 4 false-negative, 44 false-positive, and 123 true-negative classifications. Sensitivity was 85.7% (95% CI, 68.5%–94.3%), specificity was 73.7% (95% CI, 66.5%–79.7%), positive predictive value (PPV) was 35.3% (95% CI, 25.0%–47.2%), negative predictive value (NPV) was 96.9% (95% CI, 92.2%–98.8%), and balanced accuracy was 79.7%. Results are shown in Table [2](#S2.T2).",
+   "zh": "通过自动检索与对比历史 CMR 报告，智能体将 68 例患者判定为恶化阳性，127 例判定为恶化阴性。在 68 例智能体判定为阳性的患者中，有 24 例（35.3%）经医师裁定为恶化；在 127 例智能体判定为阴性的患者中，仅有 4 例（3.1%）经医师裁定为恶化。据此，智能体共产生 24 例真阳性、4 例假阴性、44 例假阳性和 123 例真阴性分类。灵敏度为 85.7%（95% CI：68.5%–94.3%），特异度为 73.7%（95% CI：66.5%–79.7%），阳性预测值（PPV）为 35.3%（95% CI：25.0%–47.2%），阴性预测值（NPV）为 96.9%（95% CI：92.2%–98.8%），平衡准确率为 79.7%。结果详见 [表 2](#S2.T2)。"
+  },
+  {
+   "id": "S2.5.p4",
+   "kind": "paragraph",
+   "section": "S2.5",
+   "en": "Notably, the agent identified 24 of the 28 physician-adjudicated deterioration cases, while 123 of the 127 agent-negative cases were adjudicated as non-deterioration. The low deterioration rate among agent-negative patients and the high NPV highlight the agent’s principal advantage in identifying patients with a low observed likelihood of deterioration and minimizing missed deterioration cases. This performance profile supports its potential use for automated longitudinal screening and prioritization of cases for physician review.",
+   "zh": "值得注意的是，智能体识别出了 28 例经医师裁定恶化病例中的 24 例，同时 127 例智能体判定阴性病例中有 123 例经裁定为非恶化。智能体阴性患者中极低的恶化率以及高 NPV 凸显了该智能体在识别低观察恶化风险患者、最大限度减少恶化病例漏诊方面的核心优势。这一性能特征支持其用于自动化纵向筛查及医师复核病例的优先级排序的潜在价值。"
+  },
+  {
+   "id": "S2.6-heading",
+   "kind": "heading",
+   "section": "S2.6",
+   "en": "2.6 Evaluation of the BAAI Cardiac Agent LMM",
+   "zh": "2.6 BAAI Cardiac Agent 多模态大模型评估",
+   "level": 3
+  },
+  {
+   "id": "S2.6.p1",
+   "kind": "paragraph",
+   "section": "S2.6",
+   "en": "The held-out multimodal benchmark comprised 3,290 examples, including 1,610 tool-use requests and 1,680 VQA examples. The agent successfully generated the reference expert module selection and input parameters for all 1,610 tool-use requests, yielding an expert module invocation accuracy of 100%. All 1,680 VQA responses were generated without expert module invocation.",
+   "zh": "留出多模态基准测试集包含 3,290 条样本，其中包括 1,610 条工具调用请求和 1,680 条 VQA 样本。对于全部 1,610 条工具调用请求，智能体均成功生成了参考专家模块选择与输入参数，专家模块调用准确率达到 100%。全部 1,680 条 VQA 回答均在未调用专家模块的情况下生成。"
+  },
+  {
+   "id": "S2.6.p2",
+   "kind": "paragraph",
+   "section": "S2.6",
+   "en": "Figure [3](#S2.F3)(c) shows image-level accuracy for nine features for the agent, Qwen3-VL-8B [32](#bib.r32), Hulu-Med-7B [33](#bib.r33), Qwen2.5-VL-7B [34](#bib.r34), InternVL3-8B [35](#bib.r35), and Lingshu-7B [36](#bib.r36). Supplementary Table S16 gives results for all 14 features against 20 comparator models. The analysis included 206 short-axis cine files, 205 four-chamber cine files, and 189 resting perfusion files. The agent achieved accuracies of 0.830 for left ventricular size, 0.626 for left ventricular wall assessment, 0.757 for left ventricular wall motion, 0.694 for left ventricular systolic function, and 0.777 for left ventricular diastolic function. Accuracy across the five right ventricular features ranged from 0.961 to 0.981. The agent achieved accuracies of 0.728 for pericardial effusion, 0.630 for resting myocardial perfusion, 0.727 for mitral valve assessment, and 0.751 for tricuspid valve assessment. Sensitivity for mitral and tricuspid valve abnormalities was 43.9% and 28.0%, respectively. For tricuspid valve assessment (25 positive images among 205), the agent achieved a specificity of 81.7%, whereas Qwen3-VL-8B [32](#bib.r32), Qwen2.5-VL-7B[34](#bib.r34), and InternVL3-8B [35](#bib.r35) classified all images as normal (87.8% accuracy and 0% sensitivity). For imaging-findings generation, the agent achieved BERTScore [37](#bib.r37) precision, recall, and F 1 scores of 0.9002, 0.9005, and 0.9002, respectively, across 210 examples.",
+   "zh": "[图 3](#S2.F3)(c) 展示了该智能体与 Qwen3-VL-8B [32](#bib.r32)、Hulu-Med-7B [33](#bib.r33)、Qwen2.5-VL-7B [34](#bib.r34)、InternVL3-8B [35](#bib.r35) 和 Lingshu-7B [36](#bib.r36) 在九项特征上的图像级准确率。补充表 S16 给出了针对全部 14 项特征与 20 个对比模型的结果。该分析涵盖 206 个短轴电影序列文件、205 个四腔心电影序列文件和 189 个静息灌注文件。智能体在左心室大小、左心室壁评估、左心室壁运动、左心室收缩功能和左心室舒张功能上分别取得了 0.830、0.626、0.757、0.694 和 0.777 的准确率。在五项右心室特征上，准确率范围为 0.961 至 0.981。智能体在心包积液、静息心肌灌注、二尖瓣评估和三尖瓣评估上分别取得了 0.728、0.630、0.727 和 0.751 的准确率。二尖瓣和三尖瓣异常的灵敏度分别为 43.9% 和 28.0%。在三尖瓣评估中（205 张图像中有 25 张阳性图像），智能体达到了 81.7% 的特异度，而 Qwen3-VL-8B [32](#bib.r32)、Qwen2.5-VL-7B [34](#bib.r34) 和 InternVL3-8B [35](#bib.r35) 将所有图像均判为正常（准确率为 87.8%，灵敏度为 0%）。在影像所见生成任务中，智能体在 210 条样本上取得了 0.9002 的 BERTScore [37](#bib.r37) 精确率、0.9005 的召回率和 0.9002 的 $F_1$ 分数。"
+  },
+  {
+   "id": "S2.7-heading",
+   "kind": "heading",
+   "section": "S2.7",
+   "en": "2.7 Radiologist evaluation of CMR reports",
+   "zh": "2.7 放射科医师对 CMR 报告的评估",
+   "level": 3
+  },
+  {
+   "id": "S2.7.p1",
+   "kind": "paragraph",
+   "section": "S2.7",
+   "en": "In our study, we included 204 of 210 patients from the internal cohort for the reader study of complete CMR reports, having excluded six patients whose examinations lacked key CMR sequences necessary for cardiac functional measurements. The reader study comprised a paired comparison of a fixed expert pipeline and an adaptive agent (Fig. [4](#S2.F4)(a–d)) and a separate comparison of five models (Fig. [4](#S2.F4)(e,f)). Six radiologists participated in both comparisons, comprising two junior radiologists with less than 5 years of experience, two mid-career radiologists with 5–10 years of experience, and two senior radiologists with more than 10 years of experience. Both workflows used guideline-based retrieval and verification. Unlike the fixed expert pipeline, which ran applicable expert models in a predefined sequence, the adaptive agent selected targeted image reviews based on case-specific evidence gaps. The paired comparison included ratings for all 204 examinations at each experience level. Senior, mid-career, and junior readers preferred the adaptive agent in 52.5%, 65.7%, and 74.0% of examinations, respectively. Conversely, they preferred the fixed expert pipeline in 9.3%, 13.2%, and 7.4% of examinations, and rated the reports equally in 38.2%, 21.1%, and 18.6%, respectively (Fig. [4](#S2.F4)(a)). The intraclass correlation coefficient (ICC) for overall report preference across the three reader experience groups was 0.763 (95% CI, 0.705–0.810). Clinical usability scores of 4 (indicating wording change) or 5 (indicating no edits needed) accounted for 23.0%, 42.6%, and 48.5% of ratings within the respective groups (Fig. [4](#S2.F4)(b)). The median estimated time to complete a full CMR report with the adaptive agent, including the waiting time for image loading, was 234, 193, and 177 s for senior, mid-career, and junior readers, respectively (Fig. [4](#S2.F4)(c)). The ICC for estimated report completion time across the three experience groups was 0.545 (95% CI, 0.488–0.594). When estimated completion times were stratified by clinical usability score, junior readers reported a median of 199 s for examinations requiring minor content edits ($n=104$) and 165.5 s for examinations requiring no edits ($n=28$; Fig. [4](#S2.F4)(d)). Mid-career and junior readers demonstrated a greater preference for the adaptive agent and reported shorter estimated completion times compared to senior readers.",
+   "zh": "在本研究中，我们从内部队列的 210 例患者中纳入 204 例进行完整 CMR 报告的阅片研究，排除了 6 例因检查缺少心脏功能测量所需关键 CMR 序列的患者。该阅片研究包含两部分：固定专家流程与自适应智能体的配对比较（[图 4](#S2.F4)(a–d)），以及一项独立的五模型比较（[图 4](#S2.F4)(e,f)）。六名放射科医师参与了两项比较，包括两名临床经验少于 5 年的初级放射科医师、两名经验为 5–10 年的中级放射科医师和两名经验超过 10 年的高级放射科医师。两种工作流均采用了基于指南的检索与核验。与按预定义顺序运行适用专家模型的固定专家流程不同，自适应智能体会依据具体病例的证据缺口选择针对性的影像复核。配对比较在每个年资组别均涵盖了全部 204 次检查的评分。高级、中级和初级阅片医师分别在 52.5%、65.7% 和 74.0% 的检查中更偏好自适应智能体；相反，他们分别在 9.3%、13.2% 和 7.4% 的检查中更偏好固定专家流程，并分别在 38.2%、21.1% 和 18.6% 的检查中将两份报告评为同等水平（[图 4](#S2.F4)(a)）。三个年资阅片组在总体报告偏好上的组内相关系数（ICC）为 0.763（95% CI：0.705–0.810）。临床可用性评分为 4 分（表示仅需措辞修改）或 5 分（表示无需修改）的比例在各组评分中分别占 23.0%、42.6% 和 48.5%（[图 4](#S2.F4)(b)）。使用自适应智能体完成一份完整 CMR 报告的中位预估时间（包括图像加载等待时间）在高级、中级和初级阅片医师中分别为 234、193 和 177 秒（[图 4](#S2.F4)(c)）。三个年资组在预估报告完成时间上的 ICC 为 0.545（95% CI：0.488–0.594）。按临床可用性评分对预估完成时间进行分层后，初级阅片医师报告需要少量内容修改的检查（$n=104$）的中位完成时间为 199 秒，而无需修改的检查（$n=28$）为 165.5 秒（[图 4](#S2.F4)(d)）。与高级阅片医师相比，中级和初级阅片医师对自适应智能体表现出更高的偏好度，且报告的预估完成时间更短。"
+  },
+  {
+   "id": "S2.7.p2",
+   "kind": "paragraph",
+   "section": "S2.7",
+   "en": "In the five-model comparison, the panel assessed reports generated by the BAAI Cardiac Agent, LLaVA-Med [38](#bib.r38), MedM-VL [39](#bib.r39), MMedAgent [18](#bib.r18), and Qwen3-VL-30B [32](#bib.r32). The agent configuration was consistent with that used in the paired reader study. The reports were presented in random order with the model identities concealed. Report quality was scored out of 100, with 70 points allocated for clinical diagnosis and imaging findings and 30 points for report completeness, structure, and adherence to reporting standards. Confidence scores reflected the increase in reader-reported confidence in preparing a CMR report after reviewing each model output (see the five-model scoring criteria in the Supplementary Information). The ICC for single-reader ratings was 0.84 (95% CI 0.80–0.87), estimated using a two-way random-effects model with absolute agreement. The BAAI Cardiac Agent achieved mean report quality scores of$88.61\\pm 4.23$,$89.63\\pm 2.82$, and$90.75\\pm 2.20$(mean$\\pm$standard deviation (SD)) for senior, mid-career, and junior readers, respectively, ranking first in all three groups (Fig. [4](#S2.F4)(e)). The corresponding confidence scores were 88.50, 91.50, and 95.00, also the highest among the five models (Fig. [4](#S2.F4)(f)).",
+   "zh": "在五模型对比中，评审小组评估了由 BAAI Cardiac Agent、LLaVA-Med [38](#bib.r38)、MedM-VL [39](#bib.r39)、MMedAgent [18](#bib.r18) 和 Qwen3-VL-30B [32](#bib.r32) 生成的报告。智能体配置与配对阅片研究中保持一致。报告以随机顺序呈现，并隐去了模型身份。报告质量满分为 100 分，其中 70 分用于评估临床诊断和影像所见，30 分用于评估报告完整性、结构以及对报告规范的遵循程度。信心评分反映了阅片医师在查看各模型输出后撰写 CMR 报告时自报信心的提升程度（见补充材料中的“五模型评分标准（five-model scoring criteria）”）。采用绝对一致性双向随机效应模型估计的单名阅片医师评分 ICC 为 0.84（95% CI：0.80–0.87）。BAAI Cardiac Agent 在高级、中级和初级阅片医师中的平均报告质量评分分别为 $88.61 \\pm 4.23$、$89.63 \\pm 2.82$ 和 $90.75 \\pm 2.20$（均值 $\\pm$ 标准差（SD）），在所有三组中均位列第一（[图 4](#S2.F4)(e)）。对应的信心评分分别为 88.50、91.50 和 95.00，同样在五种模型中排名最高（[图 4](#S2.F4)(f)）。"
+  },
+  {
+   "id": "S2.F4",
+   "kind": "figure",
+   "section": "S2.7",
+   "en": "Figure 4: Radiologist assessment of complete CMR reports. The same six radiologists participated in two evaluations: (a–d) a paired comparison of reports generated by the fixed expert pipeline and adaptive agent, encompassing 204 examinations at each reader experience level; and (e,f) a comparison of reports from five different models (the BAAI Cardiac Agent, LLaVA-Med [38](#bib.r38), MedM-VL [39](#bib.r39), MMedAgent [18](#bib.r18), and Qwen3-VL-30B [32](#bib.r32)). Both workflows used guideline-based retrieval and verification methods. The fixed expert pipeline executed applicable expert models in a preset sequence, while the adaptive agent selected focused reviews of available images to address case-specific evidence gaps. (a) Overall report preference. Percentages at the sides combine slight and strong preferences for each workflow. (b) Revisions needed for clinical use. The percentages on the right combine scores 4 (wording change) and 5 (no edits needed). (c) Estimated time to complete a full CMR report with the adaptive agent, including image-loading waiting time. (d) Median report completion time from (c) and the examination counts categorized by clinical usability score from (b) and reader experience. Dashes indicate groups with zero observations. (e) Report quality scores are presented as mean$\\pm$standard deviation on a 100-point scale, comprising 70 clinical and 30 technical points. (f) Confidence scores reflect the increase in confidence that radiologists reported in writing a CMR report after reviewing the output of each model.",
+   "zh": "图 4：放射科医师对完整 CMR 报告的评估结果。相同的六名放射科医师参与了两项评估：（a–d）固定专家流水线与自适应智能体生成报告的配对比较，每个年资层级各评估 204 例检查；以及（e,f）五种不同模型（BAAI Cardiac Agent、LLaVA-Med [38](#bib.r38)、MedM-VL [39](#bib.r39)、MMedAgent [18](#bib.r18) 与 Qwen3-VL-30B [32](#bib.r32)）生成报告的横向对比。两种工作流均采用了基于指南的检索与核验方法。固定专家流水线按预设顺序执行适用的专家模型，而自适应智能体则有针对性地选择复核可用影像以弥合病例特异性的证据缺口。（a）总体报告偏好。两侧百分比为每种工作流「轻微偏好」与「强烈偏好」之和。（b）临床使用所需修改程度。右侧百分比为 4 分（仅需措辞微调）与 5 分（无需修改）之和。（c）在自适应智能体辅助下完成一份完整 CMR 报告的估计耗时（含图像加载等待时间）。（d）来自（c）的中位报告完成时间以及按（b）中临床可用性评分与医师年资分组的检查例数；破折号表示该分组观测例数为零。（e）报告质量评分以均值$\\pm$标准差表示，总分 100 分（含 70 分临床分与 30 分技术分）。（f）信心评分反映放射科医师审阅各模型输出后，在撰写 CMR 报告时的信心提升程度。"
+  },
+  {
+   "id": "S3-heading",
+   "kind": "heading",
+   "section": "S3",
+   "en": "3 Discussion",
+   "zh": "3 讨论",
+   "level": 2
+  },
+  {
+   "id": "S3.p1",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In this multicenter study of 2,789 patients from four hospitals, the BAAI Cardiac Agent accurately selected expert modules and their input parameters for all 1,610 tool-use requests. The segmentation expert achieved the highest mean DSC across all four evaluated sequences in both internal and external cohorts, and disease screening yielded class-specific AUCs of 0.938–0.980 internally and 0.804–0.918 externally. In the paired radiologist study, adaptive reports were preferred over fixed-pipeline reports in 52.5–74.0% of examinations across reader experience groups. The agent also achieved the highest report quality and reader-reported confidence scores in the five-model comparison. Longitudinal analysis of 195 patients identified disease deterioration with a sensitivity of 85.7% and a specificity of 73.7%.",
+   "zh": "在这项纳入四家医院共 2,789 名患者的多中心研究中，BAAI Cardiac Agent 在全部 1,610 次工具调用请求中均准确选择了相应的专家模块及其输入参数。分割专家模型在内部队列和外部队列的所有四种评估序列上均取得了最高的平均 DSC，而疾病筛查在内部队列中取得了 0.938–0.980 的各类别 AUC，在外部队列中取得了 0.804–0.918 的各类别 AUC。在配对放射科医师评估研究中，不同年资阅片者组在 52.5–74.0% 的检查中更偏好自适应报告而非固定流水线报告。在五模型对比评估中，该智能体还获得了最高的报告质量评分和阅片者报告信心评分。对 195 名患者的纵向分析以 85.7% 的敏感度和 73.7% 的特异度识别出疾病恶化。"
+  },
+  {
+   "id": "S3.p2",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "These findings suggest that a CMR-specific agent architecture can connect sequence-specific expert analysis with structured diagnostic reasoning. Complementary studies have investigated report-based CMR reasoning and the integration of specialized models for chest radiograph interpretation [17](#bib.r17), [20](#bib.r20). Although automated CMR methods have advanced cardiac segmentation and quantitative measurement [40](#bib.r40), comprehensive CMR interpretation requires the selection and integration of anatomical, functional, and tissue-characterization evidence according to individual clinical findings. The sequence-constrained clinical task graph organizes this process through selective expert module invocation and deterministic execution. Adaptive evidence refinement further enables targeted image review when the initial findings are incomplete or inconsistent. Together with guideline verification and longitudinal comparison, these mechanisms support structured CMR reporting grounded in patient-specific imaging evidence.",
+   "zh": "这些发现表明，面向 CMR 的专用智能体架构能够将序列特异性的专家分析与结构化诊断推理有机衔接。此前已有互补性研究探讨了基于报告的 CMR 推理以及在胸部 X 线片判读中集成专用模型的方法 [17](#bib.r17), [20](#bib.r20)。尽管自动化 CMR 方法已在心脏分割和定量测量方面取得进展 [40](#bib.r40)，但全面的 CMR 判读仍需依据个体临床表现，有选择地整合解剖结构、心功能及组织特征证据。序列约束的临床任务图通过选择性专家模块调用和确定性执行来组织这一过程。自适应证据精炼机制进一步实现了在初始发现不完整或存在矛盾时的定向影像复核。结合指南验证与纵向对比，这些机制共同支持以患者特异性影像证据为基础的结构化 CMR 报告生成。"
+  },
+  {
+   "id": "S3.p3",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "The paired reader study provides evidence for the advantages of adaptive image review over a fixed expert workflow. Both workflows used guideline retrieval and verification, but the adaptive agent could select additional image reviews when evidence was missing or inconsistent. This adaptive mechanism allows the agent to identify case-specific evidence gaps, obtain additional imaging findings through targeted review, and incorporate them into the report after guideline verification. Radiologists across all three experience levels preferred adaptive reports more frequently than fixed-pipeline reports, with preference rates of 52.5%, 65.7%, and 74.0% among senior, mid-career, and junior readers, respectively. The consistent preference across experience levels highlights the clinical value of adaptive evidence refinement in CMR reporting. Across experience groups, 23.0–48.5% of usability ratings indicated that the reports required only wording changes or no edits. Median estimated agent-assisted report completion times were 234, 193, and 177 s for senior, mid-career, and junior readers, respectively. The longer estimated completion time among senior readers is consistent with a more comprehensive assessment of imaging findings and clinical considerations informed by their greater diagnostic experience.",
+   "zh": "配对阅片者研究为自适应影像复核相较于固定专家工作流的优势提供了证据。两种工作流均采用了指南检索与验证，但自适应智能体能够在证据缺失或不一致时选择额外的影像复核。这一自适应机制使智能体能够识别个体病例的证据缺口，通过定向复核获取额外的影像学发现，并在通过指南验证后将其纳入报告。全部三个年资水平的放射科医师偏好自适应报告的频率均高于固定流水线报告，其中高年资、中年资和低年资阅片者的偏好率分别为 52.5%、65.7% 和 74.0%。不同年资水平间一致的偏好凸显了自适应证据精炼在 CMR 报告生成中的临床价值。在各年资组中，有 23.0–48.5% 的可用性评分表明报告仅需措辞微调或无需修改。高年资、中年资和低年资阅片者在智能体辅助下完成报告的中位估计耗时分别为 234 s、193 s 和 177 s。高年资阅片者的估计完成时间更长，这与其凭借更丰富的诊断经验对影像发现及临床考量进行更全面评估的特点相符。"
+  },
+  {
+   "id": "S3.p4",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In the five-model comparison, the agent received the highest report quality and confidence scores at all three experience levels. This comparison complements the paired study by assessing clinical content and reporting quality against other multimodal models. The integration of expert-derived measurements, targeted image review, and guideline verification provides a comprehensive evidence base for CMR reporting, supporting greater reader confidence across experience groups.",
+   "zh": "在五模型对比中，该智能体在全部三个年资水平组中均获得了最高的报告质量评分和信心评分。该对比通过在临床内容和报告质量方面与其他多模态模型进行比较，对配对研究形成了补充。专家派生的定量测量、定向影像复核与指南验证的整合为 CMR 报告生成提供了全面的证据基础，从而提升了各年资组阅片者的信心。"
+  },
+  {
+   "id": "S3.p5",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "The segmentation expert achieved the highest mean DSC across all four evaluated sequences. For diagnosis, the proposed expert achieved the highest overall accuracy and frequency-weighted F 1 -score in the reported comparisons. Several distance-based metrics and class-specific endpoints favored comparator models.",
+   "zh": "分割专家模型在全部四种评估序列上均取得了最高的平均 DSC。在诊断任务中，所提出的专家模型在所报告的各项对比中取得了最高的总体准确率和频率加权 $F_1$ 分数。若干基于距离的指标以及部分类别特异性终点则更有利于对比模型。"
+  },
+  {
+   "id": "S3.p6",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "External evaluation was performed using data from three hospitals located in central, southwestern, and northwestern China, including CMR examinations acquired with GE, Philips, and Siemens systems. Performance was additionally evaluated across sex and age groups, and the ACDC [29](#bib.r29) dataset provided an independent public benchmark acquired at a European clinical site. These evaluations characterize the generalizability of the expert models across institutions, scanner vendors, and demographic subgroups. Differences between internal and external performance were more apparent for IHD, NICM, ACM, and myocarditis, potentially reflecting variations in acquisition protocols, scanner distributions, and diagnostic case mix. Performance was generally comparable between male and female subjects and across several commonly represented age-disease groups, while greater variability was observed for sparsely-sampled subgroups, including RCM, ACM, younger patients with IHD, and older patients with myocarditis.",
+   "zh": "外部评估使用了来自中国中部、西南部和西北部三家医院的数据，涵盖了采用 GE、Philips 和 Siemens 设备采集的 CMR 检查。研究还按性别和年龄分组评估了模型性能，并利用在欧洲临床中心采集的公开数据集 ACDC [29](#bib.r29) 作为独立基准。这些评估系统刻画了专家模型跨医疗机构、扫描仪厂商及人口学亚组的泛化能力。内部与外部性能的差异在 IHD、NICM、ACM 和心肌炎上更为明显，这可能反映了采集方案、扫描仪分布以及诊断病例构成的差异。模型性能在男性和女性受试者之间以及若干常见年龄-疾病亚组中总体相当，而在样本量稀疏的亚组（包括 RCM、ACM、年轻 IHD 患者以及老年心肌炎患者）中观察到了更大的波动性。"
+  },
+  {
+   "id": "S3.p7",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Measurement performance was evaluated primarily with MAE and RMSE, with correlation and Bland–Altman statistics as complementary measures. The Pearson r values were 0.975 for LVEDV, 0.980 for LVESV, 0.904 for LVEF, 0.808 for SV, and 0.931 for LVM. Segment-wise wall-thickness MAE ranged from 1.48 to 2.21 mm.",
+   "zh": "定量测量性能主要采用 MAE 和 RMSE 进行评估，并以相关系数和 Bland–Altman 统计量作为补充指标。LVEDV、LVESV、LVEF、SV 和 LVM 的 Pearson $r$ 值分别为 0.975、0.980、0.904、0.808 和 0.931。各心肌节段室壁厚度的 MAE 介于 1.48 至 2.21 mm 之间。"
+  },
+  {
+   "id": "S3.p8",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "Evidence-grounded agents have also been explored for longitudinal imaging-based decision support in ophthalmology [21](#bib.r21). Longitudinal analysis extends the reporting workflow to comparisons between examinations, with a sensitivity of 85.7% and a specificity of 73.7% for identifying disease deterioration. By highlighting potential changes in cardiac structure and function, the agent can support follow-up assessment and radiologist review.",
+   "zh": "基于证据的智能体此前也已在眼科纵向影像辅助决策中得到探索 [21](#bib.r21)。纵向分析将报告生成工作流拓展至跨检查对比，识别疾病恶化的敏感度为 85.7%，特异度为 73.7%。通过突出提示心脏结构与功能的潜在变化，该智能体能够支持随访评估与放射科医师复核。"
+  },
+  {
+   "id": "S3.p9",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "This study has several limitations that warrant further investigation. First, although the included CVD categories cover a broad range of common clinical presentations, the sample sizes of several rare and diagnostically challenging subtypes, particularly ACM and RCM, remain limited because of their relatively low prevalence. Further expansion of these cohorts through multicenter collaboration and longitudinal data collection will be important for more comprehensive evaluation across the full spectrum of cardiovascular disease. Second, the private cohorts were retrospective, comprised predominantly East Asian patients, and were acquired mainly at 3.0 T. Although external validation and the ACDC [29](#bib.r29) experiment extended the evaluation across different cohorts and acquisition settings, broader prospective validation across diverse populations, scanner vendors, field strengths, imaging protocols, and clinical workflows will be needed to further assess the robustness and generalizability of the framework. In addition, automated uncertainty estimation and formal out-of-distribution detection remain important directions for improving reliability under unexpected acquisition conditions. Third, the diagnostic reference labels were based on a multidisciplinary clinical assessment, which may incorporate CMR and other clinical findings. Prospective studies could use predefined reference standards and independent adjudication to evaluate diagnostic performance. Fourth, the current framework focuses primarily on CMR and does not yet integrate other clinically relevant information, including electrocardiographic, laboratory, echocardiographic, or coronary computed tomography angiography (CCTA) data. Because cardiovascular diagnosis often relies on complementary information from multiple modalities, future work will extend the current CMR-centered framework toward multimodal clinical integration. Finally, prospective clinical studies are necessary to evaluate the impact of the system on reporting efficiency, diagnostic decisions, and downstream clinical workflows.",
+   "zh": "本研究存在若干局限性，值得进一步探讨。首先，尽管所纳入的 CVD 类别涵盖了广泛的常见临床表现，但由于患病率相对较低，若干罕见且诊断难度大的亚型（尤其是 ACM 和 RCM）的样本量仍然有限。通过多中心协作与纵向数据收集进一步扩充这些队列，对于在完整心血管疾病谱上开展更全面的评估至关重要。其次，私有队列均为回顾性数据，以东亚患者为主，且主要在 3.0 T 场强下采集。尽管外部验证和 ACDC [29](#bib.r29) 实验将评估范围扩展至不同队列和采集条件，但仍需在更多样化的人群、扫描仪厂商、场强、成像协议和临床工作流中开展更广泛的前瞻性验证，以进一步评估该框架的稳健性与泛化能力。此外，自动化不确定性估计以及形式化的分布外检测仍是提升系统在非预期采集条件下可靠性的重要方向。第三，诊断参考标签基于多学科临床评估，其中可能纳入了 CMR 及其他临床发现。未来的前瞻性研究可采用预先定义的参考标准和独立裁定机制来评估诊断性能。第四，当前框架主要聚焦于 CMR，尚未整合其他具有临床意义的信息，包括心电图、实验室检查、超声心动图或冠状动脉 CT 血管成像（CCTA）数据。由于心血管疾病诊断往往依赖多模态互补信息，未来工作将把当前以 CMR 为中心的框架拓展至多模态临床融合。最后，有必要开展前瞻性临床研究，以评估该系统对报告生成效率、临床诊断决策及下游临床工作流的实际影响。"
+  },
+  {
+   "id": "S3.p10",
+   "kind": "paragraph",
+   "section": "S3",
+   "en": "In summary, the BAAI Cardiac Agent integrates multi-sequence CMR analysis, quantitative assessment, hierarchical disease classification, and adaptive image review into a unified reporting workflow. Multicenter evaluation and radiologist assessment demonstrate its potential to support comprehensive CMR interpretation and structured clinical reporting.",
+   "zh": "综上所述，BAAI Cardiac Agent 将多序列 CMR 分析、定量评估、分层疾病分类与自适应影像复核整合于统一的报告生成工作流之中。多中心验证与放射科医师评估充分证明了其在支持全面 CMR 判读和结构化临床报告生成方面的潜力。"
+  },
+  {
+   "id": "S4-heading",
+   "kind": "heading",
+   "section": "S4",
+   "en": "4 Methods",
+   "zh": "4 方法",
+   "level": 2
+  },
+  {
+   "id": "S4.1-heading",
+   "kind": "heading",
+   "section": "S4.1",
+   "en": "4.1 Ethics approval and data acquisition",
+   "zh": "4.1 伦理审批与数据采集",
+   "level": 3
+  },
+  {
+   "id": "S4.1.p1",
+   "kind": "paragraph",
+   "section": "S4.1",
+   "en": "The study was approved by the institutional review boards (IRBs) of all four participating hospitals: Beijing Anzhen Hospital, Capital Medical University (2025216x); the First Affiliated Hospital of Henan Medical University (2019164); Beijing Anzhen Nanchong Hospital of Capital Medical University & Nanchong Central Hospital (KS20220585); and Baotou Central Hospital, Baotou, Inner Mongolia (KYLL2025016). All data were de-identified prior to model development. Owing to the retrospective nature of this study, the requirement for individual informed consent was waived by the IRBs. Details of CMR acquisition for all patients are provided in the CMR acquisition section of the Supplementary Information.",
+   "zh": "本研究已获全部四家参与医院机构审查委员会（IRB）批准：首都医科大学附属北京安贞医院（2025216x）、河南医科大学第一附属医院（2019164）、首都医科大学附属北京安贞医院南充医院/南充市中心医院（KS20220585）以及内蒙古包头市中心医院（KYLL2025016）。所有数据在模型开发前均已去标识化处理。鉴于本研究的回顾性性质，各 IRB 均豁免了受试者个人知情同意书的签署要求。所有患者的 CMR 采集细节详见补充材料中的“CMR 采集”部分。"
+  },
+  {
+   "id": "S4.2-heading",
+   "kind": "heading",
+   "section": "S4.2",
+   "en": "4.2 Diagnostic reference standards and CMR annotation",
+   "zh": "4.2 诊断参考标准与 CMR 标注",
+   "level": 3
+  },
+  {
+   "id": "S4.2.p1",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "Diagnostic labels were derived from the principal discharge diagnosis and reviewed by an independent five-member multidisciplinary expert panel using the complete clinical records, including CMR and other clinical findings. Cases with diagnostic uncertainty or discordant findings were discussed until consensus was reached. Each patient was assigned one primary diagnostic label. Details of the reference-standard construction and acquisition protocols are provided in the Diagnostic label construction and CMR acquisition sections of the Supplementary Information.",
+   "zh": "诊断标签源自出院主要诊断，并由独立的五人多学科专家小组结合完整临床病历（包括 CMR 及其他临床检查结果）进行复核。对于存在诊断不确定性或检查结果不一致的病例，专家小组通过讨论达成共识。每位患者分配一个主要诊断标签。参考标准构建和采集协议的详细信息见补充材料中的“诊断标签构建”和“CMR 采集”部分。"
+  },
+  {
+   "id": "S4.2.p2",
+   "kind": "paragraph",
+   "section": "S4.2",
+   "en": "For each of the four segmentation sequence types, 180 subjects were annotated, comprising 150 internal subjects (105 training, 15 validation and 30 internal test subjects) and 30 external validation subjects. Two radiologists with at least 10 years of experience in CMR independently delineated the anatomical structures and LGE regions using ITK-SNAP. A senior radiologist with more than 20 years of experience reviewed all annotations. Sequence-specific annotation targets are detailed in the CMR data annotation section of the Supplementary Information.",
+   "zh": "针对四种分割序列类型，每种序列各标注了 180 名受试者，包括 150 名内部受试者（105 名训练集、15 名验证集和 30 名内部测试集）以及 30 名外部验证受试者。两位具有至少 10 年 CMR 经验的放射科医师使用 ITK-SNAP 独立勾画了解剖结构与 LGE 区域。一位具有 20 年以上经验的高年资放射科医师复核了全部标注。各序列具体的标注目标详见补充材料中的“CMR 数据标注”部分。"
+  },
+  {
+   "id": "S4.3-heading",
+   "kind": "heading",
+   "section": "S4.3",
+   "en": "4.3 Construction of the longitudinal follow-up subset",
+   "zh": "4.3 纵向随访子集的构建",
+   "level": 3
+  },
+  {
+   "id": "S4.3.p1",
+   "kind": "paragraph",
+   "section": "S4.3",
+   "en": "The internal CMR cohort comprised 2,134 patients. Patients with at least one eligible repeat CMR examination were identified for the longitudinal analysis. For each patient, the CMR examination included in the internal cohort was designated as the index examination. When multiple subsequent CMR examinations were available, the examination temporally closest to the index examination was selected as the follow-up examination. To ensure a clinically meaningful interval for assessing longitudinal changes, examination pairs separated by 21 days or less were excluded. The follow-up interval was defined as the number of days between the index and follow-up examinations and was summarized using the median, IQR, and range.",
+   "zh": "内部 CMR 队列共包含 2,134 名患者。从中筛选出至少具有一次符合条件的重复 CMR 检查的患者用于纵向分析。对于每位患者，将纳入内部队列的那次 CMR 检查指定为基线检查（index examination）。当存在多次后续 CMR 检查时，选择时间上最接近基线检查的那次作为随访检查。为确保具备评估纵向变化的临床合理时间间隔，排除了间隔不超过 21 天的检查对。随访间隔定义为基线检查与随访检查之间的天数，并采用中位数、IQR 和范围进行汇总。"
+  },
+  {
+   "id": "S4.4-heading",
+   "kind": "heading",
+   "section": "S4.4",
+   "en": "4.4 Multimodal architecture of the BAAI Cardiac Agent",
+   "zh": "4.4 BAAI Cardiac Agent 的多模态架构",
+   "level": 3
+  },
+  {
+   "id": "S4.4.p1",
+   "kind": "paragraph",
+   "section": "S4.4",
+   "en": "The BAAI Cardiac Agent integrates the pretrained Hulu-Med vision encoder [33](#bib.r33) with the language backbone of Qwen3-VL-8B-Instruct [32](#bib.r32). The system accepts multi-sequence three-dimensional CMR volumes. For visual encoding, selected image planes from each volume are grouped in their original order. The Hulu-Med encoder maps the planes to visual patch tokens. A trainable projector maps the final visual features to the Qwen3-VL hidden dimension. Separate projectors map intermediate vision features to the corresponding DeepStack inputs of Qwen3-VL. The language backbone processes the resulting visual embeddings alongside the tokenized user instruction.",
+   "zh": "BAAI Cardiac Agent 将预训练的 Hulu-Med 视觉编码器 [33](#bib.r33) 与 Qwen3-VL-8B-Instruct 的语言骨干网络 [32](#bib.r32) 相结合。该系统支持输入多序列三维 CMR 体积数据。在视觉编码阶段，从每个三维体积中选取的图像平面按原始顺序分组排列。Hulu-Med 编码器将这些图像平面映射为视觉块词元（visual patch tokens）。一个可训练的投影器将最终视觉特征映射至 Qwen3-VL 的隐藏维度，而独立的投影器则将中间层视觉特征映射至 Qwen3-VL 对应的 DeepStack 输入。语言骨干网络随后将所得视觉嵌入与词元化后的用户指令一并进行处理。"
+  },
+  {
+   "id": "S4.4.1-heading",
+   "kind": "heading",
+   "section": "S4.4.1",
+   "en": "4.4.1 BAAI Cardiac Agent workflow",
+   "zh": "4.4.1 BAAI Cardiac Agent 工作流",
+   "level": 4
+  },
+  {
+   "id": "S4.4.1.p1",
+   "kind": "paragraph",
+   "section": "S4.4.1",
+   "en": "Given a user instruction and the corresponding CMR input, the model selects the required expert module and its input parameters when specialized analysis is needed. The selected module is executed, and its output is integrated into the final response. For direct VQA, the model answers without invoking an expert module. The workflow is illustrated in Supplementary Fig. S5.",
+   "zh": "给定用户指令和相应的 CMR 输入后，当需要专项分析时，模型会选择所需的专家模块及其输入参数。随后执行所选模块，并将其输出结果整合至最终回复中。对于直接 VQA 任务，模型无需调用专家模块即可直接作答。该工作流如补充图 S5 所示。"
+  },
+  {
+   "id": "S4.4.1.p2",
+   "kind": "paragraph",
+   "section": "S4.4.1",
+   "en": "The model was trained with an autoregressive cross-entropy objective applied only to assistant-response tokens, with user and other non-assistant tokens excluded from the loss.",
+   "zh": "模型采用自回归交叉熵目标函数进行训练，该损失仅作用于助手回复词元（assistant-response tokens），用户词元及其他非助手词元不计入损失计算。"
+  },
+  {
+   "id": "S4.4.1.p3",
+   "kind": "paragraph",
+   "section": "S4.4.1",
+   "en": "Here,$\\mathbf{I}$denotes the visual input,$\\mathbf{x}$the user instruction, and$y_{t}$the target token at position$t$. The set$\\mathcal{T}$contains the unmasked assistant-token positions. Reasoning, module selection, and the final response contributed jointly to the loss.",
+   "zh": "其中，$\\mathbf{I}$ 表示视觉输入，$\\mathbf{x}$ 表示用户指令，$y_{t}$ 表示位置 $t$ 处的目标词元。集合 $\\mathcal{T}$ 包含未被掩码的助手词元位置。推理过程、模块选择和最终回复共同参与损失计算。"
+  },
+  {
+   "id": "S4.4.1.p4",
+   "kind": "paragraph",
+   "section": "S4.4.1",
+   "en": "The instruction-tuning set comprised 30,000 examples from SAX cine, 2CH cine, 4CH cine, LGE, and Rest MPI, including 16,000 VQA examples and 14,000 tool-use examples. The eight tool-use tasks were represented by 2,000 examples each for SAXCS, 2CHCS, 4CHCS, CDS, NICMS, and MRG, with 1,200 examples for SAXLGES, and 800 examples for RAG. We partitioned imaging examples by patient and text-only examples by question. The training, validation, and test sets comprised 1,832, 95, and 210 CMR examinations, with 30,000, 1,572, and 3,290 examples, respectively.",
+   "zh": "指令微调数据集包含来自 SAX cine、2CH cine、4CH cine、LGE 和 Rest MPI 的 30,000 条样本，其中包括 16,000 条 VQA 样本和 14,000 条工具使用样本。八项工具使用任务中，SAXCS、2CHCS、4CHCS、CDS、NICMS 和 MRG 各包含 2,000 条样本，SAXLGES 包含 1,200 条样本，RAG 包含 800 条样本。我们按患者划分影像样本，按问题划分纯文本样本。训练集、验证集和测试集分别包含 1,832、95 和 210 例 CMR 检查，对应样本数分别为 30,000、1,572 和 3,290 条。"
+  },
+  {
+   "id": "S4.4.1.p5",
+   "kind": "paragraph",
+   "section": "S4.4.1",
+   "en": "Training proceeded in two stages. During one alignment epoch, we trained the visual projectors with both pretrained backbones frozen using an initial learning rate of$10^{-3}$. We then fine-tuned the model for 10 epochs, updating low-rank adaptation (LoRA) modules in the language backbone, the visual projectors, and the last six layers and final normalization of the visual encoder. LoRA rank and scaling factor were 64 and 128, respectively, with a dropout probability of 0.05 [41](#bib.r41). The initial learning rates were$5\\times 10^{-5}$for LoRA,$10^{-4}$for the projectors, and$5\\times 10^{-6}$for the trainable visual encoder parameters. We used AdamW, a cosine schedule with 3% warm-up, a global batch size of 12, and bfloat16 precision with gradient checkpointing and DeepSpeed ZeRO-3 [42](#bib.r42). Training took approximately 31 h on six NVIDIA A800 graphics processing units (GPUs).",
+   "zh": "训练分两个阶段进行。在一个对齐轮次（epoch）内，我们冻结两个预训练骨干网络，以 $10^{-3}$ 的初始学习率仅训练视觉投影器。随后我们对模型进行了 10 个轮次的微调，更新语言骨干网络中的低秩自适应（LoRA）模块、视觉投影器，以及视觉编码器的最后六层和最终归一化层。LoRA 秩和缩放因子分别设为 64 和 128，dropout 概率为 0.05 [41](#bib.r41)。LoRA、投影器和可训练视觉编码器参数的初始学习率分别为 $5\\times 10^{-5}$、$10^{-4}$ 和 $5\\times 10^{-6}$。我们采用 AdamW 优化器、含 3% 预热的余弦学习率调度、全局批大小 12、bfloat16 精度，并结合梯度检查点和 DeepSpeed ZeRO-3 [42](#bib.r42)。训练在六张 NVIDIA A800 图形处理器（GPU）上耗时约 31 h。"
+  },
+  {
+   "id": "S4.4.2-heading",
+   "kind": "heading",
+   "section": "S4.4.2",
+   "en": "4.4.2 Evaluation of expert module invocation and CMR image interpretation",
+   "zh": "4.4.2 专家模块调用与 CMR 影像判读评估",
+   "level": 4
+  },
+  {
+   "id": "S4.4.2.p1",
+   "kind": "paragraph",
+   "section": "S4.4.2",
+   "en": "We evaluated the checkpoint from the tenth fine-tuning epoch on the held-out CMR benchmark. For a tool-use example, we counted the invocation as correct when the generated expert module selection and input parameters matched the reference action. For imaging-feature assessment, each CMR volume was assessed once per task. All models were evaluated using the same held-out cases, assessment questions, and reference labels. Accuracy was calculated as the proportion of assessments matching the reference labels.",
+   "zh": "我们在留出的 CMR 基准测试集上评估了第十个微调轮次的模型检查点。对于工具使用样本，当生成的专家模块选择及其输入参数均与参考动作完全匹配时，计为调用正确。对于影像学特征评估，每个 CMR 三维体积在每项任务中均评估一次。所有模型均采用相同的留出病例、评估问题和参考标签进行评测。准确率按与参考标签一致的评估比例计算。"
+  },
+  {
+   "id": "S4.4.2.p2",
+   "kind": "paragraph",
+   "section": "S4.4.2",
+   "en": "For valve assessment, normal or abnormal labels were extracted from model responses. For free-text imaging interpretation, we evaluated the semantic consistency between generated and reference findings using BERTScore precision, recall, and F 1 across 210 unique assessment samples [37](#bib.r37).",
+   "zh": "对于瓣膜评估，从模型回复中提取正常或异常标签。对于自由文本影像判读，我们采用 BERTScore 精确率、召回率和 $F_1$ 在 210 个独立评估样本上衡量生成发现与参考发现之间的语义一致性 [37](#bib.r37)。"
+  },
+  {
+   "id": "S4.4.3-heading",
+   "kind": "heading",
+   "section": "S4.4.3",
+   "en": "4.4.3 Radiologist assessment of CMR reports",
+   "zh": "4.4.3 放射科医师对 CMR 报告的评估",
+   "level": 4
+  },
+  {
+   "id": "S4.4.3.p1",
+   "kind": "paragraph",
+   "section": "S4.4.3",
+   "en": "Radiologists compared complete CMR reports from a fixed expert pipeline and an adaptive agent for the same 204 examinations. Both workflows used the curated guideline corpus for verification. The fixed pipeline integrated segmentation, quantitative measurements, and sequence-specific expert model outputs in a prespecified workflow. It checked the expert outputs against source measurements and relevant guideline clauses, then integrated the findings and diagnostic impressions into a structured report using predefined formatting rules.",
+   "zh": "放射科医师针对相同的 204 例检查，比较了固定专家流水线与自适应智能体生成的完整 CMR 报告。两种工作流均使用经过整理的指南语料库进行验证。固定流水线按预设流程整合分割结果、定量测量及序列特异性专家模型输出；它将专家输出与源测量值和相关指南条款进行核对，随后依据预定义格式规则将影像发现和诊断印象整合为结构化报告。"
+  },
+  {
+   "id": "S4.4.3.p2",
+   "kind": "paragraph",
+   "section": "S4.4.3",
+   "en": "The adaptive workflow started with the available CMR sequences, source measurements, initial image observations, provisional diagnostic outputs, and the initial guideline assessment. The assessment identified unresolved or conflicting criteria and supplied the relevant guideline clauses to the Qwen-based planner. At each step, the planner could request a focused review of an existing image series or an alternative acquisition from the same examination when available. It could also stop with an explicit limitation or flag an unresolved question for radiologist review. The workflow permitted up to two planning calls and two additional image reviews per examination. The planner received the observations from any preceding image review. The guideline module reassessed the updated evidence before the final report was assembled, retaining the original measurements. Available hospital reports were provided as reader references after report generation.",
+   "zh": "自适应工作流以可用的 CMR 序列、源测量值、初始影像观察结果、初步诊断输出以及初始指南评估为起点。该评估识别尚未解决或存在冲突的标准，并将相关指南条款提供给基于 Qwen 的规划器（planner）。在每一步中，规划器可请求对现有影像序列进行重点复核，或在同一次检查中调用可用的替代采集序列；它也可以在明确标注局限性后终止流程，或将未决问题标记出来供放射科医师复核。该工作流每次检查最多允许两次规划调用和两次额外影像复核。规划器会接收此前任何一次影像复核的观察结果。指南模块在最终报告组装前会对更新后的证据进行重新评估，同时保留原始测量值。报告生成后，可将医院原有报告提供给阅片者作为参考。"
+  },
+  {
+   "id": "S4.4.3.p3",
+   "kind": "paragraph",
+   "section": "S4.4.3",
+   "en": "For the paired comparison, readers rated their overall report preference on a five-category scale ranging from strong preference for the fixed pipeline to strong preference for the adaptive agent. They also rated the revisions required for clinical use of the adaptive report on a five-point scale (1, unusable; 5, no edits needed). Readers estimated the time required to complete a full CMR report with agent assistance, including image-loading waiting time; estimates were summarized as medians and interquartile ranges by experience group, with medians and case counts also reported by clinical usability score (see the paired reader study scoring criteria in the Supplementary Information). In the separate five-model comparison, reports were presented in random order with model identities concealed. Readers scored report quality using the 100-point rubric (70 clinical and 30 technical points) and rated the increase in their confidence in writing a CMR report (see the five-model scoring criteria in the Supplementary Information).",
+   "zh": "在配对比较中，阅片者采用五级量表（从强烈偏好固定流水线到强烈偏好自适应智能体）对整体报告偏好进行评分。此外，阅片者还使用五分制量表（1 分表示不可用，5 分表示无需修改）评估自适应报告达到临床可用所需的修改程度。阅片者还估计了在智能体辅助下完成一份完整 CMR 报告所需的时间（包括影像加载等待时间）；耗时估计按年资组以中位数和四分位距汇总，同时按临床可用性评分报告中位数及病例数（详见补充材料中的配对阅片者研究评分标准）。在独立的五模型对比中，各模型报告以随机顺序呈现且隐藏模型身份。阅片者使用 100 分制评分量表（临床部分 70 分、技术部分 30 分）对报告质量打分，并评估撰写 CMR 报告时的信心提升程度（详见补充材料中的五模型评分标准）。"
+  },
+  {
+   "id": "S4.4.3.p4",
+   "kind": "paragraph",
+   "section": "S4.4.3",
+   "en": "Inter-rater agreement was assessed using the ICC based on a two-way random-effects model with absolute agreement for single ratings. For the five-model comparison, the rating matrix contained one report per row and rating columns corresponding to the senior, mid-career, and junior reader groups. The 95% CI was estimated from 20,000 examination-level bootstrap resamples, retaining all five model reports per examination.",
+   "zh": "评分者间一致性采用基于双向随机效应模型、绝对一致性、单次评分的组内相关系数（ICC）进行评估。在五模型对比中，评分矩阵的每一行对应一份报告，各列分别对应高年资、中年资和低年资阅片者组。95% CI 通过 20,000 次检查层面的自助法（bootstrap）重抽样估计，每次重抽样均保留每次检查的全部五份模型报告。"
+  },
+  {
+   "id": "S4.4.4-heading",
+   "kind": "heading",
+   "section": "S4.4.4",
+   "en": "4.4.4 CMR tasks and expert modules",
+   "zh": "4.4.4 CMR 任务与专家模块",
+   "level": 4
+  },
+  {
+   "id": "S4.4.4.p1",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "The BAAI Cardiac Agent supports nine CMR task types: eight tool-mediated tasks (SAXCS, 2CHCS, 4CHCS, SAXLGES, CDS, NICMS, RAG, and MRG) and direct VQA (Fig. [5](#S4.F5)). Expert modules are selected according to the available CMR sequences, imaging views, and clinical request. A deterministic execution pipeline returns the selected module outputs to the LMM for integration into the response.",
+   "zh": "BAAI Cardiac Agent 支持九类 CMR 任务：八项工具介导任务（SAXCS、2CHCS、4CHCS、SAXLGES、CDS、NICMS、RAG 和 MRG）以及直接 VQA（[图 5](#S4.F5)）。系统根据可用的 CMR 序列、成像切面及临床请求选择相应的专家模块。确定性执行流水线将所选模块的输出返回给 LMM，以整合生成最终回复。"
+  },
+  {
+   "id": "S4.F5",
+   "kind": "figure",
+   "section": "S4.4.4",
+   "en": "Figure 5: Task–modality–tool mapping of the BAAI Cardiac Agent. The left panel shows CMR tasks and their corresponding imaging inputs; the right panel shows the associated expert modules.",
+   "zh": "图 5：BAAI Cardiac Agent 的任务—模态—工具映射。左侧面板展示各类 CMR 任务及其对应的影像输入；右侧面板展示智能体匹配调用的相应专家模块。"
+  },
+  {
+   "id": "S4.4.4.p2",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "Segmentation outputs can be reviewed and corrected by users, with quantitative measurements and downstream analyses updated accordingly.",
+   "zh": "用户可对分割输出进行审核和校正，定量测量及下游分析结果也将随之相应更新。"
+  },
+  {
+   "id": "S4.4.4.p3",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "For segmentation Tasks 1–4, the agent uses the sequence-specific architecture described in the section “ 4.6 Cardiac segmentation expert model ”. The segmentation experts were evaluated against MedSAM2 [23](#bib.r23), nnU-Net [22](#bib.r22), ResUNet++ [24](#bib.r24), DiffUNet [25](#bib.r25), CMR-Reverse [26](#bib.r26), and CMR-FM [27](#bib.r27) using identical data partitions (the section “ 2.2 Evaluation of the segmentation expert model ”).",
+   "zh": "对于分割任务 1–4，智能体采用“4.6 心脏分割专家模型”一节所述的序列特异性架构。分割专家模型使用完全相同的数据划分与 MedSAM2 [23](#bib.r23)、nnU-Net [22](#bib.r22)、ResUNet++ [24](#bib.r24)、DiffUNet [25](#bib.r25)、CMR-Reverse [26](#bib.r26) 和 CMR-FM [27](#bib.r27) 进行了对比评估（见“2.2 分割专家模型评估”一节）。"
+  },
+  {
+   "id": "S4.4.4.p4",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "For diagnostic Tasks 5–6, Stage 1 screens for NH, IHD, and NICM using SAX, 2CH, and 4CH cine. Stage 2 classifies HCM, DCM, RCM, ACM, and myocarditis among subjects routed to the NICM pathway, using SAX and 4CH cine together with SAX LGE in the primary configuration. T2FS was evaluated only in the sequence-ablation experiment. The section “ 4.7 CVD diagnostic expert model ” describes the architecture, and the section “ 2.3 Evaluation of the CVD diagnostic expert model ” reports comparisons with CMR-FM [27](#bib.r27), VST [2](#bib.r2), ViT [30](#bib.r30), and 3D ResNet [31](#bib.r31).",
+   "zh": "对于诊断任务 5–6，第一阶段利用 SAX、2CH 和 4CH cine 序列筛查 NH、IHD 和 NICM。第二阶段对分流至 NICM 通路的受试者进行 HCM、DCM、RCM、ACM 和心肌炎的亚型分类，其主配置结合使用 SAX 和 4CH cine 以及 SAX LGE 序列。T2FS 仅在序列消融实验中进行了评估。“4.7 CVD 诊断专家模型”一节描述了模型架构，“2.3 CVD 诊断专家模型评估”一节报告了与 CMR-FM [27](#bib.r27)、VST [2](#bib.r2)、ViT [30](#bib.r30) 和 3D ResNet [31](#bib.r31) 的对比结果。"
+  },
+  {
+   "id": "S4.4.4.p5",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "For report generation, left ventricular (LV) end - diastolic wall thickness is quantified from SAX cine segmentation according to the AHA 17 - segment model. The measured segments include the anterior, anteroseptal, inferoseptal, inferior, inferolateral, and anterolateral walls at the basal and mid - ventricular levels, and the anterior, septal, inferior, and lateral walls at the apical level. LV functional analysis includes LVEF, LVEDV, LVESV, SV, CO, and LVM. LV cardiac apex thickness is measured using segmentation results of 4CH cine images. Based on 4CH cine images, additional parameters can be quantified, including the maximum transverse diameters of the left and right atria measured in the 4CH view, denoted as LAT4CHD and RAT4CHD.",
+   "zh": "在报告生成中，根据美国心脏协会（AHA）17 节段模型从 SAX cine 分割结果中定量计算左心室（LV）舒张末期室壁厚度。所测量的节段包括基底段和中段的前壁、前间隔、下间隔、下壁、下侧壁和前侧壁，以及心尖段的前壁、间隔壁、下壁和侧壁。LV 功能分析包括 LVEF、LVEDV、LVESV、SV、CO 和 LVM。LV 心尖部厚度基于 4CH cine 图像的分割结果测量。基于 4CH cine 图像还可定量计算其他参数，包括在 4CH 切面测量的左心房和右心房最大横径，分别记为 LAT4CHD 和 RAT4CHD。"
+  },
+  {
+   "id": "S4.4.4.p6",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "The general cardiovascular knowledge corpus is derived from the cardiovascular section of ChatCAD+ [43](#bib.r43), clinical guidelines [44](#bib.r44), [45](#bib.r45), [46](#bib.r46), and literature retrieved from PubMed. For the case-level verification of CMR reports, the guideline module used a versioned corpus comprising 18 curated clauses from four clinical reference documents, including the 2023 European Society of Cardiology (ESC) cardiomyopathy guideline [46](#bib.r46). The module checked clinical criteria against the available CMR sequences, source measurements, and model findings. The verification record linked the retrieved clause identifiers and source locations to the relevant checks and recorded supporting findings, conflicts, or evidence gaps.",
+   "zh": "通用心血管知识语料库源自 ChatCAD+ 的心血管部分 [43](#bib.r43)、临床指南 [44](#bib.r44), [45](#bib.r45), [46](#bib.r46) 以及从 PubMed 检索的文献。在 CMR 报告的病例级验证中，指南模块采用了一个版本化语料库，收录来自四份临床参考文件（包括 2023 年欧洲心脏病学会（ESC）心肌病指南 [46](#bib.r46)）的 18 条精选条款。该模块对照可用的 CMR 序列、源测量值和模型发现核查临床标准。验证记录将检索到的条款标识符和来源位置与相应核查项相关联，并记录支持性证据、冲突或证据缺口。"
+  },
+  {
+   "id": "S4.4.4.p7",
+   "kind": "paragraph",
+   "section": "S4.4.4",
+   "en": "The VQA component covers three task groups: (1) CMR sequence recognition; (2) description of cine and Rest MPI findings, including ventricular size, wall motion, systolic and diastolic function, valvular abnormalities, pericardial effusion, and myocardial perfusion; and (3) conversational inquiries related to cardiovascular disease.",
+   "zh": "VQA 组件涵盖三组任务：（1）CMR 序列识别；（2）cine 和 Rest MPI 影像表现描述，包括心室大小、室壁运动、收缩与舒张功能、瓣膜异常、心包积液及心肌灌注；（3）与心血管疾病相关的对话式问询。"
+  },
+  {
+   "id": "S4.5-heading",
+   "kind": "heading",
+   "section": "S4.5",
+   "en": "4.5 Agent-based longitudinal report analysis",
+   "zh": "4.5 基于智能体的纵向报告分析",
+   "level": 3
+  },
+  {
+   "id": "S4.5.p1",
+   "kind": "paragraph",
+   "section": "S4.5",
+   "en": "For each patient, the index and follow-up CMR examinations were independently analyzed by the clinical-reporting BAAI Cardiac Agent to generate structured CMR reports. During longitudinal analysis, the later examination was treated as the current examination. The longitudinal analysis BAAI Cardiac Agent actively queried the available historical CMR repository using the anonymized patient identifier and retrieved the temporally closest eligible prior examination and its corresponding agent-generated report. Examination pairs separated by 21 days or less were excluded from the longitudinal assessment.",
+   "zh": "对于每位患者，临床报告生成 BAAI Cardiac Agent 分别独立分析其基线检查和随访 CMR 检查，并生成结构化 CMR 报告。在纵向分析中，较晚的一次检查被视为当前检查。纵向分析 BAAI Cardiac Agent 利用匿名化患者标识符主动检索可用的历史 CMR 资料库，调取时间上最接近且符合条件的既往检查及其对应的智能体生成报告。间隔不超过 21 天的检查对被排除在纵向评估之外。"
+  },
+  {
+   "id": "S4.5.p2",
+   "kind": "paragraph",
+   "section": "S4.5",
+   "en": "After retrieving the historical report, the longitudinal analysis BAAI Cardiac Agent aligned the corresponding findings between the current and prior examinations and automatically extracted changes in quantitative measurements and qualitative imaging findings. The comparison incorporated changes in LVEF, LVESV, LVM, LVEDD, LAT4CHD, wall-motion abnormalities, and LGE burden. Based on the retrieved historical information and the current CMR report, the BAAI Cardiac Agent generated an overall patient-level conclusion of deterioration or non-deterioration, together with the principal imaging findings supporting its conclusion.",
+   "zh": "检索到历史报告后，纵向分析 BAAI Cardiac Agent 将当前检查与既往检查的对应影像表现进行对齐，并自动提取定量测量指标和定性影像学发现的变化。对比内容纳入了 LVEF、LVESV、LVM、LVEDD、LAT4CHD、室壁运动异常及 LGE 负荷的变化。基于检索到的历史信息与当前 CMR 报告，BAAI Cardiac Agent 生成患者层面的总体结论（恶化或非恶化），并给出支持该结论的主要影像学依据。"
+  },
+  {
+   "id": "S4.5.p3",
+   "kind": "paragraph",
+   "section": "S4.5",
+   "en": "Agent-positive classification was based on rule-defined combinations of worsening functional, structural, and tissue-characterization findings. Conversely, concordant improvement in LVEF and cardiac structural parameters without meaningful LGE progression supported classification as non-deterioration.",
+   "zh": "智能体的阳性分类基于预定义规则所规定的心功能、心脏结构及组织特征恶化表现的组合。相反，若 LVEF 与心脏结构参数呈一致性改善且无显著 LGE 进展，则支持将其归类为非恶化。"
+  },
+  {
+   "id": "S4.5.p4",
+   "kind": "paragraph",
+   "section": "S4.5",
+   "en": "Physician-adjudicated deterioration served as the positive reference outcome, while stable and improved outcomes were categorized as non-deterioration. Performance was evaluated using sensitivity, specificity, PPV, NPV, and balanced accuracy. Two-sided 95% CIs were calculated using the Wilson method.",
+   "zh": "医师裁定的疾病恶化作为阳性参考结局，而稳定和改善结局归为非恶化。采用敏感度、特异度、PPV、NPV 和平衡准确率评估模型性能。双侧 95% CI 采用 Wilson 法计算。"
+  },
+  {
+   "id": "S4.5.p5",
+   "kind": "paragraph",
+   "section": "S4.5",
+   "en": "The reference outcome was established by physicians through a comprehensive assessment of serial CMR findings together with the available clinical information, including changes in symptoms, clinical course, treatment history and response, laboratory findings, and other relevant examinations. When imaging findings and clinical changes were not fully concordant, the final classification reflected the physician’s overall assessment of the patient’s longitudinal disease status. Outcomes were dichotomized into two categories: deterioration and non-deterioration, with stable and improved disease status collectively defined as non-deterioration.",
+   "zh": "参考结局由医师综合评估连续 CMR 影像表现及全部可用临床信息后确定，包括症状变化、临床病程、治疗史及疗效反应、实验室检查以及其他相关检查结果。当影像学表现与临床变化不完全一致时，最终分类以医师对患者纵向疾病状态的总体判断为准。结局被二分为恶化与非恶化两类，其中病情稳定与改善统一定为非恶化。"
+  },
+  {
+   "id": "S4.6-heading",
+   "kind": "heading",
+   "section": "S4.6",
+   "en": "4.6 Cardiac segmentation expert model",
+   "zh": "4.6 心脏分割专家模型",
+   "level": 3
+  },
+  {
+   "id": "S4.6.p1",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "The CMR-based expert model for cardiac segmentation adopts the same two-stage coarse-to-fine architecture for 2CH cine, 4CH cine, SAX cine, and SAX LGE data, with the detailed structure illustrated in Fig. [6](#S4.F6)(a). The first stage localizes the cardiac region of interest (ROI), and the second stage performs fine-grained segmentation based on the localization results.",
+   "zh": "面向心脏分割的 CMR 专家模型对 2CH cine、4CH cine、SAX cine 和 SAX LGE 数据均采用相同的两阶段由粗到精（coarse-to-fine）架构，其详细结构如 [图 6](#S4.F6)(a) 所示。第一阶段定位心脏感兴趣区域（ROI），第二阶段基于定位结果执行精细分割。"
+  },
+  {
+   "id": "S4.6.p2",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "In the first stage of the general cardiac segmentation expert model, coarse cropping is performed on the original 3D medical images. The spatial extent of the cropped volume is determined by a randomly sampled center, enabling extraction of a local subvolume containing the target region. Subsequently, the cropped region is resampled to a uniform voxel spacing. During resampling, continuous interpolation is adopted for intensity images to preserve signal continuity, while nearest-neighbor interpolation is utilized for segmentation labels to maintain boundary integrity. After cropping and resampling, the images undergo min-max normalization and are fed into a unified U-shaped backbone, which localizes the heart.",
+   "zh": "在通用心脏分割专家模型的第一阶段中，首先对原始 3D 医学图像执行粗裁剪。裁剪体积的空间范围由随机采样的中心点确定，从而提取包含目标区域的局部子体积。随后将裁剪区域重采样至统一的体素间距。在重采样过程中，对强度图像采用连续插值以保持信号连续性，而对分割标签采用最近邻插值以保持边界完整性。完成裁剪和重采样后，图像经最小-最大归一化（min-max normalization）处理并送入统一的 U 形骨干网络以定位心脏。"
+  },
+  {
+   "id": "S4.F6",
+   "kind": "figure",
+   "section": "S4.6",
+   "en": "Figure 6: Architecture of the cardiac segmentation and CVD diagnostic expert models. (a) Two-stage coarse-to-fine cardiac segmentation. A U-shaped backbone first localizes the cardiac region of interest (ROI); the second stage fuses global and local features within the ROI to generate a refined high-resolution segmentation map. (b) Two-stage CVD screening and diagnosis. Stage 1 uses 2CH, 4CH, and SAX cine to classify subjects as NH, IHD, or NICM. For subjects classified as NICM, Stage 2 combines 4CH cine, SAX cine, and SAX LGE to predict an NICM subtype. (c) U-shaped backbone architecture.",
+   "zh": "图 6：心脏分割与心血管疾病（CVD）诊断专家模型的网络架构。（a）两阶段由粗到精的心脏分割。先由 U 形骨干网络定位心脏感兴趣区域（ROI）；第二阶段在 ROI 内融合全局与局部特征，生成精细化的高分辨率分割图。（b）两阶段 CVD 筛查与诊断。第一阶段利用 2CH、4CH 与 SAX 电影序列将受试者分类为 NH、IHD 或 NICM。对分类为 NICM 的受试者，第二阶段联合 4CH 电影、SAX 电影与 SAX LGE 预测具体的 NICM 亚型。（c）U 形骨干网络架构。"
+  },
+  {
+   "id": "S4.6.p3",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "The second stage of the segmentation expert model is performed based on the ROI localized in the first stage, with its core adopting a dual-path pyramid feature extraction design. This design comprises two cropping branches: global and local. The receptive field of the global cropping region is twice that of the local branch, enabling it to capture broader contextual information, while its resolution is only half of the local branch. The local cropping branch focuses on high-resolution details. A random strategy is employed to determine the cropping centers, after which both branches are processed into unified fixed-size image patches In the feature fusion process, both branches utilize the same U-shaped backbone network configured identically to the first stage. The global branch first performs feature extraction, and then upsamples its feature maps to a spatial size matching the local branch via sub-pixel sampling. The fused features, together with the original locally cropped images, are fed into the U-shaped network of the local branch for deeper and finer-grained feature mining, to generate the final segmentation maps. To enhance the model’s robustness against anatomical variability and acquisition noise, a 3D data augmentation strategy including random flipping, scaling, translation, elastic deformation, and random field perturbation is implemented during the training process of both stages.",
+   "zh": "分割专家模型的第二阶段基于第一阶段定位的 ROI 执行，其核心采用双路径金字塔特征提取设计。该设计包含全局和局部两个裁剪分支：全局裁剪区域的感受野是局部支路的两倍，能够捕获更广泛的上下文信息，但其分辨率仅为局部支路的一半；局部裁剪分支则专注于高分辨率细节。采用随机策略确定裁剪中心，随后将两个分支处理为统一固定尺寸的图像块。在特征融合过程中，两个分支均使用与第一阶段配置完全相同的 U 形骨干网络。全局分支首先提取特征，随后通过亚像素采样（sub-pixel sampling）将其特征图上采样至与局部分支匹配的空间尺寸。融合后的特征与原始局部裁剪图像一并送入局部分支的 U 形网络，以进行更深层、更精细的特征挖掘，从而生成最终的分割图。为增强模型对解剖变异性和采集噪声的稳健性，两个阶段的训练过程均采用了 3D 数据增强策略，包括随机翻转、缩放、平移、弹性形变和随机场扰动。"
+  },
+  {
+   "id": "S4.6.p4",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "The U-shaped backbone network is based on the ResUNet [47](#bib.r47) architecture, and its detailed structure is presented in the bottom section of Fig. [6](#S4.F6)(c). The encoder of the U-shaped backbone consists of an initial double-convolution block followed by three residual layers, each containing three residual blocks. Downsampling is achieved using stride-2 convolutions, with the number of feature channels progressively increasing. The decoder restores spatial resolution through three upsampling steps; after each upsampling, the features are concatenated with corresponding encoder features via skip connections and fused using convolutional layers. Each residual block comprises two 3$\\times$3$\\times$3 convolutional layers with batch normalization (BN); a rectified linear unit (ReLU) activation follows the first convolution, while the second convolution is not activated before addition with the identity pathway. When channel dimensions or resolutions differ, the identity mapping is aligned through a projection branch using a 1$\\times$1$\\times$1 convolution with BN. The final segmentation output is generated by a 1$\\times$1$\\times$1 convolutional layer applied to the backbone features. For LGE data, due to its large slice thickness and limited spatial continuity, the above 3D model architecture designed for cine sequences is adapted into a 2D structure to accommodate the characteristics of LGE imaging.",
+   "zh": "U 形骨干网络基于 ResUNet [47](#bib.r47) 架构，其详细结构见 [图 6](#S4.F6)(c) 下半部分。U 形骨干网络的编码器由一个初始双卷积模块和三个残差层组成，每个残差层包含三个残差块。下采样通过步长为 2 的卷积实现，同时特征通道数逐步增加。解码器通过三次上采样步骤恢复空间分辨率；每次上采样后，特征图经由跳跃连接与对应的编码器特征拼接，并通过卷积层进行融合。每个残差块由两个带批归一化（BN）的 $3\\times 3\\times 3$ 卷积层构成；第一次卷积后接修正线性单元（ReLU）激活函数，第二次卷积在与恒等映射通路相加前不进行激活。当通道维度或分辨率不一致时，恒等映射通过包含 $1\\times 1\\times 1$ 卷积和 BN 的投影分支进行对齐。最终分割输出通过对骨干网络特征应用一层 $1\\times 1\\times 1$ 卷积生成。针对 LGE 数据，由于其层厚较大且空间连续性有限，上述为 cine 序列设计的 3D 模型架构被改造为 2D 结构，以适配 LGE 成像的特点。"
+  },
+  {
+   "id": "S4.6.p5",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "The four segmentation models are sequence-specific. Before inference, each input series is identified as SAX cine, 2CH cine, 4CH cine, or SAX LGE and routed to the corresponding expert model. Inputs for which the sequence type or imaging view cannot be reliably determined are not passed to a segmentation model.",
+   "zh": "四个分割模型均为序列特异性模型。在推理前，系统会将每个输入序列识别为 SAX cine、2CH cine、4CH cine 或 SAX LGE，并路由至相应的专家模型。对于无法可靠判定序列类型或成像切面的输入，不会将其送入分割模型。"
+  },
+  {
+   "id": "S4.6.p6",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "After sequence routing, cine inputs are converted to the predefined axis order, resampled to the sequence-specific target spacing, normalized using min–max intensity normalization, and processed using the fixed two-stage coarse-to-fine cropping configuration. Continuous interpolation is used for intensity images, whereas nearest-neighbor interpolation is used for segmentation labels. SAX LGE is processed slice-wise using three adjacent slices as input channels of a two-dimensional network, with a second-stage input size of$3\\times 160\\times 160$. The complete sequence-specific preprocessing settings are provided in Supplementary Table S17. For each cine sequence, the target spacing is defined as the axis-wise median spacing calculated from the corresponding training set.",
+   "zh": "完成序列路由后，cine 输入图像将按预定义的坐标轴顺序转换，重采样至序列特异性的目标间距，进行最小-最大强度归一化，并采用固定的两阶段由粗到精裁剪配置进行处理。强度图像采用连续插值，而分割标签采用最近邻插值。SAX LGE 则按切片逐层处理，将连续三层相邻切片作为二维网络的输入通道，其第二阶段输入尺寸为 $3\\times 160\\times 160$。完整的序列特异性预处理参数见补充表 S17。对于每种 cine 序列，目标间距定义为根据对应训练集计算得到的各轴中位间距。"
+  },
+  {
+   "id": "S4.6.p7",
+   "kind": "paragraph",
+   "section": "S4.6",
+   "en": "Both stages of each cardiac segmentation expert were trained for 100 epochs, and the checkpoint with the best validation-set performance was selected for inference. The Adam optimizer was used with an initial learning rate of$5\\times 10^{-4}$and a weight decay of$5\\times 10^{-4}$. A piecewise learning-rate schedule with linear warm-up was adopted, in which the learning rate was linearly increased from one-third of its initial value to the target value during the first 10 iterations and subsequently reduced by a factor of 0.2 at epochs 5, 30, and 60. Each segmentation run used a per-GPU batch size of 8 on two NVIDIA GeForce RTX 4090 GPUs, each with 24 GB of memory. The wall-clock training times were approximately 21 h for 2CH cine segmentation, 19 h for 4CH cine segmentation, 87 h for SAX cine segmentation, and 2 h for SAX LGE segmentation.",
+   "zh": "每个心脏分割专家模型的两个阶段均训练了 100 个轮次，并选择在验证集上性能最佳的检查点用于推理。训练采用 Adam 优化器，初始学习率为 $5\\times 10^{-4}$，权重衰减为 $5\\times 10^{-4}$。学习率采用带线性预热的分段调度策略：在前 10 次迭代中，学习率从初始值的三分之一线性增至目标值，随后分别在第 5、30 和 60 个轮次按 0.2 的系数衰减。每次分割训练均在两张 NVIDIA GeForce RTX 4090 GPU（每张显存 24 GB）上进行，单卡批大小为 8。2CH cine 分割、4CH cine 分割、SAX cine 分割和 SAX LGE 分割的实际训练耗时分别约为 21 h、19 h、87 h 和 2 h。"
+  },
+  {
+   "id": "S4.7-heading",
+   "kind": "heading",
+   "section": "S4.7",
+   "en": "4.7 CVD diagnostic expert model",
+   "zh": "4.7 CVD 诊断专家模型",
+   "level": 3
+  },
+  {
+   "id": "S4.7.p1",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "CMR provides non-invasive assessment of cardiac structure and function [48](#bib.r48). Multiplanar cine imaging captures cardiac anatomy, chamber geometry, myocardial contraction, and wall-motion patterns, whereas SAX LGE provides complementary information on myocardial tissue characterization and fibrosis [49](#bib.r49), [50](#bib.r50). The CMR diagnostic model uses a two-stage architecture, as shown in Fig. [6](#S4.F6)(b). The first stage uses only multi-view cine sequences, including SAX, long-axis 2CH, and long-axis 4CH cine images, to distinguish NH, IHD, and NICM without gadolinium contrast administration. Deep learning is used to learn and fuse cine-derived spatiotemporal representations that capture structural and motion-functional information from the spatial and cardiac-phase dimensions. For fine-grained NICM subclassification, the primary second-stage configuration retains the SAX and 4CH cine inputs and incorporates SAX LGE. T2FS was examined only in the sequence-ablation experiment. These inputs provide complementary structural, motion-functional, and tissue-characterization information for classifying heterogeneous NICM subtypes.",
+   "zh": "CMR 能够对心脏结构与功能进行无创评估 [48](#bib.r48)。多平面 cine 成像捕获心脏解剖结构、心腔几何形态、心肌收缩及室壁运动模式，而 SAX LGE 则提供心肌组织特征与纤维化的互补信息 [49](#bib.r49), [50](#bib.r50)。CMR 诊断模型采用两阶段架构，如 [图 6](#S4.F6)(b) 所示。第一阶段仅利用多切面 cine 序列（包括 SAX、长轴 2CH 和长轴 4CH cine 图像），在无需注射钆对比剂的情况下区分 NH、IHD 和 NICM。模型通过深度学习提取并融合来自 cine 的时空表征，从空间和心动周期时相两个维度捕获结构与运动功能信息。对于精细的 NICM 亚型分类，第二阶段的主配置保留 SAX 和 4CH cine 输入并引入 SAX LGE 序列。T2FS 仅在序列消融实验中进行了考察。这些输入共同为异质性 NICM 亚型的分类提供了互补的结构、运动功能及组织特征信息。"
+  },
+  {
+   "id": "S4.7.p2",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "Diagnostic performance was evaluated at the screening, subtype, and cascade levels. Standalone NICMS was evaluated in subjects with an NICM reference diagnosis. In the complete cascade, routing to NICMS was determined by the CDS prediction rather than the reference diagnosis. Subjects not routed to NICMS received no positive subtype prediction. Subtype-level AUCs were calculated across the full cascade cohort, including NH and IHD.",
+   "zh": "诊断性能在筛查、亚型分类和级联三个层面分别进行了评估。独立 NICMS 模型在参考诊断为 NICM 的受试者中进行评估。在完整级联流程中，是否路由至 NICMS 由 CDS 的预测结果而非参考诊断决定。未被路由至 NICMS 的受试者不会获得阳性亚型预测。亚型层面的 AUC 在完整级联队列（包括 NH 和 IHD）上计算。"
+  },
+  {
+   "id": "S4.7.p3",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "In the first stage of the CVD diagnostic expert model, the input comprises 2CH, 4CH, and SAX cine sequences, each accompanied by a corresponding segmentation mask. The preprocessing pipeline includes three steps: z-axis cropping, voxel spacing resampling, and xy-plane cropping. Since z-axis cropping is related to cardiac cycle phases, the central three phases are retained for 2CH and 4CH sequences, and the central nine phases for SAX sequences. All data are then resampled to a uniform voxel spacing, defined as the mode spacing of the dataset. The ROI is extracted using the segmentation mask, and images are cropped to a fixed size of 200$\\times$200 in the xy-plane centered at the ROI. After this initial preprocessing, a second cropping step is applied: 2CH and 4CH sequences are cropped to 80$\\times$192$\\times$192, and SAX sequences to 288$\\times$144$\\times$144. Intensity normalization is then performed, followed by probabilistic color augmentation or noise perturbation. During training, additional sample-wise 3D data augmentations are applied, including random 3D rotation, scaling, translation, flipping, and interpolation, to improve model robustness.",
+   "zh": "在 CVD 诊断专家模型的第一阶段，输入包括 2CH、4CH 和 SAX cine 序列，每个序列均附带对应的分割掩码。预处理流程包括三个步骤：z 轴裁剪、体素间距重采样和 xy 平面裁剪。由于 z 轴裁剪与心动周期时相相关，2CH 和 4CH 序列保留中心 3 个时相，SAX 序列保留中心 9 个时相。随后将所有数据重采样至统一体素间距，定义为数据集的众数间距。利用分割掩码提取 ROI，并在 xy 平面内以 ROI 为中心将图像裁剪为 $200\\times 200$ 的固定尺寸。完成上述初始预处理后，执行第二次裁剪：将 2CH 和 4CH 序列裁剪为 $80\\times 192\\times 192$，将 SAX 序列裁剪为 $288\\times 144\\times 144$。随后进行强度归一化，并施加概率性色彩增强或噪声扰动。训练期间还应用了额外的样本级 3D 数据增强（包括随机 3D 旋转、缩放、平移、翻转和插值），以提升模型稳健性。"
+  },
+  {
+   "id": "S4.7.p4",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "To capture modality-specific information from the preprocessed cine volumes, separate ResNet-like [51](#bib.r51) encoders are designed for the 2CH, 4CH, and SAX modalities, with the detailed structure illustrated in the lower half of Fig. [6](#S4.F6)(c). Each ResNet-like encoder in the CVD diagnostic expert model shares the same architecture, consisting of an initial double-convolution block, three residual layers (each with three basic blocks), and a global average pooling layer. Each basic block is a 3D residual unit composed of two 3$\\times$3$\\times$3 convolutions with BN; the first convolution is followed by a ReLU activation, whereas the second is not activated before addition with the identity mapping. When channel dimensions or resolutions differ, a projection branch with 1$\\times$1$\\times$1 convolution and BN (optionally with downsampling) is used for alignment. The modality-specific features are concatenated and fused using a ViT [30](#bib.r30), and the transformer [52](#bib.r52) outputs are mapped to classification logits using a multilayer perceptron (MLP) [53](#bib.r53).",
+   "zh": "为了从预处理后的 cine 体积数据中捕获模态特异性信息，分别为 2CH、4CH 和 SAX 模态设计了独立的类 ResNet [51](#bib.r51) 编码器，其详细结构如 [图 6](#S4.F6)(c) 下半部分所示。CVD 诊断专家模型中的各个类 ResNet 编码器共享相同架构，包括一个初始双卷积块、三个残差层（每层包含三个基本模块）以及一个全局平均池化层。每个基本模块均为 3D 残差单元，由两个带 BN 的 $3\\times 3\\times 3$ 卷积构成；第一次卷积后接 ReLU 激活函数，第二次卷积在与恒等映射相加前不激活。当通道维度或分辨率不同时，使用带 $1\\times 1\\times 1$ 卷积和 BN 的投影分支（可选配下采样）进行对齐。各模态特异性特征拼接后由 ViT [30](#bib.r30) 进行融合，Transformer [52](#bib.r52) 输出再经由多层感知机（MLP）[53](#bib.r53) 映射为分类对数几率（logits）。"
+  },
+  {
+   "id": "S4.7.p5",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "The second stage of the CVD expert model builds upon the first stage by replacing the 2CH cine input with the SAX LGE modality. The preprocessing pipeline for SAX LGE follows that of the cine data. Nine central slices are retained along the z-axis, followed by cropping to$200\\times 200$pixels in the xy-plane and a second cropping step to$9\\times 144\\times 144$. In the sequence-ablation experiments, the T2FS sequence was processed using the same slice selection, cropping strategy, and encoder configuration as SAX LGE. Unlike the cine encoders, the SAX LGE and T2FS encoders do not compress the z-axis dimension, thereby preserving spatial information relevant to myocardial tissue characterization and scar or edema localization.",
+   "zh": "CVD 专家模型的第二阶段在第一阶段的基础上，将 2CH cine 输入替换为 SAX LGE 模态。SAX LGE 的预处理流程沿用 cine 数据的处理方式：沿 z 轴保留中心 9 层切片，随后在 xy 平面裁剪至 $200\\times 200$ 像素，再经第二次裁剪至 $9\\times 144\\times 144$。在序列消融实验中，T2FS 序列采用与 SAX LGE 相同的切片选择、裁剪策略及编码器配置进行处理。与 cine 编码器不同，SAX LGE 和 T2FS 编码器不压缩 z 轴维度，从而保留与心肌组织特征以及瘢痕或水肿定位相关的空间信息。"
+  },
+  {
+   "id": "S4.7.p6",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "The two-stage CVD diagnostic model was trained for 60 epochs using the Adam optimizer with an initial learning rate of$5\\times 10^{-4}$and a weight decay of$5\\times 10^{-4}$. A piecewise learning-rate schedule with linear warm-up increased the learning rate from one-third of its initial value to the target value during the first 10 iterations and reduced it by a factor of 0.2 at epochs 5 and 20. Each diagnostic training run used a per-GPU batch size of 8 on two NVIDIA GeForce RTX 4090 GPUs, each with 24 GB of memory. The CDS and NICMS diagnostic experts required approximately 10 h and 15 h of wall-clock training time, respectively, corresponding to approximately 25 h in total.",
+   "zh": "两阶段 CVD 诊断模型采用 Adam 优化器训练了 60 个轮次，初始学习率为 $5\\times 10^{-4}$，权重衰减为 $5\\times 10^{-4}$。带线性预热的分段学习率调度在前 10 次迭代中将学习率从初始值的三分之一线性提升至目标值，并在第 5 和第 20 个轮次按 0.2 的系数衰减。每次诊断模型训练均在两张 NVIDIA GeForce RTX 4090 GPU（每张显存 24 GB）上进行，单卡批大小为 8。CDS 和 NICMS 诊断专家模型的实际训练耗时分别约为 10 h 和 15 h，总计约 25 h。"
+  },
+  {
+   "id": "S4.7.p7",
+   "kind": "paragraph",
+   "section": "S4.7",
+   "en": "The four segmentation and two diagnostic expert training runs took 154 h in total on two NVIDIA RTX 4090 GPUs, corresponding to 308 GPU-hours. Training the Hulu-Med [33](#bib.r33) and Qwen3-VL [32](#bib.r32) backbone took approximately 186 GPU-hours. The combined training time across all components was approximately 494 GPU-hours.",
+   "zh": "四个分割专家模型和两个诊断专家模型在两张 NVIDIA RTX 4090 GPU 上的训练总耗时为 154 h，对应 308 GPU 小时。Hulu-Med [33](#bib.r33) 与 Qwen3-VL [32](#bib.r32) 骨干网络的训练耗时约 186 GPU 小时。全部组件的合计训练时间约为 494 GPU 小时。"
+  },
+  {
+   "id": "S4.8-heading",
+   "kind": "heading",
+   "section": "S4.8",
+   "en": "4.8 Model evaluation metrics and comparison protocol",
+   "zh": "4.8 模型评估指标与对比协议",
+   "level": 3
+  },
+  {
+   "id": "S4.8.p1",
+   "kind": "paragraph",
+   "section": "S4.8",
+   "en": "Segmentation performance was evaluated using DSC, HD and ASD. Diagnostic performance was evaluated using accuracy, sensitivity, specificity, precision, F 1 -score and AUC. The metric definitions and equations are provided in the Model evaluation metrics section of the Supplementary Information. All comparison models were evaluated on matched data partitions and reference labels for each task. The segmentation comparison used the same internal and external test sets for each sequence, and the diagnostic comparison used consistent class definitions and ordering. The LMM evaluation used the same retained imaging assessment samples and reference labels. The comparator architectures and evaluation details are described in the Comparison models and evaluation protocol section of the Supplementary Information.",
+   "zh": "分割性能采用 DSC、HD 和 ASD 进行评估。诊断性能采用准确率、敏感度、特异度、精确率、$F_1$ 分数和 AUC 进行评估。各项指标的定义与计算公式见补充材料中的“模型评估指标”部分。所有对比模型均在每项任务相匹配的数据划分与参考标签上进行评估：分割对比在每种序列上使用相同的内部和外部测试集，诊断对比使用一致的类别定义与排序，LMM 评估使用相同的留出影像评估样本和参考标签。各对比模型的架构及评估细节详见补充材料中的“对比模型与评估协议”部分。"
+  },
+  {
+   "id": "E1-heading",
+   "kind": "heading",
+   "section": "E1",
+   "en": "Data availability",
+   "zh": "数据可用性",
+   "level": 2
+  },
+  {
+   "id": "E1.p1",
+   "kind": "paragraph",
+   "section": "E1",
+   "en": "IRB approval was obtained from all participating institutions for imaging and data collection. The need for informed consent was waived by the respective ethics committees and institutions. The public benchmark set for multimodal-model evaluation is available at https://huggingface.co/datasets/TaipingQu/CMRAgentEvalSet, and the released pixel-level multisequence CMR annotations are available at https://huggingface.co/datasets/TaipingQu/CMR-MULTI. The public ACDC dataset [29](#bib.r29) was used for the independent evaluation described in Supplementary Table S11. Access to deidentified private-cohort data is limited to noncommercial academic use and requires institutional review, a material transfer agreement, and a data-use agreement. Requests should be submitted to the corresponding authors and will be evaluated under the participating institutions’ privacy, ethics, and intellectual-property policies.",
+   "zh": "影像及数据采集均已获得所有参与机构的 IRB 批准。各伦理委员会与机构均豁免了知情同意要求。用于多模态模型评估的公开基准数据集可在 https://huggingface.co/datasets/TaipingQu/CMRAgentEvalSet 获取，公开的像素级多序列 CMR 标注数据可在 https://huggingface.co/datasets/TaipingQu/CMR-MULTI 获取。补充表 S11 所述的独立评估使用了公开的 ACDC 数据集 [29](#bib.r29)。去标识化的私有队列数据仅限非商业学术用途获取，且需经过机构审查并签署材料转移协议与数据使用协议。申请应提交给通讯作者，并将依据各参与机构的隐私、伦理及知识产权政策进行评估。"
+  },
+  {
+   "id": "E2-heading",
+   "kind": "heading",
+   "section": "E2",
+   "en": "Code availability",
+   "zh": "代码可用性",
+   "level": 2
+  },
+  {
+   "id": "E2.p1",
+   "kind": "paragraph",
+   "section": "E2",
+   "en": "An open-source version of the code base is available on GitHub at https://github.com/qutaiping/Cardiac-Agent with no restrictions.",
+   "zh": "代码库的开源版本已在 GitHub 公开发布（https://github.com/qutaiping/Cardiac-Agent），无使用限制。"
+  },
+  {
+   "id": "E3-heading",
+   "kind": "heading",
+   "section": "E3",
+   "en": "Acknowledgements",
+   "zh": "致谢",
+   "level": 2
+  },
+  {
+   "id": "E3.p1",
+   "kind": "paragraph",
+   "section": "E3",
+   "en": "This work was supported by the grants from the Youth Fund of the National Natural Science Foundation of China (82603787) and Beijing Anzhen Hospital High Level Research Funding (2026AZC2014), received by HK. Zhang, the National Key R&D Program of China (2022YFE0209800), received by L. Xu, the National Natural Science Foundation of China (82271986, U1908211), received by L. Xu, the Beijing Natural Science Foundation (7244326 &L246062), received by HK. Zhang and L. Xu.",
+   "zh": "本研究得到以下基金项目资助：HK. Zhang 获得的国家自然科学基金青年科学基金项目（82603787）及北京安贞医院高水平科研资助项目（2026AZC2014）；L. Xu 获得的国家重点研发计划（2022YFE0209800）和国家自然科学基金（82271986、U1908211）；以及 HK. Zhang 和 L. Xu 共同获得的北京市自然科学基金（7244326 和 L246062）。"
+  },
+  {
+   "id": "E4-heading",
+   "kind": "heading",
+   "section": "E4",
+   "en": "Author contributions",
+   "zh": "作者贡献",
+   "level": 2
+  },
+  {
+   "id": "E4.p1",
+   "kind": "paragraph",
+   "section": "E4",
+   "en": "T. Qu, H.K. Zhang, L. Xu and H.G. Zhang conceptualized the study collaboratively. T. Qu, L. Zhang, C. Zhao, Z. Dong, M. Zou, P. Zhao, H. Liu, and Z. Su were responsible for CMR data preprocessing, large model algorithm development and training, expert model training, as well as comprehensive analysis and interpretation of model performance. K. Bo, X. Jin, H.K. Zhang, Z. Zhou, N. Zhang, H. Wang, K. Jiang, X. Gao, N. Su, Y. Du, and M. Wang primarily undertook the collection, annotation and quality control of clinical CMR data, and completed the clinical efficacy evaluation of the model. R. Yan coordinated the acquisition of external validation CMR data. Z. Wang and T. Huang provided overall project coordination, technical platform support and funding guarantee for the entire study. L. Xu offered professional clinical guidance, coordinated multi-center clinical resources, and conducted rigorous review of all clinical-related content in the study. L. Zhang and C. Zhao contributed equally and are co-second authors. T. Qu, H.K. Zhang, L. Zhang, and C. Zhao drafted the initial manuscript and prepared the key figures. L. Xu and H.G. Zhang were responsible for the overall study design and academic guidance, manuscript finalization and revision, as well as all communication work with the journal. All authors provided critical feedback on the study design and manuscript, and ensured the scientific integrity of this work.",
+   "zh": "T. Qu、H.K. Zhang、L. Xu 和 H.G. Zhang 共同构思了本研究。T. Qu、L. Zhang、C. Zhao、Z. Dong、M. Zou、P. Zhao、H. Liu 和 Z. Su 负责 CMR 数据预处理、大模型算法开发与训练、专家模型训练，以及模型性能的综合分析与解读。K. Bo、X. Jin、H.K. Zhang、Z. Zhou、N. Zhang、H. Wang、K. Jiang、X. Gao、N. Su、Y. Du 和 M. Wang 主要承担了临床 CMR 数据的收集、标注与质量控制，并完成了模型的临床效能评估。R. Yan 协调了外部验证 CMR 数据的采集。Z. Wang 和 T. Huang 为整个研究提供了总体项目协调、技术平台支持与经费保障。L. Xu 提供了专业临床指导，协调了多中心临床资源，并对研究中所有临床相关内容进行了严格审阅。L. Zhang 和 C. Zhao 贡献相同，为共同第二作者。T. Qu、H.K. Zhang、L. Zhang 和 C. Zhao 撰写了论文初稿并绘制了关键图表。L. Xu 和 H.G. Zhang 负责总体研究设计与学术指导、论文定稿与修订，以及与期刊的全部联络工作。全体作者均对研究设计和文稿提出了关键性修改意见，并确保了本研究的科学严谨性。"
+  },
+  {
+   "id": "E5-heading",
+   "kind": "heading",
+   "section": "E5",
+   "en": "Competing interests",
+   "zh": "利益冲突声明",
+   "level": 2
+  },
+  {
+   "id": "E5.p1",
+   "kind": "paragraph",
+   "section": "E5",
+   "en": "The authors declare no competing interests.",
+   "zh": "作者声明不存在利益冲突。"
+  }
+ ],
+ "figures": [
+  {
+   "id": "S1.F1",
+   "num": 1,
+   "section": "S1",
+   "after": "S1.p3",
+   "image": "baai-cardiac-agent-assets/fig1.webp",
+   "original": "baai-cardiac-agent-assets/fig1.webp",
+   "title": "BAAI Cardiac Agent 与传统 CMR 报告流程总览",
+   "caption": "图 1：BAAI Cardiac Agent 与传统心脏磁共振（CMR）报告工作流总览。上半部分：智能体辅助工作流，用户向 BAAI Cardiac Agent 提交指令及全部 CMR 序列。智能体自动解析请求，调用相应的分析模块，并完成分割、定量评估与诊断推理。随后生成包含定量测量结果的结构化报告供放射科医师审阅。在智能体辅助下完成一份完整 CMR 报告的估计耗时约为 200 s（含图像加载等待时间，见图 [4](#S2.F4)(c)）。下半部分：传统放射科医师工作流。该流程从电影（cine）影像的手动或半自动分割开始，继而定量测量关键心功能参数；随后整合延迟钆增强（LGE）与静息心肌灌注成像（Rest MPI）信息进行诊断判读，最后手动撰写最终报告。",
+   "captionEn": "Figure 1: Overview of the BAAI Cardiac Agent and conventional CMR reporting workflows. Upper section: the agent-assisted workflow, in which the user submits instructions and all CMR sequences to the BAAI Cardiac Agent. The agent automatically interprets the request, invokes appropriate analytic modules, and performs segmentation, quantitative assessment, and diagnostic reasoning. The agent generates a structured report incorporating quantitative measurements for radiologist review. The estimated time to complete a full CMR report with agent assistance is approximately 200 s, including image-loading waiting time (Fig. [4](#S2.F4)(c)). Lower section: the workflow of a traditional radiologist. This workflow begins with manual or semi-automatic segmentation of cine images, followed by quantification of key cardiac functional parameters. Diagnostic interpretation is then performed by integrating information from late gadolinium enhancement (LGE) and resting myocardial perfusion imaging (Rest MPI), after which the final report is manually compiled.",
+   "labels": [
+    {
+     "en": "(a) Agent-assisted workflow (~200 s)",
+     "zh": "（a）智能体辅助工作流：上传全序列与指令，端到端完成报告约 200 秒"
+    },
+    {
+     "en": "Function-call library & Tool use",
+     "zh": "函数调用库与工具调度：含 2CH/4CH/SAX cine、SAX LGE 分割、疾病筛查、NICM 分型、RAG 与报告生成"
+    },
+    {
+     "en": "Structured patient evidence & Retrieval-augmented context",
+     "zh": "结构化患者证据与检索增强上下文：汇总分割掩膜、量化参数、影像所见、疾病概率及指南/文献检索片段"
+    },
+    {
+     "en": "LMM-based synthesis & multi-level verification",
+     "zh": "多模态大模型综合与多级核验：检查定性-定量一致、跨序列一致与指南一致性，冲突时触发定向复核"
+    },
+    {
+     "en": "Structured CMR report (LV wall thickness bullseye & cardiac function table)",
+     "zh": "结构化 CMR 报告：自动嵌入左右室心功能表、AHA 17 节段左室壁厚牛眼图与分割示意图"
+    },
+    {
+     "en": "(b) Conventional workflow (1800 s)",
+     "zh": "（b）传统放射科流程：手动/半自动分割、逐层测径、跨序列综合判读与手工撰写报告，约 1800 秒"
+    }
+   ],
+   "read": [
+    "上下分栏形成直接对照：上方智能体辅助流程将完整 CMR 报告耗时压至约 200 秒，下方传统手工/半自动流程约为 1800 秒（约 30 分钟）。",
+    "重点看上方第 3 步到第 4 步的闭环：工具结果先沉淀为结构化证据并与心血管知识库（ChatCAD+、临床指南、PubMed）对齐，再经三级核验；若出现跨序列或定性-定量冲突，会经底部「Targeted review」回环定向重调工具。",
+    "右侧报告卡片为示意病例，展示最终交付物不仅含文字结论，还把左右室容量/射血分数表、17 节段室壁厚度牛眼图与分割图统一排版，供医师终审。"
+   ],
+   "takeaway": "该图确立了全文的核心范式：把 CMR 报告从「人工逐序列测量 + 手工拼装」重构为「函数调用采集结构化证据 → 知识检索与多级核验 → 医师复核结构化报告」的闭环，将单例全流程耗时从约 1800 秒压缩至约 200 秒。",
+   "boundary": "图中报告数值（LVEF 59%、HCM 高概率）与 1800 秒传统耗时均为流程示意，真实医师耗时与可用性分布需以图 4 的阅片实验数据为准。"
+  },
+  {
+   "id": "S2.F2",
+   "num": 2,
+   "section": "S2",
+   "after": "S2.3.1.p4",
+   "image": "baai-cardiac-agent-assets/fig2.webp",
+   "original": "baai-cardiac-agent-assets/fig2.webp",
+   "title": "专家 CVD 诊断模型在内部与外部测试集上的 ROC 曲线与混淆矩阵",
+   "caption": "图 2：专家心血管疾病（CVD）诊断模型在内部测试集与外部验证集上的性能表现。CDS 表示心脏疾病筛查，NICMS 表示非缺血性心肌病亚型分类。NH，正常心脏；IHD，缺血性心脏病；NICM，非缺血性心肌病；AUC，受试者工作特征曲线下面积。（a–c）CDS 任务的受试者工作特征（ROC）曲线，在相应 CDS 队列中以一对多（one-versus-rest）AUC 评估 NH、IHD 与 NICM。（d–h）NICMS 任务的 ROC 曲线，在具有 NICM 参考标签的患者中以一对多 AUC 评估各亚型；其余 NICM 亚型作为阴性样本，不包含 NH 与 IHD 受试者。任务特定的内部测试队列包含 365 例 CDS 受试者与 155 例 NICMS 受试者，外部验证队列包含 577 例 CDS 受试者与 339 例 NICMS 受试者。红色曲线代表内部测试集，蓝色曲线代表外部验证集。（i）诊断模型预测结果与参考标签在 942 例受试者中的混淆矩阵，包含留出内部 CDS 测试集的 365 例与外部验证队列的 577 例。颜色梯度表示各类疾病预测分布的比例。",
+   "captionEn": "Figure 2: Performance of the expert CVD diagnostic model on the internal and external test sets. CDS denotes cardiac disease screening, whereas NICMS denotes non-ischemic cardiomyopathy subtype classification. NH, normal heart; IHD, ischemic heart disease; NICM, non-ischemic cardiomyopathy; AUC, area under the receiver operating characteristic curve. (a–c) Receiver operating characteristic curves for CDS, with NH, IHD, and NICM evaluated using one-versus-rest AUCs in the corresponding CDS cohorts. (d–h) Receiver operating characteristic curves for NICMS, with each subtype evaluated using one-versus-rest AUCs among patients with an NICM reference label; the remaining NICM subtypes served as negative cases, and NH and IHD subjects were not included. The task-specific internal test cohorts included 365 CDS subjects and 155 NICMS subjects, whereas the external validation cohorts included 577 CDS subjects and 339 NICMS subjects. The red curves represent the internal test set, and the blue curves represent the external validation set. (i) Confusion matrix of diagnostic-model predictions versus reference labels in 942 subjects, comprising 365 subjects from the held-out internal CDS test set and 577 subjects from the external validation cohort. The color gradient represents the proportional distribution of predictions across disease categories.",
+   "labels": [
+    {
+     "en": "(a–c) CDS ROC curves — NH / IHD / NICM",
+     "zh": "（a–c）心脏疾病初筛 ROC：内部 AUC 为 0.980 / 0.938 / 0.960，外部为 0.918 / 0.804 / 0.816"
+    },
+    {
+     "en": "(d–h) NICMS ROC curves — DCM / HCM / RCM / ACM / Myocarditis",
+     "zh": "（d–h）NICM 亚型分类 ROC：内部 AUC 为 0.938–0.975，外部为 0.826–0.936"
+    },
+    {
+     "en": "Red curve: Internal Test Set",
+     "zh": "红线：单中心内部留出测试集（CDS 365 例，NICMS 155 例）"
+    },
+    {
+     "en": "Blue curve: External Validation Set",
+     "zh": "蓝线：多中心外部验证集（CDS 577 例，NICMS 339 例）"
+    },
+    {
+     "en": "(i) Confusion Matrix (N=942, normalized)",
+     "zh": "（i）942 例联合队列归一化混淆矩阵，展示各类真实标签与预测标签的比例分布"
+    }
+   ],
+   "read": [
+    "先看红蓝曲线落差：内部测试集 8 个类别的 AUC 均在 0.938–0.980 之间；迁至多中心外部队列后，IHD（0.938 → 0.804）与 NICM（0.960 → 0.816）降幅最明显，而 HCM（0.923）、DCM（0.910）与 RCM（0.936）泛化保持最好。",
+    "注意分母口径差异：（a–c）在全部 CDS 受试者上评估一对多 AUC，而（d–h）仅在已确诊 NICM 的子集内评估亚型区分，未混入 NH 与 IHD。",
+    "看（i）混淆矩阵的非对角线：主对角线整体深蓝，主要错分集中在心肌炎（Myocarditis）被误判为 DCM，以及少量 HCM 与 RCM、ACM 与 DCM 之间的交叉混淆。"
+   ],
+   "takeaway": "两阶段诊断专家模型在内部测试集上各病种 AUC 均超 0.93，在多中心外部队列上对主要心肌病亚型（HCM/DCM/RCM）仍维持 0.91 以上的高判别力，但跨中心初筛（IHD/NICM）及小样本亚型（ACM、心肌炎）存在可观测的域偏移下降。",
+   "boundary": "外部验证集中 RCM（15 例）与 ACM（12 例）样本量较小，其阶梯状 ROC 曲线波动较大，且图（i）混淆矩阵将内外队列合并展示，未单独拆分外部错分结构。"
+  },
+  {
+   "id": "S2.F3",
+   "num": 3,
+   "section": "S2",
+   "after": "S2.3.3.p1",
+   "image": "baai-cardiac-agent-assets/fig3.webp",
+   "original": "baai-cardiac-agent-assets/fig3.webp",
+   "title": "心脏定量测量一致性、AHA 17 节段室壁厚度与影像特征识别对比",
+   "caption": "图 3：心脏定量测量一致性与影像特征评估。（a）Bland–Altman 图比较智能体推算与临床报告中左心室舒张末期容积（LVEDV）、收缩末期容积（LVESV）、射血分数（LVEF）、每搏输出量（SV）、左心室心肌质量（LVM）及舒张末期内径（LVEDD）的测量结果。（b）牛眼图展示内部测量队列中按美国心脏协会（AHA）17 节段模型划分的临床报告与智能体推算左心室心肌壁厚度。（c）本智能体与五个对比模型（Qwen3-VL-8B [32](#bib.r32)、Hulu-Med-7B [33](#bib.r33)、Qwen2.5-VL-7B [34](#bib.r34)、InternVL3-8B [35](#bib.r35) 与 Lingshu-7B [36](#bib.r36)）在九项影像特征上的图像级准确率及相应参考标签分布。LVS，左心室大小；LVW，左心室壁；LVWM，左心室室壁运动；LVSF，左心室收缩功能；LVDF，左心室舒张功能；PE，心包积液；MV，二尖瓣；TV，三尖瓣；Rest MPI，静息心肌灌注成像。",
+   "captionEn": "Figure 3: Cardiac measurement agreement and imaging-feature assessment. (a) Bland–Altman plots compare agent-derived and clinical-report measurements of left ventricular end-diastolic volume (LVEDV), end-systolic volume (LVESV), ejection fraction (LVEF), stroke volume (SV), mass (LVM), and end-diastolic diameter (LVEDD). (b) Bullseye plots show clinical-report and agent-derived left ventricular myocardial wall thickness across the American Heart Association 17-segment model in the internal measurement cohort. (c) Image-level accuracy of the agent and five comparator models (Qwen3-VL-8B [32](#bib.r32), Hulu-Med-7B [33](#bib.r33), Qwen2.5-VL-7B [34](#bib.r34), InternVL3-8B [35](#bib.r35), and Lingshu-7B [36](#bib.r36)) across nine imaging features, with the corresponding reference-label distributions. LVS, left ventricular size; LVW, left ventricular wall; LVWM, left ventricular wall motion; LVSF, left ventricular systolic function; LVDF, left ventricular diastolic function; PE, pericardial effusion; MV, mitral valve; TV, tricuspid valve. Rest MPI, resting myocardial perfusion imaging.",
+   "labels": [
+    {
+     "en": "(a) Bland–Altman plots (N=1,780)",
+     "zh": "（a）6 项左室定量指标 Bland–Altman 一致性图（LVEDV/LVESV/LVEF/SV/LVM/LVEDD，质控后 n≈1,746–1,777）"
+    },
+    {
+     "en": "(b) Mean 17-SM LVESMT Bullseye plots (Manual vs Agent)",
+     "zh": "（b）AHA 17 节段左室心肌壁厚度牛眼图（上：人工报告，下：智能体测量；平均节段 MAE 1.75 mm，RMSE 2.39 mm）"
+    },
+    {
+     "en": "(c) Accuracy profiles (radar chart)",
+     "zh": "（c）左：九项影像特征图像级准确率雷达图，深蓝实线为 BAAI Cardiac Agent"
+    },
+    {
+     "en": "Reference labels by NIfTI file (Neg. / Pos.)",
+     "zh": "（c）左下：九项特征按 NIfTI 病例统计的阴性/阳性参考标签分布（N=189–206）"
+    },
+    {
+     "en": "Image-level accuracy (%) table across 6 models",
+     "zh": "（c）右：本智能体与 5 个 7B–8B 视觉语言模型在九项特征上的图像级准确率对照表"
+    }
+   ],
+   "read": [
+    "先看（a）的偏倚与相关性：LVEDV（r=0.975，偏倚 −3.68 mL）、LVESV（r=0.980，偏倚 +4.36 mL）和 LVM（r=0.931，偏倚 +9.96 g）相关性极高，但 LVEF 存在 −4.28% 的系统低估、SV 存在 −7.97 mL 的偏倚，且 95% 一致性界限仍较宽。",
+    "对比（b）上下两张牛眼图：17 节段室壁厚度的空间渐变（室间隔较厚、心尖最薄）高度一致，平均节段 MAE 为 1.75 mm、RMSE 为 2.39 mm，但在心尖等薄壁节段智能体读数略高于人工报告（4.2 vs 3.5 mm）。",
+    "读（c）时要结合左下角阴阳性分布表看右侧准确率：本智能体在 9 项特征中有 7 项排名第一（尤其是 LVWM 76.0%、LVSF 69.4%、Rest MPI 63.0% 领先明显）；唯独在三尖瓣（TV）上以 74.9% 低于 Qwen3-VL-8B/Qwen2.5-VL-7B/InternVL3-8B 的 87.8%，而 TV 阴性占比恰好为 180/205（87.8%），提示部分基线可能靠偏向多数类获得高准确率。"
+   ],
+   "takeaway": "在 1,780 例内部定量队列上，智能体的容积与节段壁厚测量与临床报告高度相关，同时在 9 项定性影像特征的 7 项上显著超越通用与医学 7B–8B 视觉语言模型，验证了专家分割模块叠加多模态推理的协同优势。",
+   "boundary": "（a）（b）的定量一致性仅在单中心内部测量队列评估，缺少多中心外推的一致性界限验证；且（c）仅报告图像级总体准确率，未在图中给出类别不平衡特征（如 TV、LVS、LVDF）的 F1 或 AUROC。"
+  },
+  {
+   "id": "S2.F4",
+   "num": 4,
+   "section": "S2",
+   "after": "S2.7.p2",
+   "image": "baai-cardiac-agent-assets/fig4.webp",
+   "original": "baai-cardiac-agent-assets/fig4.webp",
+   "title": "放射科医师对完整 CMR 报告的配对盲评与五模型横向评估",
+   "caption": "图 4：放射科医师对完整 CMR 报告的评估结果。相同的六名放射科医师参与了两项评估：（a–d）固定专家流水线与自适应智能体生成报告的配对比较，每个年资层级各评估 204 例检查；以及（e,f）五种不同模型（BAAI Cardiac Agent、LLaVA-Med [38](#bib.r38)、MedM-VL [39](#bib.r39)、MMedAgent [18](#bib.r18) 与 Qwen3-VL-30B [32](#bib.r32)）生成报告的横向对比。两种工作流均采用了基于指南的检索与核验方法。固定专家流水线按预设顺序执行适用的专家模型，而自适应智能体则有针对性地选择复核可用影像以弥合病例特异性的证据缺口。（a）总体报告偏好。两侧百分比为每种工作流「轻微偏好」与「强烈偏好」之和。（b）临床使用所需修改程度。右侧百分比为 4 分（仅需措辞微调）与 5 分（无需修改）之和。（c）在自适应智能体辅助下完成一份完整 CMR 报告的估计耗时（含图像加载等待时间）。（d）来自（c）的中位报告完成时间以及按（b）中临床可用性评分与医师年资分组的检查例数；破折号表示该分组观测例数为零。（e）报告质量评分以均值$\\pm$标准差表示，总分 100 分（含 70 分临床分与 30 分技术分）。（f）信心评分反映放射科医师审阅各模型输出后，在撰写 CMR 报告时的信心提升程度。",
+   "captionEn": "Figure 4: Radiologist assessment of complete CMR reports. The same six radiologists participated in two evaluations: (a–d) a paired comparison of reports generated by the fixed expert pipeline and adaptive agent, encompassing 204 examinations at each reader experience level; and (e,f) a comparison of reports from five different models (the BAAI Cardiac Agent, LLaVA-Med [38](#bib.r38), MedM-VL [39](#bib.r39), MMedAgent [18](#bib.r18), and Qwen3-VL-30B [32](#bib.r32)). Both workflows used guideline-based retrieval and verification methods. The fixed expert pipeline executed applicable expert models in a preset sequence, while the adaptive agent selected focused reviews of available images to address case-specific evidence gaps. (a) Overall report preference. Percentages at the sides combine slight and strong preferences for each workflow. (b) Revisions needed for clinical use. The percentages on the right combine scores 4 (wording change) and 5 (no edits needed). (c) Estimated time to complete a full CMR report with the adaptive agent, including image-loading waiting time. (d) Median report completion time from (c) and the examination counts categorized by clinical usability score from (b) and reader experience. Dashes indicate groups with zero observations. (e) Report quality scores are presented as mean$\\pm$standard deviation on a 100-point scale, comprising 70 clinical and 30 technical points. (f) Confidence scores reflect the increase in confidence that radiologists reported in writing a CMR report after reviewing the output of each model.",
+   "labels": [
+    {
+     "en": "(a) Overall report preference (Fixed expert pipeline vs Adaptive agent)",
+     "zh": "（a）总体报告偏好：各年资均明显偏好自适应智能体（高年资 52.5%、中年资 65.7%、低年资 74.0%）"
+    },
+    {
+     "en": "(b) Revisions needed for clinical use (Scores 1–5)",
+     "zh": "（b）临床使用所需修改度：4–5 分（仅改措辞或免改）占比随年资降低而升高（23.0% / 42.6% / 48.5%）"
+    },
+    {
+     "en": "(c) Time to complete a CMR report (Median [Q1, Q3])",
+     "zh": "（c）报告完成耗时分布：高/中/低年资中位时间分别为 234 s、193 s、177 s"
+    },
+    {
+     "en": "(d) Median report completion time by usability score & experience",
+     "zh": "（d）按修改度与年资交叉分层的中位耗时与例数热图（高/中年资均无 5 分免改病例）"
+    },
+    {
+     "en": "(e) Report Quality Scores (0–100, 70 clinical + 30 technical)",
+     "zh": "（e）五模型盲评报告质量（0–100 分）：Ours 约 90 分，大幅领先 Qwen3-VL-30B（约 50–58 分）及医学 VLM（10–30 分）"
+    },
+    {
+     "en": "(f) Report Confidence Level (0–100)",
+     "zh": "（f）医师撰写信心提升评分：Ours 接近 88–95 分，其余基线最高仅约 46–52 分"
+    }
+   ],
+   "read": [
+    "把（a）（b）连着看能读出年资梯度：高、中、低年资医师均明显偏好自适应智能体胜过固定流水线（52.5%–74.0% vs 7.4%–13.2%），且绝大多数病例只需 3 分（轻微内容修改）或 4 分（措辞微调），几乎无 1 分不可用报告；但高年资医师审查更严，4–5 分占比为 23.0%，且高/中年资均未给出 5 分「完全免改」。",
+    "（c）（d）揭示了耗时来源：修改越少、耗时越短（如高年资从 2 分的 254.5 s 降至 4 分的 213 s，低年资 5 分低至 165.5 s），整体中位耗时落在 177–234 s 区间。",
+    "（e）（f）呈现断层差距：通用大模型 Qwen3-VL-30B 在完整 CMR 报告上质量约 50–58 分，早期医学多模态模型（LLaVA-Med、MedM-VL、MMedAgent）仅 10–30 分；而本智能体在三个年资层均达到约 90 分质量与 88–95 分信心评分。"
+   ],
+   "takeaway": "阅片研究证实了两层增益：一是自适应定向复核比固定专家流水线更能产出医师偏好的报告；二是整合专病工具链与多级核验后，完整报告质量和医师信心在各年资层级均对现有通用/医学 VLM 形成代差级优势，并将单例审改耗时稳控在 3–4 分钟。",
+   "boundary": "该评估基于内部队列 204 例回顾性检查且仅由 6 名医师（每层 2 名）完成，未在前瞻性真实 PACS 临床工作流中实测诊断结局或差错率，且耗时为审阅估计值。"
+  },
+  {
+   "id": "S4.F5",
+   "num": 5,
+   "section": "S4",
+   "after": "S4.4.4.p1",
+   "image": "baai-cardiac-agent-assets/fig5.webp",
+   "original": "baai-cardiac-agent-assets/fig5.webp",
+   "title": "BAAI Cardiac Agent 的任务—模态—工具映射机制",
+   "caption": "图 5：BAAI Cardiac Agent 的任务—模态—工具映射。左侧面板展示各类 CMR 任务及其对应的影像输入；右侧面板展示智能体匹配调用的相应专家模块。",
+   "captionEn": "Figure 5: Task–modality–tool mapping of the BAAI Cardiac Agent. The left panel shows CMR tasks and their corresponding imaging inputs; the right panel shows the associated expert modules.",
+   "labels": [
+    {
+     "en": "User query + CMR image inputs (left panel)",
+     "zh": "左侧面板：临床用户的文本提问与单序列/多序列 CMR 影像输入（共 9 类典型请求）"
+    },
+    {
+     "en": "thoughts & actions: API — ...",
+     "zh": "右侧面板：智能体的思考链路（thoughts）与最终触发的标准 API 工具调用（actions）"
+    },
+    {
+     "en": "2CHCS / 4CHCS / SAXCS / SAXLGES",
+     "zh": "四类专病分割工具：2 腔电影、4 腔电影、短轴电影与短轴 LGE 分割"
+    },
+    {
+     "en": "CDS & NICMS",
+     "zh": "两类专病诊断工具：心脏疾病初筛（CDS）与非缺血性心肌病亚型分类（NICMS）"
+    },
+    {
+     "en": "RAG / MRG / VQA",
+     "zh": "三类交互与综合工具：检索增强生成（RAG）、医学报告生成（MRG）与视觉问答（VQA）"
+    }
+   ],
+   "read": [
+    "左侧顶部黄色卡片是纯文本随访指南类提问（无影像），右侧智能体直接路由至 RAG 工具检索循证医学来源。",
+    "左侧第一列四张单切面影像分别对应 2CH cine、4CH cine、SAX cine 和 SAX LGE，右侧智能体先识别具体切面与模态，再精确派发至对应的单模态分割 API（2CHCS / 4CHCS / SAXCS / SAXLGES）。",
+    "左侧第二列展示复杂临床任务：多序列报告需求触发 MRG，灌注异常判定触发 VQA，非缺血性心肌病分型与三分类筛查分别触发 NICMS 与 CDS。"
+   ],
+   "takeaway": "图 5 直观呈现了智能体工具路由层的「切面/模态感知 + 任务意图解析」能力：9 种常见临床指令能够按输入形态被精准映射至 4 个分割模块、2 个诊断模块和 3 个语言/问答模块。",
+   "boundary": "该图展示的是单轮单工具的标准映射示例，未体现多序列缺失、模态误标或复合请求下多工具串联与冲突回退的执行轨迹。"
+  },
+  {
+   "id": "S4.F6",
+   "num": 6,
+   "section": "S4",
+   "after": "S4.6.p2",
+   "image": "baai-cardiac-agent-assets/fig6.webp",
+   "original": "baai-cardiac-agent-assets/fig6.webp",
+   "title": "两阶段心脏分割模型与两阶段 CVD 诊断专家模型架构",
+   "caption": "图 6：心脏分割与心血管疾病（CVD）诊断专家模型的网络架构。（a）两阶段由粗到精的心脏分割。先由 U 形骨干网络定位心脏感兴趣区域（ROI）；第二阶段在 ROI 内融合全局与局部特征，生成精细化的高分辨率分割图。（b）两阶段 CVD 筛查与诊断。第一阶段利用 2CH、4CH 与 SAX 电影序列将受试者分类为 NH、IHD 或 NICM。对分类为 NICM 的受试者，第二阶段联合 4CH 电影、SAX 电影与 SAX LGE 预测具体的 NICM 亚型。（c）U 形骨干网络架构。",
+   "captionEn": "Figure 6: Architecture of the cardiac segmentation and CVD diagnostic expert models. (a) Two-stage coarse-to-fine cardiac segmentation. A U-shaped backbone first localizes the cardiac region of interest (ROI); the second stage fuses global and local features within the ROI to generate a refined high-resolution segmentation map. (b) Two-stage CVD screening and diagnosis. Stage 1 uses 2CH, 4CH, and SAX cine to classify subjects as NH, IHD, or NICM. For subjects classified as NICM, Stage 2 combines 4CH cine, SAX cine, and SAX LGE to predict an NICM subtype. (c) U-shaped backbone architecture.",
+   "labels": [
+    {
+     "en": "(a) Stage 1: Localization → Stage 2: Fine Segmentation",
+     "zh": "（a）两阶段由粗到精分割：先用 U 形骨干定位并裁剪心脏 ROI，再融合全局裁剪与局部裁剪特征及亚像素采样生成精细掩膜"
+    },
+    {
+     "en": "(b) Stage 1: CDS (2CH/4CH/SA cine → NH/IHD/NICM)",
+     "zh": "（b）左：第一阶段疾病初筛，仅用无对比剂 2CH/4CH/短轴电影序列经 ResNet 编码器 + ViT + MLP 判别 NH/IHD/NICM"
+    },
+    {
+     "en": "(b) Stage 2: NICMS (4CH/SA cine + SA LGE → 5 subtypes)",
+     "zh": "（b）右：第二阶段亚型诊断，对 NICM 病例引入短轴 LGE（示意针筒）联合电影序列区分 HCM/DCM/RCM/ACM/心肌炎"
+    },
+    {
+     "en": "(c) U-shaped Backbone (C32–C256) & ResBlock3d",
+     "zh": "（c）共享 3D 编码-解码骨干：通道数 32→64→128→256，编码端嵌入 3D 残差块（ResBlock3d）并复用为诊断模型的 ResNet 风格编码器"
+    }
+   ],
+   "read": [
+    "看（a）的粗到精策略：第一阶段在全视野中粗定位心脏并裁剪 ROI，去除胸壁与肺部背景干扰；第二阶段把全局裁剪与局部高分辨率裁剪双路送入 U 形骨干并做亚像素采样，最后映射回原图坐标（Cropping Back）。",
+    "看（b）的临床模态门控设计：第一阶段刻意只输入无对比剂的 2CH/4CH/短轴 cine，避免所有初筛病例依赖造影剂；只有被判为 NICM 后，才在第二阶段（针筒图标）加入短轴 LGE 影像捕捉心肌纤维化模式，细分五类心肌病。",
+    "注意（c）的架构复用：虚线框标出的 ResNet-like Encoder 既是（a）中 U 形分割网络的下采样编码器，也是（b）中多视图诊断网络各分支的特征提取器，多视图特征拼接后统一交给 Vision Transformer 与 MLP 做跨视角融合。"
+   ],
+   "takeaway": "该图展示了底层专病工具的工程设计：以 3D 残差 U 形骨干统一支撑粗到精高分辨率分割与多视图特征编码，并以「无对比剂电影初筛 → 造影 LGE 精分亚型」的两阶段诊断结构贴合临床检查路径。",
+   "boundary": "架构图展示了主干拓扑与模态分工，但具体损失函数、输入重采样体素分辨率、ViT 层数以及四类分割模型各自的训练超参数均需查阅正文章节 4.6–4.7 与补充材料。"
+  }
+ ],
+ "tables": [
+  {
+   "id": "S2.T1",
+   "num": 1,
+   "section": "S2",
+   "after": "S2.1.p2",
+   "title": "内部队列与多中心外部验证队列的人口学与病种分布特征",
+   "caption": "表 1：内部队列与多中心外部验证队列的基线特征。N 表示受试者例数。年龄以均值$\\pm$标准差（SD）（岁）表示。NH，正常心脏；IHD，缺血性心脏病；NICM，非缺血性心肌病；HCM，肥厚型心肌病；DCM，扩张型心肌病；RCM，限制型心肌病；ACM，致心律失常性心肌病。",
+   "captionEn": "Table 1: Characteristics of the internal cohort and the multicenter external validation cohort. N denotes the number of subjects. Age is reported as mean$\\pm$standard deviation (SD) (years). NH, normal heart; IHD, ischemic heart disease; NICM, non-ischemic cardiomyopathy; HCM, hypertrophic cardiomyopathy; DCM, dilated cardiomyopathy; RCM, restrictive cardiomyopathy; ACM, arrhythmogenic cardiomyopathy.",
+   "grids": [
+    {
+     "title": "内部队列与多中心外部验证队列基线特征",
+     "headers": [
+      "组别",
+      "内部 N",
+      "内部男",
+      "内部女",
+      "内部年龄 (岁)",
+      "外部 N",
+      "外部男",
+      "外部女",
+      "外部年龄 (岁)"
+     ],
+     "rows": [
+      [
+       "总计 (Total)",
+       "2134",
+       "1541 (72%)",
+       "593 (28%)",
+       "47$\\pm$20",
+       "655",
+       "406 (62%)",
+       "249 (38%)",
+       "49$\\pm$18"
+      ],
+      [
+       "正常心脏 (NH)",
+       "322",
+       "190 (59%)",
+       "132 (41%)",
+       "22$\\pm$17",
+       "130",
+       "62 (48%)",
+       "68 (52%)",
+       "41$\\pm$19"
+      ],
+      [
+       "缺血性心脏病 (IHD)",
+       "805",
+       "676 (84%)",
+       "129 (16%)",
+       "57$\\pm$12",
+       "108",
+       "80 (74%)",
+       "28 (26%)",
+       "57$\\pm$13"
+      ],
+      [
+       "非缺血性心肌病 (NICM)",
+       "830",
+       "560 (67%)",
+       "270 (33%)",
+       "46$\\pm$20",
+       "339",
+       "220 (65%)",
+       "119 (35%)",
+       "52$\\pm$17"
+      ],
+      [
+       "　肥厚型心肌病 (HCM)",
+       "402",
+       "269 (67%)",
+       "133 (33%)",
+       "51$\\pm$16",
+       "95",
+       "68 (72%)",
+       "27 (28%)",
+       "57$\\pm$14"
+      ],
+      [
+       "　扩张型心肌病 (DCM)",
+       "136",
+       "101 (74%)",
+       "35 (26%)",
+       "49$\\pm$16",
+       "175",
+       "115 (66%)",
+       "60 (34%)",
+       "53$\\pm$15"
+      ],
+      [
+       "　限制型心肌病 (RCM)",
+       "95",
+       "59 (62%)",
+       "36 (38%)",
+       "54$\\pm$20",
+       "15",
+       "9 (60%)",
+       "6 (40%)",
+       "53$\\pm$15"
+      ],
+      [
+       "　致心律失常性心肌病 (ACM)",
+       "66",
+       "46 (70%)",
+       "20 (30%)",
+       "43$\\pm$17",
+       "12",
+       "7 (58%)",
+       "5 (42%)",
+       "52$\\pm$19"
+      ],
+      [
+       "　心肌炎 (Myocarditis)",
+       "131",
+       "85 (65%)",
+       "46 (35%)",
+       "23$\\pm$17",
+       "42",
+       "21 (50%)",
+       "21 (50%)",
+       "32$\\pm$16"
+      ],
+      [
+       "其他 (Others)",
+       "177",
+       "115 (65%)",
+       "62 (35%)",
+       "46$\\pm$19",
+       "78",
+       "44 (56%)",
+       "34 (44%)",
+       "39$\\pm$18"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先核对层级关系：总计（内部 2,134 例、外部 655 例）由 NH、IHD、NICM 与 Others 四大类构成；HCM、DCM、RCM、ACM 与心肌炎五项之和恰好等于 NICM 总数（内部 830 例、外部 339 例）。",
+    "对比内外队列的病种构成漂移：内部队列以 IHD（37.7%）和 HCM（占 NICM 的 48.4%）为主，而外部验证队列中 NICM 占比升至 51.8%，且 DCM（175 例）反超 HCM（95 例）成为最大亚型。",
+    "关注人口学差异与小样本亚型：外部 NH 组平均年龄明显高于内部（41±19 岁 vs 22±17 岁），且外部 RCM（15 例）与 ACM（12 例）例数很少，解读对应外部 AUC 时需兼顾统计波动。"
+   ],
+   "takeaway": "研究汇总了 2,789 例（内部 2,134 例、多中心外部 655 例）覆盖正常心脏、缺血性心脏病与五大非缺血性心肌病亚型的 CMR 受试者，内外队列在年龄与亚型构成上存在明显临床分布差异，构成有挑战性的外部泛化检验。",
+   "note": "HCM、DCM、RCM、ACM 与心肌炎为 NICM 的五个互斥亚型，其例数之和等于 NICM 行；Others 类未纳入主干 CDS/NICMS 诊断分类队列。"
+  },
+  {
+   "id": "S2.T2",
+   "num": 2,
+   "section": "S2",
+   "after": "S2.4.p2",
+   "title": "纵向随访队列中智能体进展分类与医师裁定结局的关联及判别性能",
+   "caption": "表 2：智能体推算分类与医师裁定结局之间的关联。各项指标在仅含进展评估的随访队列（N = 195）中计算，以医师裁定的病情恶化作为阳性参考结局。非恶化包括稳定或好转结局。Det.，恶化；non-det.，非恶化；CI，置信区间；TP，真阳性；FN，假阴性；FP，假阳性；TN，真阴性；PPV，阳性预测值；NPV，阴性预测值。",
+   "captionEn": "Table 2: Association between agent-derived classification and physician-adjudicated outcomes. Values were calculated in the progression-only follow-up cohort (N =195), with physician-adjudicated deterioration considered the positive reference outcome. Non-deterioration comprised stable or improved outcomes. Det., deterioration; non-det., non-deterioration; CI, confidence interval; TP, true positive; FN, false negative; FP, false positive; TN, true negative; PPV, positive predictive value; NPV, negative predictive value.",
+   "grids": [
+    {
+     "title": "交叉分类（N=195）",
+     "headers": [
+      "智能体分类",
+      "n",
+      "恶化，n (%)",
+      "非恶化，n (%)",
+      "恶化率，% (95% CI)"
+     ],
+     "rows": [
+      [
+       "智能体阳性 (Agent-positive)",
+       "68",
+       "24 (35.3)",
+       "44 (64.7)",
+       "35.3 (25.0–47.2)"
+      ],
+      [
+       "智能体阴性 (Agent-negative)",
+       "127",
+       "4 (3.1)",
+       "123 (96.9)",
+       "3.1 (1.2–7.8)"
+      ],
+      [
+       "总体 (Overall)",
+       "195",
+       "28 (14.4)",
+       "167 (85.6)",
+       "14.4 (10.1–20.0)"
+      ]
+     ]
+    },
+    {
+     "title": "判别性能（阳性=恶化）",
+     "headers": [
+      "性能指标",
+      "估计值",
+      "95% CI"
+     ],
+     "rows": [
+      [
+       "真阳性 / 假阴性 (TP/FN)",
+       "24/4",
+       "—"
+      ],
+      [
+       "假阳性 / 真阴性 (FP/TN)",
+       "44/123",
+       "—"
+      ],
+      [
+       "敏感度 (Sensitivity, %)",
+       "85.7",
+       "68.5–94.3"
+      ],
+      [
+       "特异度 (Specificity, %)",
+       "73.7",
+       "66.5–79.7"
+      ],
+      [
+       "阳性预测值 (PPV, %)",
+       "35.3",
+       "25.0–47.2"
+      ],
+      [
+       "阴性预测值 (NPV, %)",
+       "96.9",
+       "92.2–98.8"
+      ],
+      [
+       "平衡准确率 (Balanced accuracy, %)",
+       "79.7",
+       "—"
+      ]
+     ]
+    }
+   ],
+   "read": [
+    "先看网格一的风险分层效果：总体恶化率为 14.4%（28/195），被智能体判为阳性的 68 例中恶化率跃升至 35.3%，而被判为阴性的 127 例中恶化率仅 3.1%（仅 4 例漏检）。",
+    "再看网格二的临床定位：高敏感度（85.7%）与极高阴性预测值（NPV 96.9%，95% CI 92.2%–98.8%）表明该分类器适合做「排除恶化 / 筛查优先复核」的分诊工具。",
+    "留意较低的阳性预测值（PPV 35.3%，假阳性 44 例 vs 真阳性 24 例）：这既受总体恶化患病率偏低（14.4%）影响，也说明智能体阳性提示必须交由医师复核确认，不能直接作为临床升级治疗的独立依据。"
+   ],
+   "takeaway": "在 195 例纵向随访患者中，BAAI Cardiac Agent 识别病情恶化的敏感度达 85.7%、阴性预测值达 96.9%（平衡准确率 79.7%），能够有效将高风险随访病例与低风险稳定病例分层，但 35.3% 的阳性预测值决定了其临床角色应为「高敏分诊预警」而非独立确诊。",
+   "note": "操作阈值设定为「智能体阳性 = 判定恶化」；医师裁定的稳定与好转合并计入非恶化组，队列中真实恶化事件数为 28 例（14.4%）。"
+  }
+ ],
+ "algorithms": [],
+ "references": [
+  {
+   "id": "bib.r1",
+   "num": 1,
+   "en": "H. Alhabeeb, M. H. Sohouli, A. Lari, S. Fatahi, F. Shidfar, O. Alomar, and A. Abu-Zaid (2020) Impact of orange juice consumption on cardiovascular disease risk factors: a systematic review and meta-analysis of randomized-controlled trials . Critical Reviews in Food Science and Nutrition 62 ( 12 ), pp. 3389–3402 . External Links: Document , Link Cited by: §1 .",
+   "zhTitle": "橙汁摄入对心血管疾病危险因素的影响：随机对照试验的系统评价与荟萃分析"
+  },
+  {
+   "id": "bib.r2",
+   "num": 2,
+   "en": "Y. Wang, K. Yang, Y. Wen, P. Wang, Y. Hu, Y. Lai, Y. Wang, K. Zhao, S. Tang, A. Zhang, et al. (2024) Screening and diagnosis of cardiovascular disease using artificial intelligence-enabled cardiac magnetic resonance imaging . Nature Medicine 30 ( 5 ), pp. 1471–1480 . Cited by: §1 , §1 , §2.3.3 , §4.4.4 , Diagnostic models , Supplementary Table S12 , Supplementary Table S14 , Supplementary Table S15 , Supplementary Table S8 .",
+   "zhTitle": "利用人工智能赋能的心脏磁共振成像进行心血管疾病筛查与诊断"
+  },
+  {
+   "id": "bib.r3",
+   "num": 3,
+   "en": "M. Salerno and C. M. Kramer (2013) Advances in parametric mapping with cmr imaging. . JACC: Cardiovascular Imaging 6 ( 7 ), pp. 806–822 . Cited by: §1 .",
+   "zhTitle": "心脏磁共振（CMR）参数定量成像的进展"
+  },
+  {
+   "id": "bib.r4",
+   "num": 4,
+   "en": "N. I. Bouwer, C. Liesting, M. Kofflard, J. J. Brugts, and E. Boersma (2021) 2D-echocardiography vs cardiac mri strain using deep learning: a prospective cohort study in patients with her2-positive breast cancer undergoing trastuzumab . European Heart Journal Cardiovascular Imaging 22 ( Supplement 1 ). Cited by: §1 .",
+   "zhTitle": "二维超声心动图与基于深度学习的心脏 MRI 应变分析的比较：接受曲妥珠单抗治疗的 HER2 阳性乳腺癌患者前瞻性队列研究"
+  },
+  {
+   "id": "bib.r5",
+   "num": 5,
+   "en": "E. S. H. Ibrahim, L. Frank, D. Baruah, J. C. Rubenstein, V. E. Arpinar, A. S. Nencka, K. M. Koch, L. T. Muftuler, O. Unal, and J. Stojanovska (2020) Value cmr: towards a comprehensive, rapid, cost-effective cardiovascular magnetic resonance imaging . Cold Spring Harbor Laboratory Press . Cited by: §1 .",
+   "zhTitle": "Value CMR：迈向全面、快速、高性价比的心血管磁共振成像"
+  },
+  {
+   "id": "bib.r6",
+   "num": 6,
+   "en": "R. Kim, A. De Roos, E. Fleck, C. Higgins, G. Pohost, M. Prince, and W. Manning (2007) Guidelines for training in cardiovascular magnetic resonance (cmr) . J Cardiovasc Magn Reson 9 ( 1 ), pp. 3–4 . Cited by: §1 .",
+   "zhTitle": "心血管磁共振（CMR）培训指南"
+  },
+  {
+   "id": "bib.r7",
+   "num": 7,
+   "en": "M. P. Hartung, T. M. Grist, and C. J. François (2011) Magnetic resonance angiography: current status and future directions . Journal of Cardiovascular Magnetic Resonance 13 ( 1 ), pp. 19 . Cited by: §1 .",
+   "zhTitle": "磁共振血管成像（MRA）：现状与未来方向"
+  },
+  {
+   "id": "bib.r8",
+   "num": 8,
+   "en": "J. Schulz-Menger, D. A. Bluemke, J. Bremerich, S. D. Flamm, M. A. Fogel, M. G. Friedrich, R. J. Kim, F. von Knobelsdorff-Brenkenhoff, C. M. Kramer, D. J. Pennell, et al. (2013) Standardized image interpretation and post processing in cardiovascular magnetic resonance: society for cardiovascular magnetic resonance (scmr) board of trustees task force on standardized post processing . Journal of Cardiovascular Magnetic Resonance 15 ( 1 ), pp. 35 . Cited by: §1 .",
+   "zhTitle": "心血管磁共振标准化影像判读与后处理：SCMR 理事会标准化后处理工作组指南"
+  },
+  {
+   "id": "bib.r9",
+   "num": 9,
+   "en": "J. Qiu, L. Li, S. Wang, K. Zhang, Y. Chen, S. Yang, and X. Zhuang (2023) MyoPS-net: myocardial pathology segmentation with flexible combination of multi-sequence cmr images . Medical Image Analysis 84 , pp. 102694 . External Links: ISSN 1361-8415 , Document Cited by: §1 .",
+   "zhTitle": "MyoPS-Net：基于多序列 CMR 影像灵活组合的心肌病变分割"
+  },
+  {
+   "id": "bib.r10",
+   "num": 10,
+   "en": "B. Ruijsink, E. Puyol-Antón, I. Oksuz, M. Sinclair, W. Bai, J. A. Schnabel, R. Razavi, and A. P. King (2020) Fully automated, quality-controlled cardiac analysis from cmr: validation and large-scale application to characterize cardiac function . Cardiovascular Imaging 13 ( 3 ), pp. 684–695 . Cited by: §1 .",
+   "zhTitle": "全自动、带质量控制的 CMR 心脏分析：验证及用于表征心功能的大规模应用"
+  },
+  {
+   "id": "bib.r11",
+   "num": 11,
+   "en": "I. Shiri, G. Baj, P. Mohammadi Kazaj, M. R. Bigler, A. W. Stark, W. Valenzuela, R. Kakizaki, M. Siepe, S. Windecker, L. Räber, et al. (2025) AI-based detection and classification of anomalous aortic origin of coronary arteries using coronary ct angiography images . Nature Communications 16 ( 1 ), pp. 3095 . Cited by: §1 .",
+   "zhTitle": "基于人工智能利用冠状动脉 CT 血管成像检测与分类冠状动脉异常主动脉起源"
+  },
+  {
+   "id": "bib.r12",
+   "num": 12,
+   "en": "C. Li, K. Chang, C. Yang, H. Wu, W. Chen, H. Bansal, L. Chen, Y. Yang, Y. Chen, S. Chen, et al. (2025) Towards a holistic framework for multimodal llm in 3d brain ct radiology report generation . Nature Communications 16 ( 1 ), pp. 2258 . Cited by: §1 .",
+   "zhTitle": "面向三维脑部 CT 放射学报告生成的多模态大语言模型整体框架"
+  },
+  {
+   "id": "bib.r13",
+   "num": 13,
+   "en": "V. Nath, W. Li, D. Yang, A. Myronenko, M. Zheng, Y. Lu, Z. Liu, H. Yin, Y. M. Law, Y. Tang, P. Guo, C. Zhao, Z. Xu, Y. He, S. Harmon, B. Simon, G. Heinrich, S. Aylward, M. Edgar, M. Zephyr, P. Molchanov, B. Turkbey, H. Roth, and D. Xu (2025) VILA-m3: enhancing vision-language models with medical expert knowledge . In Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR) , pp. 14788–14798 . Cited by: §1 .",
+   "zhTitle": "VILA-M3：利用医学专家知识增强视觉语言模型"
+  },
+  {
+   "id": "bib.r14",
+   "num": 14,
+   "en": "M. Moor, Q. Huang, S. Wu, M. Yasunaga, Y. Dalmia, J. Leskovec, C. Zakka, E. P. Reis, and P. Rajpurkar (2023) Med-flamingo: a multimodal medical few-shot learner . Proceedings of Machine Learning Research , Vol. 225 , pp. 353–367 . Cited by: §1 .",
+   "zhTitle": "Med-Flamingo：面向医学的多模态少样本学习器"
+  },
+  {
+   "id": "bib.r15",
+   "num": 15,
+   "en": "C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, T. Naumann, H. Poon, and J. Gao (2023) LLaVA-med: training a large language-and-vision assistant for biomedicine in one day . External Links: 2306.00890 , Link Cited by: §1 .",
+   "zhTitle": "LLaVA-Med：一天内训练面向生物医学的大型语言与视觉助手"
+  },
+  {
+   "id": "bib.r16",
+   "num": 16,
+   "en": "S. M. Sabariram, S. V. C. B, S. D. E, K. M, and S. G (2025) Advanced vision-language pipelines: contextual learning and interactive segmentation for medical imaging . In 2025 International Conference on Machine Learning and Autonomous Systems (ICMLAS) , Vol. , pp. 608–615 . External Links: Document Cited by: §1 .",
+   "zhTitle": "先进视觉语言流水线：面向医学影像的上下文学习与交互式分割"
+  },
+  {
+   "id": "bib.r17",
+   "num": 17,
+   "en": "Y. Li, J. Zheng, Y. Tian, S. Zhao, C. Wu, D. An, J. Du, M. Li, Z. Qiu, L. Wu, and S. Li (2026) Explicit chain of diagnosis for CMR semantic interpretation via large reasoning model . npj Digital Medicine . External Links: Document Cited by: §1 , §3 .",
+   "zhTitle": "基于大推理模型的 CMR 语义判读显式诊断链"
+  },
+  {
+   "id": "bib.r18",
+   "num": 18,
+   "en": "B. Li, T. Yan, Y. Pan, J. Luo, R. Ji, J. Ding, Z. Xu, S. Liu, H. Dong, Z. Lin, and Y. Wang (2024) MMedAgent: learning to use medical tools with multi-modal agent . External Links: 2407.02483 Cited by: §1 , Figure 4 , §2.7 , Comparison with other multimodal models .",
+   "zhTitle": "MMedAgent：让多模态智能体学会使用医学工具"
+  },
+  {
+   "id": "bib.r19",
+   "num": 19,
+   "en": "Y. Kim, C. Park, H. Jeong, Y. S. Chan, X. Xu, D. McDuff, H. Lee, M. Ghassemi, C. Breazeal, and H. W. Park (2024) MDAgents: an adaptive collaboration of llms for medical decision-making . In Advances in Neural Information Processing Systems , A. Globerson, L. Mackey, D. Belgrave, A. Fan, U. Paquet, J. Tomczak, and C. Zhang (Eds.) , Vol. 37 , pp. 79410–79452 . Cited by: §1 .",
+   "zhTitle": "MDAgents：面向医学决策的大语言模型自适应协作"
+  },
+  {
+   "id": "bib.r20",
+   "num": 20,
+   "en": "W. Chen, Y. Dong, Z. Ding, Y. Shi, F. Zeng, Y. Zhou, H. Zhao, Y. Luo, T. Lin, Y. Su, Y. Wu, J. Liu, K. Zhang, W. Wang, Z. Xiang, T. Liu, N. Liu, Q. Li, L. Sun, Y. Yuan, and X. Li (2026) Interpretable agentic AI system with localized reasoning for radiology . npj Digital Medicine 9 , pp. 862 . External Links: Document Cited by: §1 , §3 .",
+   "zhTitle": "面向放射学的具定位推理能力的可解释智能体人工智能系统"
+  },
+  {
+   "id": "bib.r21",
+   "num": 21,
+   "en": "T. Chen, K. Jin, and J. Zhang (2026) A multimodal tool-augmented agent for evidence-based clinical decision support in longitudinal AMD follow-up . npj Digital Medicine . External Links: Document Cited by: §1 , §3 .",
+   "zhTitle": "面向纵向年龄相关性黄斑变性（AMD）随访循证临床决策支持的多模态工具增强智能体"
+  },
+  {
+   "id": "bib.r22",
+   "num": 22,
+   "en": "F. Isensee, P. F. Jaeger, S. A. Kohl, J. Petersen, and K. H. Maier-Hein (2021) NnU-net: a self-configuring method for deep learning-based biomedical image segmentation . Nature methods 18 ( 2 ), pp. 203–211 . Cited by: §2.2 , §2.2 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 .",
+   "zhTitle": "nnU-Net：面向基于深度学习的生物医学图像分割的自适应配置方法"
+  },
+  {
+   "id": "bib.r23",
+   "num": 23,
+   "en": "J. Ma, Z. Yang, S. Kim, B. Chen, M. Baharoon, A. Fallahpour, R. Asakereh, H. Lyu, and B. Wang (2025) Medsam2: segment anything in 3d medical images and videos . arXiv preprint arXiv:2504.03600 . Cited by: §2.2 , §2.2 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 .",
+   "zhTitle": "MedSAM2：三维医学图像与视频中的万物分割"
+  },
+  {
+   "id": "bib.r24",
+   "num": 24,
+   "en": "D. Jha, P. H. Smedsrud, M. A. Riegler, D. Johansen, T. De Lange, P. Halvorsen, and H. D. Johansen (2019) Resunet++: an advanced architecture for medical image segmentation . In 2019 IEEE international symposium on multimedia (ISM) , pp. 225–230 . External Links: Document Cited by: §2.2 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 .",
+   "zhTitle": "ResUNet++：面向医学图像分割的改进网络架构"
+  },
+  {
+   "id": "bib.r25",
+   "num": 25,
+   "en": "Z. Xing, L. Wan, H. Fu, G. Yang, Y. Yang, L. Yu, B. Lei, and L. Zhu (2025) Diff-unet: a diffusion embedded network for robust 3d medical image segmentation . Medical Image Analysis , pp. 103654 . Cited by: §2.2 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 .",
+   "zhTitle": "Diff-UNet：用于鲁棒三维医学图像分割的扩散嵌入网络"
+  },
+  {
+   "id": "bib.r26",
+   "num": 26,
+   "en": "Y. Zhao, P. Kellman, H. Xue, T. Yang, Y. Zhang, Y. Han, O. Simonetti, and Q. Tao (2025) Reverse imaging for wide-spectrum generalization of cardiac mri segmentation . In International Conference on Medical Image Computing and Computer-Assisted Intervention , pp. 555–565 . Cited by: §2.2 , §2.2 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 .",
+   "zhTitle": "逆向成像：实现心脏 MRI 分割的宽谱泛化"
+  },
+  {
+   "id": "bib.r27",
+   "num": 27,
+   "en": "R. Shad, C. Zakka, D. Kaur, M. Mathur, R. Fong, J. Cho, R. W. Filice, J. Mongan, K. Kallianos, N. Khandwala, et al. (2026) A generalizable deep learning system for cardiac mri . Nature Biomedical Engineering , pp. 1–16 . Cited by: §2.2 , §2.3.3 , §4.4.4 , §4.4.4 , Supplementary Fig. S2 , Segmentation models , Diagnostic models , Supplementary Table S12 , Supplementary Table S14 , Supplementary Table S15 , Supplementary Table S2 , Supplementary Table S3 , Supplementary Table S4 , Supplementary Table S5 , Supplementary Table S6 , Supplementary Table S8 .",
+   "zhTitle": "一种可泛化的心脏 MRI 深度学习系统"
+  },
+  {
+   "id": "bib.r28",
+   "num": 28,
+   "en": "O. Ronneberger, P. Fischer, and T. Brox (2015) U-Net: convolutional networks for biomedical image segmentation . In Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015 , Lecture Notes in Computer Science , Vol. 9351 , Cham , pp. 234–241 . External Links: Document Cited by: §2.2 , Segmentation models .",
+   "zhTitle": "U-Net：用于生物医学图像分割的卷积网络"
+  },
+  {
+   "id": "bib.r29",
+   "num": 29,
+   "en": "O. Bernard, A. Lalande, C. Zotti, F. Cervenansky, X. Yang, P. Heng, I. Cetin, K. Lekadir, O. Camara, M. A. Gonzalez Ballester, et al. (2018) Deep learning techniques for automatic MRI cardiac multi-structures segmentation and diagnosis: is the problem solved? . IEEE Transactions on Medical Imaging 37 ( 11 ), pp. 2514–2525 . External Links: Document Cited by: §2.3.1 , §2.3.2 , §3 , §3 , Data availability , Supplementary Table S11 , Supplementary Table S11 .",
+   "zhTitle": "用于自动 MRI 心脏多结构分割与诊断的深度学习技术：问题解决了吗？（ACDC 数据集）"
+  },
+  {
+   "id": "bib.r30",
+   "num": 30,
+   "en": "A. Dosovitskiy, L. Beyer, A. Kolesnikov, D. Weissenborn, X. Zhai, T. Unterthiner, M. Dehghani, M. Minderer, G. Heigold, S. Gelly, J. Uszkoreit, and N. Houlsby (2021) An image is worth 16x16 words: transformers for image recognition at scale . International Conference on Learning Representations . External Links: Link Cited by: §2.3.3 , §4.4.4 , §4.7 , Diagnostic models , Supplementary Table S12 , Supplementary Table S14 , Supplementary Table S15 , Supplementary Table S8 .",
+   "zhTitle": "一图胜过 16×16 词：用于大规模图像识别的 Transformer（ViT）"
+  },
+  {
+   "id": "bib.r31",
+   "num": 31,
+   "en": "Z. Qiu, T. Yao, and T. Mei (2017) Learning spatio-temporal representation with pseudo-3d residual networks . In proceedings of the IEEE International Conference on Computer Vision , pp. 5533–5541 . Cited by: §2.3.3 , §4.4.4 , Diagnostic models , Supplementary Table S12 , Supplementary Table S14 , Supplementary Table S15 , Supplementary Table S8 .",
+   "zhTitle": "利用伪三维残差网络（P3D）学习时空表征"
+  },
+  {
+   "id": "bib.r32",
+   "num": 32,
+   "en": "S. Bai, Y. Cai, R. Chen, K. Chen, X. Chen, Z. Cheng, et al. (2025) Qwen3-VL technical report . arXiv preprint arXiv:2511.21631 . External Links: Document , Link Cited by: Figure 3 , Figure 4 , §2.6 , §2.7 , §4.4 , §4.7 , Comparison with other multimodal models , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "Qwen3-VL 技术报告"
+  },
+  {
+   "id": "bib.r33",
+   "num": 33,
+   "en": "S. Jiang, Y. Wang, S. Song, T. Hu, C. Zhou, B. Pu, et al. (2025) Hulu-Med: a transparent generalist model towards holistic medical vision-language understanding . arXiv preprint arXiv:2510.08668 . External Links: Document , Link Cited by: Figure 3 , §2.6 , §4.4 , §4.7 , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "Hulu-Med：面向全面医学视觉语言理解的透明通用模型"
+  },
+  {
+   "id": "bib.r34",
+   "num": 34,
+   "en": "S. Bai, K. Chen, X. Liu, J. Wang, W. Ge, S. Song, et al. (2025) Qwen2.5-VL technical report . arXiv preprint arXiv:2502.13923 . External Links: Document , Link Cited by: Figure 3 , §2.6 , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "Qwen2.5-VL 技术报告"
+  },
+  {
+   "id": "bib.r35",
+   "num": 35,
+   "en": "J. Zhu, W. Wang, Z. Chen, Z. Liu, S. Ye, L. Gu, et al. (2025) InternVL3: exploring advanced training and test-time recipes for open-source multimodal models . arXiv preprint arXiv:2504.10479 . External Links: Document , Link Cited by: Figure 3 , §2.6 , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "InternVL3：探索开源多模态模型的先进训练与测试时方案"
+  },
+  {
+   "id": "bib.r36",
+   "num": 36,
+   "en": "LASA Team, W. Xu, H. P. Chan, L. Li, M. Aljunied, R. Yuan, J. Wang, C. Xiao, G. Chen, C. Liu, Z. Li, Y. Sun, J. Shen, C. Wang, J. Tan, D. Zhao, T. Xu, H. Zhang, and Y. Rong (2025) Lingshu: a generalist foundation model for unified multimodal medical understanding and reasoning . arXiv preprint arXiv:2506.07044 . External Links: Document , Link Cited by: Figure 3 , §2.6 , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "Lingshu（灵枢）：面向统一多模态医学理解与推理的通用基础模型"
+  },
+  {
+   "id": "bib.r37",
+   "num": 37,
+   "en": "T. Zhang, V. Kishore, F. Wu, K. Q. Weinberger, and Y. Artzi (2019) BERTScore: evaluating text generation with BERT . arXiv preprint arXiv:1904.09675 . External Links: Document , Link Cited by: §2.6 , §4.4.2 , Multimodal models .",
+   "zhTitle": "BERTScore：利用 BERT 评估文本生成质量"
+  },
+  {
+   "id": "bib.r38",
+   "num": 38,
+   "en": "C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, T. Naumann, H. Poon, and J. Gao (2023) Llava-med: training a large language-and-vision assistant for biomedicine in one day . Advances in Neural Information Processing Systems 36 , pp. 28541–28564 . Cited by: Figure 4 , §2.7 , Comparison with other multimodal models , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "LLaVA-Med：一天内训练面向生物医学的大型语言与视觉助手（NeurIPS 正式版）"
+  },
+  {
+   "id": "bib.r39",
+   "num": 39,
+   "en": "Y. Shi, S. Yang, X. Zhu, H. Wang, X. Fu, M. Li, and J. Wu (2025) Medm-vl: what makes a good medical lvlm? . In International Workshop on Agentic AI for Medicine , pp. 290–299 . Cited by: Figure 4 , §2.7 , Comparison with other multimodal models , Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "MedM-VL：是什么造就了优秀的医学大型视觉语言模型？"
+  },
+  {
+   "id": "bib.r40",
+   "num": 40,
+   "en": "L. Zange, F. Muehlberg, E. Blaszczyk, S. Schwenke, J. Traber, S. Funk, and J. Schulz-Menger (2019) Quantification in cardiovascular magnetic resonance: agreement of software from three different vendors on assessment of left ventricular function, 2d flow and parametric mapping . Journal of Cardiovascular Magnetic Resonance 21 ( 1 ), pp. 12 . Cited by: §3 .",
+   "zhTitle": "心血管磁共振定量分析：三家不同厂商软件在评估左心室功能、二维血流与参数定量成像上的一致性"
+  },
+  {
+   "id": "bib.r41",
+   "num": 41,
+   "en": "E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen, et al. (2022) Lora: low-rank adaptation of large language models. . ICLR 1 ( 2 ), pp. 3 . Cited by: §4.4.1 .",
+   "zhTitle": "LoRA：大语言模型的低秩自适应微调"
+  },
+  {
+   "id": "bib.r42",
+   "num": 42,
+   "en": "J. Ren, S. Rajbhandari, R. Y. Aminabadi, O. Ruwase, S. Yang, M. Zhang, D. Li, and Y. He (2021) { \\{ zero-Offload } \\} : democratizing { \\{ billion-scale } \\} model training . In 2021 USENIX Annual Technical Conference (USENIX ATC 21) , pp. 551–564 . Cited by: §4.4.1 .",
+   "zhTitle": "ZeRO-Offload：让十亿级参数规模模型训练走向普惠化"
+  },
+  {
+   "id": "bib.r43",
+   "num": 43,
+   "en": "Z. Zhao, S. Wang, J. Gu, Y. Zhu, L. Mei, Z. Zhuang, Z. Cui, Q. Wang, and D. Shen (2024) ChatCAD+: toward a universal and reliable interactive cad using llms . IEEE Transactions on Medical Imaging 43 ( 11 ), pp. 3755–3766 . Cited by: §4.4.4 .",
+   "zhTitle": "ChatCAD+：借助大语言模型迈向通用可靠的交互式计算机辅助诊断"
+  },
+  {
+   "id": "bib.r44",
+   "num": 44,
+   "en": "S. S. Virani, L. K. Newby, S. V. Arnold, V. Bittner, L. C. Brewer, S. H. Demeter, D. L. Dixon, W. F. Fearon, B. Hess, H. M. Johnson, et al. (2023) 2023 aha/acc/accp/aspc/nla/pcna guideline for the management of patients with chronic coronary disease: a report of the american heart association/american college of cardiology joint committee on clinical practice guidelines . Journal of the American College of Cardiology 82 ( 9 ), pp. 833–955 . Cited by: §4.4.4 .",
+   "zhTitle": "2023 AHA/ACC/ACCP/ASPC/NLA/PCNA 慢性冠心病患者管理指南"
+  },
+  {
+   "id": "bib.r45",
+   "num": 45,
+   "en": "G. De Backer, E. Ambrosioni, K. Borch-Johnsen, C. Brotons, R. Cifkova, J. Dallongeville, S. Ebrahim, O. Faergeman, I. Graham, G. Mancia, et al. (2003) European guidelines on cardiovascular disease prevention in clinical practice; third joint task force of european and other societies on cardiovascular disease prevention in clinical practice (constituted by representatives of eight societies and by invited experts) . European Journal of Cardiovascular Prevention & Rehabilitation 10 ( 4 ), pp. S1–S10 . Cited by: §4.4.4 .",
+   "zhTitle": "临床实践中的欧洲心血管疾病预防指南（第三届联合工作组）"
+  },
+  {
+   "id": "bib.r46",
+   "num": 46,
+   "en": "E. Arbelo, A. Protonotarios, J. R. Gimeno, E. Arbustini, R. Barriales-Villa, C. Basso, C. R. Bezzina, E. Biagini, N. A. Blom, R. A. De Boer, et al. (2023) 2023 esc guidelines for the management of cardiomyopathies: developed by the task force on the management of cardiomyopathies of the european society of cardiology (esc) . European heart journal 44 ( 37 ), pp. 3503–3626 . Cited by: §4.4.4 .",
+   "zhTitle": "2023 欧洲心脏病学会（ESC）心肌病管理指南"
+  },
+  {
+   "id": "bib.r47",
+   "num": 47,
+   "en": "F. I. Diakogiannis, F. Waldner, P. Caccetta, and C. Wu (2020) ResUNet-a: a deep learning framework for semantic segmentation of remotely sensed data . ISPRS Journal of Photogrammetry and Remote Sensing 162 , pp. 94–114 . Cited by: §4.6 .",
+   "zhTitle": "ResUNet-a：面向遥感数据语义分割的深度学习框架"
+  },
+  {
+   "id": "bib.r48",
+   "num": 48,
+   "en": "A. L. M. Parlati, E. Nardi, F. Marzano, C. Madaudo, M. Di Santo, C. Cotticelli, S. Agizza, G. M. Abbellito, F. Perrone Filardi, M. Del Giudice, et al. (2025) Advancing cardiovascular diagnostics: the expanding role of cmr in heart failure and cardiomyopathies . Journal of Clinical Medicine 14 ( 3 ), pp. 865 . Cited by: §4.7 .",
+   "zhTitle": "推进心血管诊断：CMR 在心力衰竭与心肌病中不断扩展的作用"
+  },
+  {
+   "id": "bib.r49",
+   "num": 49,
+   "en": "A. J. Rogers, N. K. Bhatia, S. Bandyopadhyay, J. Tooley, R. Ansari, V. Thakkar, J. Xu, J. T. Soto, J. S. Tung, M. I. Alhusseini, et al. (2025) Identification of cardiac wall motion abnormalities in diverse populations by deep learning of the electrocardiogram . npj Digital Medicine 8 ( 1 ), pp. 21 . Cited by: §4.7 .",
+   "zhTitle": "基于心电图深度学习在多元人群中识别心室壁运动异常"
+  },
+  {
+   "id": "bib.r50",
+   "num": 50,
+   "en": "C. Giordano, M. Francone, G. Cundari, A. Pisano, and G. d’Amati (2022) Myocardial fibrosis: morphologic patterns and role of imaging in diagnosis and prognostication . Cardiovascular pathology 56 , pp. 107391 . Cited by: §4.7 .",
+   "zhTitle": "心肌纤维化：形态学模式及影像学在诊断与预后评估中的作用"
+  },
+  {
+   "id": "bib.r51",
+   "num": 51,
+   "en": "K. He, X. Zhang, S. Ren, and J. Sun (2016) Deep residual learning for image recognition . In Proceedings of the IEEE conference on computer vision and pattern recognition , pp. 770–778 . Cited by: §4.7 .",
+   "zhTitle": "用于图像识别的深度残差学习（ResNet）"
+  },
+  {
+   "id": "bib.r52",
+   "num": 52,
+   "en": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin (2017) Attention is all you need . Advances in neural information processing systems 30 . Cited by: §4.7 .",
+   "zhTitle": "Attention Is All You Need（Transformer 原始论文）"
+  },
+  {
+   "id": "bib.r53",
+   "num": 53,
+   "en": "M. Popescu, V. E. Balas, L. Perescu-Popescu, and N. Mastorakis (2009) Multilayer perceptron and neural networks . WSEAS Transactions on Circuits and Systems 8 ( 7 ), pp. 579–588 . Cited by: §4.7 .",
+   "zhTitle": "多层感知机与神经网络"
+  },
+  {
+   "id": "bib.r54",
+   "num": 54,
+   "en": "A. Sellergren, S. Kazemzadeh, T. Jaroensri, A. Kiraly, M. Traverse, T. Kohlberger, et al. (2025) MedGemma technical report . arXiv preprint arXiv:2507.05201 . External Links: Document , Link Cited by: Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "MedGemma 技术报告"
+  },
+  {
+   "id": "bib.r55",
+   "num": 55,
+   "en": "Z. Wu, X. Chen, Z. Pan, X. Liu, W. Liu, D. Dai, et al. (2024) DeepSeek-VL2: mixture-of-experts vision-language models for advanced multimodal understanding . arXiv preprint arXiv:2412.10302 . External Links: Document , Link Cited by: Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "DeepSeek-VL2：面向先进多模态理解的混合专家视觉语言模型"
+  },
+  {
+   "id": "bib.r56",
+   "num": 56,
+   "en": "J. Chen, C. Gui, R. Ouyang, A. Gao, S. Chen, G. H. Chen, X. Wang, R. Zhang, Z. Cai, K. Ji, G. Yu, X. Wan, and B. Wang (2024) HuatuoGPT-Vision, towards injecting medical visual knowledge into multimodal LLMs at scale . arXiv preprint arXiv:2406.19280 . External Links: Document , Link Cited by: Multimodal models , Supplementary Table S16 .",
+   "zhTitle": "HuatuoGPT-Vision：大规模向多模态大语言模型注入医学视觉知识"
+  }
+ ],
+ "footnotes": [],
+ "notes": [
+  {
+   "after": "abstract.p1",
+   "title": "先看懂摘要里的四组数字分别来自哪个子队列",
+   "text": "全文总队列是 4 家医院 2,789 例（2,984 次检查），但不同指标的评测分母各不相同：疾病筛查内部测试 $n=365$、NICMS 内部测试 $n=155$、功能测量一致性 $n=1{,}780$、纵向随访恶化分析 $n=195$、六名放射科医师完整报告盲评 $n=204$。不要把 2,789 当成每一项实验的测试集大小。"
+  },
+  {
+   "after": "S1.p8",
+   "title": "三大核心组件：为什么不能只靠端到端 VLM",
+   "text": "BAAI Cardiac Agent 把 CMR 读片拆成三层：序列约束的任务图（保证缺序列时不乱调工具）、专用分割/诊断/定量专家（算准射血分数和容积）、以及在固定专家结果之上触发的指南核验与自适应影像复核。这套分层正是为了对冲通用 VLM 在定量测量上的幻觉。"
+  },
+  {
+   "after": "S2.1.p2",
+   "title": "四中心队列的地域与人群分布差异",
+   "text": "表 1 清楚展示了内外部分布偏移：内部队列（北京安贞医院）NH 组平均年龄仅 $22\\pm 17$ 岁，而外部三院 NH 组为 $41\\pm 19$ 岁；内部 HCM 多于 DCM（402 vs 136），外部则是 DCM 多于 HCM（175 vs 95）。这种真实跨中心偏移也是外部 AUC 从 0.938–0.980 降到 0.804–0.918 的重要背景。"
+  },
+  {
+   "after": "S2.2.p3",
+   "title": "分割专家对比 nnU-Net 与 CMR-FM 的边界",
+   "text": "4 种序列（SAX/2CH/4CH cine、SAX LGE）各仅标了 180 例（105 训练 / 15 验证 / 30 内部测试 + 30 外部测试）。两阶段粗到细分割在全部 4 种序列的平均 DSC 上均居首位，但在内部 2CH ASD、内部 LGE HD/ASD 上仍有 MedSAM2 / nnU-Net 占优，说明小样本边界距离上优势并不绝对。"
+  },
+  {
+   "after": "S2.3.1.p2",
+   "title": "CDS 筛查为什么需要三切面联合",
+   "text": "消融实验表明单切面（如 4CH cine）在 IHD 上单项 AUC 可以略高（0.942），但把 2CH + 4CH + SAX 三个电影切面合起来才拿到最高的总体准确率（0.858）和 NICM AUC（0.960），印证了临床 CMR 必须跨切面印证。"
+  },
+  {
+   "after": "S2.4.p1",
+   "title": "怎样读 LVEF 的 6.75 pp 误差与高相关系数 $r=0.904$",
+   "text": "1,780 例临床报告对照中，LVEDV（$r=0.975$）和 LVESV（$r=0.980$）高度一致，但 LVEF 作为两者之比 $\\mathrm{LVEF}=(\\mathrm{EDV}-\\mathrm{ESV})/\\mathrm{EDV}$ 会放大舒张/收缩末期误差，导致 MAE 达 6.75 个百分点（RMSE 8.79 pp）。在 LVEF 临界决策区间（如 35%–50%）仍需医师复核掩膜——仓库也专门提供了「下载/手改掩膜后直接重算指标」的闭环。"
+  },
+  {
+   "after": "S2.5.p4",
+   "title": "纵向随访：为什么 PPV 只有 35.3% 但仍有临床价值",
+   "text": "表 2 中 195 例随访患者真正恶化的只有 28 例（14.4% 患病率）。在低患病率下，灵敏度 85.7% / 特异度 73.7% 自然对应 35.3% 的 PPV 与高达 96.9% 的 NPV（127 例阴性仅漏 4 例）。因此它的定位是「排阴与优先复核分流器」，而不是直接下恶化结论。"
+  },
+  {
+   "after": "S2.7.p1",
+   "title": "阅片对照的公平设计与真实可用性瓶颈",
+   "text": "配对实验控制了「同样带指南检索核验」这一条件，只对比「固定流程」与「自适应复核」，初级/中级/高级医师分别在 74.0% / 65.7% / 52.5% 病例中更偏好自适应版。但也要正视另一组数：高级医师评 4–5 分（免改或仅改措辞）的比例仅 23.0%，显著低于初级医师的 48.5%，说明越资深的专家对报告细节和表述要求越苛刻。"
+  },
+  {
+   "after": "S4.4.1-heading",
+   "title": "对照开源仓库核查：实际可跑的微服务架构",
+   "text": "对照 `github.com/qutaiping/Cardiac-Agent`（2026-12-07 推送，50 stars）：线上演示采用 FastAPI（:8005）+ Controller（:30000）+ 多个独立专家 Worker 进程，最新版 VLM 权重 `TaipingQu/BAAI-Cardiac-Agent` 组合了 `Hulu-Med-7B` 视觉编码器与 `Qwen3-VL-8B-Instruct` 语言骨干，同时公开了 1,003 例 `.nii.gz` 评测集 `TaipingQu/CMRAgentEvalSet`。"
+  },
+  {
+   "after": "E2-heading",
+   "title": "开源完备度与许可核对",
+   "text": "仓库 README 声明 Apache 2.0 许可（注意 GitHub API 的 `license` 元数据字段为 `null`，正式二次分发前建议核对仓库内授权文件），12 组专家权重与公开测试集均已在 Hugging Face 上可直连访问。"
+  }
+ ],
+ "study": {
+  "glossary": [
+   [
+    "CMR（心脏磁共振）",
+    "Cardiac Magnetic Resonance，无创多参数心脏影像模态，涵盖解剖形态、心室功能（cine）、心肌灌注（Rest MPI）与心肌纤维化/瘢痕组织表征（LGE）。"
+   ],
+   [
+    "Cine（电影序列）",
+    "按心动周期多时相采集的动态序列，用于评估心室容积、射血分数（LVEF/RVEF）和室壁运动；常见切面包括短轴（SAX）、两腔心（2CH）和四腔心（4CH）。"
+   ],
+   [
+    "LGE（晚期钆增强）",
+    "Late Gadolinium Enhancement，注射钆对比剂后延迟成像，用于显示心肌瘢痕、梗死灶和纤维化分布，是区分缺血性与非缺血性心肌病的关键依据。"
+   ],
+   [
+    "CDS（心脏疾病筛查）",
+    "Cardiac Disease Screening，本文两级诊断专家的第一级：综合 SAX/2CH/4CH 三切面电影序列，将检查分为正常心脏（NH）、缺血性心脏病（IHD）和非缺血性心肌病（NICM）。"
+   ],
+   [
+    "NICMS（非缺血性心肌病分型）",
+    "Non-Ischemic Cardiomyopathy Subtyping，本文两级诊断专家的第二级：结合 SAX+4CH 电影与 SAX LGE，细分 HCM、DCM、RCM、ACM 和心肌炎五类亚型。"
+   ],
+   [
+    "LVEF / LVEDV / LVESV",
+    "左室射血分数（%）、舒张末期容积（mL）与收缩末期容积（mL），满足 $\\mathrm{LVEF}=(\\mathrm{LVEDV}-\\mathrm{LVESV})/\\mathrm{LVEDV}$。"
+   ],
+   [
+    "AHA 17 节段模型",
+    "美国心脏协会将左心室心肌按基底段、中间段、心尖段与心尖帽划分为 17 个标准解剖节段，用于定位室壁厚度异常、运动减低与 LGE 累及范围。"
+   ],
+   [
+    "Rest MPI（静息心肌灌注）",
+    "Rest Myocardial Perfusion Imaging，在静息状态下首过灌注成像，用于评估心肌灌注缺损。"
+   ],
+   [
+    "自适应影像复核",
+    "区别于按固定脚本一次性跑完所有模块的流水线；当专家输出存在不确定性或证据缺口时，智能体按需请求聚焦查看特定切面图像并补充临床所见。"
+   ],
+   [
+    "Bland–Altman 分析",
+    "以两种测量方法的均值作横轴、差值作纵轴，评估平均偏倚（bias）和 95% 一致性界限（LoA），用于检验自动测量与临床报告的一致性。"
+   ],
+   [
+    "ICC（组内相关系数）",
+    "Intraclass Correlation Coefficient，用于衡量多名放射科医师评分或预估完成时间之间的一致性（本文五模型质量评分单医师 ICC = 0.84）。"
+   ],
+   [
+    "NPV / PPV（阴性/阳性预测值）",
+    "纵向恶化筛查中，NPV 96.9% 表示被智能体判为「未恶化」的病例中 96.9% 确实未恶化，适合排阴与高风险复核排序。"
+   ]
+  ]
+ }
+}
