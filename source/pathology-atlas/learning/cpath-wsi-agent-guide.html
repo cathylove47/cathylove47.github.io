@@ -6,75 +6,94 @@
   <title>计算病理与 WSI Agent 零基础交互入门指南 · 论文精读地图</title>
   <style>
     :root {
-      --bg: #f6f4ee;
+      --bg: #f6f3ec;
+      --bg-dot: rgba(24, 32, 28, 0.045);
       --surface: #ffffff;
-      --surface-soft: #fbfaf6;
-      --surface-muted: #efece3;
-      --border: #e2ddd0;
-      --fg: #1d2420;
-      --muted: #5a645d;
-      --primary: #1f6a4f;
-      --primary-soft: rgba(31, 106, 79, 0.11);
+      --surface-soft: #faf8f3;
+      --surface-muted: #eeeae0;
+      --border: #e1dcd0;
+      --border-strong: #cec7b6;
+      --fg: #18201c;
+      --muted: #59645d;
+      --primary: #1a5c44;
+      --primary-soft: rgba(26, 92, 68, 0.09);
       --primary-fg: #ffffff;
       --success: #15803d;
       --warning: #b45309;
       --error: #b91c1c;
-      --shadow: 0 1px 2px rgba(20, 28, 24, 0.04), 0 8px 24px rgba(20, 28, 24, 0.05);
-      --radius: 14px;
+      /* Optical Instrument Panel */
+      --lab-bg: #121c18;
+      --lab-surface: #192721;
+      --lab-border: rgba(255, 255, 255, 0.12);
+      --lab-fg: #edf4f0;
+      --lab-muted: #9eb3a8;
+      --lab-accent: #7ee2b8;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 2px rgba(18, 28, 22, 0.04);
+      --shadow-md: 0 12px 32px -12px rgba(18, 28, 22, 0.11), 0 2px 6px rgba(18, 28, 22, 0.04);
     }
     html.dark {
-      --bg: #121614;
-      --surface: #191f1c;
-      --surface-soft: #1e2622;
-      --surface-muted: #242d28;
-      --border: #2c3731;
-      --fg: #edf2ee;
-      --muted: #9aa79f;
-      --primary: #45b386;
-      --primary-soft: rgba(69, 179, 134, 0.15);
-      --primary-fg: #0b1913;
+      --bg: #0f1311;
+      --bg-dot: rgba(255, 255, 255, 0.035);
+      --surface: #161c19;
+      --surface-soft: #1b221e;
+      --surface-muted: #222b26;
+      --border: #27322c;
+      --border-strong: #384840;
+      --fg: #edf3ef;
+      --muted: #93a39a;
+      --primary: #4bc294;
+      --primary-soft: rgba(75, 194, 148, 0.13);
+      --primary-fg: #081711;
       --success: #4ade80;
       --warning: #fbbf24;
       --error: #f87171;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
+      --lab-bg: #0c120f;
+      --lab-surface: #131d18;
+      --lab-border: rgba(126, 226, 184, 0.16);
+      --lab-fg: #edf4f0;
+      --lab-muted: #92aa9e;
+      --lab-accent: #6ee7b7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 40px -14px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      font-family: var(--sans);
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code, .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-    }
+    code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.9em; }
     code {
       background: var(--surface-muted);
       padding: 0.12em 0.42em;
       border-radius: 5px;
     }
 
-    /* Topbar matching Paper Reading Atlas */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -90,332 +109,445 @@
       font-size: 14px;
     }
     .brand:hover { text-decoration: none; color: var(--primary); }
-    .brand-symbol {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+    .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
       background: var(--primary);
       color: var(--primary-fg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: var(--serif);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 15px;
     }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
-      border-radius: 9px;
+      padding: 6px 13px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--fg);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .btn:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
-    .btn.btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
-    }
-    .btn.btn-primary:hover { opacity: 0.92; color: var(--primary-fg); }
-    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 
-    /* Main Container */
+    /* Shell */
     .shell {
-      max-width: 1260px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 26px 24px 64px;
+      padding: 34px 28px 80px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 28px;
     }
 
-    /* Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
+    /* Editorial Hero */
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-strong);
     }
-    .subcard {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 16px 18px;
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-
-    /* Hero */
     .eyebrow {
-      margin: 0 0 6px;
-      font-size: 12px;
+      margin: 0;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--primary);
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(22px, 2.5vw, 30px);
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-    }
-    h2 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      line-height: 1.35;
-    }
-    h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-    p { margin: 0; }
-    .muted { color: var(--muted); }
-    .small { font-size: 13px; }
-    .xs { font-size: 12px; }
-    .hero-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .badge {
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--surface-muted);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      white-space: nowrap;
     }
-    .hero-desc {
-      margin-top: 12px;
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      max-width: 880px;
+      font-size: 15px;
       color: var(--muted);
-      max-width: 920px;
     }
 
-    /* Tabs */
-    .tab-bar {
+    /* Sticky Chapter Tabs */
+    .tab-dock {
+      position: sticky;
+      top: 56px;
+      z-index: 30;
+      padding: 8px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-top: 16px;
-      margin-top: 16px;
-      border-top: 1px solid var(--border);
       scrollbar-width: thin;
     }
     .tab-btn {
       flex: 0 0 auto;
-      padding: 9px 15px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn .tnum {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      color: var(--muted);
+    }
+    .tab-btn:hover { color: var(--fg); background: var(--surface-soft); }
     .tab-btn[aria-selected="true"] {
       background: var(--primary);
-      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 600;
+    }
+    .tab-btn[aria-selected="true"] .tnum {
+      background: rgba(255, 255, 255, 0.2);
       color: var(--primary-fg);
     }
-    .tab-panel { display: none; flex-direction: column; gap: 20px; }
+
+    .tab-panel { display: none; flex-direction: column; gap: 24px; }
     .tab-panel.active { display: flex; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13.5px; }
+    .xs { font-size: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .row-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Grids */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; align-items: start; }
     .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
     .span-3 { grid-column: span 3; }
     .span-9 { grid-column: span 9; }
 
-    @media (max-width: 960px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .span-6, .span-3, .span-9 { grid-column: span 12; }
-    }
-    @media (max-width: 600px) {
-      .grid-4 { grid-template-columns: 1fr; }
-      .shell { padding: 16px 14px 48px; }
-      .card { padding: 16px; }
-      .topbar-inner { padding: 10px 14px; }
-    }
-
-    /* Interactive Cards */
-    .select-card {
-      text-align: left;
-      width: 100%;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      color: var(--fg);
-      transition: all 0.15s ease;
+    /* Accent Feature Cards */
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent, var(--primary));
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
-    .select-card:hover { border-color: var(--primary); }
-    .select-card.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+    .concept-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent, var(--primary));
+    }
+    .concept-card h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 17.5px;
     }
 
-    /* Canvas Wrapper */
-    .canvas-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    /* Dark Optical Instrument Console (Microscope & RL Lab) */
+    .lab-console {
+      background: var(--lab-bg);
+      color: var(--lab-fg);
+      border: 1px solid var(--lab-border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .lab-console h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 21px;
+      color: #ffffff;
+    }
+    .lab-sub { font-size: 13px; color: var(--lab-muted); margin-top: 4px; }
+    .lab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--lab-border);
+      background: var(--lab-surface);
+      color: var(--lab-fg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lab-btn:hover { border-color: var(--lab-accent); color: var(--lab-accent); }
+    .lab-btn.is-active {
+      background: var(--lab-accent);
+      border-color: var(--lab-accent);
+      color: #0b1b14;
+      font-weight: 700;
+    }
+    .lab-screen {
+      border-radius: 12px;
       overflow: hidden;
-      background: var(--surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b100d;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
     canvas { display: block; width: 100%; height: auto; }
-    .row-between {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .lab-readout {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--lab-fg);
     }
-    .row-gap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Metrics */
-    .kpi-grid {
+    .lab-kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
     }
-    .kpi {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .lab-kpi {
+      background: var(--lab-surface);
+      border: 1px solid var(--lab-border);
+      border-radius: 11px;
+      padding: 11px 12px;
       text-align: center;
     }
-    .kpi-val {
-      font-size: 19px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+    .lab-kpi .k { font-size: 11.5px; color: var(--lab-muted); }
+    .lab-kpi .v { font-size: 20px; font-weight: 700; margin-top: 2px; color: #ffffff; }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table {
+    /* Master-Detail Selector (Papers & Modules) */
+    .selector-col { display: flex; flex-direction: column; gap: 10px; }
+    .select-item {
+      text-align: left;
       width: 100%;
-      border-collapse: collapse;
+      padding: 15px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .select-item:hover { border-color: var(--primary); }
+    .select-item.active {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary), var(--shadow-sm);
+    }
+    .detail-pane {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
       font-size: 13.5px;
     }
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: var(--surface-soft);
-    }
+    .detail-row:first-of-type { border-top: 0; padding-top: 0; }
+    .detail-k { font-weight: 600; color: var(--primary); }
 
-    /* Figures */
-    .fig-frame {
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      overflow: hidden;
-      background: #ffffff;
+    /* Step Flow */
+    .step-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
     }
-    .fig-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .fig-cap {
-      padding: 10px 14px;
-      font-size: 12.5px;
-      color: var(--muted);
+    .step-box {
+      padding: 16px 18px;
+      border-radius: 12px;
       background: var(--surface-soft);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Checklist */
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-soft);
-      cursor: pointer;
-    }
-    .check-item input {
-      margin-top: 3px;
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-    }
-    pre.code-block {
-      margin: 0;
-      padding: 13px 15px;
-      border-radius: 10px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-    ul.clean-list {
-      margin: 8px 0 0;
-      padding-left: 20px;
-      color: var(--muted);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .pill-tag {
+    .step-num {
+      font-family: var(--mono);
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
     }
-    .pill-warn { color: var(--warning); }
-    .pill-ok { color: var(--success); }
-    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
-    .stack-md { display: flex; flex-direction: column; gap: 14px; }
+
+    /* Figures & Lightbox */
+    .fig-card {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .fig-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .fig-cap {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 14, 12, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Table & Checklist */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-weight: 600; color: var(--muted); background: var(--surface-soft); }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); }
+
+    pre.code-block {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--lab-bg);
+      color: #d7ebe1;
+      border: 1px solid var(--lab-border);
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .kpi-light-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .kpi-light {
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .kpi-light .v {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      color: var(--primary);
+    }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-2, .step-flow, .kpi-light-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-6, .span-4, .span-8, .span-3, .span-9 { grid-column: span 12; }
+      .detail-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 600px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .shell { padding: 20px 14px 56px; }
+      .topbar-inner { padding: 10px 14px; }
+      .card, .lab-console { padding: 18px 16px; }
+    }
   </style>
   <script>
-    // Sync dark mode preference with main Paper Reading Atlas site
     (function () {
       try {
         var dark = localStorage.getItem('paper-atlas-dark') === 'true' || localStorage.getItem('pathology-reading-dark') === 'true';
@@ -425,144 +557,147 @@
   </script>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" target="_top" href="../?domain=pathology">
-        <span class="brand-symbol">P</span>
-        <span>论文精读地图 / 计算病理 · WSI Agent 入门</span>
+        <span class="brand-mark">P</span>
+        <span>论文精读地图 · 计算病理 / WSI Agent</span>
       </a>
-      <div class="topbar-actions">
-        <button id="theme-toggle" class="btn btn-sm" type="button">切换深浅色</button>
-        <a class="btn btn-sm" href="guides.html">← 入门指南目录</a>
-        <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=104-adaptivepath">查看 AdaptivePath 笔记</a>
-        <a class="btn btn-sm" target="_top" href="../?view=library">返回论文总览 →</a>
+      <div class="nav-actions">
+        <a class="btn" href="guides.html">← 入门指南目录</a>
+        <a class="btn" target="_top" href="../?domain=pathology&amp;paper=104-adaptivepath">AdaptivePath 笔记</a>
+        <button id="theme-toggle" class="btn" type="button">深色护眼</button>
       </div>
     </div>
-  </div>
+  </header>
 
   <main class="shell">
-    <!-- Hero + Tabs -->
-    <section class="card">
-      <div class="hero-head">
-        <div>
-          <p class="eyebrow">Computational Pathology · Interactive Guide</p>
-          <h1>计算病理与 WSI Agent 辅助看片：零基础交互指南</h1>
-        </div>
+    <!-- Editorial Hero -->
+    <section class="hero-head">
+      <div class="eyebrow-row">
+        <p class="eyebrow">Computational Pathology · Interactive Field Primer</p>
         <div class="badges">
           <span class="badge">面向 MRI / VLM 背景</span>
-          <span class="badge">聚焦 WSI Agent</span>
-          <span class="badge">含 PPO 奖励互动与实测图</span>
+          <span class="badge">聚焦 WSI Agent 辅助看片</span>
+          <span class="badge">含真实 PCam 小玩具实测</span>
         </div>
       </div>
-      <p class="hero-desc small">
-        从“一张 <code>100,000 × 100,000</code> 的数字病理切片怎么看”，到“为什么临床不做扩散图像修复”，再到“不用医生手标轨迹，<code>AdaptivePath</code> 如何仅凭 1 行奖励公式教会 AI 主动放大找癌灶”——并附上在 <code>ckx</code> 上基于真实 <code>PatchCamelyon</code> 病理图跑通的 PPO 小玩具实测图。
+      <h1>计算病理与 WSI Agent 辅助看片：零基础交互指南</h1>
+      <p class="lead">
+        从“一张 <code>100,000 × 100,000</code> 千兆像素切片怎么看”，到“为什么临床不做扩散修图”，再到“不用医生手标轨迹，<code>AdaptivePath</code> 如何凭 1 行 PPO 奖励公式学会主动放大找癌灶”。
       </p>
-
-      <nav class="tab-bar" role="tablist" aria-label="入门指南章节">
-        <button class="tab-btn" data-tab="wsi" aria-selected="true">1. WSI 与虚拟显微镜</button>
-        <button class="tab-btn" data-tab="evolution" aria-selected="false">2. MIL 到三代 WSI Agent</button>
-        <button class="tab-btn" data-tab="reward" aria-selected="false">3. RL 奖励函数实验室</button>
-        <button class="tab-btn" data-tab="arch" aria-selected="false">4. AdaptivePath 源码与切口</button>
-        <button class="tab-btn" data-tab="toy" aria-selected="false">5. 真实小玩具实测结果</button>
-        <button class="tab-btn" data-tab="start" aria-selected="false">6. 公开数据与避坑铁律</button>
-      </nav>
     </section>
 
-    <!-- ================= TAB 1: WSI & MICROSCOPE ================= -->
+    <!-- Sticky Pill Tab Dock -->
+    <nav class="tab-dock" role="tablist" aria-label="指南章节">
+      <button class="tab-btn" data-tab="wsi" aria-selected="true"><span class="tnum">01</span>WSI 与虚拟显微镜</button>
+      <button class="tab-btn" data-tab="evolution" aria-selected="false"><span class="tnum">02</span>MIL 到三代 Agent</button>
+      <button class="tab-btn" data-tab="reward" aria-selected="false"><span class="tnum">03</span>RL 奖励实验室</button>
+      <button class="tab-btn" data-tab="arch" aria-selected="false"><span class="tnum">04</span>AdaptivePath 与切口</button>
+      <button class="tab-btn" data-tab="toy" aria-selected="false"><span class="tnum">05</span>真实小玩具实测</button>
+      <button class="tab-btn" data-tab="start" aria-selected="false"><span class="tnum">06</span>公开数据与铁律</button>
+    </nav>
+
+    <!-- ================= TAB 1: WSI & VIRTUAL MICROSCOPE ================= -->
     <section id="tab-wsi" class="tab-panel active">
       <div class="grid-3">
-        <div class="card stack-sm">
-          <span class="pill-tag">类比 1 · 图像尺度</span>
+        <article class="concept-card" style="--accent:var(--primary)">
+          <span class="concept-kicker">类比 01 · 图像尺度</span>
           <h3>千兆像素金字塔（Gigapixel WSI）</h3>
           <p class="small muted">
-            MRI 常见 256×256×30 体素；一张全视野数字切片（WSI）高达 <code>100,000 × 100,000</code> 像素，不能直接 resize 进 CNN/ViT，而是存成多分辨率金字塔（<code>.svs / .tif</code>），用 <code>OpenSlide</code> 按坐标和物理尺度 <strong>MPP（微米/像素）</strong> 实时裁图。
+            MRI 常见 256×256×30 体素；一张 WSI 高达 <code>100,000 × 100,000</code> 像素，不能直接 resize 进 CNN/ViT，而是存成多分辨率金字塔（<code>.svs / .tif</code>），用 <code>OpenSlide</code> 按物理尺度 <strong>MPP（微米/像素）</strong> 实时裁图。
           </p>
-        </div>
-        <div class="card stack-sm">
-          <span class="pill-tag">类比 2 · 成像模态</span>
+        </article>
+        <article class="concept-card" style="--accent:#2563eb">
+          <span class="concept-kicker">类比 02 · 成像模态</span>
           <h3>H&amp;E 染色 vs IHC 免疫组化</h3>
           <p class="small muted">
-            类比 MRI 的 T1/T2/LGE：临床 90%+ 用便宜的 <strong>H&amp;E</strong>（苏木精 H 把细胞核染紫蓝，伊红 E 把胞质/间质染粉红）；昂贵的 <strong>IHC</strong> 或基因测序看分子蛋白。不同医院染料与扫描仪导致严重“染色域偏移”。
+            类比 MRI 的 T1/T2/LGE：90%+ 临床切片用便宜的 <strong>H&amp;E</strong>（苏木精 H 把核染紫蓝，伊红 E 把胞质/间质染粉红）；昂贵的 <strong>IHC</strong> 或基因测序看分子蛋白。不同医院染料与扫描仪会造成严重“染色域偏移”。
           </p>
-        </div>
-        <div class="card stack-sm">
-          <span class="pill-tag pill-warn">临床红线 · 为什么不做“修复”？</span>
+        </article>
+        <article class="concept-card" style="--accent:var(--warning)">
+          <span class="concept-kicker">临床红线 · 为何不做“修复”</span>
           <h3>拦截模糊，绝不脑补像素</h3>
           <p class="small muted">
-            切片扫描失焦或脏了，病理科几分钟就能重扫或重切；但病理是癌症诊断金标准，任何扩散模型“脑补”细胞核都可能酿成误诊。真正有临床价值的是<strong>辅助找病灶、定量核验、遇到模糊主动拒答/建议重扫</strong>。
+            玻璃片失焦或脏了，病理科几分钟就能重扫/重切；但病理是肿瘤诊断金标准，任何扩散模型“脑补”细胞核都可能酿成误诊。真正有临床价值的是<strong>辅助找病灶、定量核验、遇到模糊主动拒答/退回重扫</strong>。
           </p>
-        </div>
+        </article>
       </div>
 
-      <div class="card stack-md">
+      <!-- Dark Optical Microscope Console -->
+      <section class="lab-console">
         <div class="row-between">
           <div>
-            <h2>互动体验：像病理医生一样操作虚拟显微镜</h2>
-            <p class="xs muted">点击左侧整片缩略图移动观察框，切换右侧倍率（2.5× 到 40×）；试着找到隐藏的微小转移癌灶与失焦伪影区。</p>
+            <h2>虚拟病理显微镜 · 多倍率交互工作台</h2>
+            <p class="lab-sub">点击左侧整片缩略图移动视野，右侧切换物镜倍率（2.5×–40×）；对比微小转移癌灶、正常淋巴组织与失焦伪影区。</p>
           </div>
           <div class="row-gap" id="mag-controls">
-            <button data-mag="2.5" class="btn btn-sm mag-btn">2.5×</button>
-            <button data-mag="5" class="btn btn-sm mag-btn">5×</button>
-            <button data-mag="10" class="btn btn-sm mag-btn">10×</button>
-            <button data-mag="20" class="btn btn-sm mag-btn">20×</button>
-            <button data-mag="40" class="btn btn-sm mag-btn">40×</button>
+            <button data-mag="2.5" class="lab-btn mag-btn" type="button">2.5×</button>
+            <button data-mag="5" class="lab-btn mag-btn" type="button">5×</button>
+            <button data-mag="10" class="lab-btn mag-btn" type="button">10×</button>
+            <button data-mag="20" class="lab-btn mag-btn is-active" type="button">20×</button>
+            <button data-mag="40" class="lab-btn mag-btn" type="button">40×</button>
           </div>
         </div>
 
         <div class="grid-12">
           <div class="span-6 stack-sm">
-            <div class="row-between xs muted">
-              <span>整片缩略图（点击任意处移动视野）</span>
-              <span id="wsi-coord" class="mono">pos: (0.68, 0.36)</span>
+            <div class="row-between xs" style="color:var(--lab-muted)">
+              <span>OVERVIEW · 整片缩略图（点击移动观察框）</span>
+              <span id="wsi-coord" class="mono" style="color:var(--lab-accent)">pos: (0.68, 0.36)</span>
             </div>
-            <div class="canvas-box">
+            <div class="lab-screen">
               <canvas id="wsi-overview" width="480" height="310" style="cursor:crosshair"></canvas>
             </div>
             <div class="row-gap">
-              <button id="jump-tumor" class="btn btn-sm" type="button">跳到微小转移灶</button>
-              <button id="jump-normal" class="btn btn-sm" type="button">跳到正常淋巴/间质</button>
-              <button id="jump-blur" class="btn btn-sm" type="button">跳到失焦伪影区</button>
+              <button id="jump-tumor" class="lab-btn" type="button">● 跳到微小转移灶</button>
+              <button id="jump-normal" class="lab-btn" type="button">● 跳到正常淋巴/间质</button>
+              <button id="jump-blur" class="lab-btn" type="button">⚠ 跳到失焦伪影区</button>
             </div>
           </div>
 
           <div class="span-6 stack-sm">
-            <div class="row-between xs muted">
-              <span id="zoom-title">当前视野（20× · 0.50 MPP）</span>
-              <span id="zoom-status" style="font-weight:600">可判读</span>
+            <div class="row-between xs" style="color:var(--lab-muted)">
+              <span id="zoom-title">VIEWPORT · 当前视野（20× · 0.50 μm/px）</span>
+              <span id="zoom-status" style="font-weight:600"></span>
             </div>
-            <div class="canvas-box">
-              <canvas id="wsi-zoom" width="480" height="235"></canvas>
+            <div class="lab-screen">
+              <canvas id="wsi-zoom" width="480" height="236"></canvas>
             </div>
-            <div id="zoom-explain" class="subcard small"></div>
+            <div id="zoom-explain" class="lab-readout"></div>
           </div>
         </div>
-      </div>
+      </section>
     </section>
 
     <!-- ================= TAB 2: EVOLUTION ================= -->
     <section id="tab-evolution" class="tab-panel">
       <div class="card stack-md">
         <div>
-          <h2>基础底座：为什么过去 5 年都在做“切块 → 编码 → MIL”？</h2>
+          <h2>经典底座：为什么过去 5 年都在做“切块 → 编码 → MIL”？</h2>
           <p class="small muted">
             临床通常<strong>只有整张切片的 1 个标签</strong>（如“有无转移”），没有像素级画框。一张阳性切片里可能 98% 是正常组织、只有 2% 是微转移灶。这就是标准的<strong>多实例学习（MIL）</strong>：Bag（整片）有标签，Instance（每个 256×256 patch）无标签。
           </p>
         </div>
-        <div class="grid-4">
-          <div class="subcard stack-sm">
-            <span class="pill-tag">Step 1 · 去白底切块</span>
+        <div class="step-flow">
+          <div class="step-box">
+            <span class="step-num">STEP 01</span>
+            <h3>去白底切块</h3>
             <p class="xs muted">按固定物理 MPP（如 0.5）切成 5,000~50,000 个 patch（工具：CLAM / TRIDENT）。</p>
           </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag">Step 2 · 病理 FM 编码</span>
+          <div class="step-box">
+            <span class="step-num">STEP 02</span>
+            <h3>病理 FM 编码</h3>
             <p class="xs muted">用冻结的 <code>UNI2 / CONCH / Virchow2</code> 把每个 patch 压成 1024 维特征向量。</p>
           </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag">Step 3 · MIL 注意力聚合</span>
+          <div class="step-box">
+            <span class="step-num">STEP 03</span>
+            <h3>MIL 注意力聚合</h3>
             <p class="xs muted">ABMIL / CLAM / TransMIL 给关键 patch 赋高权重，聚合成 1 个整片表征。</p>
           </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag pill-warn">局限 · 为何进化到 Agent？</span>
+          <div class="step-box" style="border-color:color-mix(in srgb, var(--warning) 40%, var(--border))">
+            <span class="step-num" style="color:var(--warning)">LIMITATION</span>
+            <h3>为何进化到 Agent？</h3>
             <p class="xs muted">一次吞全图开销大、易学医院染色捷径、只输出一个数字，医生无法核验推理过程。</p>
           </div>
         </div>
@@ -571,30 +706,29 @@
       <div class="card stack-md">
         <div class="row-between">
           <h2>WSI Agent 三代代表工作深度对比</h2>
-          <span class="xs muted">点击下方卡片切换详细审计要点</span>
+          <span class="xs muted">点击左侧论文切换详细技术审计</span>
         </div>
 
-        <div class="grid-3">
-          <button data-paper="pathfinder" class="select-card paper-card" type="button">
-            <div class="row-between xs"><span class="pill-tag">ICCV 2025</span><span class="badge">多角色流水线</span></div>
-            <h3 style="margin:2px 0 0">PathFinder</h3>
-            <p class="xs muted">分诊 → U-Net 导航 → 描述 → 诊断；用 32 名医生真实视口轨迹监督。</p>
-          </button>
-
-          <button data-paper="cpathagent" class="select-card paper-card" type="button">
-            <div class="row-between xs"><span class="pill-tag">NeurIPS 2025</span><span class="badge">14B 合成轨迹 SFT</span></div>
-            <h3 style="margin:2px 0 0">CPathAgent</h3>
-            <p class="xs muted">Qwen3-14B + CPath-CLIP；Gemini-2.5-Pro 合成 278K 导航与推理链。</p>
-          </button>
-
-          <button data-paper="adaptivepath" class="select-card paper-card active" type="button">
-            <div class="row-between xs"><span class="pill-tag pill-ok">arXiv 2026 · 已开源</span><span class="badge">轻量 PPO + 现成 VLM</span></div>
-            <h3 style="margin:2px 0 0">AdaptivePath</h3>
-            <p class="xs muted">DeiT-Small 单卡 PPO 学导航；零样本插 Qwen-VL 做跨倍率审议与裁决。</p>
-          </button>
+        <div class="grid-12">
+          <div class="span-4 selector-col">
+            <button data-paper="pathfinder" class="select-item paper-card" type="button">
+              <div class="row-between xs"><strong style="color:var(--primary)">ICCV 2025</strong><span class="muted">多角色流水线</span></div>
+              <h3 style="margin:2px 0 0">PathFinder</h3>
+              <p class="xs muted">分诊 → U-Net 导航 → 描述 → 诊断；32 名医生真实视口监督。</p>
+            </button>
+            <button data-paper="cpathagent" class="select-item paper-card" type="button">
+              <div class="row-between xs"><strong style="color:var(--primary)">NeurIPS 2025</strong><span class="muted">14B 合成轨迹 SFT</span></div>
+              <h3 style="margin:2px 0 0">CPathAgent</h3>
+              <p class="xs muted">Qwen3-14B + CPath-CLIP；Gemini-2.5-Pro 合成 278K 指令数据。</p>
+            </button>
+            <button data-paper="adaptivepath" class="select-item paper-card active" type="button">
+              <div class="row-between xs"><strong style="color:var(--success)">arXiv 2026 · 已开源</strong><span class="muted">轻量 PPO + VLM</span></div>
+              <h3 style="margin:2px 0 0">AdaptivePath</h3>
+              <p class="xs muted">DeiT-Small 单卡 PPO 导航；零样本插 Qwen-VL 审议与裁决。</p>
+            </button>
+          </div>
+          <div id="paper-detail" class="span-8 detail-pane"></div>
         </div>
-
-        <div id="paper-detail" class="subcard stack-sm small"></div>
       </div>
     </section>
 
@@ -603,181 +737,182 @@
       <div class="card stack-sm">
         <div class="row-between">
           <h2>零基础秒懂：AdaptivePath 源码里那 1 行“奖励函数”</h2>
-          <span class="badge mono" style="color:var(--primary);font-weight:600">r_t = CE(step t-1, y) − CE(step t, y)</span>
+          <span class="badge mono" style="color:var(--primary);font-weight:700">r_t = CE(step t-1, y) − CE(step t, y)</span>
         </div>
         <p class="small muted">
-          为什么需要强化学习（RL）？因为“移动镜头并裁图（crop）”没法直接求导，而且你没有医生手标每一步坐标。所以让模型自己去试，每看一步由裁判算一次<strong>交叉熵损失（CE）下降了多少</strong>：
-          如果新看的区域让模型对“异常/正常”更有把握（CE 变小），就给<strong style="color:var(--success)">正奖励</strong>；如果浪费一步看了白底或无关区（CE 没降甚至升高），就给<strong style="color:var(--error)">零或负奖励</strong>。PPO 算法据此稳妥提高好动作的概率。
+          为什么需要强化学习（RL）？因为“移动镜头并裁图（crop）”没法直接求导，而且没有医生手标每一步坐标。所以让模型自己去试，每看一步由裁判算一次<strong>交叉熵损失（CE）下降了多少</strong>：
+          如果新看的区域让模型对“异常/正常”更有把握（CE 变小），就给<strong style="color:var(--success)">正奖励</strong>；如果浪费一步看了白底或无关区（CE 没降甚至升高），就给<strong style="color:var(--error)">零或负奖励</strong>。PPO 据此稳妥提高好动作的概率。
         </p>
       </div>
 
-      <div class="card stack-md">
+      <section class="lab-console">
         <div class="row-between">
           <div>
-            <h3>互动实验室：亲自当一次 Navigator（最多 4 步聚焦）</h3>
-            <p class="xs muted">本图真实标签 <code>y = Abnormal (1)</code>。点击图中任意位置作为下一步聚焦点，观察 CE 损失和单步奖励 <code>r_t</code> 实时变化！</p>
+            <h2>RL 奖励实验室 · 亲自当一次 PPO Navigator</h2>
+            <p class="lab-sub">本图真实标签 <code style="background:rgba(255,255,255,0.1);color:#fff">y = Abnormal (1)</code>。点击图中任意位置作为第 1–4 步聚焦框，观察 CE 损失和奖励 <span class="mono" style="color:var(--lab-accent)">r_t</span> 实时变化。</p>
           </div>
           <div class="row-gap xs">
-            <label class="row-gap muted">
+            <label class="row-gap" style="color:var(--lab-muted)">
               窗口尺度 s_t
-              <input id="sim-scale" type="range" min="0.25" max="0.65" step="0.05" value="0.35" style="accent-color:var(--primary);width:95px" />
-              <span id="sim-scale-val" class="mono" style="color:var(--fg)">0.35</span>
+              <input id="sim-scale" type="range" min="0.25" max="0.65" step="0.05" value="0.35" style="accent-color:var(--lab-accent);width:95px" />
+              <span id="sim-scale-val" class="mono" style="color:#fff">0.35</span>
             </label>
-            <button id="sim-smart" class="btn btn-sm btn-primary" type="button">演练：学霸策略</button>
-            <button id="sim-dumb" class="btn btn-sm" type="button">演练：瞎点白底</button>
-            <button id="sim-reset" class="btn btn-sm" type="button">重置</button>
+            <button id="sim-smart" class="lab-btn is-active" type="button">演练：学霸策略</button>
+            <button id="sim-dumb" class="lab-btn" type="button">演练：瞎点白底</button>
+            <button id="sim-reset" class="lab-btn" type="button">重置</button>
           </div>
         </div>
 
         <div class="grid-12">
           <div class="span-6 stack-sm">
-            <div class="row-between xs muted">
-              <span>512×512 候选区域（点击选第 <strong id="sim-next-step" class="mono" style="color:var(--fg)">1</strong>/4 步）</span>
-              <label class="row-gap" style="cursor:pointer">
-                <input id="sim-show-gt" type="checkbox" checked style="accent-color:var(--primary)" />
+            <div class="row-between xs" style="color:var(--lab-muted)">
+              <span>512×512 候选区域（点击选第 <strong id="sim-next-step" class="mono" style="color:var(--lab-accent)">1</strong>/4 步）</span>
+              <label class="row-gap" style="cursor:pointer;color:var(--lab-fg)">
+                <input id="sim-show-gt" type="checkbox" checked style="accent-color:var(--lab-accent)" />
                 显示隐藏癌灶真值范围
               </label>
             </div>
-            <div class="canvas-box">
+            <div class="lab-screen">
               <canvas id="sim-canvas" width="440" height="330" style="cursor:crosshair"></canvas>
             </div>
           </div>
 
           <div class="span-6 stack-sm">
-            <div class="kpi-grid">
-              <div class="kpi">
-                <div class="xs muted">当前预测 P(异常)</div>
-                <div id="metric-prob" class="kpi-val mono">0.460</div>
+            <div class="lab-kpi-grid">
+              <div class="lab-kpi">
+                <div class="k">预测 P(异常)</div>
+                <div id="metric-prob" class="v mono">0.460</div>
               </div>
-              <div class="kpi">
-                <div class="xs muted">当前损失 CE_t</div>
-                <div id="metric-ce" class="kpi-val mono">0.777</div>
+              <div class="lab-kpi">
+                <div class="k">交叉熵 CE_t</div>
+                <div id="metric-ce" class="v mono">0.777</div>
               </div>
-              <div class="kpi">
-                <div class="xs muted">累计总奖励 Σr_t</div>
-                <div id="metric-total-r" class="kpi-val mono">0.000</div>
+              <div class="lab-kpi">
+                <div class="k">累计奖励 Σr_t</div>
+                <div id="metric-total-r" class="v mono">0.000</div>
               </div>
             </div>
 
-            <div class="subcard">
-              <div class="xs muted" style="margin-bottom:6px">每步损失 CE_t 下降曲线与单步奖励 r_t</div>
+            <div class="lab-readout" style="padding:12px 14px">
+              <div class="xs" style="color:var(--lab-muted);margin-bottom:6px">每步损失 CE_t 下降曲线与单步奖励 r_t</div>
               <canvas id="sim-chart" width="440" height="150"></canvas>
             </div>
 
-            <div class="subcard stack-sm">
-              <div class="xs" style="font-weight:600">轨迹决策与打分记录</div>
-              <div id="sim-log" class="xs mono muted stack-sm" style="gap:4px"></div>
+            <div class="lab-readout stack-sm" style="gap:6px">
+              <div class="xs" style="font-weight:600;color:var(--lab-accent)">TRAJECTORY LOG · 轨迹打分记录</div>
+              <div id="sim-log" class="xs mono stack-sm" style="gap:4px;color:var(--lab-muted)"></div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </section>
 
     <!-- ================= TAB 4: ADAPTIVEPATH ARCH & GAPS ================= -->
     <section id="tab-arch" class="tab-panel">
       <div class="card stack-md">
         <div class="row-between">
-          <h2>AdaptivePath 源码四大模块（点击查看文件与显存）</h2>
-          <span class="xs muted">仓库体量仅 795 KB · 单卡训导航，双卡跑推理</span>
+          <h2>AdaptivePath 源码四大模块拆解</h2>
+          <span class="xs muted">仓库仅 795 KB · 单卡训导航，双卡跑推理</span>
         </div>
 
-        <div class="grid-4">
-          <button data-mod="nav" class="select-card mod-btn active" type="button">
-            <span class="pill-tag">模块 1 · 离线导航</span>
-            <h3 style="margin:0">Navigator (DeiT-S + PPO)</h3>
-            <p class="xs muted">单卡训练；按 2.5×→5×→10× 导出 <code>navigation.json</code></p>
-          </button>
-          <button data-mod="interp" class="select-card mod-btn" type="button">
-            <span class="pill-tag">模块 2 · 视觉读图</span>
-            <h3 style="margin:0">Morphology Interpreter</h3>
-            <p class="xs muted">VLM（Qwen2.5-VL / Qwen3-VL）把局部图转成形态学描述</p>
-          </button>
-          <button data-mod="delib" class="select-card mod-btn" type="button">
-            <span class="pill-tag">模块 3 · 跨倍率审议</span>
-            <h3 style="margin:0">Deliberator (LLM)</h3>
-            <p class="xs muted">逐倍率审计全部选项，证据充分则提前早停</p>
-          </button>
-          <button data-mod="arb" class="select-card mod-btn" type="button">
-            <span class="pill-tag">模块 4 · 终局裁决</span>
-            <h3 style="margin:0">Arbiter (LLM)</h3>
-            <p class="xs muted">跨尺度整合已访问倍率的审议证据，输出最终结论</p>
-          </button>
+        <div class="grid-12">
+          <div class="span-4 selector-col">
+            <button data-mod="nav" class="select-item mod-btn active" type="button">
+              <span class="xs" style="color:var(--primary);font-weight:600">MODULE 01 · 离线导航</span>
+              <h3 style="margin:0">Navigator (DeiT-S + PPO)</h3>
+              <p class="xs muted">单卡训练；导出 2.5×→5×→10× 的 <code>navigation.json</code></p>
+            </button>
+            <button data-mod="interp" class="select-item mod-btn" type="button">
+              <span class="xs" style="color:var(--primary);font-weight:600">MODULE 02 · 视觉读图</span>
+              <h3 style="margin:0">Morphology Interpreter</h3>
+              <p class="xs muted">VLM 把局部图转成客观形态学描述</p>
+            </button>
+            <button data-mod="delib" class="select-item mod-btn" type="button">
+              <span class="xs" style="color:var(--primary);font-weight:600">MODULE 03 · 跨倍率审议</span>
+              <h3 style="margin:0">Deliberator (LLM)</h3>
+              <p class="xs muted">逐倍率对比候选选项，证据够用即早停</p>
+            </button>
+            <button data-mod="arb" class="select-item mod-btn" type="button">
+              <span class="xs" style="color:var(--primary);font-weight:600">MODULE 04 · 终局裁决</span>
+              <h3 style="margin:0">Arbiter (LLM)</h3>
+              <p class="xs muted">跨尺度整合审议历史，输出最终结论</p>
+            </button>
+          </div>
+          <div id="module-detail" class="span-8 detail-pane"></div>
         </div>
-
-        <div id="module-detail" class="subcard small"></div>
       </div>
 
       <div class="card stack-md">
         <h2>看懂源码后立刻浮现的 4 个发论文切入点</h2>
         <div class="grid-2">
-          <div class="subcard stack-sm">
-            <span class="pill-tag">切口 1 · 证据忠实度与反幻觉</span>
+          <article class="concept-card" style="--accent:var(--primary)">
+            <span class="concept-kicker">切口 01 · 证据忠实度与反幻觉</span>
             <h3>联动 CleanSlide 反事实核验 + 模糊拒答</h3>
-            <p class="xs muted">用“把选出的 ROI 换成随机区 / 空图”测试结论是否真依赖视觉证据；检测到失焦/折痕或证据冲突时触发“换区重看”或“建议重扫”（直接呼应临床原则）。</p>
-          </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag">切口 2 · 接入专家定量工具</span>
+            <p class="small muted">用“把选出的 ROI 换成随机区 / 空图”测试结论是否真依赖视觉证据；检测到失焦/折痕或证据冲突时触发“换区重看”或“建议重扫”。</p>
+          </article>
+          <article class="concept-card" style="--accent:#2563eb">
+            <span class="concept-kicker">切口 02 · 接入专家定量工具</span>
             <h3>补齐 20×/40× 细胞核尺度 + CellViT 定量</h3>
-            <p class="xs muted">AdaptivePath 最高只到 10× 且纯靠 VLM 肉眼读图。把 <code>CellViT</code> 核计数、<code>CONCH</code> 检索与清晰度 QC 封装为工具动作，让推理带可核验数字。</p>
-          </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag">切口 3 · 问题条件引导导航</span>
+            <p class="small muted">AdaptivePath 最高只到 10× 且纯靠 VLM 肉眼读图。把 <code>CellViT</code> 核计数、<code>CONCH</code> 检索与清晰度 QC 封装为工具动作，让推理带可核验数字。</p>
+          </article>
+          <article class="concept-card" style="--accent:#7c3aed">
+            <span class="concept-kicker">切口 03 · 问题条件引导导航</span>
             <h3>弥补 Question-Agnostic 通用异常导航盲区</h3>
-            <p class="xs muted">问“切缘阳性”或“三级淋巴结构 TLS”时，通用异常检测可能漏掉目标区域。把轻量问题文本嵌入（如 CONCH 相似度）融进 RL 状态或奖励。</p>
-          </div>
-          <div class="subcard stack-sm">
-            <span class="pill-tag">切口 4 · 预算自适应停止</span>
+            <p class="small muted">问“切缘阳性”或“三级淋巴结构 TLS”时，通用异常检测可能漏掉目标区域。把轻量问题文本嵌入（如 CONCH 相似度）融进 RL 状态或奖励。</p>
+          </article>
+          <article class="concept-card" style="--accent:var(--warning)">
+            <span class="concept-kicker">切口 04 · 预算自适应停止</span>
             <h3>简单片子 1 步停，疑难微转移自动多步深挖</h3>
-            <p class="xs muted">把写死的 <code>K=5, T=4</code> 离线搜索升级为基于信息增益/不确定性的在线停止策略，打出“临床时延 vs 准确率”帕累托前沿。</p>
-          </div>
+            <p class="small muted">把写死的 <code>K=5, T=4</code> 离线搜索升级为基于信息增益/不确定性的在线停止策略，打出“临床时延 vs 准确率”帕累托前沿。</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= TAB 5: REAL TOY EXPERIMENT ================= -->
+    <!-- ================= TAB 5: REAL TOY RESULTS ================= -->
     <section id="tab-toy" class="tab-panel">
       <div class="card stack-md">
         <div class="row-between">
           <div>
             <h2>真实病理小玩具实测：零框标注 PPO 精准抓癌灶</h2>
-            <p class="xs muted">在 <code>ckx</code> 上基于公开乳腺癌淋巴结转移病理集 <code>PatchCamelyon</code> 构造 3×3 稀疏癌灶拼图（阳性切片仅 1/9 = 11.1% 为真实肿瘤），全程零坐标标注、纯靠 <code>r_t = CE_{t-1} − CE_t</code> 训练 1 分 45 秒。</p>
+            <p class="small muted">在 <code>ckx</code> 上基于公开乳腺癌淋巴结转移集 <code>PatchCamelyon</code> 构造 3×3 稀疏癌灶拼图（阳性切片仅 1/9 = 11.1% 为真实肿瘤），全程零坐标标注、纯靠 <code>r_t = CE_{t-1} − CE_t</code> 训练 1 分 45 秒。<strong>点击图片可全屏放大查看</strong>。</p>
           </div>
           <span class="badge mono">1200 Train / 240 Val · CPU 105s</span>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi">
+        <div class="kpi-light-grid">
+          <div class="kpi-light">
             <div class="xs muted">4 步零框标注癌灶发现率</div>
-            <div class="kpi-val mono" style="color:var(--primary)">59.2%</div>
+            <div class="v">59.2%</div>
             <div class="xs muted">随机探索仅 44.4%（单轮峰值 71.7%）</div>
           </div>
-          <div class="kpi">
+          <div class="kpi-light">
             <div class="xs muted">第 1 步直接命中真癌灶</div>
-            <div class="kpi-val mono" style="color:var(--success)">20.8%</div>
+            <div class="v" style="color:var(--success)">20.8%</div>
             <div class="xs muted">随机仅 11.1%（翻近 2 倍）</div>
           </div>
-          <div class="kpi">
-            <div class="xs muted">v1 丢失空间网格对比</div>
-            <div class="kpi-val mono" style="color:var(--warning)">12.5% → 59.2%</div>
-            <div class="xs muted">证明 2D 空间图 + 已访问掩码缺一不可</div>
+          <div class="kpi-light">
+            <div class="xs muted">v1 丢失 2D 空间网格对照</div>
+            <div class="v" style="color:var(--warning)">12.5% → 59.2%</div>
+            <div class="xs muted">证明空间特征图 + 已访问掩码缺一不可</div>
           </div>
         </div>
 
-        <figure class="fig-frame" style="margin:0">
-          <img src="cpath-wsi-agent-guide-assets/toy-trajectories.webp" alt="真实 PatchCamelyon 3x3 稀疏癌灶 PPO 聚焦轨迹" loading="lazy" />
+        <figure class="fig-card">
+          <img class="zoomable" src="cpath-wsi-agent-guide-assets/toy-trajectories.webp" alt="真实 PatchCamelyon 3x3 稀疏癌灶 PPO 聚焦轨迹" loading="lazy" />
           <figcaption class="fig-cap">
-            <strong>图 1：验证集 4 张未知阳性切片的真实 PPO 聚焦轨迹。</strong> 绿虚线为隐藏的真实肿瘤格（1/9 面积），红/橙/青/蓝为 S1–S4 聚焦框。S1 命中真实肿瘤时分别获得 <code>r = +0.25 / +0.08 / +0.11 / +0.21</code>（#233 将原本判错的 0.46 直接翻正到 0.55）；踩到正常/白底时奖励自然归零。
+            <strong>图 1：验证集 4 张未知阳性切片的真实 PPO 聚焦轨迹（点击查看大图）。</strong> 绿虚线为隐藏的真实肿瘤格（1/9 面积），红/橙/青/蓝为 S1–S4 聚焦框。S1 命中真实肿瘤时分别获得 <code>r = +0.25 / +0.08 / +0.11 / +0.21</code>（#233 将原本判错的 0.46 直接翻正到 0.55）；踩到正常/白底时奖励自然归零。
           </figcaption>
         </figure>
 
-        <figure class="fig-frame" style="margin:0">
-          <img src="cpath-wsi-agent-guide-assets/toy-curves.webp" alt="Glance vs 4步 PPO 准确率、CE下降与零框标注癌灶发现率" loading="lazy" />
+        <figure class="fig-card">
+          <img class="zoomable" src="cpath-wsi-agent-guide-assets/toy-curves.webp" alt="Glance vs 4步 PPO 准确率、CE下降与零框标注癌灶发现率" loading="lazy" />
           <figcaption class="fig-cap">
-            <strong>图 2：训练准确率、跨步 CE 下降与零框标注癌灶发现率曲线。</strong> 右图可见 PPO 策略在每一步都显著优于随机探索；左图 Epoch 10 后的验证震荡也直白印证了 AdaptivePath 论文专门设计 Phase II（几何/外观一致性微调）的必要性。
+            <strong>图 2：训练准确率、跨步 CE 下降与零框标注癌灶发现率曲线（点击查看大图）。</strong> 右图可见 PPO 策略在每一步都显著优于随机探索；左图 Epoch 10 后的验证震荡也直白印证了 AdaptivePath 论文专门设计 Phase II（几何/外观一致性微调）的必要性。
           </figcaption>
         </figure>
 
-        <div class="subcard stack-sm">
+        <div class="stack-sm">
           <h3>在 <code>ckx</code> 上复现与升级为官方 RTX 4090 完整训练</h3>
           <pre class="code-block mono"># 1. 重跑 2 分钟 CPU 极速玩具
 /data/users/ckx/envs/mg310/bin/python /data/users/ckx/adaptivepath_toy/run_fast_ppo_v2.py
@@ -795,12 +930,7 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>数据集</th>
-                <th>形态与标注</th>
-                <th>体量</th>
-                <th>适合做什么</th>
-              </tr>
+              <tr><th>数据集</th><th>形态与标注</th><th>体量</th><th>适合做什么</th></tr>
             </thead>
             <tbody>
               <tr>
@@ -835,61 +965,41 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       <div class="card stack-md">
         <div class="row-between">
           <h2>投稿前必过的 4 条计算病理“防拒稿铁律”</h2>
-          <span id="check-progress" class="mono xs" style="color:var(--primary);font-weight:600">0 / 4 已了解</span>
+          <span id="check-progress" class="mono xs" style="color:var(--primary);font-weight:700">0 / 4 已了解</span>
         </div>
         <div class="stack-sm">
-          <label class="check-item">
-            <input type="checkbox" class="rule-cb" />
-            <div>
-              <strong>1. 严格 Patient-level Split（患者级切分）</strong>
-              <p class="xs muted">同一病人常有多张切片，按 slide 随机划必数据泄漏，审稿人一票否决。</p>
-            </div>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" class="rule-cb" />
-            <div>
-              <strong>2. 必须有 External Validation（跨医院外部队列）</strong>
-              <p class="xs muted">证明模型学的是真实病理形态，而不是某家医院的紫红染色偏置（Hospital Shortcut）。</p>
-            </div>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" class="rule-cb" />
-            <div>
-              <strong>3. 切图按物理 MPP 对齐，不盲信标称倍率</strong>
-              <p class="xs muted">不同扫描仪标称“20×”实际物理分辨率可能差一倍，统一到标准 μm/px 才严谨。</p>
-            </div>
-          </label>
-          <label class="check-item">
-            <input type="checkbox" class="rule-cb" />
-            <div>
-              <strong>4. 做“去图 / 随机 ROI”反事实对照（CleanSlide 范式）</strong>
-              <p class="xs muted">证明你的 WSI Agent 真的靠放大看到的图像证据答题，而不是靠 LLM 语言先验猜答案。</p>
-            </div>
-          </label>
+          <label class="check-item"><input type="checkbox" class="rule-cb" /><div><strong>1. 严格 Patient-level Split（患者级切分）</strong><p class="xs muted">同一病人常有多张切片，按 slide 随机划必数据泄漏，审稿人一票否决。</p></div></label>
+          <label class="check-item"><input type="checkbox" class="rule-cb" /><div><strong>2. 必须有 External Validation（跨医院外部队列）</strong><p class="xs muted">证明模型学的是真实病理形态，而不是某家医院的紫红染色偏置（Hospital Shortcut）。</p></div></label>
+          <label class="check-item"><input type="checkbox" class="rule-cb" /><div><strong>3. 切图按物理 MPP 对齐，不盲信标称倍率</strong><p class="xs muted">不同扫描仪标称“20×”实际物理分辨率可能差一倍，统一到标准 μm/px 才严谨。</p></div></label>
+          <label class="check-item"><input type="checkbox" class="rule-cb" /><div><strong>4. 做“去图 / 随机 ROI”反事实对照（CleanSlide 范式）</strong><p class="xs muted">证明你的 WSI Agent 真的靠放大看到的图像证据答题，而不是靠 LLM 语言先验猜答案。</p></div></label>
         </div>
       </div>
 
       <div class="card stack-sm">
-        <h2>站内 6 篇衔接精读（按顺序直达）</h2>
+        <h2>站内 7 篇衔接精读（按推荐顺序直达）</h2>
         <div class="row-gap">
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=29-clam">① CLAM（MIL 经典）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=08-cellvit">② CellViT（核定量工具）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=16-slidechat">③ SlideChat（1 代 WSI-VLM）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=22-pathfinder">④ PathFinder（多角色 Agent）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=90-cpathagent">⑤ CPathAgent（14B 规划）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=104-adaptivepath">⑥ AdaptivePath（PPO 主动感知）</a>
-          <a class="btn btn-sm" target="_top" href="../?domain=pathology&amp;paper=110-cleanslide">⑦ CleanSlide（证据幻觉审计）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=29-clam">01 · CLAM（MIL 经典）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=08-cellvit">02 · CellViT（核定量工具）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=16-slidechat">03 · SlideChat（1 代 WSI-VLM）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=22-pathfinder">04 · PathFinder（多角色 Agent）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=90-cpathagent">05 · CPathAgent（14B 规划）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=104-adaptivepath">06 · AdaptivePath（PPO 主动感知）</a>
+          <a class="btn" target="_top" href="../?domain=pathology&amp;paper=110-cleanslide">07 · CleanSlide（证据幻觉审计）</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
     // ============ THEME TOGGLE ============
     const themeBtn = document.getElementById('theme-toggle');
     function syncThemeBtn() {
-      const dark = document.documentElement.classList.contains('dark');
-      themeBtn.textContent = dark ? '切回浅色纸张' : '切换深色护眼';
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '浅色纸张' : '深色护眼';
     }
     themeBtn.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
@@ -901,9 +1011,18 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
     });
     syncThemeBtn();
 
-    function cssVar(name, fallback) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-    }
+    // ============ LIGHTBOX ============
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.zoomable').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
     // ============ TAB NAVIGATION ============
     const tabBtns = document.querySelectorAll('.tab-btn');
@@ -963,10 +1082,6 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
 
     function drawMicroscope() {
       const W = wsiOverview.width, H = wsiOverview.height;
-      const primary = cssVar('--primary', '#1f6a4f');
-      const warn = cssVar('--warning', '#b45309');
-      const err = cssVar('--error', '#b91c1c');
-      const ok = cssVar('--success', '#15803d');
 
       oCtx.fillStyle = '#f8f6fa';
       oCtx.fillRect(0, 0, W, H);
@@ -990,15 +1105,15 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       oCtx.save();
       oCtx.fillStyle = 'rgba(215, 195, 205, 0.85)';
       oCtx.beginPath(); oCtx.arc(FEATURES.blur.x * W, FEATURES.blur.y * H, FEATURES.blur.r * W * 0.72, 0, Math.PI * 2); oCtx.fill();
-      oCtx.setLineDash([4, 3]); oCtx.strokeStyle = warn; oCtx.lineWidth = 1.6; oCtx.stroke();
+      oCtx.setLineDash([4, 3]); oCtx.strokeStyle = '#d97706'; oCtx.lineWidth = 1.6; oCtx.stroke();
       oCtx.restore();
 
       for (const c of CELLS) {
-        oCtx.fillStyle = c.inTumor ? 'rgba(72, 24, 112, 0.75)' : 'rgba(128, 72, 152, 0.38)';
+        oCtx.fillStyle = c.inTumor ? 'rgba(72, 24, 112, 0.76)' : 'rgba(128, 72, 152, 0.38)';
         oCtx.fillRect(c.x * W, c.y * H, c.inTumor ? 2.2 : 1.3, c.inTumor ? 2.2 : 1.3);
       }
 
-      oCtx.font = '12px sans-serif';
+      oCtx.font = 'bold 12px sans-serif';
       oCtx.fillStyle = '#4a1d6a';
       oCtx.fillText('微小癌灶', FEATURES.tumor.x * W - 24, FEATURES.tumor.y * H - FEATURES.tumor.r * H - 5);
       oCtx.fillStyle = '#92400e';
@@ -1008,7 +1123,7 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       const bw = info.fov * W, bh = info.fov * H;
       const bx = Math.max(2, Math.min(W - bw - 2, focusPos.x * W - bw / 2));
       const by = Math.max(2, Math.min(H - bh - 2, focusPos.y * H - bh / 2));
-      oCtx.strokeStyle = primary; oCtx.lineWidth = 2.6; oCtx.strokeRect(bx, by, bw, bh);
+      oCtx.strokeStyle = '#10b981'; oCtx.lineWidth = 2.6; oCtx.strokeRect(bx, by, bw, bh);
 
       const ZW = wsiZoom.width, ZH = wsiZoom.height;
       const region = classifyPoint(focusPos.x, focusPos.y);
@@ -1044,39 +1159,37 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       const scaleText = `${currentMag}x · ${info.mpp} MPP (~${Math.round(parseFloat(info.mpp) * 100)}μm)`;
       zCtx.font = '12px monospace';
       const tw = zCtx.measureText(scaleText).width;
-      zCtx.fillStyle = 'rgba(18, 22, 20, 0.78)';
-      zCtx.fillRect(12, ZH - 28, Math.ceil(tw) + 14, 20);
-      zCtx.fillStyle = '#ffffff';
-      zCtx.fillText(scaleText, 19, ZH - 14);
+      zCtx.fillStyle = 'rgba(12, 20, 16, 0.84)';
+      zCtx.fillRect(12, ZH - 30, Math.ceil(tw) + 18, 22);
+      zCtx.fillStyle = '#7ee2b8';
+      zCtx.fillText(scaleText, 21, ZH - 15);
 
       document.getElementById('wsi-coord').textContent = `pos: (${focusPos.x.toFixed(2)}, ${focusPos.y.toFixed(2)})`;
-      document.getElementById('zoom-title').textContent = `当前视野（${currentMag}× · ${info.mpp} μm/px）`;
+      document.getElementById('zoom-title').textContent = `VIEWPORT · 当前视野（${currentMag}× · ${info.mpp} μm/px）`;
       const statusEl = document.getElementById('zoom-status');
       const expEl = document.getElementById('zoom-explain');
 
       if (region === 'blur') {
         statusEl.textContent = '⚠ 质控告警：失焦伪影';
-        statusEl.style.color = warn;
-        expEl.innerHTML = `<div style="color:${warn};font-weight:600;margin-bottom:4px">检测到严重失焦/模糊区域</div>
-          <p class="muted">按临床原则：<strong>不要用扩散模型脑补清晰细胞</strong>。可信 WSI Agent 应触发 QC 拦截——跳过该块寻找相邻清晰区，若大面积模糊则拒答并建议重扫。</p>`;
+        statusEl.style.color = '#fbbf24';
+        expEl.innerHTML = `<div style="color:#fbbf24;font-weight:700;margin-bottom:4px">检测到严重失焦 / 模糊区域</div>
+          <p style="color:#b8cabf">按临床原则：<strong>不要用扩散模型脑补清晰细胞</strong>。可信 WSI Agent 应触发 QC 拦截——跳过该块寻找相邻清晰区，若大面积模糊则拒答并建议重扫。</p>`;
       } else if (region === 'tumor') {
-        statusEl.textContent = magNum >= 20 ? '✔ 高倍确认：异型肿瘤核簇' : '● 低/中倍发现：高密度深染可疑区';
-        statusEl.style.color = err;
-        expEl.innerHTML = `<div style="font-weight:600;margin-bottom:4px">${magNum >= 20 ? '高倍视野（20×/40×）可见核大深染、核形不规则与明显核仁' : '当前倍率仅见深染聚集，需继续放大到 20×/40× 确认核异型性'}</div>
-          <p class="muted">${info.label}</p>`;
+        statusEl.textContent = magNum >= 20 ? '● 高倍确认：异型肿瘤核簇' : '● 低/中倍发现：深染可疑区';
+        statusEl.style.color = '#f87171';
+        expEl.innerHTML = `<div style="color:#ffffff;font-weight:700;margin-bottom:4px">${magNum >= 20 ? '高倍视野（20×/40×）可见核大深染、核形不规则与明显核仁' : '当前倍率仅见深染聚集，需继续放大到 20×/40× 确认核异型性'}</div>
+          <p style="color:#b8cabf">${info.label}</p>`;
       } else if (region === 'glass') {
         statusEl.textContent = '空白玻璃背景';
-        statusEl.style.color = cssVar('--muted', '#666');
-        expEl.innerHTML = `<div style="font-weight:600;margin-bottom:4px">此处无组织（白底背景）</div><p class="muted">WSI 预处理会通过组织掩码滤掉白底，避免浪费计算与步数预算。</p>`;
+        statusEl.style.color = '#9eb3a8';
+        expEl.innerHTML = `<div style="color:#ffffff;font-weight:700;margin-bottom:4px">此处无组织（白底背景）</div><p style="color:#b8cabf">WSI 预处理会通过组织掩码滤掉白底，避免浪费计算与步数预算。</p>`;
       } else {
         statusEl.textContent = '✔ 正常组织区域';
-        statusEl.style.color = ok;
-        expEl.innerHTML = `<div style="font-weight:600;margin-bottom:4px">核大小均匀、排列规则（正常淋巴/间质）</div><p class="muted">${info.label}</p>`;
+        statusEl.style.color = '#7ee2b8';
+        expEl.innerHTML = `<div style="color:#ffffff;font-weight:700;margin-bottom:4px">核大小均匀、排列规则（正常淋巴/间质）</div><p style="color:#b8cabf">${info.label}</p>`;
       }
 
-      document.querySelectorAll('.mag-btn').forEach(b => {
-        b.classList.toggle('btn-primary', b.dataset.mag === currentMag);
-      });
+      document.querySelectorAll('.mag-btn').forEach(b => b.classList.toggle('is-active', b.dataset.mag === currentMag));
     }
 
     wsiOverview.addEventListener('click', (e) => {
@@ -1131,15 +1244,10 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       const d = PAPER_DETAILS[key];
       document.getElementById('paper-detail').innerHTML = `
         <div class="row-between">
-          <h3 style="margin:0">${d.title}</h3>
-          <a class="btn btn-sm" target="_top" href="${d.link}">打开站内精读笔记 →</a>
+          <h3 style="margin:0;font-family:var(--serif);font-size:18px">${d.title}</h3>
+          <a class="btn" target="_top" href="${d.link}">打开站内精读 →</a>
         </div>
-        <div class="stack-sm" style="margin-top:8px">
-          ${d.rows.map(([k, v]) => `<div class="grid-12" style="gap:8px">
-            <div class="span-3 pill-tag">${k}</div>
-            <div class="span-9 muted">${v}</div>
-          </div>`).join('')}
-        </div>`;
+        <div>${d.rows.map(([k, v]) => `<div class="detail-row"><div class="detail-k">${k}</div><div class="muted">${v}</div></div>`).join('')}</div>`;
       document.querySelectorAll('.paper-card').forEach(c => c.classList.toggle('active', c.dataset.paper === key));
     }
     document.querySelectorAll('.paper-card').forEach(c => c.addEventListener('click', () => renderPaper(c.dataset.paper)));
@@ -1160,9 +1268,7 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       for (const L of SIM_LESIONS) {
         const dist = Math.hypot(x - L.x, y - L.y);
         const reach = s * 0.5 + L.r;
-        if (dist < reach) {
-          evidence += Math.max(0, 1 - dist / reach) * L.weight * (1.25 - s * 0.7);
-        }
+        if (dist < reach) evidence += Math.max(0, 1 - dist / reach) * L.weight * (1.25 - s * 0.7);
       }
       let novelty = 1.0;
       for (const prev of simSteps) if (Math.hypot(x - prev.x, y - prev.y) < 0.12) novelty *= 0.35;
@@ -1178,9 +1284,6 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
     function drawSimCanvas() {
       const W = simCanvas.width, H = simCanvas.height;
       const showGt = document.getElementById('sim-show-gt').checked;
-      const primary = cssVar('--primary', '#1f6a4f');
-      const success = cssVar('--success', '#15803d');
-      const error = cssVar('--error', '#b91c1c');
 
       sCtx.fillStyle = '#faf8fc'; sCtx.fillRect(0, 0, W, H);
       sCtx.fillStyle = '#f3d4e4'; sCtx.fillRect(W * 0.08, H * 0.08, W * 0.84, H * 0.84);
@@ -1193,24 +1296,24 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
         sCtx.fillStyle = 'rgba(92, 34, 130, 0.46)';
         sCtx.beginPath(); sCtx.arc(L.x * W, L.y * H, L.r * W * 0.72, 0, Math.PI * 2); sCtx.fill();
         if (showGt) {
-          sCtx.save(); sCtx.setLineDash([5, 3]); sCtx.strokeStyle = error; sCtx.lineWidth = 1.6; sCtx.stroke(); sCtx.restore();
+          sCtx.save(); sCtx.setLineDash([5, 3]); sCtx.strokeStyle = '#dc2626'; sCtx.lineWidth = 1.6; sCtx.stroke(); sCtx.restore();
         }
       }
       if (showGt) {
-        sCtx.font = '12px sans-serif'; sCtx.fillStyle = '#581c87';
-        sCtx.fillText('隐藏癌灶区（点击此处 CE 骤降）', W * 0.44, H * 0.16);
+        sCtx.font = 'bold 12px sans-serif'; sCtx.fillStyle = '#581c87';
+        sCtx.fillText('隐藏癌灶区（点击此处 CE 骤降）', W * 0.43, H * 0.16);
       }
       simSteps.forEach((st, idx) => {
         const bw = st.s * W, bh = st.s * H;
         const bx = st.x * W - bw / 2, by = st.y * H - bh / 2;
-        const col = st.reward > 0.02 ? success : error;
-        sCtx.strokeStyle = col; sCtx.lineWidth = 2.3; sCtx.strokeRect(bx, by, bw, bh);
-        sCtx.fillStyle = col; sCtx.fillRect(bx, Math.max(0, by - 18), 76, 18);
+        const col = st.reward > 0.02 ? '#16a34a' : '#dc2626';
+        sCtx.strokeStyle = col; sCtx.lineWidth = 2.4; sCtx.strokeRect(bx, by, bw, bh);
+        sCtx.fillStyle = col; sCtx.fillRect(bx, Math.max(0, by - 19), 78, 19);
         sCtx.fillStyle = '#ffffff'; sCtx.font = '12px monospace';
-        sCtx.fillText(`S${idx + 1} ${st.reward >= 0 ? '+' : ''}${st.reward.toFixed(2)}`, bx + 4, Math.max(13, by - 5));
+        sCtx.fillText(`S${idx + 1} ${st.reward >= 0 ? '+' : ''}${st.reward.toFixed(2)}`, bx + 5, Math.max(13, by - 5));
         if (idx > 0) {
           const prev = simSteps[idx - 1];
-          sCtx.strokeStyle = primary; sCtx.lineWidth = 1.6;
+          sCtx.strokeStyle = '#0f766e'; sCtx.lineWidth = 1.6;
           sCtx.beginPath(); sCtx.moveTo(prev.x * W, prev.y * H); sCtx.lineTo(st.x * W, st.y * H); sCtx.stroke();
         }
       });
@@ -1218,17 +1321,10 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
 
     function drawSimChart() {
       const W = simChart.width, H = simChart.height;
-      const fg = cssVar('--fg', '#1d2420');
-      const muted = cssVar('--muted', '#5a645d');
-      const border = cssVar('--border', '#e2ddd0');
-      const primary = cssVar('--primary', '#1f6a4f');
-      const success = cssVar('--success', '#15803d');
-      const error = cssVar('--error', '#b91c1c');
-
       cCtx.clearRect(0, 0, W, H);
       const padL = 38, padR = 16, padT = 18, padB = 24;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      cCtx.strokeStyle = border; cCtx.lineWidth = 1; cCtx.font = '12px monospace'; cCtx.fillStyle = muted;
+      cCtx.strokeStyle = 'rgba(255,255,255,0.12)'; cCtx.lineWidth = 1; cCtx.font = '12px monospace'; cCtx.fillStyle = '#9eb3a8';
       [0, 0.4, 0.8, 1.2].forEach(val => {
         const y = padT + plotH * (1 - val / 1.2);
         cCtx.beginPath(); cCtx.moveTo(padL, y); cCtx.lineTo(W - padR, y); cCtx.stroke();
@@ -1237,20 +1333,20 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       const base = simBaseState();
       const ces = [base.ce, ...simSteps.map(s => s.ce)];
       const xs = [0, 1, 2, 3, 4].map(i => padL + (i / 4) * plotW);
-      ['S0', 'S1', 'S2', 'S3', 'S4'].forEach((lbl, i) => { cCtx.fillStyle = muted; cCtx.fillText(lbl, xs[i] - 8, H - 6); });
+      ['S0', 'S1', 'S2', 'S3', 'S4'].forEach((lbl, i) => { cCtx.fillStyle = '#9eb3a8'; cCtx.fillText(lbl, xs[i] - 8, H - 6); });
 
       simSteps.forEach((st, idx) => {
         const barX = xs[idx + 1] - 12;
         const barH = Math.min(plotH * 0.45, Math.abs(st.reward) * plotH * 0.55);
         const zeroY = padT + plotH * 0.72;
-        cCtx.fillStyle = st.reward >= 0 ? success : error;
-        cCtx.globalAlpha = 0.30;
+        cCtx.fillStyle = st.reward >= 0 ? '#4ade80' : '#f87171';
+        cCtx.globalAlpha = 0.36;
         if (st.reward >= 0) cCtx.fillRect(barX, zeroY - barH, 24, barH);
         else cCtx.fillRect(barX, zeroY, 24, barH);
         cCtx.globalAlpha = 1.0;
       });
 
-      cCtx.strokeStyle = primary; cCtx.lineWidth = 2.5;
+      cCtx.strokeStyle = '#7ee2b8'; cCtx.lineWidth = 2.6;
       cCtx.beginPath();
       ces.forEach((ce, i) => {
         const y = padT + plotH * (1 - Math.min(1.2, ce) / 1.2);
@@ -1259,10 +1355,10 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       cCtx.stroke();
       ces.forEach((ce, i) => {
         const y = padT + plotH * (1 - Math.min(1.2, ce) / 1.2);
-        cCtx.fillStyle = primary; cCtx.beginPath(); cCtx.arc(xs[i], y, 4, 0, Math.PI * 2); cCtx.fill();
+        cCtx.fillStyle = '#7ee2b8'; cCtx.beginPath(); cCtx.arc(xs[i], y, 4, 0, Math.PI * 2); cCtx.fill();
       });
-      cCtx.fillStyle = fg; cCtx.fillText('折线: CE_t (越低越好)', padL + 4, 13);
-      cCtx.fillStyle = success; cCtx.fillText('柱状: r_t 奖励', W - 125, 13);
+      cCtx.fillStyle = '#edf4f0'; cCtx.fillText('折线: CE_t (越低越好)', padL + 4, 13);
+      cCtx.fillStyle = '#4ade80'; cCtx.fillText('柱状: r_t 奖励', W - 125, 13);
     }
 
     function updateSimUI() {
@@ -1272,7 +1368,7 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       document.getElementById('metric-ce').textContent = cur.ce.toFixed(3);
       const rEl = document.getElementById('metric-total-r');
       rEl.textContent = (totalR >= 0 ? '+' : '') + totalR.toFixed(3);
-      rEl.style.color = totalR > 0 ? 'var(--success)' : (totalR < 0 ? 'var(--error)' : 'var(--fg)');
+      rEl.style.color = totalR > 0 ? '#4ade80' : (totalR < 0 ? '#f87171' : '#ffffff');
       document.getElementById('sim-next-step').textContent = Math.min(4, simSteps.length + 1);
 
       const base = simBaseState();
@@ -1280,7 +1376,7 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
       simSteps.forEach((st, i) => {
         const sign = st.reward >= 0 ? '+' : '';
         const tag = st.isGlass ? '⚠ 白底扣分' : (st.hit ? '✔ 命中癌灶加分' : '× 正常区无增益');
-        const col = st.reward >= 0 ? 'var(--success)' : 'var(--error)';
+        const col = st.reward >= 0 ? '#4ade80' : '#f87171';
         lines.push(`<div style="color:${col}">Step ${i + 1} (${st.x.toFixed(2)}, ${st.y.toFixed(2)}, s=${st.s.toFixed(2)}): CE=${st.ce.toFixed(3)} → r_${i + 1}=${sign}${st.reward.toFixed(3)} [${tag}]</div>`);
       });
       document.getElementById('sim-log').innerHTML = lines.join('');
@@ -1315,43 +1411,44 @@ sbatch /data/users/ckx/adaptivepath_toy/run_gpu_4090.sh</pre>
     // ============ TAB 4: MODULE DETAILS ============
     const MOD_INFO = {
       nav: {
-        title: 'Navigator — dynamic_deitS_global_scale_single.py + engine_ppo_global_scale_single.py',
-        points: [
-          '骨架：轻量级 DeiT-Small（内置定制 timm 0.4.12，不要额外覆盖 timm）。',
-          '输入：512×512 区域图 → 先看 112×112 全局 glance → 连续最多 4 步预测 (u_t, v_t, s_t) 并裁 112×112 局部块。',
-          '两阶段训练：Phase I（300 epoch，分类表示 + 每 10 batch 做 5 步 Clipped PPO）；Phase II（100 epoch，加旋转/翻转几何一致性 + 亮度对比度外观一致性）。',
-          '推理部署：navigator_inference/navigate.py 用 OpenSlide 按 2.5× → 5× → 10× 分层挑出 K≤5 区、T≤4 步，保存 navigation.json 与裁图。'
+        title: 'Navigator — dynamic_deitS_global_scale_single.py',
+        rows: [
+          ['骨干网络', '轻量级 DeiT-Small（仓库内置定制 timm 0.4.12，不要额外覆盖 timm）。'],
+          ['输入与视野', '512×512 区域图 → 112×112 全局 glance → 连续最多 4 步输出 (u_t, v_t, s_t) 并裁 112×112 局部块。'],
+          ['两阶段训练', 'Phase I（300 epoch，分类表示 + 每 10 batch 做 5 步 Clipped PPO）；Phase II（100 epoch，加旋转/翻转几何一致性 + 外观一致性）。'],
+          ['离线推理', 'navigator_inference/navigate.py 用 OpenSlide 按 2.5× → 5× → 10× 分层挑出 K≤5 区、T≤4 步，写出 navigation.json 与裁图。']
         ]
       },
       interp: {
         title: 'Morphology Interpreter — vqa_inference.py (GPU 0)',
-        points: [
-          '模型：默认加载 Qwen2.5-VL checkpoint（ckx 上已有 Qwen2.5-VL-3B 和 Qwen3-VL-8B）。',
-          '职责：只做“看图说话”，针对问题把每个选中的局部 focus 图转成客观形态学描述，不直接强行下 WSI 终判。',
-          '缓存机制：结果写入 --cache_dir，支持断点续跑和同片多题复用。'
+        rows: [
+          ['承载模型', '默认加载 Qwen2.5-VL checkpoint（ckx 已有 Qwen2.5-VL-3B 与 Qwen3-VL-8B）。'],
+          ['核心职责', '只做客观“看图说话”，针对问题把每个选中的局部 focus 图转成形态学描述，不直接硬下 WSI 终判。'],
+          ['缓存机制', '描述结果写入 --cache_dir，支持断点续跑与同切片多题复用。']
         ]
       },
       delib: {
         title: 'Deliberator — vqa_inference.py (GPU 1)',
-        points: [
-          '模型：因果大语言模型（LLM），与 VLM 分卡加载。',
-          '职责：在当前倍率（先看 2.5×）逐个审视所有候选选项的支撑/反对证据，并判断“当前证据是否足够充分”。',
-          '早停逻辑：如果 2.5× 已充分，直接跳到 Arbiter 省去高倍读取；若不足则请求进入 5×、10×。'
+        rows: [
+          ['承载模型', '因果大语言模型（LLM），与 VLM 分卡加载。'],
+          ['核心职责', '在当前倍率（先 2.5×）逐一审计全部候选选项的支撑与反对证据，并判断证据是否充分。'],
+          ['早停机制', '若 2.5× 证据已充分则直接交 Arbiter 结案；不足才逐级请求读取 5×、10×。']
         ]
       },
       arb: {
         title: 'Arbiter — vqa_inference.py (GPU 1)',
-        points: [
-          '职责：把所有已访问倍率（2.5× / 5× / 10×）的审议历史做跨尺度整合，输出最终选择题答案与推理证据链。',
-          '注意边界：Navigator 的 abnormal_score 只当元数据，不直接当诊断证据；未观察到的特征按中性处理。'
+        rows: [
+          ['核心职责', '跨尺度整合所有已访问倍率（2.5× / 5× / 10×）的审议历史，输出最终选择题答案与完整证据链。'],
+          ['安全边界', 'Navigator 的 abnormal_score 仅作元数据而非直接诊断证据；未观察特征按中性处理。']
         ]
       }
     };
+
     function renderModule(key) {
       const m = MOD_INFO[key];
       document.getElementById('module-detail').innerHTML = `
-        <h3 style="margin:0">${m.title}</h3>
-        <ul class="clean-list">${m.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+        <h3 style="margin:0;font-family:var(--serif);font-size:18px">${m.title}</h3>
+        <div>${m.rows.map(([k, v]) => `<div class="detail-row"><div class="detail-k">${k}</div><div class="muted">${v}</div></div>`).join('')}</div>`;
       document.querySelectorAll('.mod-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === key));
     }
     document.querySelectorAll('.mod-btn').forEach(b => b.addEventListener('click', () => renderModule(b.dataset.mod)));

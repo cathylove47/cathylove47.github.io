@@ -6,189 +6,210 @@
   <title>HTML 入门指南与专题目录 · 论文精读地图</title>
   <style>
     :root {
-      --bg: #f6f4ee;
+      --bg: #f6f3ec;
+      --bg-dot: rgba(29, 36, 32, 0.045);
       --surface: #ffffff;
-      --surface-soft: #fbfaf6;
-      --surface-muted: #efece3;
-      --border: #e2ddd0;
-      --fg: #1d2420;
-      --muted: #5a645d;
-      --primary: #1f6a4f;
-      --primary-soft: rgba(31, 106, 79, 0.11);
+      --surface-soft: #faf8f3;
+      --surface-muted: #eeeae0;
+      --border: #e1dcd0;
+      --border-strong: #cfc8b8;
+      --fg: #18201c;
+      --muted: #5a655e;
+      --primary: #1a5c44;
+      --primary-hover: #144936;
+      --primary-soft: rgba(26, 92, 68, 0.09);
       --primary-fg: #ffffff;
-      --path-accent: #1f6a4f;
-      --mri-accent: #2563eb;
-      --diff-accent: #7c3aed;
-      --shadow: 0 1px 2px rgba(20, 28, 24, 0.04), 0 8px 24px rgba(20, 28, 24, 0.05);
-      --radius: 14px;
+      --accent-mri: #1d4ed8;
+      --accent-diff: #6d28d9;
+      --hero-bg: #13251e;
+      --hero-surface: #1b3329;
+      --hero-border: rgba(255, 255, 255, 0.12);
+      --hero-fg: #f4f7f5;
+      --hero-muted: #adc2b8;
+      --hero-accent: #7ee2b8;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 2px rgba(18, 28, 22, 0.04);
+      --shadow-md: 0 10px 30px -12px rgba(18, 28, 22, 0.12), 0 2px 6px rgba(18, 28, 22, 0.04);
     }
     html.dark {
-      --bg: #121614;
-      --surface: #191f1c;
-      --surface-soft: #1e2622;
-      --surface-muted: #242d28;
-      --border: #2c3731;
-      --fg: #edf2ee;
-      --muted: #9aa79f;
-      --primary: #45b386;
-      --primary-soft: rgba(69, 179, 134, 0.15);
-      --primary-fg: #0b1913;
-      --path-accent: #45b386;
-      --mri-accent: #60a5fa;
-      --diff-accent: #a78bfa;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.35);
+      --bg: #0f1311;
+      --bg-dot: rgba(255, 255, 255, 0.035);
+      --surface: #161c19;
+      --surface-soft: #1b221e;
+      --surface-muted: #222b26;
+      --border: #27322c;
+      --border-strong: #37463e;
+      --fg: #eef3f0;
+      --muted: #93a39a;
+      --primary: #4bc294;
+      --primary-hover: #63d1a6;
+      --primary-soft: rgba(75, 194, 148, 0.12);
+      --primary-fg: #081711;
+      --accent-mri: #60a5fa;
+      --accent-diff: #a78bfa;
+      --hero-bg: #131e19;
+      --hero-surface: #1a2922;
+      --hero-border: rgba(126, 226, 184, 0.16);
+      --hero-fg: #f1f6f3;
+      --hero-muted: #9cb5a8;
+      --hero-accent: #6ee7b7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 38px -14px rgba(0, 0, 0, 0.55);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      font-family: var(--sans);
       font-size: 15px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
     /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 13px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 600;
+      gap: 11px;
       font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
     .brand:hover { color: var(--primary); }
-    .brand-symbol {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: var(--primary);
       color: var(--primary-fg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: var(--serif);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 15px;
     }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    /* Shell */
-    .shell {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 28px 24px 68px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .eyebrow {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--primary);
-    }
-    h1 {
-      margin: 4px 0 0;
-      font-size: clamp(22px, 2.5vw, 30px);
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-    }
-    .muted { color: var(--muted); }
-    .small { font-size: 13.5px; }
-    .xs { font-size: 12px; }
-
-    /* Toolbar */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .chip {
       padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--fg);
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
-    .chip:hover { border-color: var(--primary); }
-    .chip[aria-pressed="true"] {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: var(--primary-fg);
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Main Container */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .masthead-left { max-width: 680px; }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .masthead p {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .masthead-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex: 1 1 280px;
+      max-width: 360px;
+    }
+    .stat-strip {
+      display: flex;
+      gap: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stat-strip strong {
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 15px;
+      margin-right: 3px;
     }
     .search-box {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 12px;
-      min-width: 240px;
-      flex: 0 1 320px;
+      gap: 9px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .search-box:focus-within { border-color: var(--primary); }
+    .search-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
     .search-box input {
       border: 0;
       outline: 0;
@@ -197,163 +218,329 @@
       font-size: 13.5px;
       width: 100%;
     }
+    .search-box svg { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; }
 
-    /* Section */
-    .section {
+    /* Featured Spotlight Banner */
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--hero-bg);
+      color: var(--hero-fg);
+      border: 1px solid var(--hero-border);
+      border-radius: 20px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      inset: -40% -10% auto auto;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(126, 226, 184, 0.15) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .spotlight:hover { transform: translateY(-2px); }
+    .spot-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hero-accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .spot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--hero-accent);
+      box-shadow: 0 0 10px var(--hero-accent);
+    }
+    .spotlight h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .spot-desc {
+      margin: 14px 0 18px;
+      font-size: 14px;
+      color: var(--hero-muted);
+      line-height: 1.7;
+    }
+    .spot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .spot-pill {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4efe9;
+    }
+    .spot-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--hero-accent);
+      color: #0b1c15;
+      font-size: 14px;
+      font-weight: 700;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .spot-cta:hover { opacity: 0.92; transform: translateX(2px); }
+
+    .spot-visual {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
     }
-    .section-head {
+    .spot-frame {
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #ffffff;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .spot-frame img { display: block; width: 100%; height: auto; }
+    .spot-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .spot-metric {
+      background: var(--hero-surface);
+      border: 1px solid var(--hero-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .spot-metric .k { font-size: 11px; color: var(--hero-muted); }
+    .spot-metric .v { font-size: 15px; font-weight: 700; color: var(--hero-accent); margin-top: 2px; }
+
+    /* Section Header */
+    .section { display: flex; flex-direction: column; gap: 16px; }
+    .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .section-head h2 {
+    .sec-title {
       margin: 0;
-      font-size: 18px;
+      font-family: var(--serif);
+      font-size: 21px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .count-pill {
+    .sec-num {
+      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--surface-muted);
-      color: var(--muted);
-    }
-
-    /* Featured Guide Card */
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .guide-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .guide-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-    .guide-card.is-featured {
-      border-width: 1.5px;
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-      background: linear-gradient(180deg, var(--primary-soft) 0%, var(--surface) 44%);
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--surface-muted);
-      color: var(--muted);
-    }
-    .tag-guide { background: var(--primary-soft); color: var(--primary); }
-    .tag-route { background: rgba(37, 99, 235, 0.12); color: var(--mri-accent); }
-    .tag-repro { background: rgba(124, 58, 237, 0.12); color: var(--diff-accent); }
-
-    .guide-card h3 {
-      margin: 0;
-      font-size: 16.5px;
-      line-height: 1.38;
-    }
-    .guide-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 12.5px;
-    }
-    .open-link {
       font-weight: 600;
       color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
+    .sec-sub { font-size: 13px; color: var(--muted); }
 
-    /* Compact Grid for Repro / Inference Walkthroughs */
-    .compact-grid {
+    /* Route Cards (Balanced 2-col) */
+    .route-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
-    .compact-card {
+    .route-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .route-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--card-accent, var(--primary));
+    }
+    .route-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--primary));
+      box-shadow: var(--shadow-md);
+    }
+    .route-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--card-accent, var(--primary));
+    }
+    .domain-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--card-accent, var(--primary));
+    }
+    .route-card h3 {
+      margin: 4px 0 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.35;
+    }
+    .route-card p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .route-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .go-txt { font-weight: 600; color: var(--card-accent, var(--primary)); }
+
+    /* Archive Panel */
+    .archive-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .archive-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .arc-item {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: border-color 0.14s ease, transform 0.14s ease;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .compact-card:hover {
+    .arc-item:hover {
       border-color: var(--primary);
-      transform: translateY(-1px);
+      background: var(--surface);
     }
-    .compact-card h3 {
-      margin: 0;
-      font-size: 14.5px;
+    .arc-item h4 {
+      margin: 2px 0 0;
+      font-size: 14px;
       line-height: 1.38;
     }
-    .compact-card p {
-      margin: 0;
+    .arc-item p {
+      margin: 4px 0 0;
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.5;
     }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 36px 20px;
+    .arc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .arc-cat {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .toggle-more {
+      align-self: center;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .toggle-more:hover { border-color: var(--primary); color: var(--primary); }
+    .empty {
+      padding: 30px;
       text-align: center;
       color: var(--muted);
+      font-size: 13.5px;
       display: none;
     }
 
     @media (max-width: 960px) {
-      .featured-grid { grid-template-columns: 1fr; }
-      .compact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spotlight { grid-template-columns: 1fr; padding: 24px 22px; }
+      .route-grid { grid-template-columns: 1fr; }
+      .archive-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .masthead-right { align-items: flex-start; max-width: 100%; }
     }
     @media (max-width: 600px) {
-      .compact-grid { grid-template-columns: 1fr; }
-      .shell { padding: 16px 14px 48px; }
+      .archive-list { grid-template-columns: 1fr; }
+      .shell { padding: 22px 14px 56px; gap: 26px; }
       .topbar-inner { padding: 10px 14px; }
-      .hero { padding: 18px 16px; }
     }
   </style>
   <script>
@@ -366,404 +553,251 @@
   </script>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" target="_top" href="../?view=library">
-        <span class="brand-symbol">P</span>
-        <span>论文精读地图 / HTML 入门指南目录</span>
+        <span class="brand-mark">P</span>
+        <span>论文精读地图 · 入门指南目录</span>
       </a>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button id="theme-toggle" class="btn" type="button">切换深色护眼</button>
-        <a class="btn" target="_top" href="../?view=library">返回论文库首页 →</a>
+      <div class="nav-right">
+        <button id="theme-toggle" class="btn" type="button">深色护眼</button>
+        <a class="btn" target="_top" href="../?view=library">返回论文库 →</a>
       </div>
     </div>
-  </div>
+  </header>
 
   <main class="shell">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">HTML Guides &amp; Learning Routes Directory</p>
+    <!-- Editorial Masthead -->
+    <section class="masthead">
+      <div class="masthead-left">
+        <p class="eyebrow">Atlas Study Guides · Interactive Primers</p>
         <h1>HTML 入门指南与专题目录</h1>
-        <p class="small muted" style="margin-top:8px;max-width:860px">
-          集中收纳全站所有<strong>交互式零基础入门指南</strong>、<strong>跨论文专题学习路线</strong>以及<strong>代码复现 / 推理走查记录</strong>。以后每做一份新的领域入门 HTML，都会挂到这里方便随时查找。
-        </p>
+        <p>面向新方向快速上手的<strong>交互式入门手册</strong>、<strong>跨论文专题路线</strong>，以及可检索的<strong>实验复现与推理走查档案</strong>。</p>
       </div>
-
-      <div class="toolbar">
-        <div class="chips" role="group" aria-label="按类型筛选">
-          <button class="chip" data-filter="all" aria-pressed="true">全部 (<span id="cnt-all">0</span>)</button>
-          <button class="chip" data-filter="guide" aria-pressed="false">交互入门指南 (<span id="cnt-guide">0</span>)</button>
-          <button class="chip" data-filter="route" aria-pressed="false">专题学习路线 (<span id="cnt-route">0</span>)</button>
-          <button class="chip" data-filter="repro" aria-pressed="false">复现与推理走查 (<span id="cnt-repro">0</span>)</button>
+      <div class="masthead-right">
+        <div class="stat-strip">
+          <span><strong>1</strong>交互指南</span>
+          <span><strong>2</strong>专题路线</span>
+          <span><strong>23</strong>实验档案</span>
         </div>
         <div class="search-box">
-          <span class="xs muted">🔍</span>
-          <input id="search-input" type="search" placeholder="搜索指南、领域、算法或关键词…" aria-label="搜索 HTML 指南" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="search" placeholder="搜索指南、方向、算法（如 PPO / MRI / TTA）…" aria-label="搜索 HTML 指南" />
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Interactive Primers & Routes -->
-    <section id="sec-primary" class="section">
-      <div class="section-head">
-        <h2>交互入门指南与专题学习路线 <span id="sec-primary-count" class="count-pill">0</span></h2>
-        <span class="xs muted">适合开启新方向时先读一遍，建立整体知识地图</span>
+    <!-- 01 Featured Interactive Guide -->
+    <section id="sec-featured" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">01</span> 交互式零基础入门指南</h2>
+        <span class="sec-sub">带互动模拟与真实实验可视化，适合切入新领域时第一站精读</span>
       </div>
-      <div id="grid-primary" class="featured-grid"></div>
+
+      <a class="spotlight" href="cpath-wsi-agent-guide.html">
+        <div>
+          <div class="spot-kicker"><span class="spot-dot"></span> NEW · 2026-12-19 · 计算病理 / WSI Agent</div>
+          <h2>计算病理与 WSI Agent：<br />零基础交互入门指南</h2>
+          <p class="spot-desc">
+            专为 MRI / VLM 背景设计的完整入门手册。亲手操作 2.5×–40× 虚拟显微镜、对比三代 WSI Agent 架构、在实验室里亲手点击体验 AdaptivePath 的 1 行 PPO 奖励公式，并查看在 <code>ckx</code> 上基于真实 PatchCamelyon 跑通的零框标注抓癌灶实测图。
+          </p>
+          <div class="spot-pills">
+            <span class="spot-pill">2.5×–40× 虚拟显微镜</span>
+            <span class="spot-pill">PPO 奖励交互实验室</span>
+            <span class="spot-pill">AdaptivePath 源码拆解</span>
+            <span class="spot-pill">真实小玩具轨迹图</span>
+          </div>
+          <span class="spot-cta">打开交互入门指南 →</span>
+        </div>
+
+        <div class="spot-visual">
+          <div class="spot-frame">
+            <img src="cpath-wsi-agent-guide-assets/toy-trajectories.webp" alt="真实 PatchCamelyon 3x3 PPO 聚焦轨迹实测预览" />
+          </div>
+          <div class="spot-metrics">
+            <div class="spot-metric"><div class="k">互动章节</div><div class="v mono">6 Tabs</div></div>
+            <div class="spot-metric"><div class="k">零框癌灶发现率</div><div class="v mono">59.2%</div></div>
+            <div class="spot-metric"><div class="k">首步命中提升</div><div class="v mono">~1.9×</div></div>
+          </div>
+        </div>
+      </a>
     </section>
 
-    <!-- Section 2: Repro & Inference Walkthroughs -->
-    <section id="sec-repro" class="section">
-      <div class="section-head">
-        <h2>复现报告、审稿分析与推理走查档案 <span id="sec-repro-count" class="count-pill">0</span></h2>
-        <span class="xs muted">实跑记录与踩坑审计，按方向整理</span>
+    <!-- 02 Topic Routes (Balanced 2-column) -->
+    <section id="sec-routes" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">02</span> 专题学习路线</h2>
+        <span class="sec-sub">跨论文方法脉络与汇报地图（后续可按需升级为交互版）</span>
       </div>
-      <div id="grid-repro" class="compact-grid"></div>
+      <div id="route-grid" class="route-grid"></div>
     </section>
 
-    <div id="empty-state" class="empty-state">
-      没有找到匹配的 HTML 指南，试试清空搜索词或切回「全部」。
-    </div>
+    <!-- 03 Repro & Inference Walkthrough Archive -->
+    <section id="sec-archive" class="section">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">03</span> 复现报告与推理走查档案</h2>
+        <span class="sec-sub">单篇论文的真实代码运行记录与踩坑审计，默认展示精选 6 篇</span>
+      </div>
+
+      <div class="archive-box">
+        <div class="filter-row">
+          <div class="chips" role="group" aria-label="按方向筛选实验档案">
+            <button class="chip" data-cat="all" aria-pressed="true">全部 (<span id="arc-all">0</span>)</button>
+            <button class="chip" data-cat="pathology" aria-pressed="false">计算病理 (<span id="arc-pathology">0</span>)</button>
+            <button class="chip" data-cat="mri" aria-pressed="false">MRI 重建 (<span id="arc-mri">0</span>)</button>
+            <button class="chip" data-cat="diffusion" aria-pressed="false">扩散逆问题与 TTA (<span id="arc-diffusion">0</span>)</button>
+          </div>
+          <span id="arc-showing" class="mono" style="font-size:12px;color:var(--muted)"></span>
+        </div>
+
+        <div id="archive-list" class="archive-list"></div>
+        <div id="archive-empty" class="empty">没有匹配的实验档案，试试清空搜索词或切换分类。</div>
+        <button id="toggle-more" class="toggle-more" type="button">展开全部档案</button>
+      </div>
+    </section>
   </main>
 
   <script>
-    const GUIDES = [
-      // ---- 交互入门指南 ----
+    const ROUTES = [
       {
-        type: 'guide',
-        featured: true,
-        domain: '计算病理 · WSI Agent',
-        date: '2026-12-19',
-        title: '计算病理与 WSI Agent 零基础交互入门指南',
-        desc: '面向 MRI / VLM 背景的完整入门页：含可点击切换 2.5×–40× 倍率的虚拟显微镜、MIL 到三代 WSI Agent 对比、可亲手试玩的 AdaptivePath PPO 奖励函数实验室（r_t = CE_{t-1} − CE_t），以及在 ckx 上跑通的真实 PatchCamelyon 小玩具轨迹实测图。',
-        href: 'cpath-wsi-agent-guide.html',
-        tags: ['交互实验室', '虚拟显微镜', 'PPO 奖励', 'AdaptivePath', '实测小玩具']
-      },
-      // ---- 专题学习路线 ----
-      {
-        type: 'route',
-        featured: true,
         domain: '计算病理 · 扩散模型',
+        accent: 'var(--primary)',
         date: '2026-10-28',
         title: '扩散模型在 WSI 中的应用 · 专题论文路线',
         desc: '按尺度边界、五种用途、核心 7 篇、经典补充与评估口径梳理病理扩散路线，逐篇核验发表信息并给出复现顺序。',
         href: 'diffusion-wsi-route.html',
-        tags: ['计算病理', '扩散先验', '专题路线', '汇报地图']
+        meta: '68 KB · 深度长文路线'
       },
       {
-        type: 'route',
-        featured: true,
         domain: 'MRI 重建 · 生成式先验',
-        date: '2026-11-26',
+        accent: 'var(--accent-mri)',
+        date: '2026-10-12',
         title: '生成式 MRI · 学习路线',
-        desc: '从 Score-MRI / DDS 到扩散后验采样、潜空间先验与跨域自适应的系统化 MRI 学习路线图。',
+        desc: '围绕扩散先验、Flow Matching 与数据一致性，串联 Score-MRI → DDS → MPFlow → UPMRI 四篇代表作的精简入门路线。',
         href: 'mri-generative-route.html',
-        tags: ['MRI 重建', '扩散逆问题', '学习路线']
-      },
-      // ---- 复现报告、审稿分析与推理走查 ----
-      {
-        type: 'repro',
-        domain: '计算病理 · 复现',
-        date: '2026-10',
-        title: 'RestorePath 复现报告',
-        desc: '能跑通，但还不能贴表：百万像素病理伪影扩散修复的实测边界与复现审计。',
-        href: 'restorepath-repro.html',
-        tags: ['病理', '复现']
-      },
-      {
-        type: 'repro',
-        domain: '计算病理 · 推理记录',
-        date: '2026-10',
-        title: 'PathoGen 推理记录',
-        desc: '官方权重在四个数据集上会不会按参考图「长」出肿瘤：可控病理生成实测。',
-        href: 'pathogen-repro.html',
-        tags: ['病理', '反事实', '推理']
-      },
-      {
-        type: 'repro',
-        domain: '计算病理 · 复现',
-        date: '2026-10',
-        title: 'BigCell 复现记录',
-        desc: '只跑推理，跑通了什么：细胞级生成与分割基线走查。',
-        href: 'bigcell-repro.html',
-        tags: ['病理', '细胞']
-      },
-      {
-        type: 'repro',
-        domain: 'MRI 重建 · 复现',
-        date: '2026-11',
-        title: 'SDUM 复现记录（CMRxRecon2025）',
-        desc: '官方权重在 CMRxRecon2025 验证集与测试集上的推理与多协议评测。',
-        href: 'infer-sdum.html',
-        tags: ['MRI', 'CMRxRecon', '展开网络']
-      },
-      {
-        type: 'repro',
-        domain: 'MRI 重建 · 复现',
-        date: '2026-11',
-        title: 'DAPS CS-MRI 复现（fastMRI）',
-        desc: 'fastMRI knee 96 张切片对上论文 Table 2 的完整实验核对。',
-        href: 'infer-daps-csmri.html',
-        tags: ['MRI', 'DAPS', '逆问题']
-      },
-      {
-        type: 'repro',
-        domain: 'MRI 重建 · 推理走查',
-        date: '2026-11',
-        title: 'A-DPS 推理走查',
-        desc: '只做先验采样：R=1/2/4/8 欠采样脑 MRI 实测表现。',
-        href: 'infer-adps.html',
-        tags: ['MRI', 'Ambient Diffusion']
-      },
-      {
-        type: 'repro',
-        domain: '扩散模型 · 审稿分析',
-        date: '2026-11',
-        title: 'MPFlow 审稿人分析',
-        desc: '一篇 3/5/4 是怎么定局的：逐条拆解审稿意见与写法得失。',
-        href: 'mpflow-review.html',
-        tags: ['审稿分析', 'Flow Matching']
-      },
-      {
-        type: 'repro',
-        domain: '扩散逆问题 · 走查',
-        date: '2026-11',
-        title: 'DAPS 推理走查',
-        desc: '10 张 demo 图上的四个逆问题任务快速走查。',
-        href: 'infer-daps.html',
-        tags: ['DAPS', '逆问题']
-      },
-      {
-        type: 'repro',
-        domain: '扩散逆问题 · 走查',
-        date: '2026-11',
-        title: 'DDRM / ΠGDM / DMPlug / N-HMC',
-        desc: '20 步 OOD 退化与 FFHQ 线性逆问题系列：点开 DDRM 走查（其余见右侧同系列卡片）。',
-        href: 'infer-ddrm.html',
-        tags: ['DDRM', '逆问题']
-      },
-      {
-        type: 'repro',
-        domain: '扩散逆问题 · 走查',
-        date: '2026-11',
-        title: 'ΠGDM 推理走查',
-        desc: '用 RED-diff 的 pgdm 基线跑 6 张图。',
-        href: 'infer-pigdm.html',
-        tags: ['PGDM', '逆问题']
-      },
-      {
-        type: 'repro',
-        domain: '扩散逆问题 · 走查',
-        date: '2026-11',
-        title: 'DMPlug 推理走查',
-        desc: '三个任务各一张 FFHQ 图，链路跑通与指标对比。',
-        href: 'infer-dmplug.html',
-        tags: ['DMPlug', '逆问题']
-      },
-      {
-        type: 'repro',
-        domain: '扩散逆问题 · 走查',
-        date: '2026-11',
-        title: 'N-HMC 推理走查',
-        desc: 'FFHQ 三图，未知噪声开关把 SR 拉高 1 dB。',
-        href: 'infer-nhmc.html',
-        tags: ['N-HMC', '采样']
-      },
-      {
-        type: 'repro',
-        domain: '扩散最优控制 · 走查',
-        date: '2026-11',
-        title: 'Diffusion Optimal Control 推理走查',
-        desc: 'FFHQ 两图跑 SR 与 inpainting，1000 NFE 量级对上论文。',
-        href: 'infer-diffusion-optimal-control.html',
-        tags: ['最优控制', '扩散']
-      },
-      {
-        type: 'repro',
-        domain: '测试时自适应 · 走查',
-        date: '2026-11',
-        title: 'Diffusion-TTA / DDA / DCTTA / TENT / 3DD-TTA',
-        desc: '14 张 ImageNet-R 从 64.3% 到 71.4%（Diffusion-TTA 入口）。',
-        href: 'infer-diffusion-tta.html',
-        tags: ['TTA', '域自适应']
-      },
-      {
-        type: 'repro',
-        domain: '测试时自适应 · 走查',
-        date: '2026-11',
-        title: 'DDA 推理走查',
-        desc: '100 张高斯噪声图，source 3.0% → 适配后 61.0%。',
-        href: 'infer-dda.html',
-        tags: ['DDA', 'TTA']
-      },
-      {
-        type: 'repro',
-        domain: '测试时自适应 · 走查',
-        date: '2026-11',
-        title: 'DCTTA 推理走查',
-        desc: '再退化一致性：数据对上时有效，小样本上测不出。',
-        href: 'infer-dctta.html',
-        tags: ['DCTTA', 'TTA']
-      },
-      {
-        type: 'repro',
-        domain: '测试时自适应 · 走查',
-        date: '2026-11',
-        title: 'TENT 推理走查',
-        desc: 'CIFAR-10-C severity 5 与仓库 README 逐项对齐。',
-        href: 'infer-tent.html',
-        tags: ['TENT', 'TTA']
-      },
-      {
-        type: 'repro',
-        domain: '测试时自适应 · 走查',
-        date: '2026-11',
-        title: '3DD-TTA 推理走查',
-        desc: '冻结分类器，只把腐蚀点云拉回源域。',
-        href: 'infer-3dd-tta.html',
-        tags: ['3DD-TTA', '点云']
-      },
-      {
-        type: 'repro',
-        domain: '测试时搜索 · 走查',
-        date: '2026-11',
-        title: 'Noise Trajectory Search 推理走查',
-        desc: '同一 latent，只换噪声轨迹，分类器得分 0.43 → 1.0。',
-        href: 'infer-noise-trajectory-search.html',
-        tags: ['噪声轨迹', '测试时扩展']
-      },
-      {
-        type: 'repro',
-        domain: '扩散前沿 · 走查',
-        date: '2026-11',
-        title: 'SDA / GenSCO / InstantViR / SVI 走查',
-        desc: '合成域多视角集成 SDA（60% vs 52%）入口；下方卡片含其余三篇。',
-        href: 'infer-sda.html',
-        tags: ['SDA', '扩散']
-      },
-      {
-        type: 'repro',
-        domain: '扩散组合优化 · 走查',
-        date: '2026-11',
-        title: 'GenSCO 推理走查',
-        desc: 'TSP-100 全 1280 例，gap 约 0.0005%。',
-        href: 'infer-gensco.html',
-        tags: ['GenSCO', 'TSP']
-      },
-      {
-        type: 'repro',
-        domain: '视频扩散 · 走查',
-        date: '2026-11',
-        title: 'InstantViR 推理走查',
-        desc: '只跑 inpainting，两段 81 帧视频 31–34 dB（Wan-VAE 版）。',
-        href: 'infer-instantvir.html',
-        tags: ['视频', 'inpainting']
-      },
-      {
-        type: 'repro',
-        domain: '视频扩散 · 走查',
-        date: '2026-11',
-        title: 'SVI 推理走查',
-        desc: '三段样例视频，重建 32–35 dB 且时间一致度贴近 GT。',
-        href: 'infer-svi.html',
-        tags: ['SVI', '视频']
+        meta: '4 篇核心串联 · 待扩充为交互版'
       }
     ];
 
-    // Theme toggle
+    const ARCHIVES = [
+      { cat: 'pathology', label: '计算病理 · 复现', date: '2026-10', title: 'RestorePath 复现报告', desc: '能跑通但还不能贴表：百万像素病理伪影扩散修复实测边界。', href: 'restorepath-repro.html' },
+      { cat: 'pathology', label: '计算病理 · 推理', date: '2026-10', title: 'PathoGen 推理记录', desc: '官方权重在四个数据集上会不会按参考图「长」出肿瘤。', href: 'pathogen-repro.html' },
+      { cat: 'pathology', label: '计算病理 · 复现', date: '2026-10', title: 'BigCell 复现记录', desc: '只跑推理，跑通了什么：细胞级生成与分割基线走查。', href: 'bigcell-repro.html' },
+      { cat: 'mri', label: 'MRI · 复现', date: '2026-11', title: 'SDUM 复现记录（CMRxRecon2025）', desc: '官方权重在 CMRxRecon2025 验证集与测试集上的多协议评测。', href: 'infer-sdum.html' },
+      { cat: 'mri', label: 'MRI · 复现', date: '2026-11', title: 'DAPS CS-MRI 复现（fastMRI）', desc: 'fastMRI knee 96 张切片对上论文 Table 2 的完整实验核对。', href: 'infer-daps-csmri.html' },
+      { cat: 'mri', label: 'MRI · 走查', date: '2026-11', title: 'A-DPS 推理走查', desc: '只做先验采样：R=1/2/4/8 欠采样脑 MRI 实测表现。', href: 'infer-adps.html' },
+      { cat: 'mri', label: 'MRI · 审稿分析', date: '2026-11', title: 'MPFlow 审稿人分析', desc: '一篇 3/5/4 是怎么定局的：逐条拆解审稿意见与写法得失。', href: 'mpflow-review.html' },
+      { cat: 'diffusion', label: '扩散逆问题', date: '2026-11', title: 'DAPS 推理走查', desc: '10 张 demo 图上的四个逆问题任务快速走查。', href: 'infer-daps.html' },
+      { cat: 'diffusion', label: '扩散逆问题', date: '2026-11', title: 'DDRM 推理走查', desc: '20 步、6 张 OOD 图，两种线性退化快速核对。', href: 'infer-ddrm.html' },
+      { cat: 'diffusion', label: '扩散逆问题', date: '2026-11', title: 'ΠGDM 推理走查', desc: '用 RED-diff 的 pgdm 基线跑 6 张图。', href: 'infer-pigdm.html' },
+      { cat: 'diffusion', label: '扩散逆问题', date: '2026-11', title: 'DMPlug 推理走查', desc: '三个任务各一张 FFHQ 图，链路跑通、数字偏高。', href: 'infer-dmplug.html' },
+      { cat: 'diffusion', label: '扩散逆问题', date: '2026-11', title: 'N-HMC 推理走查', desc: 'FFHQ 三图，未知噪声开关把 SR 拉高 1 dB。', href: 'infer-nhmc.html' },
+      { cat: 'diffusion', label: '扩散最优控制', date: '2026-11', title: 'Diffusion Optimal Control 走查', desc: 'FFHQ 两图跑 SR 与 inpainting，1000 NFE 量级对上论文。', href: 'infer-diffusion-optimal-control.html' },
+      { cat: 'diffusion', label: '测试时自适应', date: '2026-11', title: 'Diffusion-TTA 推理走查', desc: '14 张 ImageNet-R 从 64.3% 到 71.4%。', href: 'infer-diffusion-tta.html' },
+      { cat: 'diffusion', label: '测试时自适应', date: '2026-11', title: 'DDA 推理走查', desc: '100 张高斯噪声图，source 3.0% → 适配后 61.0%。', href: 'infer-dda.html' },
+      { cat: 'diffusion', label: '测试时自适应', date: '2026-11', title: 'DCTTA 推理走查', desc: '再退化一致性：数据对上时有效，小样本上测不出。', href: 'infer-dctta.html' },
+      { cat: 'diffusion', label: '测试时自适应', date: '2026-11', title: 'TENT 推理走查', desc: 'CIFAR-10-C severity 5 与仓库 README 逐项对齐。', href: 'infer-tent.html' },
+      { cat: 'diffusion', label: '测试时自适应', date: '2026-11', title: '3DD-TTA 推理走查', desc: '冻结分类器，只把腐蚀点云拉回源域。', href: 'infer-3dd-tta.html' },
+      { cat: 'diffusion', label: '测试时搜索', date: '2026-11', title: 'Noise Trajectory Search 走查', desc: '同一 latent，只换噪声轨迹，分类器得分 0.43 → 1.0。', href: 'infer-noise-trajectory-search.html' },
+      { cat: 'diffusion', label: '扩散集成', date: '2026-11', title: 'SDA 推理走查', desc: '合成域上 60.0%，但 100 张里集成只有 52.0%。', href: 'infer-sda.html' },
+      { cat: 'diffusion', label: '组合优化', date: '2026-11', title: 'GenSCO 推理走查', desc: 'TSP-100 全 1280 例，gap 约 0.0005%。', href: 'infer-gensco.html' },
+      { cat: 'diffusion', label: '视频扩散', date: '2026-11', title: 'InstantViR 推理走查', desc: '只跑 inpainting，两段 81 帧视频 31–34 dB（Wan-VAE 版）。', href: 'infer-instantvir.html' },
+      { cat: 'diffusion', label: '视频扩散', date: '2026-11', title: 'SVI 推理走查', desc: '三段样例视频，重建 32–35 dB 且时间一致度贴近 GT。', href: 'infer-svi.html' }
+    ];
+
+    // Theme
     const themeBtn = document.getElementById('theme-toggle');
-    function syncThemeBtn() {
-      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '切回浅色纸张' : '切换深色护眼';
+    function syncTheme() {
+      themeBtn.textContent = document.documentElement.classList.contains('dark') ? '浅色纸张' : '深色护眼';
     }
     themeBtn.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('paper-atlas-dark', document.documentElement.classList.contains('dark') ? 'true' : 'false'); } catch (e) {}
-      syncThemeBtn();
+      syncTheme();
     });
-    syncThemeBtn();
+    syncTheme();
 
     // Counts
-    document.getElementById('cnt-all').textContent = GUIDES.length;
-    document.getElementById('cnt-guide').textContent = GUIDES.filter(g => g.type === 'guide').length;
-    document.getElementById('cnt-route').textContent = GUIDES.filter(g => g.type === 'route').length;
-    document.getElementById('cnt-repro').textContent = GUIDES.filter(g => g.type === 'repro').length;
+    document.getElementById('arc-all').textContent = ARCHIVES.length;
+    document.getElementById('arc-pathology').textContent = ARCHIVES.filter(a => a.cat === 'pathology').length;
+    document.getElementById('arc-mri').textContent = ARCHIVES.filter(a => a.cat === 'mri').length;
+    document.getElementById('arc-diffusion').textContent = ARCHIVES.filter(a => a.cat === 'diffusion').length;
 
-    let activeFilter = 'all';
+    let activeCat = 'all';
+    let showAllArchive = false;
     const searchInput = document.getElementById('search-input');
-
-    function typeBadge(type) {
-      if (type === 'guide') return '<span class="tag tag-guide">交互入门指南</span>';
-      if (type === 'route') return '<span class="tag tag-route">专题学习路线</span>';
-      return '<span class="tag tag-repro">复现 / 走查</span>';
-    }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const matched = GUIDES.filter(item => {
-        if (activeFilter !== 'all' && item.type !== activeFilter) return false;
+
+      // Featured visibility when searching
+      const featText = '计算病理 wsi agent 辅助看片 零基础交互指南 虚拟显微镜 ppo 奖励 adaptivepath patchcamelyon 强化学习'.toLowerCase();
+      document.getElementById('sec-featured').style.display = (!q || featText.includes(q)) ? 'flex' : 'none';
+
+      // Routes
+      const matchedRoutes = ROUTES.filter(r => !q || `${r.title} ${r.desc} ${r.domain}`.toLowerCase().includes(q));
+      document.getElementById('sec-routes').style.display = matchedRoutes.length ? 'flex' : 'none';
+      document.getElementById('route-grid').innerHTML = matchedRoutes.map(r => `
+        <a class="route-card" style="--card-accent:${r.accent}" href="${r.href}">
+          <div>
+            <div class="route-top">
+              <span class="domain-pill"><span class="domain-dot"></span>${r.domain}</span>
+              <span class="mono" style="color:var(--muted)">${r.date}</span>
+            </div>
+            <h3>${r.title}</h3>
+            <p>${r.desc}</p>
+          </div>
+          <div class="route-foot">
+            <span>${r.meta}</span>
+            <span class="go-txt">阅读路线 →</span>
+          </div>
+        </a>
+      `).join('');
+
+      // Archives
+      const matchedArc = ARCHIVES.filter(a => {
+        if (activeCat !== 'all' && a.cat !== activeCat) return false;
         if (!q) return true;
-        const hay = `${item.title} ${item.desc} ${item.domain} ${item.tags.join(' ')} ${item.href}`.toLowerCase();
-        return hay.includes(q);
+        return `${a.title} ${a.desc} ${a.label} ${a.href}`.toLowerCase().includes(q);
       });
+      const limit = (showAllArchive || q || activeCat !== 'all') ? matchedArc.length : 6;
+      const visibleArc = matchedArc.slice(0, limit);
 
-      const primaryItems = matched.filter(i => i.type === 'guide' || i.type === 'route');
-      const reproItems = matched.filter(i => i.type === 'repro');
-
-      const secPrimary = document.getElementById('sec-primary');
-      const secRepro = document.getElementById('sec-repro');
-      const emptyEl = document.getElementById('empty-state');
-
-      secPrimary.style.display = primaryItems.length ? 'flex' : 'none';
-      secRepro.style.display = reproItems.length ? 'flex' : 'none';
-      emptyEl.style.display = matched.length === 0 ? 'block' : 'none';
-
-      document.getElementById('sec-primary-count').textContent = primaryItems.length;
-      document.getElementById('sec-repro-count').textContent = reproItems.length;
-
-      document.getElementById('grid-primary').innerHTML = primaryItems.map(item => `
-        <a class="guide-card ${item.type === 'guide' ? 'is-featured' : ''}" href="${item.href}">
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div class="card-meta">
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                ${typeBadge(item.type)}
-                <span class="tag">${item.domain}</span>
-              </div>
-              <span class="mono xs muted">${item.date}</span>
-            </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
+      document.getElementById('arc-showing').textContent = `显示 ${visibleArc.length} / ${matchedArc.length}`;
+      document.getElementById('archive-empty').style.display = matchedArc.length ? 'none' : 'block';
+      document.getElementById('archive-list').innerHTML = visibleArc.map(a => `
+        <a class="arc-item" href="${a.href}">
+          <div>
+            <div class="arc-meta"><span class="arc-cat">${a.label}</span><span class="mono">${a.date}</span></div>
+            <h4>${a.title}</h4>
+            <p>${a.desc}</p>
           </div>
-          <div class="card-foot">
-            <span class="xs muted">${item.tags.slice(0, 4).join(' · ')}</span>
-            <span class="open-link">进入指南 →</span>
+          <div class="arc-meta" style="padding-top:6px;border-top:1px dashed var(--border)">
+            <span class="mono">${a.href}</span>
+            <span style="color:var(--primary);font-weight:600">打开 →</span>
           </div>
         </a>
       `).join('');
 
-      document.getElementById('grid-repro').innerHTML = reproItems.map(item => `
-        <a class="compact-card" href="${item.href}">
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <div class="card-meta">
-              <span class="tag">${item.domain}</span>
-              <span class="mono xs muted">${item.date}</span>
-            </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <div class="card-foot" style="padding-top:8px">
-            <span class="xs muted">${item.tags.join(' · ')}</span>
-            <span class="open-link">查看 →</span>
-          </div>
-        </a>
-      `).join('');
+      const moreBtn = document.getElementById('toggle-more');
+      if (!q && activeCat === 'all' && matchedArc.length > 6) {
+        moreBtn.style.display = 'inline-flex';
+        moreBtn.textContent = showAllArchive ? '收起历史档案 ↑' : `展开全部 ${matchedArc.length} 份实验档案 ↓`;
+      } else {
+        moreBtn.style.display = 'none';
+      }
     }
 
     document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
+        activeCat = btn.dataset.cat;
         document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         render();
       });
+    });
+    document.getElementById('toggle-more').addEventListener('click', () => {
+      showAllArchive = !showAllArchive;
+      render();
     });
     searchInput.addEventListener('input', render);
     render();
