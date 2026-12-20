@@ -25,6 +25,32 @@
 
 如今的去噪扩散模型并不在经典意义上“去噪”，即它们并不直接预测干净图像。相反，神经网络预测的是噪声或某种加噪后的量。本文认为，预测干净数据与预测加噪量在本质上是不同的。依据流形假设，自然数据应当位于一个低维流形上，而加噪量不是。基于这一假设，我们主张采用直接预测干净数据的模型；这使得表面上看容量不足的网络也能在极高维空间中有效工作。我们表明，仅作用于像素、使用大图块的简单 Transformer 就可以是强生成模型：不用 tokenizer、不做预训练、不加额外损失。我们的方法在概念上不过是“**Just image Transformers**”，即我们所称的 **JiT**。我们在 ImageNet 上以 256 和 512 的分辨率、16 和 32 的大图块尺寸报告了有竞争力的结果；在同样的设置下，预测高维加噪量可能灾难性失败。通过让网络回到流形这一根本，我们的研究回到根本，追求一种在原始自然数据上做 Transformer 扩散的自包含范式。
 
+## 中文图解：问题背景与论文框架
+
+### 问题背景图
+
+```pipeline
+领域现状 | 扩散模型通常在噪声空间做去噪，高维空间中的去噪建模存在表示选择问题
+现有做法 | 常见网络预测噪声或加噪量，或先用 tokenizer 把图像压到潜空间再生成
+关键缺口 | 加噪量不在低维流形上，预测它可能让网络在高维空间难以高效学习
+核心矛盾 | 自然数据位于低维流形，而加噪量铺满高维空间，两者预测难度本质不同
+本文切口 | 主张直接预测干净数据，用大图块像素 Transformer 做自包含生成
+```
+
+**图意说明**：这条链从流形假设的角度说明预测干净数据与预测加噪量的差异，由此引出不依赖 tokenizer 的像素空间 Transformer 生成。
+
+### 论文框架图
+
+```pipeline
+输入 | 原始像素图像，切成大尺寸图块并加噪到不同时间步
+网络预测 | 用简单 Transformer 直接预测干净图像而非噪声或加噪量
+训练目标 | 在像素空间对预测的干净数据与真实数据计算去噪损失
+采样生成 | 沿扩散过程逐步使用网络输出恢复干净图像
+输出 | 无 tokenizer、无预训练、无额外损失的图像生成样本
+```
+
+**图意说明**：训练与采样都围绕「网络直接输出干净图像」组织，输入是像素图块，经 Transformer 预测后按扩散过程迭代还原样本。
+
 ## 原文摘要
 
 Today’s denoising diffusion models do not “denoise” in the classical sense, *i.e* . , they do not directly predict clean images. Rather, the neural networks predict noise or a noised quantity. In this paper, we suggest that predicting clean data and predicting noised quantities are fundamentally different. According to the manifold assumption, natural data should lie on a low-dimensional manifold, whereas noised quantities do not. With this assumption, we advocate for models that directly predict clean data, which allows apparently under-capacity networks to operate effectively in very high-dimensional spaces. We show that simple, large-patch Transformers on pixels can be strong generative models: using no tokenizer, no pre-training, and no extra loss. Our approach is conceptually nothing more than “ Just image Transformers ”, or JiT , as we call it. We report competitive results using JiT with large patch sizes of 16 and 32 on ImageNet at resolutions of 256 and 512, where predicting high-dimensional noised quantities can fail catastrophically. With our networks mapping back to the basics of the manifold, our research goes back to basics and pursues a self-contained paradigm for Transformer-based diffusion on raw natural data.

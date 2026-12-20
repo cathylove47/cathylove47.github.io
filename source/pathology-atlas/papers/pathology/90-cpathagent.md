@@ -4,6 +4,32 @@
 **定位**：不是新的病理编码器，而是把 LLaVA-OneVision 架构（Qwen3-14B + CPath-CLIP）训成"会挑区域、会规划视场、会跨尺度讲理由"的 WSI 诊断 Agent；附带发布大区域 VQA 基准 PathMMU-HR²。
 **精读核验**：2026-10-25 核对 NeurIPS 官方 PDF 全文（主文 §1–6 与附录 A–E）、Table 1–3、Fig. 4、Appendix C.3（算力）与 C.4（超参）；未下载权重、未运行模型；论文与 arXiv 页均未给出代码或权重链接。
 
+## 中文图解：问题背景与论文框架
+
+### 问题背景图
+
+```pipeline
+领域现状 | 计算病理已有大量基础模型，但多用于 WSI 分类或直接报告生成
+现有做法 | 通用编码器配多实例学习，或多模态模型端到端输出报告
+关键缺口 | 现有方案缺少显式选区域、规划视场与跨尺度解释的过程性证据
+核心矛盾 | 病理医生靠多尺度顺序查看形成诊断逻辑，固定图块聚合难以复现
+本文切口 | CPathAgent 把诊断拆成全局筛查、导航规划与多尺度顺序推理
+```
+
+**图意说明**：这条链对比了「聚合特征直接给标签」与病理医生的实际诊断流程，说明过程性证据与多尺度顺序查看为何是缺口。
+
+### 论文框架图
+
+```pipeline
+输入数据 | WSI 降采样为缩略图，并切成带重叠的大区域网格
+全局筛查 | 扫描大区域网格，筛选需要进一步查看的候选区域
+导航规划 | 为候选区域规划视场位置、倍率与观察顺序
+多尺度推理 | 将整条路径的视场序列与元信息一次性送入 LMM 逐步陈述
+最终输出 | 汇总多尺度证据生成病理报告，并配套大区域 VQA 基准
+```
+
+**图意说明**：数据先由全局筛查缩小范围，再经导航规划得到路径，最后一次性送入模型完成跨尺度推理；输出是带过程证据的诊断报告。
+
 ## 原文摘要
 
 > Recent advances in computational pathology have led to the emergence of numerous foundation models. These models typically rely on general-purpose encoders with multi-instance learning for whole slide image (WSI) classification or apply multimodal approaches to generate reports directly from images. However, these models cannot emulate the diagnostic approach of pathologists, who systematically examine slides at low magnification to obtain an overview before progressively zooming in on suspicious regions to formulate comprehensive diagnoses. Instead, existing models directly output final diagnoses without revealing the underlying reasoning process. To address this gap, we introduce CPathAgent, an innovative agent-based approach that mimics pathologists' diagnostic workflow by autonomously navigating across WSI through zoom-in/out and move operations based on observed visual features, thereby generating substantially more transparent and interpretable diagnostic summaries. To achieve this, we develop a multi-stage training strategy that unifies patch-level, region-level, and WSI-level capabilities within a single model, which is essential for replicating how pathologists understand and reason across diverse image scales. Additionally, we construct PathMMU-HR², the first expert-validated benchmark for large region analysis. This represents a critical intermediate scale between patches and whole slides, reflecting a key clinical reality where pathologists typically examine several key large regions rather than entire slides at once. Extensive experiments demonstrate that CPathAgent consistently outperforms existing approaches across benchmarks at three different image scales, validating the effectiveness of our agent-based diagnostic approach and highlighting a promising direction for computational pathology.

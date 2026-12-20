@@ -12,6 +12,34 @@
 
 *译文：对应上方「原文摘要」逐句对译，未增删内容、未压缩。专有名词与数字以英文原文为准。*
 
+## 中文图解：问题背景与论文框架
+
+### 问题背景图
+
+```pipeline
+领域现状 | 深度学习 WSI 分析以多实例学习为主，Transformer 骨干被广泛讨论
+现有做法 | 把 patch 表示为序列 token，用 Transformer 做长程聚合
+关键缺口 | 组织高异质性带来特征复杂，千兆像素又造成超长序列
+核心矛盾 | 全局自注意力二次复杂度导致显存高、推理慢，直接删 token 又会损失实例
+本文切口 | 用局部并行 retention 与全局串行 retention 的分层结构替代全局 attention
+```
+
+**图意说明**：这条链点出 WSI 序列长度与 Transformer 复杂度之间的矛盾，再引出用分层 retention 兼顾效率与实例保留的切入点。
+
+### 论文框架图
+
+```pipeline
+输入 | 20× WSI 经前景分割得到 224×224 patch，再用冻结 DINO ViT-S/16 提取特征序列
+局部阶段 | 把序列切成固定长度子序列，在每个子序列内做并行 linear retention
+局部聚合 | 每个子序列经 local attention pooling 得到一个局部 token
+全局阶段 | 局部 token 序列按顺序送入串行 retention 更新
+输出 | 经 global attention pooling 得到切片级表示并送入分类器
+```
+
+**图意说明**：特征先在子序列内并行压缩为局部 token，再在较短序列上串行更新，最后汇聚成切片级预测，体现局部并行、全局串行的分层数据流。
+
+**原图图注中译**：Figure 1：RetMIL 整体框架。
+
 ## 论文 Pipeline 原图
 
 ![RetMIL 论文框架图](/papers/pathology/37-retmil-pipeline.png)
