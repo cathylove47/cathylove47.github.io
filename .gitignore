@@ -1,10 +1,11 @@
 .DS_Store
 Thumbs.db
-db.json
 *.log
 node_modules/
 public/
+.astro/
 .deploy*/
-_multiconfig.yml
+# 按实际用字裁出的字体，npm run build / dev 时生成
+src/generated/
 # 实验看板：由 ~/research/scripts/blog_status/publish.sh 每 20 分钟生成并单独 rsync，不入库
 source/lab-status/

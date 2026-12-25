@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Contents from '../components/Contents.astro';
+import { chineseMonth, groupBy, pngSize, posts, rows, url } from '../lib/posts.js';
+import { slugize } from '../lib/slug.js';
+
+// 头条：最近一篇 front matter 里写了 lead 的文章
+const post = posts.find((p) => p.lead);
+const lead = post?.lead;
+const size = lead && pngSize(post, lead.image);
+
+const groups = [...groupBy(posts, (p) => p.section)].map(([title, list]) => ({
+  title,
+  href: `/tags/${slugize(title)}/`,
+  rows: rows(list),
+}));
+groups.push({
+  title: '栏目',
+  rows: [
+    { href: '/courses/', title: '备课讲义', meta: '408 辅导' },
+    { href: '/pathology-atlas/', title: '论文精读', meta: '计算病理、MRI、医学 Agent' },
+  ],
+});
+---
+<Base description="凯鑫的笔记：MRI 重建、扩散模型与计算病理。" label={posts[0] && chineseMonth(posts[0].date)}>
+  {lead && (
+    <section class="lead">
+      <h1><a href={url(post)}>{lead.title.split(/(?<=：)/).map((s) => <span>{s}</span>)}</a></h1>
+      <a href={url(post)}><img src={url(post) + lead.image} alt={lead.alt} {...size} /></a>
+      <p class="red">{lead.note}</p>
+      <p class="txt">{lead.text}</p>
+    </section>
+  )}
+  <Contents groups={groups} />
+</Base>

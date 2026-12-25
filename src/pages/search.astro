@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="检索" description="检索全部文章的标题和正文。" label="检索">
+  <h1 class="page">检索</h1>
+  <input id="q" type="search" aria-label="关键词" placeholder="标题或正文里的词，空格分隔多个" autocomplete="off" spellcheck="false" />
+  <p id="count" role="status"></p>
+  <div id="hits"></div>
+</Base>
+<script>
+  const input = document.getElementById('q');
+  const count = document.getElementById('count');
+  const hits = document.getElementById('hits');
+  const index = fetch('/search.json').then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json();
+  });
+
+  function highlight(text, words) {
+    const pattern = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+    return text.split(pattern).map((part, i) => {
+      if (i % 2 === 0) return part;
+      const mark = document.createElement('mark');
+      mark.textContent = part;
+      return mark;
+    });
+  }
+
+  async function search() {
+    const query = input.value.trim();
+    history.replaceState(null, '', query ? `?q=${encodeURIComponent(query)}` : location.pathname);
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = await index.catch(() => null);
+    if (input.value.trim() !== query) return;
+    if (!list) return (count.textContent = '检索数据没有加载成功，请刷新重试。');
+    if (!words.length) return hits.replaceChildren(), (count.textContent = '');
+    const found = list.filter((p) => words.every((w) => `${p.title} ${p.text}`.toLowerCase().includes(w)));
+    count.textContent = found.length ? `${found.length} 篇` : '没有找到，换个词试试。';
+    hits.replaceChildren(...found.map((p) => {
+      const a = document.createElement('a');
+      a.href = p.url;
+      const title = document.createElement('b');
+      title.append(...highlight(p.title, words));
+      const date = document.createElement('small');
+      date.textContent = p.date;
+      const at = Math.max(0, Math.min(...words.map((w) => p.text.toLowerCase().indexOf(w)).map((n) => (n < 0 ? Infinity : n))) - 40);
+      const text = document.createElement('p');
+      text.append(...highlight(p.text.slice(Number.isFinite(at) ? at : 0).slice(0, 150), words));
+      a.append(title, date, text);
+      return a;
+    }));
+  }
+
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  input.addEventListener('input', search);
+  input.focus();
+  search();
+</script>

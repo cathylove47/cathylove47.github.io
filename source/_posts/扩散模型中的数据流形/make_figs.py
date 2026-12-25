@@ -10,8 +10,8 @@ os.makedirs(OUT, exist_ok=True)
 font_manager.fontManager.addfont("/System/Library/Fonts/Hiragino Sans GB.ttc")
 plt.rcParams.update({
     "font.family": "Hiragino Sans GB", "axes.unicode_minus": False,
-    "figure.facecolor": "#fcfaf5", "axes.facecolor": "#fcfaf5",
-    "savefig.facecolor": "#fcfaf5", "text.color": "#34312d",
+    "figure.facecolor": "#ffffff", "axes.facecolor": "#ffffff",
+    "savefig.facecolor": "#ffffff", "text.color": "#34312d",
     "axes.labelcolor": "#34312d", "xtick.color": "#676157", "ytick.color": "#676157",
     "axes.edgecolor": "#d8d1c4", "font.size": 11,
 })

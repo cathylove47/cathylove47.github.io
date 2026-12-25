@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contents from '../../components/Contents.astro';
+import { groupBy, posts, rows } from '../../lib/posts.js';
+import { slugize } from '../../lib/slug.js';
+
+const groups = [...groupBy(posts, (p) => p.categories)].map(([title, list]) => ({ title, href: `/categories/${slugize(title)}/`, rows: rows(list) }));
+---
+<Base title="分类" description="按分类排列的全部文章。" label="分类">
+  <h1 class="page">分类</h1>
+  <Contents groups={groups} />
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contents from '../../components/Contents.astro';
+import { groupBy, posts, rows } from '../../lib/posts.js';
+import { slugize } from '../../lib/slug.js';
+
+const months = [...groupBy(posts, (p) => p.date.slice(0, 7))].map(([m, list]) => ({
+  title: `${m.slice(0, 4)} 年 ${Number(m.slice(5))} 月`,
+  rows: rows(list),
+}));
+const tags = [...groupBy(posts, (p) => p.tags)].sort((a, b) => b[1].length - a[1].length);
+---
+<Base title="归档" description="按时间排列的全部文章。" label="归档">
+  <h1 class="page">归档</h1>
+  <p class="tags">{tags.map(([t, list]) => <a href={`/tags/${slugize(t)}/`}>{t}<small>{list.length}</small></a>)}</p>
+  <Contents groups={months} />
+</Base>

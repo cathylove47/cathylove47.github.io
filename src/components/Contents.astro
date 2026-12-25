@@ -1,0 +1,14 @@
+---
+// 目录：左侧栏名，右侧「标题 …… 日期」
+const { groups } = Astro.props;
+---
+<div class="contents">
+  {groups.map(({ title, href, rows }) => (
+    <section>
+      <h2>{href ? <a href={href}>{title}</a> : title}</h2>
+      <div>
+        {rows.map((r) => <a class="row" href={r.href}><b>{r.title}</b><i></i><small>{r.meta}</small></a>)}
+      </div>
+    </section>
+  ))}
+</div>

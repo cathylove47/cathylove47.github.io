@@ -1,29 +1,22 @@
 {
-  "name": "hexo-site",
-  "version": "0.0.0",
+  "name": "myblog",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "hexo generate",
+    "dev": "node bin/build-fonts.mjs && astro dev",
+    "build": "node bin/build-fonts.mjs && astro build && bash bin/sync-learning-sites.sh",
+    "preview": "astro preview",
     "test": "node --test test/*.test.js",
-    "clean": "hexo clean",
-    "server": "hexo server",
     "onekey": "bash bin/deploy.sh"
   },
-  "hexo": {
-    "version": "8.1.1"
-  },
   "dependencies": {
-    "hexo": "^8.0.0",
-    "hexo-generator-archive": "^2.0.0",
-    "hexo-generator-category": "^2.0.0",
-    "hexo-generator-index": "^4.0.0",
-    "hexo-generator-tag": "^2.0.0",
-    "hexo-renderer-ejs": "^2.0.0",
-    "hexo-renderer-markdown-it": "^7.1.1",
-    "hexo-renderer-stylus": "^3.0.1",
-    "hexo-server": "^3.0.0",
-    "hexo-theme-landscape": "^1.0.0",
-    "katex": "^0.18.5",
-    "markdown-it-texmath": "^1.0.0"
+    "astro": "^7.5.3",
+    "js-yaml": "^5.6.1",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.2.1",
+    "markdown-it-cjk-friendly": "^3.0.0",
+    "markdown-it-texmath": "^1.0.0",
+    "subset-font": "^2.10.0"
   }
 }

@@ -1,0 +1,41 @@
+---
+import 'katex/dist/katex.min.css';
+import Base from '../layouts/Base.astro';
+import { render } from '../lib/markdown.js';
+import { day, pngSize, posts, url } from '../lib/posts.js';
+import { slugize } from '../lib/slug.js';
+
+export const getStaticPaths = () =>
+  posts.map((post, i) => ({ params: { path: post.path }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+
+const { post, newer, older } = Astro.props;
+const { html, toc } = render(post.body, (src) => pngSize(post, src));
+---
+<Base title={post.title} description={post.description} label={post.section} class="art">
+  <div class="head">
+    <time datetime={post.date}>{day(post.date)}</time>
+    <h1>{post.title.split(/(?<=：)/).map((s) => <span>{s}</span>)}</h1>
+    <p class="abs">{post.description}</p>
+  </div>
+  {toc.length > 0 && (
+    <nav class="toc" aria-label="本文目录">{toc.map((h) => <a href={`#${h.id}`} set:html={h.html} />)}</nav>
+  )}
+  <article set:html={html} />
+  <footer class="after">
+    <p class="tags">{post.tags.map((t) => <a href={`/tags/${slugize(t)}/`}>{t}</a>)}</p>
+    {newer && <a class="next" href={url(newer)}><small>后一篇</small>{newer.title}</a>}
+    {older && <a class="next" href={url(older)}><small>前一篇</small>{older.title}</a>}
+  </footer>
+</Base>
+<script>
+  const links = [...document.querySelectorAll('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const mark = () => {
+    const now = Math.max(0, heads.findLastIndex((h) => h.getBoundingClientRect().top < 160));
+    links.forEach((a, i) => a.toggleAttribute('aria-current', i === now));
+  };
+  if (links.length) {
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+</script>

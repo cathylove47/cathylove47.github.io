@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contents from '../../components/Contents.astro';
+import { groupBy, posts, rows } from '../../lib/posts.js';
+import { slugize } from '../../lib/slug.js';
+
+export const getStaticPaths = () =>
+  [...groupBy(posts, (p) => p.tags)].map(([name, list]) => ({ params: { tag: slugize(name) }, props: { name, list } }));
+
+const { name, list } = Astro.props;
+---
+<Base title={name} description={`标签「${name}」下的文章。`} label="标签">
+  <h1 class="page">{name}</h1>
+  <Contents groups={[{ title: `${list.length} 篇`, rows: rows(list) }]} />
+</Base>
