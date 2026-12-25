@@ -77,7 +77,7 @@ git push origin source
 npm run onekey                                          # = bash bin/deploy.sh
 ```
 
-`bin/deploy.sh` 依次做：`npm run build`（裁剪字体 → `astro build` 到 `public/` → `bin/sync-learning-sites.sh` 放入独立页面：论文精读优先用 `paper-reading-atlas/dist/static`，讲义优先用 `../course-notes/dist/courses`，没有本地产物时用 `source/` 里入库的版本）→ `npm test`（不通过就不发布）→ `rsync -az --delete --exclude CNAME --exclude /lab-status/ public/ root@100.70.90.39:/var/www/cathy47.party/`（密钥 `~/.ssh/vps_mac_ed25519`，可用 `VPS_HOST/VPS_PORT/VPS_KEY` 覆盖；**rsync 完成即上线**）。不再部署 GitHub Pages，`origin/main` 停止更新。
+`bin/deploy.sh` 依次做：`npm run build`（裁剪字体 → `astro build` 到 `public/` → `bin/sync-learning-sites.sh` 把 `source/` 里入库的讲义、论文精读等独立页面放进 `public/`）→ `npm test`（不通过就不发布）→ `rsync -az --delete --exclude CNAME --exclude /lab-status/ public/ root@100.70.90.39:/var/www/cathy47.party/`（密钥 `~/.ssh/vps_mac_ed25519`，可用 `VPS_HOST/VPS_PORT/VPS_KEY` 覆盖；**rsync 完成即上线**）。不再部署 GitHub Pages，`origin/main` 停止更新。
 
 - 前提：Mac 的 Tailscale 在线（VPS 的 SSH 只走 tailnet），`git@github.com` 的 SSH 能用。
 - 验证（发完必做）：`curl -sk -o /dev/null -w "%{http_code}\n" https://cathy47.party/<路径>` 检查首页、新文章、新配图返回 200；CDN 缓存最多约 10 分钟，浏览器 Cmd+Shift+R。
@@ -96,7 +96,7 @@ npm run onekey                                          # = bash bin/deploy.sh
 - 源码仓库 `~/code/course-notes`（`github.com/cathylove47/course-notes`，Vite + React，**独立仓库**，不是子模块）。讲义内容在它的 `lib/courses.ts`，原始附件在 `course-site/public/<资料 ID>/`，PDF/脚本在 `docs/`、`scripts/`。它的 `AGENTS.md`/README 写了课次、题目、解析的格式和「收到题目即收录」的约定，**进去干活前先读**，这里不重复。
 - 命令（均在 `course-notes` 里，出自它的 `package.json`）：`npm run build:courses` 构建到 `dist/courses/`；`npm run sync:courses` 把构建产物拷到 `~/code/myblog/source/courses` 和 `~/code/pathology-atlas-src/courses`；`npm run check:courses` 只检查是否漂移。
 - 全流程：在 course-notes 改内容并提交 → `build:courses` → `sync:courses` → 回到本仓库提交 `source/courses`（提交信息 `courses: ...` 或 `chore(courses): ...`）→ push `source` → `npm run onekey` → 验证线上。
-- **坑**：`bin/sync-learning-sites.sh` 发布时优先用 `../course-notes/dist/courses`（本机构建产物）。所以 onekey 前必须先重新 `build:courses`，否则会发布旧的 dist；该目录不存在时沿用 `source/courses`。
+- 发布只用本仓库入库的 `source/courses`，不读 `../course-notes/dist`。所以讲义改完必须 `sync:courses` 并提交到这里才会上线；在 course-notes 构建前先 `git pull`，否则会用旧源码覆盖新讲义。
 
 ## 论文精读（`source/pathology-atlas`）← `paper-reading-atlas` ← `~/code/pathology-atlas-src`
 

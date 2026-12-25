@@ -56,7 +56,7 @@ git add paper-reading-atlas
 npm run onekey
 ```
 
-部署脚本 `bin/sync-learning-sites.sh` 分别同步两个独立栏目：论文精读使用 `paper-reading-atlas/dist/static/`，发布到 `/pathology-atlas/`；课程资料使用 `../course-notes/dist/courses/`，发布到 `/courses/`。某一栏目本地尚未构建时，使用 `source/<栏目>` 里入库的版本。
+构建时 `bin/sync-learning-sites.sh` 把 `source/pathology-atlas/` 和 `source/courses/` 里入库的版本放进 `public/`，分别发布到 `/pathology-atlas/` 和 `/courses/`。
 
 `npm run onekey` 用 rsync 把 `public/` 同步到 VPS 的 `/var/www/cathy47.party/`（经 Tailscale `root@100.70.90.39:19590`，密钥 `~/.ssh/vps_mac_ed25519`，可用 `VPS_HOST`/`VPS_PORT`/`VPS_KEY` 覆盖），同步完即生效。不再部署 GitHub Pages。
 
