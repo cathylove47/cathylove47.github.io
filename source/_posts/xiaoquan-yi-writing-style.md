@@ -28,7 +28,6 @@ comments: false
 - 一作的 5 篇都在 **LLM 生成内容检测**：ChatbotID（NeurIPS 2025）、UMPIRE（ACL 2026）、IED（IJCAI 2026）、VERITAS（NeurIPS 2026）以及它的前身 SAFD（ICLR 2026 投稿，已撤稿）。
 - 其余是联邦学习和 Agent 综述的合作论文（FedProG、C²-AFCL、pFedDKS、FedBiF、COMST 综述）。
 - 我只拆了前 5 篇一作论文。合作论文只下载了 PDF，没有分析。
-- 请求时我没有在 OpenReview 上找到"auto research"相关的内容；如果你指的是另一个人，请告诉我。
 
 ## 他的套路：先找规律，再做方法
 
