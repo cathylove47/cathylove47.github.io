@@ -9,6 +9,14 @@ tags:
   - 论文写作
   - 写作风格
   - LLM 生成文本检测
+person:
+  name: Xiaoquan Yi
+  at: 华中科技大学，计算机博士生
+  works: LLM 生成内容检测、联邦学习
+  why: 每篇都先找到一个能统计验证的规律，再围着它做方法。
+  checked: 2026-11-26
+  links:
+    OpenReview: https://openreview.net/profile?id=~Xiaoquan_Yi1
 comments: false
 ---
 

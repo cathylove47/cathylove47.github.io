@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { day, posts, url } from '../lib/posts.js';
+
+const iso = (d) => (d instanceof Date ? d.toISOString() : String(d)).slice(0, 10);
+const people = posts.filter((p) => p.person);
+---
+<Base title="关注的人" description="我在跟进的研究者，以及读他们论文的笔记。" label="关注">
+  <h1 class="page">关注的人</h1>
+  <div class="people">
+    {people.map((post) => {
+      const { person } = post;
+      return (
+        <section>
+          <h2>{person.name}{person.latin && <small>{person.latin}</small>}</h2>
+          <div>
+            <p class="at">{person.at}</p>
+            <p>{person.works}</p>
+            <p class="red">{person.why}</p>
+            <p class="note"><a href={url(post)}>{post.title}</a></p>
+            <p class="links">
+              {Object.entries(person.links).map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}
+              <span>{day(iso(person.checked))} 查看</span>
+            </p>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>

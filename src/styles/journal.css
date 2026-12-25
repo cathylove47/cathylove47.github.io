@@ -93,6 +93,17 @@ h1 span { display: inline-block; }
 #hits a:hover b { color: var(--red); }
 mark { color: var(--red); background: none; }
 
+/* 关注的人 */
+.people { border-top: 4px solid var(--ink); }
+.people section { display: grid; grid-template-columns: 190px minmax(0, 40em); gap: 0 32px; padding: 26px 0; border-bottom: 1px solid var(--ink); }
+.people h2 { margin: 0; font-size: 23px; line-height: 1.5; font-weight: 900; }
+.people h2 small { display: block; color: var(--soft); font-size: 15px; font-weight: 400; }
+.people p { margin: 0 0 8px; }
+.people .at, .people .links { color: var(--soft); font-size: 15.5px; }
+.people .red { margin: 12px 0 14px; }
+.people .note { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
 /* 文章页：左目录，中正文，右页边放图注 */
 .art main { display: grid; grid-template-columns: 190px minmax(0, 680px) 190px; gap: 0 40px; justify-content: center; max-width: 1240px; }
 .head { grid-column: 2 / 4; padding-bottom: 44px; }
@@ -153,7 +164,7 @@ eqn { display: block; overflow: auto hidden; padding: 6px 0; }
   .spine nav :is(a, button) { padding: 8px 6px; white-space: nowrap; }
   main { padding: 30px 20px 56px; }
   .lead { grid-template-columns: minmax(0, 1fr); margin-bottom: 52px; }
-  .contents section { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .contents section, .people section { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .row { justify-content: space-between; }
   .row i { display: none; }
   .art main { display: block; }
