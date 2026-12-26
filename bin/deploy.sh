@@ -12,7 +12,7 @@ VPS_HOST="${VPS_HOST:-root@100.70.90.39}"
 VPS_PORT="${VPS_PORT:-19590}"
 VPS_KEY="${VPS_KEY:-$HOME/.ssh/vps_mac_ed25519}"
 # lab-status 由自己的定时器单独发布，这里排除掉，--delete 就不会删它
-rsync -az --delete --exclude CNAME --exclude /lab-status/ \
+rsync -az --chmod=D755,F644 --delete --exclude CNAME --exclude /lab-status/ \
   -e "ssh -p $VPS_PORT -i $VPS_KEY -o IdentitiesOnly=yes -o BatchMode=yes" \
   public/ "$VPS_HOST:/var/www/cathy47.party/"
 echo "部署完成"
