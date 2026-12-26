@@ -551,20 +551,24 @@ $$P(o_{0:t}\mid h_k,d)=\prod_{s\le t}p_\pi(o_s).\tag{S3}$$
 
 **步骤 4：取平均。** 将式 (S1) 中的和拆为已读位置 $d=0,\dots,t$（由式 (S2) 给出）和未读位置 $d=t+1,\dots,T$（由式 (S3) 给出）。提取所有项共有的因子 $\prod_{s\le t}p_\pi(o_s)$，得
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 P(o_{0:t}\mid h_k)
 &=\frac{1}{T+1}\left[\sum_{d=0}^{t}\lambda^d_k\prod_{s\le t}p_\pi(o_s)+\sum_{d=t+1}^{T}\prod_{s\le t}p_\pi(o_s)\right]\\
 &=\frac{1}{T+1}\left[\sum_{d=0}^{t}\lambda^d_k+\sum_{d=t+1}^{T}1\right]\prod_{s\le t}p_\pi(o_s).
-\end{aligned}$$
+\end{aligned}
+$$
 
 第二个和计数未读位置，$\sum_{d=t+1}^{T}1=T-t$。除以 $\prod_{s\le t}p_\pi(o_s)$ 并将已读位置 $d$ 重命名为 $s$：
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 \frac{P(o_{0:t}\mid h_k)}{\prod_{s\le t}p_\pi(o_s)}
 &=\frac{1}{T+1}\left[\sum_{s\le t}\lambda^s_k+(T-t)\right]\\
 &=\frac{1}{T+1}\left[\sum_{s\le t}(\lambda^s_k-1)+(T+1)\right]
 =1+\frac{1}{T+1}\sum_{s\le t}(\lambda^s_k-1),
-\end{aligned}\tag{S4}$$
+\end{aligned}\tag{S4}
+$$
 
 其中第二行写出 $T-t=(T+1)-(t+1)$，并将 $-(t+1)$ 移入和式中，作为每个比值的一个 $-1$。这正是式 (8) 的 $L^{\mathrm{bound}}_{tk}$；由于 $\prod_{s\le t}p_\pi(o_s)$ 不依赖 $k$，$L^{\mathrm{bound}}_{tk}$ 在相差一个常数的意义下是 $h_k$ 的似然。
 
@@ -604,11 +608,13 @@ $$J(B)=\sum_i\log\sum_k\beta_{ik}\tilde p_{ik}(B)+\frac1K\sum_{k,j}\log B_{kj}.\
 
 **步骤 3：E 步。** EM 最大化式 (S8) 的一个下界。对切片 $i$ 答案上的任意分布 $W_{i\cdot}$，将每一项乘以并除以 $W_{ik}$，并利用对数函数的凹性应用 Jensen 不等式：
 
-$$\begin{aligned}
+$$
+\begin{aligned}
 \log\sum_k\beta_{ik}\tilde p_{ik}(B)
 &=\log\sum_k W_{ik}\frac{\beta_{ik}\tilde p_{ik}(B)}{W_{ik}}\\
 &\ge\sum_k W_{ik}\log\frac{\beta_{ik}\tilde p_{ik}(B)}{W_{ik}}.
-\end{aligned}\tag{S9}$$
+\end{aligned}\tag{S9}
+$$
 
 当比值 $\beta_{ik}\tilde p_{ik}(B)/W_{ik}$ 对所有 $k$ 相同时 E 步使该界取等号，因此在 $k$ 上归一化：
 
